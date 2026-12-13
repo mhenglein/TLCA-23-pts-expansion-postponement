@@ -20,7 +20,7 @@ private theorem det (h : Step m n) (p : Step m t) : n = t := by
     | root => cases g
     | left j => rw [ih j]
 
-private theorem same (h : Head m n) (p : Head m t) (a : n = pi A B) (b : t = pi U V) :
+theorem same (h : Head m n) (p : Head m t) (a : n = pi A B) (b : t = pi U V) :
     n = t := by
   induction h with
   | nil =>
@@ -44,7 +44,7 @@ theorem mapHead (h : Head m n) (σ : Nat → Tm S) : Head (m.sub σ) (n.sub σ) 
 
 def Ready (m : Tm S) := ∃ A B, Head m (pi A B)
 
-private theorem readyOf (h : ToPi m) : Ready m := by
+theorem readyOf (h : ToPi m) : Ready m := by
   induction h with
   | found => exact ⟨_, _, .nil⟩
   | next p _ i =>
