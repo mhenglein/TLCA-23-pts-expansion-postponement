@@ -1,0 +1,68 @@
+{
+  "source_sha256": "c30c8e04cfff34278f9c21d11c159825cd56715fece32b92c68e96e53e37585d",
+  "stage_count": 10,
+  "budget_per_phase": 64,
+  "columns": [
+    "status",
+    "outer_steps",
+    "under_y_steps"
+  ],
+  "raw_prefix": [
+    [
+      "PASS",
+      10,
+      17
+    ],
+    [
+      "PASS",
+      14,
+      21
+    ],
+    [
+      "PASS",
+      18,
+      25
+    ],
+    [
+      "PASS",
+      22,
+      29
+    ],
+    [
+      "PASS",
+      26,
+      33
+    ],
+    [
+      "PASS",
+      30,
+      37
+    ],
+    [
+      "PASS",
+      34,
+      41
+    ],
+    [
+      "PASS",
+      38,
+      45
+    ],
+    [
+      "PASS",
+      42,
+      49
+    ],
+    [
+      "PASS",
+      46,
+      53
+    ]
+  ],
+  "controls": {
+    "e_annotation": "REJECT",
+    "wrong_variable": "REJECT",
+    "one_step": "UNKNOWN"
+  },
+  "scope": "Bounded raw replay with opaque annotations. No typing or infinity test."
+}
