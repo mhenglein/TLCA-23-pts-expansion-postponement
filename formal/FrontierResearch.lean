@@ -44,6 +44,7 @@ import FrontierResearch.CompatibleSubstitutions.Tower
 import FrontierResearch.ExtraArgument.Fixed.Position
 import FrontierResearch.InertInput
 import FrontierResearch.BlockedCalls.LossChain.Surface
+import FrontierResearch.BlockedCalls.Product.Finite
 import FrontierResearch.CompatibleSubstitutions.Controls
 import FrontierResearch.CompatibleSubstitutions.OneHeadTest
 import FrontierResearch.ExtraArgument.Bound
