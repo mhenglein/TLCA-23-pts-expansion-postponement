@@ -94,3 +94,5 @@
 [A048](approaches/A048.md) proves [C035](claims/C035.md). A failure forces a sequence with even and odd nonempty directed walks to each next triple. The sequence need not return to its start. [Q033](questions/Q033.md) asks for actual lambdas on the walks. The maximal interval argument also suggests taking a gap of minimum rank in [Q032](questions/Q032.md).
 
 [A049](approaches/A049.md) resolves [Q032](questions/Q032.md). By [C036](claims/C036.md) every failure requires a closed rule walk with an odd number of domain steps. [Q034](questions/Q034.md) asks whether such a walk must also reach a possible sort of an application. The one-contraction test in [C032](claims/C032.md) remains open.
+
+[A050](approaches/A050.md) presents [C036](claims/C036.md) in a [short paper with three appendices](../output/pdf/signed-rules.pdf). An odd return is necessary for failure. [Q033](questions/Q033.md) asks what terms have to occur on the dependency walks and [Q034](questions/Q034.md) asks which sorts those walks must reach.

@@ -2370,6 +2370,26 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A050",
+      "title": "A short proof using closed walks of product rules",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A050.md",
+      "next_step": "Check the role of active sorts in Q034.",
+      "depends_on": [
+        "C033",
+        "C035",
+        "C036"
+      ],
+      "evidence": [
+        "output/pdf/signed-rules.pdf",
+        "paper/signed.py"
+      ],
+      "reviews": [
+        "reviews/signed-paper.md"
+      ]
     }
   ]
 }

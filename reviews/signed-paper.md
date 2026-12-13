@@ -1,0 +1,27 @@
+# Reading Closed walks in the product rules
+
+13 December 2026 · [Issue 50](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/50) · [Paper](../output/pdf/signed-rules.pdf) · [C036](../research/claims/C036.md) · [Separate review of the formal proof](signed-rules.md)
+
+## What a new reader checked
+
+A fresh agent started from the TLCA display, Poll p. 91 and all seven pages before Lean. The question is whether a finite derivation at any ordinary judgment can keep that exact judgment with at most one final expansion. The proof covers any specification in which every directed closed walk in the rule graph takes an even number of domain steps. It also works if one supporting table for this judgment has the property. The proof uses [the historical direction](../sources/README.md#which-way-does-the-arrow-go). The printed replacement already fails for the small example in Appendix A. This was an internal reading, not an external referee report.
+
+## Objections and changes
+
+1. On [13bc9fe](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/13bc9fe2607ed5ebf520bdcf1d734add29c8802a/output/pdf/signed-rules.pdf#page=3) the reader withheld endorsement. They counted a domain step at every preceding argument, which would give parity depending on the position. In the construction, a domain step leaves the path of codomains. Applying an earlier d requires a typing for d at the joined domain D, but the path continues at the sort of E[d/x]. Under the next join, ordinary subject reduction retains that very sort. The first domain edge on the path selects the missing argument.
+2. The reader withdrew this objection on [e85d8c6](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/e85d8c6a28687589a57c6bc3999148b95d9d9eac/output/pdf/signed-rules.pdf#page=3), which shows r → q → p′ explicitly. They then read K and J as the nested classes on page 2 and objected that a failed J test cannot contain an argument outside J. The standalone list lemma had used K for the given derivation and J for the unavailable one, independent of page 2. That reuse invites a reversed reading. Page 3 now identifies the **smaller** class explicitly. For an arrow the smaller class is M, and the larger one is M with y added. The missing triple is y.
+3. [224c6c0](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/224c6c084d87d18b084918b93e9c99b725925301/output/pdf/signed-rules.pdf) also spells out the three cases for opposite parities on page 4, the exact sort in the empty test on page 6 and the identity substitution on page 7.
+
+The reader checked the final hash and withdrew the remaining objections on lists, comparison and substitution. They judged the argument recoverable with ordinary PTS metatheory, subject to one question about valid contexts. If variables could be assumed in an unsorted context, the identity substitution would need another hypothesis. Appendix A starts axioms in the empty context and requires a sorted type to extend a context. These are [the precise rules](../formal/FrontierResearch/Rules.lean#L69-L90). Start and weakening preserve validity by extension. The other cases inherit validity from a premise in the same context, using the product premise at abstraction. This is [Regular.valid](../formal/FrontierResearch/Regular.lean#L30-L49). Conversely, lookup of the newest variable in a nonempty valid context gives a derivation from which we recover the sorting of its declaration by the [inversion in Regular.below](../formal/FrontierResearch/Regular.lean#L104-L111). Repeat on the prefix. No extra context hypothesis is needed.
+
+## Integrator checks
+
+I read back [advance, missing and follow](../formal/FrontierResearch/Barrier.lean#L13-L54). The ordinary product after each join supplies both next sorts, but only one edge is used per position. In [the comparison](../formal/FrontierResearch/ConflictList.lean#L65-L111), equality of two sorts at opposite parities rules out every reachable mark. A common term typed there is clear by its sorting. Distinct literal sorts use the second clause directly. Product shape is impossible at a literal sort. The stored domain typing justifies the conversion needed at application.
+
+[The substitution proof](../formal/FrontierResearch/Spines.lean#L318-L363) handles reductions of every R judgment from a fixed point. [Inference and the last step](../formal/FrontierResearch/Repair.lean#L21-L62) use a further reduct at abstraction, then apply the uniform result to sort the expansion target. R subject reduction is never assumed. [The checked theorem](../formal/FrontierResearch/SignedRules.lean#L20-L73) and all other Lean files are unchanged from 85304bd.
+
+## Reproduction
+
+The PDF from a fresh archive of 224c6c0 rebuilt byte for byte using the [documented fonts and tools](../paper/README.md). SHA-256 is `0c80a2afd9ce4832707bcf455afdb566ae5aca0e5e905f4922372380aaeccde9`. I inspected all pages rendered by Poppler, repeating every changed page, and replaced an unsupported union glyph. Margins below text on pages 1–7 are 104, 95, 79, 102, 117, 87 and 101 points, above the footer rule at 60. All 43 link rectangles fit the page. Each GitHub anchor refers to the selected heading or declaration in 85304bd. All 19 distinct web targets returned HTTP 200. See [the previous proof check](signed-rules.md) for the kernel audit.
+
+There is no new claim of priority. An odd return alone does not establish failure. In particular the condition leaves the diagonal one-sort system open.
