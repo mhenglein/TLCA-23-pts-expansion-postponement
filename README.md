@@ -8,6 +8,8 @@
 
 [One closed application](research/claims/C064.md) tests the historical conjecture. Apply **λg:(X → Y). λx:X. λd:b. g x** to the identity at X. If the call has a reduction-only type, must some reduct after its first root step have one too? An answer on any such reduct already gives a typing at the first step itself. Only X and Y vary. Their sizes are unbounded.
 
+**[What remains](research/claims/C065.md)**. Two convertible closed terms each have a reduction-only type. Must they have a common reduct with any reduction-only type? This is equivalent to historical postponement. In the fixed test it suffices to consider [two products where neither reduces to the other](formal/FrontierResearch/SameSubjectPairs.lean#L11-L21). A raw common reduct always exists. Its typing is the gap. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
+
 **[One declaration suffices to test expansion postponement (PDF)](output/pdf/one-declaration.pdf)** · [Editable LaTeX](paper/one-declaration.tex) · [Lean](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Review](reviews/one-declaration.md)
 
 In [a fixed extension by two sorts](research/claims/C062.md), assume X has reduction-only sort a in the empty context. If λd:b.x has an ordinary type under just x:X, must it have some reduction-only type there? This is equivalent to the full historical question. X has no size bound. [Example and checks](reviews/singleton.md)
@@ -20,7 +22,7 @@ In [the earlier fixed system](research/claims/C054.md), it suffices to ask wheth
 
 **A sufficient condition.** From each product rule’s result draw two arrows to its inputs. A walk is odd if it takes an odd number of domain arrows. Call p active if p:q is an axiom and some rule has second input q. **Historical postponement holds when no odd closed walk reaches a sort that is both active and a product result.** This strengthens the [earlier criterion](research/claims/C045.md). [Proof](research/claims/C048.md) · [Lean](formal/FrontierResearch/InertModel/Quiet.lean#L24-L58) · [Five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean#L24-L66) · [Review](reviews/leaf.md)
 
-**What remains.** With ★:★ and (★,★,★), the same sort has all three properties. Both [that case](research/questions/Q014.md) and the [general substitution test](research/claims/C029.md) remain open.
+**Limit of this condition.** With ★:★ and (★,★,★), the same sort has all three properties. Both [that case](research/questions/Q014.md) and the [general substitution test](research/claims/C029.md) remain open.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 

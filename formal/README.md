@@ -237,3 +237,7 @@ For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel 
 [Terms](FrontierResearch/ClosedIdentity.lean#L12-L51) · [Every reduct](FrontierResearch/ClosedIdentityResidual.lean#L15-L79) · [Projection](FrontierResearch/ClosedIdentityProjection.lean) · [All three equivalences](FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Input inversion](FrontierResearch/ClosedIdentityInput.lean#L17-L105) · [Controls](FrontierResearch/ClosedIdentityControl.lean) · [Review](../reviews/closed-identity.md)
 
 Q adds just (a,a,a) to P. It checks a closed application to the identity, with no restriction on the two type annotations in the general test. A b-sorted reduct of X is necessary and sufficient after the first root step on an R-typed call. The proof projects the special packed inputs back to Θ.
+
+## Sort b and closed pairs
+
+[Comparison](FrontierResearch/SameSubject.lean) keeps every product domain in the R assignment. [Product cases](FrontierResearch/SameSubjectProduct.lean) and [generation](FrontierResearch/SameSubjectTest.lean#L30-L85) show that an arbitrary R typing and an ordinary b sorting of the same subject give an R sorting at b in Q. [Common reduct criteria](FrontierResearch/SameSubjectPairs.lean) give three universal equivalences. Intermediate subjects on the raw paths need no R typing. [Controls](FrontierResearch/SameSubjectControl.lean) · [Review](../reviews/same-subject.md)

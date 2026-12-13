@@ -334,6 +334,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 identity paper
   - Next: Test the b sorting of the same subject and compare the two directions.
 
+- [A083: Recover sort b at the same subject](../research/approaches/A083.md) (completed)
+  - Owner: Codex TLCA-23 same-subject
+  - Next: Find a typable common reduct for the incomparable products.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -591,6 +595,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C064: A closed application to the identity](../research/claims/C064.md) (established)
   - Owner: Codex TLCA-23 closed-identity
   - Next: Transfer a b sorting from a convertible representative to a reduct of X.
+
+- [C065: Typable common reducts of closed terms](../research/claims/C065.md) (established)
+  - Owner: Codex TLCA-23 same-subject
+  - Next: For an incomparable pair prove existence of one typable join, or exclude them all.
 
 ## Experiments
 

@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[Typable common reducts](../research/claims/C065.md).** The open question asks only for an R-typable common reduct of two convertible closed R-typable terms, with an arbitrary returned type. A proof in one fixed system suffices. The pending case can be restricted to two incomparable products. [Checked cases](../reviews/same-subject.md)
+
 **[One closed call](../research/claims/C064.md).** The argument is an identity. In a fixed system the question is whether any R typing remains possible after the call contracts. For this shape, success on any reduct after the first step also gives success at the exact first contractum. [Checks](../reviews/closed-identity.md)
 
 **[Outer product rules](../research/claims/C063.md).** One formation works immediately. The other two reduce the question to their bodies. In the e against q case a possible failure has a used, unmatched argument. [Controls and review](../reviews/outer-rules.md)

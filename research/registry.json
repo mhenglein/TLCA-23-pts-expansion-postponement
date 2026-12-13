@@ -3821,6 +3821,30 @@
       ]
     },
     {
+      "id": "A083",
+      "title": "Recover sort b at the same subject",
+      "status": "completed",
+      "owner": "Codex TLCA-23 same-subject",
+      "path": "research/approaches/A083.md",
+      "next_step": "Find a typable common reduct for the incomparable products.",
+      "depends_on": [
+        "C026",
+        "C062",
+        "C063",
+        "C064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SameSubject.lean",
+        "formal/FrontierResearch/SameSubjectProduct.lean",
+        "formal/FrontierResearch/SameSubjectTest.lean",
+        "formal/FrontierResearch/SameSubjectPairs.lean",
+        "formal/FrontierResearch/SameSubjectControl.lean"
+      ],
+      "reviews": [
+        "reviews/same-subject.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4145,6 +4169,32 @@
       ],
       "reviews": [
         "reviews/closed-identity.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "Typable common reducts of closed terms",
+      "status": "established",
+      "owner": "Codex TLCA-23 same-subject",
+      "path": "research/claims/C065.md",
+      "next_step": "For an incomparable pair prove existence of one typable join, or exclude them all.",
+      "depends_on": [
+        "A083",
+        "C026",
+        "C062",
+        "C063",
+        "C064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SameSubject.lean",
+        "formal/FrontierResearch/SameSubjectProduct.lean",
+        "formal/FrontierResearch/SameSubjectTest.lean",
+        "formal/FrontierResearch/SameSubjectPairs.lean",
+        "formal/FrontierResearch/SameSubjectControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/same-subject.md"
       ]
     }
   ]
