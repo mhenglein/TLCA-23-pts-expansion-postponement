@@ -1,0 +1,541 @@
+% Working paper. Compile from paper/ with tectonic passing-a-lambda.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{Passing one lambda to another}{ce97d0fcf423bf45f247dcfc8b9449eb9b4fdecd}{8}
+\renewcommand{\bodytype}{\fontsize{11.65bp}{15.25bp}\selectfont}
+\begin{document}
+
+% Page 1
+\PaperPage{Two results}{Passing one lambda to another}
+
+\Para{The replacement of conversion as printed in TLCA 23 is false.
+For the historical rule of Pollack and Poll we prove a criterion and a positive case.
+Its full generality remains open.}
+
+\Para{Fix any pure type specification, given by sorts, axiom pairs and product triples.
+Write \(m \Rto n\) for zero or more \(\beta\) contractions anywhere, including in annotations and under binders.
+Say \(n\) is below \(m\).
+Ordinary typing \(D\) permits conversion. \(R\) permits only reductions of the assigned type.
+The rules are on page 2.}
+
+\Heading{Theorem 1\enspace/\enspace The printed replacement fails}
+
+\Para{For \(\Gamma \judg{D} m \ty A\) we want \(\Gamma \judg{R} m \ty A\) or one last expansion.
+Here are the two proposed sets of premises for that last step.
+Both use \(R\) throughout.}
+
+\begin{formulas}
+  \Rule{Printed}{\(\Gamma \judg{R} m \ty B\) and \(\Gamma \judg{R} B \ty s\) with \(B \Rto A\).}
+  \Rule{Historical}{\(\Gamma \judg{R} m \ty B\) and \(\Gamma \judg{R} A \ty s\) with \(A \Rto B\).}
+\end{formulas}
+
+\Para{If the input already uses only the printed rules, relabel each printed expansion as a reduction.
+The request to replace ordinary conversion is stronger.
+Take distinct sorts \(o\) and \(i\) with only \(o\ty o\) and \((o,o,i)\).
+In context \(x\ty o\) put \(A = (\lambda y\ty o.y)\,o\).
+The product \(\Pi y\ty o.o\) has sort \(i\).
+Thus \(A\) has sort \(o\) in \(R\) and \(A \Rto o\).
+Both conversion and a historical expansion give \(x\ty A\).
+In \(R\) strip final reductions on \(x\).
+Its declaration gives \(o\) and that sort cannot reduce.
+Thus the printed replacement loses this judgment.}
+
+\Heading{Theorem 2\enspace/\enspace A test for historical postponement}
+
+\Para{Write EP for the historical requirement above, for every \(D\) judgment.
+It holds exactly when the following test succeeds for all contexts, terms and sorts.
+Take \(d = \lambda y\ty X.c\) and assume}
+
+\begin{formulas}
+  \(\Gamma,x\ty L \judg{R} b \ty B\)\qquad \(\Gamma \judg{R} \Pi x\ty L.B \ty s\)\qquad \(\Gamma \judg{R} d \ty L\).\par
+\end{formulas}
+
+\Para{For every \(b[d/x] \Rto U\) there must be \(V\) and \(T\) such that}
+
+\begin{formulas}
+  \(U \Rto V\)\qquad \(B[d/x] \Rto T\)\qquad \(\Gamma \judg{R} V \ty T\).\par
+\end{formulas}
+
+\Para{Here the argument already has the exact type \(L\), so substitution itself works.
+Later reductions can expose new calls.
+It suffices to study them when one lambda is passed to another.}
+
+\Para{In particular EP holds if no result sort of a product rule is a domain sort of any product rule.
+This includes the example above.
+No normalization or uniqueness hypothesis is needed.}
+
+\Sources{%
+  \Proof{Functions}{93}{The test}\sep
+  \Proof{Functions}{155}{Equivalence}\sep
+  \Proof{Functions}{209}{Example}\sep
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}\sep
+  \href{https://doi.org/10.1017/S095679689700292X}{Poll (1998)}\sep
+  \Repo{sources/README.md}{Source notes}}
+
+% Page 2
+\PaperPage{Typing and the proof strategy}{How to keep the subject unchanged}
+
+\Para{Terms are variables, sorts, applications, lambdas and products.
+Use the same judgment throughout each rule.
+Contexts grow by fresh declarations.
+We work up to renaming of binders and avoid capture.
+Put \(\Delta = \Gamma,x\ty A\).}
+
+\begin{formulas}
+  \Rule{Axiom}{\(\vdash s \ty t\) in the empty context for an axiom \((s,t)\).}
+  \Rule{Start}{\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
+  \Rule{Weaken}{\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
+  \Rule{Product}{\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) for a rule \((s,t,u)\).}
+  \Rule{Abstract}{\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \Rule{Apply}{\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
+\end{formulas}
+
+\Para{\(D\) can change \(B\) to a \(\beta\)-convertible \(A\) if \(\Gamma \judg{D} A \ty s\).
+\(R\) can change \(B\) to \(A\) when \(B \Rto A\) with no sorting premise.
+The appendices prove the facts we use about reduction, substitution, generation, ordinary type correctness and subject reduction.
+In particular \(R\) implies \(D\).}
+
+\Heading{Necessity}
+
+\Para{Substitution gives \(\Gamma \judg{R} b[d/x] \ty B[d/x]\).
+Pass to \(D\), reduce the subject to \(U\), apply EP, and omit any last expansion.
+This gives the test with \(V = U\).}
+
+\Heading{Sufficiency\enspace/\enspace The bridge back to EP}
+
+\Para{Say \(m\) at \(T\) handles requests in \(\Gamma\) if every \(m \Rto u\) admits \(u \Rto v\) and \(T \Rto w\) with \(\Gamma \judg{R} v \ty w\).
+Assume the test.
+Pages 3 and 4 prove that every \(R\) judgment handles requests.
+We explain first why that suffices.}
+
+\Para{First prove by structural induction on \(D\) that \(\Gamma \judg{D} m \ty A\) gives \(\Gamma \judg{R} m \ty B\) for some \(A \Rto B\).
+Axiom, start, weakening and product follow directly since sorts cannot reduce.
+At conversion join the returned and requested types by Church–Rosser.
+At application the returned product has both components reduced.
+Join its domain with the returned argument type, reduce the assigned types accordingly and apply.
+Substitution preserves the codomain reduction.}
+
+\Para{At abstraction the induction gives \(\Pi x\ty A.B\) at its original sort, and \(b\) at some \(E\) below \(B\).
+Product inversion gives \(B\) at a sort under \(x\ty A\).
+Ask that judgment to follow \(B \Rto E\).
+Its answer \(F\) below \(E\) has the same sort.
+Reduce the body type to \(F\), form \(\Pi x\ty A.F\) and abstract.
+This ends the induction.}
+
+\Para{Now use that theorem twice.
+Apply it to the input.
+If \(A\) is a sort then \(B = A\).
+Otherwise ordinary type correctness gives \(\Gamma \judg{D} A \ty s\).
+Apply the theorem to this separate derivation, of any size.
+The sort cannot reduce, so \(\Gamma \judg{R} A \ty s\).
+The historical expansion now restores \(A\).
+No induction on the size of the type derivation is required.}
+
+\Sources{%
+  \Proof{Rules}{69}{Rules}\sep
+  \Proof{Regular}{91}{Substitution}\sep
+  \Proof{Subject}{127}{Subject reduction}\sep
+  \Proof{Subject}{130}{Soundness}\sep
+  \Proof{Repair}{37}{Induction}\sep
+  \Proof{Repair}{30}{Last step}}
+
+% Page 3
+\PaperPage{The two inductions}{Where can a new call appear?}
+
+\Heading{1\enspace/\enspace Following reductions in R}
+
+\Para{We need just one implication in a fixed context.
+If \(f\) at \(\Pi x\ty A.B\) and \(a\) at \(A\) handle requests, then so does \(f\,a\) at \(B[a/x]\).
+Page 4 proves this.
+Appendix \(D\) gives the precise induction below.}
+
+\Para{Induct on an \(R\) proof.
+Allow a renaming into any valid \(R\) context in which each renamed variable has an \(R\) type below its renamed declaration.
+Include the shifts from all later declarations.
+A valid target provides its variables at their declared types and all axiom judgments.
+Prove that the renamed subject at the renamed type handles requests.
+Also, for a product subject retain a formation triple and the two separate conclusions for its components in their original contexts.
+These record how to use the domain and codomain inductions separately.}
+
+\Para{Axioms persist.
+Variables use their given types.
+Weakening restricts the renaming to the old variables, fixing the bound variable for a product component.
+A final type reduction joins the renamed endpoint with the returned type and retains the product information.
+At application use the fixed-context implication.
+Renaming commutes with instantiation.}
+
+\Para{For a product, any requested reduct reduces the two components.
+Follow the domain request, getting a further domain \(D\) at the same sort.
+Extend the renaming with the variable of type \(D\).
+The old domain reduces to \(D\), so the codomain induction applies.
+Its returned sort is unchanged.
+Form the product.
+The two premise inductions give the retained information.}
+
+\Para{At a lambda use the two inductions retained for its product premise.
+First follow the domain request as above.
+In that extension follow the body request.
+The body now has a type below the old codomain.
+Ask the codomain induction to follow this very reduction.
+Reduce the body type to the answer and form the new product at the original sort.
+Abstract.
+This handles arbitrary requests by induction on the original proof.
+The identity renaming gives the claim since each \(R\) proof supplies a valid context.}
+
+\Heading{2\enspace/\enspace Splitting a request after substitution}
+
+\Para{For any \(y[v/x] \Rto U\) either \(v\) reaches a lambda or there are \(y'\) and \(v'\) with}
+
+\begin{formulas}
+  \(y \Rto y'\)\qquad \(v \Rto v'\)\qquad \(U \Rto y'[v'/x]\).\par
+\end{formulas}
+
+\Para{Write \(m^{+}\) for one complete development.
+It contracts all redexes already present.
+At a redex it develops the body and argument recursively and substitutes.
+If \(v\) is not a lambda, \((y[v/x])^{+} = y^{+}[v^{+}/x]\).
+Prove this for simultaneous substitutions with no lambda images.
+Lifting preserves the condition.
+A visible redex uses substitution composition.
+A new redex at an application would need a variable in function position replaced by a lambda.
+This condition concerns just the start of a round.
+An image may become a lambda in that very round.}
+
+\Sources{%
+  \Proof{Root}{188}{Renaming induction}\sep
+  \Proof{Root}{233}{Application implication}\sep
+  \Proof{Functions}{51}{One development}\sep
+  \Proof{Functions}{81}{Split}\sep
+  \Proof{Beta}{166}{Triangle}}
+
+% Page 4
+\PaperPage{Application and consequence}{Ask for the function twice}
+
+\Para{To finish the split, write the path in \(k\) parallel rounds (Appendix \(A\)).
+A round may contract any subset of current redexes, recursively reducing both body and argument before a chosen contraction.
+For a round \(m \Rightarrow n\) the triangle lemma gives \(n \Rightarrow m^{+}\).
+Applied twice it gives \(m^{+} \Rightarrow n^{+}\).
+Thus development preserves reduction.
+Induction on \(k\) shows that \(U\) reduces to the \(k\)-fold development of \(y[v/x]\).
+If one of the first \(k\) terms \(v,v^{+},\ldots\) is a lambda, use the first case.
+Otherwise page 3 gives the equation at every round, proving the second case.}
+
+\Para{For example with \(\st\ty\st\) and \((\st,\st,\st)\), take \(y = x\,\st\) and \(v = \lambda w\ty\st.w\).
+Both terms are normal.
+Their instance reduces to \(\st\), which separate developments cannot produce.}
+
+\Heading{The application implication}
+
+\Para{Suppose \(f\) at \(\Pi x\ty A.B\) and \(a\) at \(A\) handle requests.
+Take \(f\,a \Rto U\).
+Until the first outer contraction the two components reduce separately.
+If there is none, follow each component request, join the two returned domains as on page 2 and apply.
+Otherwise}
+
+\begin{formulas}
+  \(f \Rto \lambda x\ty L.y\)\qquad \(a \Rto v\)\qquad \(y[v/x] \Rto U\).\par
+\end{formulas}
+
+\Para{We will request some \(\lambda x\ty L.b\) from \(f\) and some reduct of \(v\) from \(a\).
+Let the argument answer be \(d\) at \(W\) below \(A\).
+The first function answer is a lambda at a product whose domain \(A'\) is below \(A\).
+By lambda generation its annotation reduces to \(A'\), so \(L \Rto A'\).
+Join \(A'\) and \(W\) at \(Z\).
+Now ask the original function hypothesis for \(\lambda x\ty Z.b\).
+This request needs no typing at \(Z\).
+Its answer is a lambda \(\lambda x\ty K.z\) with \(b \Rto z\) and \(W \Rto Z \Rto K\).
+Thus \(d\) has type \(K\) in \(R\).}
+
+\Para{Generation gives \(z\ty E\) under \(x\ty K\) and a sorted \(\Pi x\ty K.E\) in \(R\).
+Indeed, strip final reductions and transport weakening below the binder.
+The assigned codomain \(C\) satisfies \(E \Rto C\) by generation and \(B \Rto C\) by the function hypothesis.
+Here \(K\) can be a proper reduct of the earlier domain.}
+
+\Para{If the split gives \(y'\) and \(v'\), request \(b = y'\) and the argument \(v'\).
+Then \(U \Rto z[d/x]\).
+Exact substitution types this term at \(E[d/x]\).
+Reduce to \(C[d/x]\), below \(B[a/x]\).}
+
+\Para{Otherwise request \(b = y\) and a lambda below \(v\).
+Its answer \(d\) is still a lambda.
+Join \(U\) and \(z[d/x]\) at \(J\), both being below \(y[v/x]\).
+Apply the test on page 1 to \(z,K,E,d\) and the path to \(J\).
+The returned subject is below \(U\).
+Join its type, below \(E[d/x]\), with \(C[d/x]\).
+The join is below \(B[a/x]\).
+This proves the implication.}
+
+\Heading{Why the rule condition works}
+
+\Para{In the test \(d\) is a lambda, so its \(R\) type \(L\) is a product.
+Formation of \(\Pi x\ty L.B\) gives a triple \((u,t,s)\) with \(L\) of sort \(u\).
+Inverting this typing of \(L\) gives a triple \((p,q,u)\).
+If no such pair exists the test holds vacuously.
+With such pairs the test remains to be proved or refuted in general.}
+
+\Sources{%
+  \Proof{Delay}{11}{Parallel bound}\sep
+  \Proof{Functions}{106}{Matching}\sep
+  \Proof{Functions}{131}{Application}\sep
+  \Proof{Functions}{194}{Rule condition}\sep
+  \Proof{Functions}{236}{Example}}
+
+% Page 5
+\PaperPage{Appendix A   /   Raw reduction}{Parallel rounds and substitution}
+
+\Heading{Definition}
+
+\Para{Variables and sorts step to themselves.
+A round \(\Rightarrow\) may act in both children of any constructor, keeping that constructor.
+This includes both components of each binder.
+A second option for an application is}
+
+\begin{formulas}
+  \(b \Rightarrow c\) and \(a \Rightarrow d\) imply \((\lambda x\ty A.b)\,a \Rightarrow c[d/x]\).\par
+\end{formulas}
+
+\Para{Identity follows by induction.
+Each round gives a \(\beta\) path by induction, contracting the root last above.
+Finite rounds include every \(\beta\) path by using identity on unchanged children.}
+
+\Heading{Substitution in a round}
+
+\Para{Renaming preserves rounds by induction, fixing each binder.
+For contraction use \((b[a/x])\rho = (b\rho)[a\rho/x]\) by structural induction with \(x\) fresh.}
+
+\Para{If \(b \Rightarrow c\) and \(\sigma(i) \Rightarrow \tau(i)\) for each variable \(i\), then \(b[\sigma] \Rightarrow c[\tau]\).
+Induct on the round.
+Variables use their image steps.
+A binder fixes its variable and weakens all old images by the renaming property.
+For a contraction use the two inductions and contract.
+For \(x\) fresh use \((c[d/x])[\tau] = c[\tau][d[\tau]/x]\) by induction on \(c\), fixing \(x\) in \(c[\tau]\).
+Iterating gives compatibility of \(\Rto\) with substitution.}
+
+\Heading{The triangle and its consequences}
+
+\Para{Development fixes variables and sorts.
+It recurses through each constructor, except that at a visible redex it returns \(b^{+}[a^{+}/x]\).
+If \(m \Rightarrow n\) then \(n \Rightarrow m^{+}\).
+Induct on the round.
+A root contraction uses the substitution property on the two induction results.
+If a visible redex was kept, its head remains a lambda.
+Contract now using the body and argument inductions.
+At any other constructor use congruence, even if a new redex has just appeared.}
+
+\Para{Two rounds from the same term therefore meet in one round each.
+A rectangular grid of these diamonds joins two finite paths.
+A zigzag is joined by induction, joining the two paths out of each intermediate point.
+This gives Church–Rosser.}
+
+\Para{For \(k\) rounds from \(m\) to \(U\), induct on \(k\).
+Zero rounds give identity.
+If \(m \Rightarrow n\) comes first, \(U\) reduces to the \((k-1)\)-fold development of \(n\).
+Now \(n \Rightarrow m^{+}\).
+The triangle applied twice preserves rounds under development, so \(U\) reduces to the \(k\)-fold development of \(m\).}
+
+\Para{For the split, let \(D(k,v)\) be \(k\) developments of \(v\).
+By induction either \(v\) reaches a lambda or \(D(k,y[v/x]) = D(k,y)[D(k,v)/x]\).
+At zero use equality.
+At \(k+1\) a lambda \(v\) suffices.
+Otherwise use the equation on page 3 once.
+Apply induction at \(k\) to \(y^{+}\) and \(v^{+}\).
+Prefix \(v \Rto v^{+}\) in the lambda case.
+In the other case the equality is exactly the one needed.
+The bound above gives the path out of \(U\).}
+
+\Sources{%
+  \Proof{Functions}{64}{Finite split}\sep
+  \Proof{Beta}{136}{Parallel substitution}\sep
+  \Proof{Beta}{231}{Confluence}\sep
+  \Proof{Development}{8}{Monotonicity}\sep
+  \Proof{Parallel}{24}{Counting}}
+
+% Page 6
+\PaperPage{Appendix B   /   Structural facts}{Exact substitution and generation}
+
+\Heading{Lemma B1\enspace/\enspace Exact transport}
+
+\Para{Use \(J\) for either \(D\) or \(R\).
+A valid context provides each variable at its declared type and all axiom judgments in \(J\).
+Every \(J\) derivation gives validity by induction.
+Start and weakening extend the available variables and axioms.
+At abstraction use the product premise for the outer context.
+From \(\Gamma \judg{J} \Pi x\ty A.B \ty T\) we have \(\Gamma \judg{J} A \ty s\) for some \(s\).
+Induct on the proof.
+Formation supplies this, weakening weakens it, and a type change keeps it.}
+
+\Para{Suppose \(\Gamma \judg{J} m \ty T\) and \(\Delta\) is valid.
+For each \(x\ty A\) in \(\Gamma\) assume \(\Delta \judg{J} \sigma(x) \ty A[\sigma]\).
+Then}
+
+\begin{formulas}
+  \(\Delta \judg{J} m[\sigma] \ty T[\sigma]\).\par
+\end{formulas}
+
+\Para{Induct on typing.
+Axioms use validity.
+Start uses the image.
+Weakening restricts \(\sigma\).
+At a product use the domain induction to sort \(A[\sigma]\).
+Under \(x\ty A[\sigma]\) fix \(x\) by start and weaken the old images.
+Apply the codomain induction in that extension and form the product.
+At a lambda first transport the product premise.
+Its domain is sorted by the fact above.
+Use the same extension for the body induction.
+Application uses substitution composition.
+Type changes use Appendix \(A\) on the type paths and, in \(D\), induction on the sorting premise.}
+
+\Para{Taking all images except the last to be themselves gives instantiation.
+Also a proof under \(\Gamma,x\ty A\) can be used under \(\Gamma,y\ty X,x\ty A\) when \(\Gamma \judg{J} X \ty s\) and \(y\) is fresh.
+The domain \(A\) is sorted in \(\Gamma\) by induction on a judgment in \(\Gamma,x\ty A\), going back to start or weakening.
+Weaken that sorting by \(X\) and use all variables as images in the new valid context.}
+
+\Heading{Lemma B2\enspace/\enspace The actual binder}
+
+\Para{Write \(F \sim T\) for \(F \Rto T\) in \(R\) and \(F \equiv T\) in \(D\).
+For a product \(\Gamma \judg{J} \Pi x\ty A.B \ty T\), some \((s,t,u)\) is a rule with \(\Gamma \judg{J} A \ty s,\Gamma,x\ty A \judg{J} B \ty t\) and \(u \sim T\).
+For \(\Gamma \judg{J} \lambda x\ty A.b \ty T\), some \(E\) and \(s\) satisfy}
+
+\begin{formulas}
+  \(\Gamma,x\ty A \judg{J} b \ty E\)\qquad \(\Gamma \judg{J} \Pi x\ty A.E \ty s\)\qquad \(\Pi x\ty A.E \sim T\).\par
+\end{formulas}
+
+\Para{Induct on each typing.
+Formation or abstraction supplies the witnesses by reflexivity.
+A type change composes the last path.
+For weakening use B1 to insert the fresh declaration before \(x\) in the inner proof and weaken the outer proof directly.
+No other rule concludes either shape.
+A reduction of a product or a lambda keeps the constructor and reduces its components, by induction on the path.
+Thus in \(R\) with \(T = \Pi x\ty D.C\) the last display forces \(A \Rto D\) and \(E \Rto C\).
+In \(D\) join the two products first and project to get convertibility of the components.}
+
+\Sources{%
+  \Proof{Regular}{77}{Transport}\sep
+  \Proof{Regular}{99}{Insertion}\sep
+  \Proof{Functions}{160}{Products}\sep
+  \Proof{Repair}{64}{R lambdas}\sep
+  \Proof{Subject}{59}{D lambdas}}
+
+% Page 7
+\PaperPage{Appendix C   /   Ordinary typing}{Why reduction of the subject works in D}
+
+\Heading{Lemma C1\enspace/\enspace Type correctness}
+
+\Para{If \(\Gamma \judg{D} m \ty T\) then \(T\) is a sort or \(\Gamma \judg{D} T \ty s\) for some \(s\).
+Induct on typing.
+Axiom and product end at sorts.
+Start weakens its premise by its own declaration.
+Weakening keeps a bare sort or weakens the proof for \(T\).
+Abstraction and conversion supply a sorting premise.
+For application the function type \(\Pi x\ty A.B\) is a product, so induction gives its sort.
+Lemma B2 supplies \(\Gamma,x\ty A \judg{D} B \ty t\).
+Lemma B1 with \(\Gamma \judg{D} a \ty A\) gives \(\Gamma \judg{D} B[a/x] \ty t\).}
+
+\Heading{Lemma C2\enspace/\enspace A changed declaration}
+
+\Para{Suppose \(\Gamma,x\ty A \judg{D} m \ty T,\Gamma \judg{D} A \ty s,\Gamma \judg{D} X \ty u\) and \(A \Rto X\).
+Then \(\Gamma,x\ty X \judg{D} m \ty T\).
+In the new context \(x\) has type \(X\).
+Weaken the proof of \(A \ty s\) by \(X\), then convert \(x\) back to \(A\).
+All older variables keep their declarations by weakening.
+Use B1 with the identity images.
+This use of conversion is confined to \(D\).}
+
+\Heading{Lemma C3\enspace/\enspace Parallel preservation}
+
+\Para{If \(\Gamma \judg{D} m \ty T\) and \(m \Rightarrow n\), then \(\Gamma \judg{D} n \ty T\).
+Induct on typing.
+Axioms and variables stay fixed.
+For weakening a step on a term omitting the fresh variable still omits it, since substitution in a contraction creates no fresh free name.
+Use induction before weakening.
+A last conversion can be repeated unchanged.}
+
+\Para{At a product apply both inductions.
+If \(A \Rightarrow X\), the domain induction sorts \(X\).
+Use C2 on the reduced codomain, then form the product.
+At a lambda use the product induction on \(\Pi x\ty A.B \Rightarrow \Pi x\ty X.B\), so B2 gives a sorted \(X\).
+Use the body induction and C2, abstract at \(\Pi x\ty X.B\), then convert back using the original sorted product.}
+
+\Para{At application use \(f \ty \Pi x\ty A.B\) and \(a \ty A\).
+For a retained application the two inductions give \(g \ty \Pi x\ty A.B\) and \(d \ty A\) with \(a \Rightarrow d\).
+Apply and convert \(B[d/x]\) to \(B[a/x]\), sorted by C1’s application argument.
+For contraction, \(f = \lambda x\ty L.b\) with \(b \Rightarrow c\).
+Use the function induction at \(\lambda x\ty L.c\) and the argument induction at \(d\).
+By B2 we get \(c \ty E\) under \(x\ty L\), a sorted \(\Pi x\ty L.E\), and \(L \equiv A,E \equiv B\).
+Convert \(d\) to \(L\), sorted by B2.
+By B1 the target \(c[d/x]\) has type \(E[d/x]\).
+This is convertible to \(B[d/x]\) and hence \(B[a/x]\).
+Convert at that sorted type.}
+
+\Para{Iterate \(C3\) for \(\Rto\).
+Finally \(R\) implies \(D\) by typing induction.
+At a type reduction use C1.
+A bare sort stays fixed.
+Otherwise subject reduction sorts the new type for conversion.}
+
+\Sources{%
+  \Proof{Regular}{141}{Type correctness}\sep
+  \Proof{Subject}{48}{Declaration}\sep
+  \Proof{Subject}{86}{Contraction}\sep
+  \Proof{Subject}{98}{Parallel preservation}}
+
+% Page 8
+\PaperPage{Appendix D   /   The induction in R}{A variable may have a reduced type}
+
+\Heading{Lemma D1\enspace/\enspace Extending a renaming}
+
+\Para{A renaming \(\rho\) from \(\Gamma\) to \(\Delta\) is admissible if \(\Delta\) is valid in \(R\) and each \(x\ty A\) in \(\Gamma\) has some \(W\) with \(A\rho \Rto W\) and \(\Delta \judg{R} \rho(x) \ty W\).
+Here \(\rho(x)\) is a variable.
+Use fresh names, lifting \(\rho\) across a binder by fixing its new variable.
+If \(A\rho \Rto D\) and \(\Delta \judg{R} D \ty s\) then the lift from \(\Gamma,x\ty A\) to \(\Delta,x\ty D\) is admissible.}
+
+\Para{Indeed the new context is valid by start and weakening.
+For \(x\) use \(W = D\) and start.
+For old variables weaken their proofs by \(D\) and keep the same reductions.
+We need no proof of \(x\ty A\rho\).
+We do not use exact transport to change the declaration in \(R\).}
+
+\Heading{Lemma D2\enspace/\enspace The simultaneous statement}
+
+\Para{Let \(G(\Gamma,m,T)\) mean that for every admissible \(\rho\) from \(\Gamma\) to any \(\Delta,m\rho\) at \(T\rho\) handles requests in \(\Delta\) as on page 2.
+Assume the fixed-context application implication on page 3.
+From \(\Gamma \judg{R} m \ty T\) we obtain \(G(\Gamma,m,T)\).
+In addition, if \(m = \Pi x\ty A.B\) then some rule \((s,t,u)\) satisfies}
+
+\begin{formulas}
+  \(G(\Gamma,A,s)\)\qquad \(G((\Gamma,x\ty A),B,t)\).\par
+\end{formulas}
+
+\Para{Induct on the \(R\) derivation.
+Axioms and variables are fixed under reduction, so use validity and admissibility.
+Weakening restricts \(\rho\).
+For the extra product conclusions restrict the renamings in those statements too, dropping the inserted variable and keeping \(x\) in the codomain.
+For a last type reduction \(T \Rto C\) join \(T\rho \Rto C\rho\) with \(T\rho \Rto W\) from the answer, reducing its assigned \(W\) to the join.
+Keep both extra conclusions.
+At application use the implication in \(\Delta\) on the two inductions at \(\rho\), since renaming commutes with instantiation.}
+
+\Para{At product formation the two inductions give the extra conclusions.
+Any request on the product gives \(A\rho \Rto X\) and \(B\rho \Rto Y\).
+The first induction returns \(X \Rto D\) with \(\Delta \judg{R} D \ty s\) since \(s\) is fixed.
+By D1 use the second induction at the lift to obtain \(Y \Rto F\) with \(\Delta,x\ty D \judg{R} F \ty t\).
+Form \(\Pi x\ty D.F\) at \(u\).}
+
+\Para{At abstraction take the two extra conclusions from the product induction.
+A request gives \(A\rho \Rto X\) and \(b\rho \Rto y\).
+Get \(D\) as above.
+Use the body induction at the D1 lift to obtain \(y \Rto z,B\rho \Rto E\) and \(\Delta,x\ty D \judg{R} z \ty E\).
+Use \(G((\Gamma,x\ty A),B,t)\) at the same lift for \(B\rho \Rto E\).
+Its answer gives \(E \Rto F\) with \(\Delta,x\ty D \judg{R} F \ty t\).
+Reduce the assigned \(E\) to \(F\), form \(\Pi x\ty D.F\) at \(u\) and abstract.
+The returned type is below \(\Pi x\ty A\rho.B\rho\).
+This completes D2.
+Use identity in the valid source context to recover the claim on page 3.}
+
+\Sources{%
+  \Proof{Root}{60}{Renamings}\sep
+  \Proof{Root}{84}{Extension}\sep
+  \Proof{Root}{125}{Products}\sep
+  \Proof{Root}{133}{Abstraction}\sep
+  \Proof{Root}{174}{Extra conclusions}}
+
+\end{document}

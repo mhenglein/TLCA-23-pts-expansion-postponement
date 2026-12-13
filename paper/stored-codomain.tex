@@ -1,0 +1,283 @@
+% Working paper. Compile from paper/ with tectonic stored-codomain.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{Keeping the codomain under the binder}{f7f6de3974a25aeca514633d4a966e1ec3af8804}{4}
+\begin{document}
+
+% Page 1
+\PaperPage{Theorem and example}{Keeping the codomain under the binder}
+
+\Para{Suppose an ordinary proof types \(\lambda x\ty A.b\) at \(\Pi x\ty A.B\).
+To postpone expansions, we may have to type \(b\) at a reduct \(C\) of \(B\).
+We then need a new proof that \(\Pi x\ty A.C\) is a type.
+Induction on \(b\) gives no such proof.
+Even \(B\) can be larger than \(b\).}
+
+\Para{We store \(B\) next to \(b\) in an auxiliary calculus.
+The needed \(C\) can then be reached by reducing a proper part of the stored term.
+This gives an induction that accounts for both premises of abstraction.}
+
+\Heading{Theorem\enspace/\enspace Binary marks suffice}
+
+\Para{Fix any pure type specification.
+In the ordinary system allow a binary mark \(\operatorname{keep}(m,n)\), with the type of \(m\) whenever \(m\) and \(n\) are independently typable in the same context.
+It projects to \(m\).
+Allow reduction in both branches and include projection in conversion.}
+
+\Para{If every typed subject in this marked system strongly normalizes, the original specification has historical expansion postponement (EP).
+Our standalone Lean theorem proves this implication.}
+
+\Heading{Corollary\enspace/\enspace The weakly normalizing case}
+
+\Para{Assume every legal ordinary expression in every valid context has a \(\beta\)-normal form.
+This includes subjects, assigned types and reduction in annotations.
+By Francisco \(R\).
+Villatoro, Figure 1 and Theorem 5.3 (2 December 2026), this implies strong normalization for binary marks.
+Hence EP holds.}
+
+\Para{The step from weak normalization to marked strong normalization is external to our Lean build.
+Poll’s Theorem 12 assumes normalization of assigned types.
+The arrow in Corollary 13 reverses Problem 5.
+We give another argument for the system-wide case.
+It avoids Poll’s substitution lemma and does not assume normalization of the diagonal closure of a specification.
+General EP remains open here.}
+
+\Heading{A change of codomain}
+
+\Para{Use \(\st\ty\st\) and the rule \((\st,\st,\st)\).
+Put \(Y = (\lambda z\ty\st.z)\,\st\).
+In context \(y\ty\st\) we may convert \(y\)’s type to \(Y\) since \(Y \ty \st\) and \(Y \Rto \st\).
+Thus \(\lambda x\ty\st.y\) has type \(\Pi x\ty\st.Y\).
+The corresponding marked term and its stored branch are}
+
+\begin{formulas}
+  \(\lambda x\ty\st.\operatorname{keep}(y,K)\)\qquad with \(K = (\lambda z\ty\st.\operatorname{keep}(z,\st))\,\st\).\par
+  \(K \to \operatorname{keep}(\st,\st) \to \st\).\par
+\end{formulas}
+
+\Para{Without expansion the body can keep its declared type \(\st\).
+The stored branch supplies precisely the new codomain \(\st\).
+Form \(\Pi x\ty\st.\st\) and make the final expansion to \(\Pi x\ty\st.Y\).
+Only this example’s marked term needs to normalize for this calculation.}
+
+\Sources{%
+  \Proof{Intrinsic}{291}{Lean theorem}\sep
+  \Proof{MarkChecks}{86}{Example}\sep
+  \href{https://hexagonmath.org/pdf/2612.00215v1\#page=12}{Villatoro, Theorem 5.3}\sep
+  \href{https://doi.org/10.1017/S095679689700292X}{Poll (1998)}\sep
+  \Repo{sources/README.md}{Prior results and scope}}
+
+% Page 2
+\PaperPage{Rules and decoration}{Which type do we store?}
+
+\Para{Take arbitrary sorts, axiom pairs and product triples.
+Use variables, sorts, products, annotated lambdas and applications up to bound names.
+Substitution avoids capture.
+Write \(\Rto\) for zero or more \(\beta\) steps anywhere and \(\equiv\) for \(\beta\) conversion.
+In the marked system include projection in both.
+A context is valid for a judgment if each declaration is sorted in its prefix using that judgment.
+For fresh \(x\) put \(\Delta = \Gamma,x\ty A\).
+Each rule uses one judgment throughout.}
+
+\begin{formulas}
+  \Rule{Axiom}{\(\vdash s \ty t\) in the empty context for an axiom \((s,t)\).}
+  \Rule{Start}{\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
+  \Rule{Weaken}{\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
+  \Rule{Product}{\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) for a rule \((s,t,u)\).}
+  \Rule{Abstract}{\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \Rule{Apply}{\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
+\end{formulas}
+
+\Para{Ordinary \(D\) can change \(T\) to \(U\) if \(T \equiv U\) and \(\Gamma \judg{D} U \ty s\).
+\(R\) can change \(T\) to \(U\) if \(T \Rto U\), with no sort check.
+EP requires each \(\Gamma \judg{D} m \ty T\) to have an \(R\) proof or one final expansion from}
+
+\begin{formulas}
+  \(\Gamma \judg{R} m \ty C\)\qquad \(\Gamma \judg{R} T \ty s\)\qquad \(T \Rto C\).\par
+\end{formulas}
+
+\Para{This is Pollack and Poll’s reading.
+TLCA 23 prints a sort check on \(C\) and \(C \Rto T\).
+That step is a reduction.
+It can be relabelled if already present, but cannot replace ordinary conversion.
+For example, at \(y\ty\st\) on page 1 the printed rules cannot assign \(y\) the redex \(Y\).}
+
+\Heading{Decorations}
+
+\Para{Write \(\Gamma \vdash m \ty T [d]\) for an ordinary typing with decoration \(d\).
+Variables and sorts keep their ordinary typings and syntax.
+Products and applications decorate the two premises.
+Conversion changes the assigned type by the \(D\) rule and leaves \(d\) alone.
+The lambda clause is}
+
+\begin{formulas}
+  \(\Gamma \vdash A \ty p [L]\)\qquad \(\Delta \vdash b \ty B [c]\)\qquad \(\Delta \vdash B \ty q [E]\)\par
+  \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B [\lambda x\ty L.\operatorname{keep}(c,E)]\) for \((p,q,u)\).\par
+\end{formulas}
+
+\Para{The recorded \(B\) is the actual introduction codomain, before later conversions.
+Erasing each keep by projection recovers the ordinary term.
+Every ordinary proof admits a decoration.
+Induct on the proof.
+At abstraction invert the decorated product premise, stripping final conversions.
+Use its components and rule in the displayed clause.
+At weakening rename the first decoration, using the transport proof on page 3.}
+
+\Para{We use ordinary confluence, generation, substitution, subject reduction and type correctness.
+The latter says an assigned type is a sort or is sorted.
+Proofs for these rules appear in the earlier paper, pp. 5–7.}
+
+\Sources{%
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed sheet}\sep
+  \Proof{Decoration}{10}{Decoration}\sep
+  \Proof{Decoration}{87}{Existence}\sep
+  \Repo{output/pdf/passing-a-lambda.pdf}{Earlier paper with appendices}}
+
+% Page 3
+\PaperPage{Two properties of decorations}{Typing and following a reduction}
+
+\Heading{1\enspace/\enspace The marked term has the plain type T}
+
+\Para{Call an ordinary term plain when embedded without marks.
+Replace each declaration \(A\) in \(\Gamma\) by a marked \(X\) with \(X \Rto A\).
+Require \(X\) and plain \(A\) to be sorted at a common sort in the preceding marked prefix.
+Plain valid contexts qualify, by induction on prefixes using the following embedding.}
+
+\Para{Under these conditions ordinary proofs embed with plain subjects and types.
+Induct on the proof.
+At start convert the new variable from \(X\) to \(A\) using the given sorting.
+Weaken using the sorting of \(X\).
+For products and abstractions extend by the plain domain.
+At abstraction read its sorting from the embedded product by stripping casts and tracing formation through weakening.
+Axioms, applications and conversions carry over directly.}
+
+\Para{Now induct on the decoration.
+Projection gives \(d \Rto m\).
+For a product extend by the decorated domain \(L\).
+It has sort \(p\) by induction and reduces to \(A\), sorted by embedding.
+At a lambda use the same extension.
+There \(c \ty B\) and \(E \ty q\), so \(\operatorname{keep}(c,E) \ty B\).
+Plain \(B \ty q\) by embedding.
+Form \(\Pi x\ty L.B\), abstract and convert to \(\Pi x\ty A.B\), sorted by embedding.}
+
+\Para{At application the assigned result substitutes the marked argument into the plain codomain.
+Reduce this argument to the plain one in each copy.
+The target is sorted by ordinary correctness for the function product, product inversion, substitution and embedding.
+Variables, sorts and converted targets use the plain embedding.}
+
+\Heading{2\enspace/\enspace Follow a path while keeping T}
+
+\begin{formulas}
+  If \(\Gamma \vdash m \ty T [d]\) and \(m \Rto n\), some \(e\) has \(d \Rto e\) and \(\Gamma \vdash n \ty T [e]\).\par
+\end{formulas}
+
+\Para{First, rename into any valid context typing each image at its renamed declaration.
+Induct on decorations, extending the map under binders by the renamed domain.
+This permits changing \(x\ty A\) to \(x\ty X\) for \(A \Rto X\).
+Ordinary subject reduction sorts \(X\) and conversion types \(x\) at \(A\) again.}
+
+\Para{Likewise substitute decorated images at their exact substituted declarations, substituting their decorations in \(d\).
+Extend by fixing the new variable and weakening older images.
+At a variable convert the image to the substituted assigned type.
+That type is sorted by tracing its proof to start, weakening or conversion.
+Generation gives convertibility to the declaration.
+All other cases act componentwise, using substitution composition at application.}
+
+\Para{Now simulate one ordinary step.
+Rebuild around an inner step, using the declaration change in both the body and the stored branch if a domain changes.
+Convert a changed lambda type or application result back to the old sorted type.
+Outer conversions reuse their targets.}
+
+\Para{For a head step let the lambda be used at \(\Pi x\ty X.Y\).
+Strip conversions to find \(\Pi x\ty A.B\).
+Confluence projects their equality to both components.
+Convert the argument to \(A\), keeping its decoration.
+Contract the marked redex and project keep.
+Decorated substitution gives the body at \(B[a/x]\).
+Convert to the sorted \(Y[a/x]\).
+Compose for paths.
+Lean follows parallel steps by also stepping the body and argument first.}
+
+\Sources{%
+  \Proof{Binary}{167}{Marked typing}\sep
+  \Proof{Decoration}{66}{Renaming}\sep
+  \Proof{Decoration}{141}{Substitution}\sep
+  \Proof{Decoration}{188}{Head step}\sep
+  \Proof{Decoration}{234}{Path}}
+
+% Page 4
+\PaperPage{The induction and the final step}{Recovering the product}
+
+\Para{Work on all marked terms.
+Add child edges to reduction.
+Strong normalization gives accessibility for this combined relation.
+Induct on reduction accessibility, then structurally on \(d\).
+Steps use the outer induction.
+Any step in a child lifts to \(d\).
+Its result is a child of the resulting whole, hence accessible by the outer induction.
+This supplies the structural hypothesis for the child, including either branch of keep.
+Thus we can invoke induction at any reduct of a proper subterm.}
+
+\Heading{Inference\enspace/\enspace Keep the context and subject fixed}
+
+\begin{formulas}
+  If \(\Gamma\) is \(R\)-valid and \(\Gamma \vdash m \ty T [d]\), find \(C\) with \(T \Rto C\) and \(\Gamma \judg{R} m \ty C\).\par
+\end{formulas}
+
+\Para{For each \(d\) prove this for every \(\Gamma \vdash m \ty T [d]\).
+A term with outer keep has no such judgment, so the assertion there is vacuous.
+Property 2 requires a decoration only at the end of its path.
+An inner induction removes conversions.
+If we found an \(R\) type below the old target, it is convertible to the new target.
+Reduce to a common reduct.
+Variables and sorts join from their declaration or axiom.}
+
+\Para{At a product, induction recovers both sorts since sorts cannot reduce.
+Extend by the first sorting before the second call.
+At application the returned function type reduces from \(\Pi x\ty A.B\), so it is \(\Pi x\ty X.Y\) with \(A \Rto X\) and \(B \Rto Y\).
+The argument type also reduces from \(A\).
+Join it with \(X\) and reduce both assignments accordingly.
+Apply to the unchanged \(a\).
+The result \(Y[a/x]\) reduces from \(B[a/x]\).}
+
+\Para{At a lambda recover \(A \ty p\), then \(b \ty C\) with \(B \Rto C\) under \(x\ty A\).
+Follow this last path from the stored \(B \ty q [E]\).
+Property 2 gives \(C \ty q [e]\) with \(E \Rto e\).
+Since \(E\) is a proper subterm of the marked lambda, induction applies at \(e\).
+Thus \(C \ty q\) in \(R\).
+Use the original \((p,q,u)\) to form \(\Pi x\ty A.C\).
+Abstract to get exactly this reduct of \(\Pi x\ty A.B\).
+This is the only descent requiring a reduction after taking a subterm.}
+
+\Heading{Conclusion\enspace/\enspace One last expansion if needed}
+
+\Para{Property 1 and the theorem’s hypothesis supply a strongly normalizing decoration of every \(D\) judgment.
+Restore \(R\) validity by induction on context length.
+Trace the last declaration to start or weakening.
+Its ordinary sorting in the prefix gives the very same \(R\) sorting by inference in that now valid prefix.
+Thus inference applies to the full judgment.}
+
+\Para{If \(T\) is a sort we are done.
+Otherwise ordinary correctness gives \(\Gamma \judg{D} T \ty s\).
+Apply inference again to get \(\Gamma \judg{R} T \ty s\).
+This is exactly the other \(R\) premise for expanding \(C\) to \(T\).}
+
+\Heading{Lean boundary}
+
+\Para{Lean encodes \(\operatorname{keep}(m,n)\) by \((K\,m)\,n\) with fresh \(K\).
+Expansion of binary syntax is injective and never gives bare \(K\) or \(K\,m\).
+Thus a step at an expanded application is a component step or \(\beta\).
+At a mark the left prefix can only step in \(m\).
+Otherwise project or step in \(n\).
+Induction reflects every step.
+Both paths of a common-reduct cast then reflect to binary conversion.
+Typing translates by induction, and accessibility transfers back.}
+
+\Sources{%
+  \Proof{Marks}{103}{Descent}\sep
+  \Proof{MarkedEP}{22}{Inference}\sep
+  \Proof{MarkedEP}{75}{Conclusion}\sep
+  \Proof{Intrinsic}{153}{Reflection}\sep
+  \Proof{Intrinsic}{240}{Translation}}
+
+\end{document}

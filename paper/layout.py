@@ -1,4 +1,4 @@
-"""Build the short mathematical note with ReportLab 4.4.9 and macOS fonts."""
+"""Historical ReportLab layout. Build the published papers with compile.py."""
 from pathlib import Path
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
@@ -18,7 +18,7 @@ navy, teal, gray = "#142D41", "#006658", "#45596C"
 
 def setup(filename, title, commit):
     global c, lean
-    out = root / "output/pdf" / filename
+    out = root / "work" / "reportlab" / filename
     out.parent.mkdir(parents=True, exist_ok=True)
     c = Canvas(str(out), pagesize=(595, 842), invariant=1)
     c.setTitle(title + " | TLCA 23")

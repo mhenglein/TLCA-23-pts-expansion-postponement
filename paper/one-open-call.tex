@@ -1,0 +1,269 @@
+% Working paper. Compile from paper/ with tectonic one-open-call.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{One open call tests cofinality}{619d73a703d2b456806d2629ef039868d0183cb1}{4}
+\renewcommand{\bodytype}{\fontsize{11.65bp}{15.25bp}\selectfont}
+\begin{document}
+
+% Page 1
+\PaperPage{The result}{One open call tests cofinality}
+
+\Para{Suppose we want to follow \(\beta\) reduction using only selected paths.
+How much freedom do we lose by requiring one simple call to work?
+Under the closure laws below, this one call already lets us follow every \(\beta\) reduction, possibly by going further.
+The proof gives two different annotations to the same function.
+A common reduct must erase at least one of them.}
+
+\begin{formulas}
+  \(W = (\lambda w\ty v. f\,w)\,z\)\qquad \(V = f\,z\)\par
+\end{formulas}
+
+\Para{Here \(v,f\) and \(z\) are distinct free variables.
+A path \(m\,J\,n\) means that we allow a move from \(m\) to \(n\).
+We first work on raw terms, without typing assumptions.
+On page 3, \(W\) is the type of a call and \(V\) is the only type its result can have.}
+
+\Heading{Theorem 1\enspace/\enspace A single test}
+
+\Para{Take any set of sorts, even the empty set.
+Terms are variables, sorts, applications, annotated abstractions \(\lambda x\ty A.b\) and products \(\Pi x\ty A.B\), up to renaming of bound variables.
+Write \(\Rto\) for zero or more \(\beta\) contractions anywhere, including in annotations.
+Substitution avoids capture.}
+
+\Para{Let \(J\) be a reflexive, transitive subrelation of \(\Rto\), compatible with application and both components of each binder.
+Require closure under arbitrary simultaneous substitution.
+Thus \(m\,J\,n\) gives \(m[\sigma]\,J\,n[\sigma]\).
+We require the first property below and test for the second.}
+
+\begin{formulas}
+  \Rule{Projection}{\(m\,J\,n\) and \(m \Rto p\) imply some \(t\) with \(p\,J\,t\) and \(n \Rto t\).}
+  \Rule{Cofinality}{\(m \Rto n\) implies some \(t\) with \(m\,J\,t\) and \(n \Rto t\).}
+\end{formulas}
+
+\Para{Then \(J\) is cofinal if and only if \(W\,J\,V\).
+Projection starts with a selected path and moves it across an unrestricted one.
+Cofinality starts with only the unrestricted path.
+The selected path must start at the original term.}
+
+\Heading{What this tells us about TLCA 23}
+
+\Para{The printed replacement of conversion is false.
+Page 4 gives a counterexample.
+The historical question of Pollack and Poll uses the opposite arrow and sorts a different premise.
+For that question one might try to restrict changes of assigned types to selected paths.
+Under our laws the example on page 3 already forces cofinality.
+Other proof methods need not use such paths.}
+
+\Para{To type a lambda, its body type must also work in the product that licenses the lambda.
+Page 4 gives the extra product condition for an equivalent formulation of the historical question.
+Its general validity remains open here.}
+
+\Sources{%
+  \Proof{Probe}{9}{Lean definitions}\sep
+  \Proof{Probe}{128}{Theorem 1}\sep
+  \Proof{Probe}{180}{Negative control}\sep
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Original sheet}}
+
+% Page 2
+\PaperPage{Proof of Theorem 1}{Two annotations force a contraction}
+
+\Para{Since \(W \Rto V\) and \(V\) is in normal form, cofinality implies \(W\,J\,V\).
+Conversely assume \(W\,J\,V\).
+Consider an arbitrary redex \(r\) and its contractum \(u\).}
+
+\begin{formulas}
+  \(r = (\lambda x\ty A.b)\,a\)\qquad \(u = b[a/x]\)\par
+\end{formulas}
+
+\Heading{1\enspace/\enspace Change the inner annotation}
+
+\Para{Pick any term \(M\).
+Substitute \(A\) for \(v,\lambda x\ty M.b\) for \(f\), and \(a\) for \(z\) in the given path.
+Take \(w\) fresh for all the terms.
+Substitution closure gives}
+
+\begin{formulas}
+  \((\lambda w\ty A. (\lambda x\ty M.b)\,w)\,a\,J\,(\lambda x\ty M.b)\,a\)\par
+\end{formulas}
+
+\Para{Contract the inner call on the left under \(w\).
+The new function \(\lambda w\ty A.b[w/x]\) is \(\lambda x\ty A.b\) up to a bound name.
+The entire left term therefore reduces to \(r\).
+Project the displayed \(J\) path across that reduction.
+We obtain a term \(p\) with}
+
+\begin{formulas}
+  \(r\,J\,p\)\qquad \((\lambda x\ty M.b)\,a \Rto p\).\par
+\end{formulas}
+
+\Heading{2\enspace/\enspace Use two different variables for M}
+
+\Para{Use distinct variables \(i\) and \(j\) as annotations.
+Write \(p\) and \(q\) for the two outputs.
+Since \(r\,J\,p\) implies \(r \Rto p\), we may project \(r\,J\,q\) across \(r \Rto p\).
+This gives \(p\,J\,t\) and \(q \Rto t\).
+By transitivity and inclusion in \(\Rto\),}
+
+\begin{formulas}
+  \(r\,J\,t\)\qquad \((\lambda x\ty i.b)\,a \Rto t\)\qquad \((\lambda x\ty j.b)\,a \Rto t\).\par
+\end{formulas}
+
+\Para{If neither path on the right contracted its root, the left side of the application \(t\) would be a lambda with both annotations \(i\) and \(j\).
+Neither variable reduces.
+Thus at least one root contracted.
+Before that step, \(b\) and a could have become \(b'\) and \(a'\).
+The resulting path continues from \(b'[a'/x]\) to \(t\).
+By compatibility and substitution, \(u \Rto b'[a'/x] \Rto t\).}
+
+\Heading{3\enspace/\enspace Concatenate}
+
+\Para{Induct on the construction of \(\Rto\).
+The head case is proved above.
+Reflexivity and compatibility follow from the corresponding laws for \(J\).
+For \(m \Rto p \Rto n\), the two induction hypotheses give \(m\,J\,y\) with \(p \Rto y\) and \(p\,J\,z\) with \(n \Rto z\).
+Project the latter \(J\) path across \(p \Rto y\) to obtain \(y\,J\,t\) and \(z \Rto t\).
+Then \(m\,J\,t\) and \(n \Rto t\), as required.}
+
+\Para{The identity relation satisfies the closure laws and projection.
+It fails the test since \(W\) and \(V\) are distinct.
+Theorem 1 does not require equality of \(J\) and \(\Rto\).}
+
+\Sources{%
+  \Proof{Probe}{67}{Substitution}\sep
+  \Proof{Probe}{49}{Root cases}\sep
+  \Proof{Probe}{90}{Two annotations}\sep
+  \Proof{Probe}{105}{Concatenation}}
+
+% Page 3
+\PaperPage{A typed example}{Which type can the result have?}
+
+\Para{Let a pure type specification consist of any sorts, any axiom pairs and any product triples.
+Write \(D\) for ordinary typing and \(R\) for reduction-only typing.
+Both use the following rules.
+Read each rule throughout with the same relation.
+Write \(\Delta = \Gamma,x\ty A\) with \(x\) fresh.}
+
+\begin{formulas}
+  \Rule{Axiom}{\(\vdash s \ty t\) for each axiom \((s,t)\).}
+  \Rule{Start}{\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
+  \Rule{Weaken}{\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
+  \Rule{Product}{\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) for a triple \((s,t,u)\).}
+  \Rule{Abstract}{\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \Rule{Apply}{\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
+\end{formulas}
+
+\Para{\(D\) can change type \(B\) to a \(\beta\)-convertible \(A\) if \(\Gamma \judg{D} A \ty s\).
+\(R\) can change \(B\) to \(A\) if \(B \Rto A\), with no sorting premise.
+All types in the example below are checked in \(R\).}
+
+\Heading{Theorem 2\enspace/\enspace A single typed call}
+
+\Para{Take the sole sort \(\st\) with \(\st \ty \st\) and the rule \((\st,\st,\st)\).
+Use a nondependent arrow for an unused binder.
+Declare the four variables in this order.}
+
+\begin{formulas}
+  \(\Gamma = v\ty\st,f\ty v \to \st,z\ty v,q\ty f\,z\)\par
+\end{formulas}
+
+\Para{Both \(W\) and \(V\) have sort \(\st\).
+In fact \(f\,w\) has type \(\st\) under \(w\ty v\).
+The product \(\Pi w\ty v.\st\) is sorted, so we may abstract and apply to \(z\).
+Use \(W\) to type the identity.}
+
+\begin{formulas}
+  \(\Gamma \judg{R} \lambda x\ty W.x \ty \Pi x\ty W.W\)\par
+  \(\Gamma \judg{R} \lambda x\ty W.x \ty \Pi x\ty V.W\)\par
+  \(\Gamma \judg{R} (\lambda x\ty W.x)\,q \ty W\)\par
+\end{formulas}
+
+\Para{The second line reduces just the assigned domain, using \(W \Rto V\).
+The third uses \(q\ty V\).
+The contractum is \(q\).
+For a relation \(J\) as on page 1, consider the request}
+
+\begin{formulas}
+  Find \(U\) with \(W\,J\,U\) and \(\Gamma \judg{R} q \ty U\).\par
+\end{formulas}
+
+\Para{This request succeeds exactly when \(J\) is cofinal.
+Indeed a variable can receive only a reduct of its declared type.
+Strip final type reductions and inspect the variable rule.
+Here \(V\) is normal, so \(U = V\).
+Conversely, \(W\,J\,V\) suffices.
+Apply Theorem 1 in both directions.}
+
+\Para{The example succeeds with \(J\) equal to \(\Rto\).
+The two auxiliary variable annotations on page 2 need no typing, because the substitution law on page 1 is unrestricted.}
+
+\Sources{%
+  \Proof{Rules}{69}{Typing rules}\sep
+  \Proof{Probe}{196}{Premises}\sep
+  \Proof{Probe}{215}{Call}\sep
+  \Proof{Probe}{231}{Theorem 2}}
+
+% Page 4
+\PaperPage{Expansion postponement}{The remaining product premise}
+
+\Para{Historical expansion postponement (EP) asks that \(\Gamma \judg{D} m \ty A\) imply either \(\Gamma \judg{R} m \ty A\) or one final expansion from \(\Gamma \judg{R} m \ty B\) and \(\Gamma \judg{R} A \ty s\) with \(A \Rto B\).
+Neither premise may use expansion.
+The printed TLCA rule sorts \(B\) and uses \(B \Rto A\).
+This duplicates reduction.
+In the example on page 3, \(W \Rto V\) and \(W \ty \st\) give \(q \ty W\) by conversion or one historical expansion.
+The printed rules give \(q\) only type \(V\), as \(V\) is normal.
+Thus the printed replacement is false.}
+
+\Heading{Theorem 3\enspace/\enspace A criterion for each specification}
+
+\Para{EP holds if and only if there exists a \(J\) as on page 1 satisfying \(W\,J\,V\) and the following product condition for every context, domain, codomain and sort.}
+
+\begin{formulas}
+  \(\Gamma \judg{R} \Pi x\ty A.B \ty s\) and \(B\,J\,C\) imply \(\Gamma \judg{R} \Pi x\ty A.C \ty t\) for some sort \(t\).\par
+\end{formulas}
+
+\Para{For necessity take \(J\) equal to \(\Rto\).
+Projection follows by confluence. \(R\) is sound for \(D\).
+Indeed at each type reduction the old type is a sort, hence unchanged, or is itself sorted by ordinary type correctness.
+In the latter case ordinary subject reduction sorts the new type, so conversion applies.
+Now reduce the product in \(D\) and apply EP.
+Its sort cannot reduce, so the product has the required \(R\) proof at the same sort.}
+
+\Heading{Sufficiency}
+
+\Para{Given \(J\), induct on ordinary derivations to type the same subject in \(R\) at some reduct of the requested type.
+Axioms are unchanged.
+The hypotheses for variable declarations, weakening declarations and product components end at sorts.
+These cannot reduce.
+Thus the rules still apply.
+At conversion take a common reduct of the inferred and requested types by Church–Rosser and use type reduction.}
+
+\Para{For application the function type inferred from \(\Pi x\ty A.B\) is a product \(\Pi x\ty A'.B'\) with \(A \Rto A'\) and \(B \Rto B'\).
+Join \(A'\) with the inferred argument type.
+Reduce the two assigned types to agree on this domain.
+The result \(B'[a/x]\) is a reduct of \(B[a/x]\).}
+
+\Para{At abstraction the product premise still gives \(\Gamma \judg{R} \Pi x\ty A.B \ty s\).
+The body may have type \(E\) with \(B \Rto E\).
+Theorem 1 supplies \(C\) with \(B\,J\,C\) and \(E \Rto C\).
+Form the product at \(C\) by the condition, reduce the body type to \(C\), and abstract.
+The resulting product is a reduct of the requested one.}
+
+\Para{Finally an ordinary type \(A\) is a sort or is itself typed at a sort.
+In the first case its inferred reduct equals \(A\).
+In the second, apply the completed induction to \(A\) at that sort.
+This gives the missing \(R\) premise for the one allowed expansion.
+The open step is obtaining the product condition together with the test on \(J\).}
+
+\Sources{%
+  \Proof{Probe}{156}{Theorem 3}\sep
+  \Proof{Repair}{37}{Induction}\sep
+  \Proof{Repair}{30}{Final step}\sep
+  \href{https://kar.kent.ac.uk/21695/1/expansion\_postponement\_for\_normalising\_poll.pdf\#page=2}{Poll, p. 1}\sep
+  \Repo{sources/README.md}{Source notes}}
+
+\Sources{%
+  \Proof{Regular}{141}{Ordinary type correctness}\sep
+  \Proof{Subject}{127}{Subject reduction}\sep
+  \Proof{Beta}{231}{Confluence}}
+
+\end{document}

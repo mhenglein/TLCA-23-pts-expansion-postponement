@@ -1,69 +1,77 @@
-# Closed walks in the product rules
+# Working papers on expansion postponement
 
-[Four pages and three proof appendices](../output/pdf/signed-rules.pdf) · [Source](signed.py) · [Paper review](../reviews/signed-paper.md) · [Proof](../research/claims/C036.md) · [Lean theorems](../formal/FrontierResearch/SignedRules.lean#L20-L73)
+**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews below refer to those arguments. For the current typesetting see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55).
 
-From the result sort of a product rule, move to either input. If every return to the starting sort uses an even number of moves to the domain, historical expansion postponement holds. This works for individual derivations as well as whole systems. Appendix A separates the printed direction and checks the converse on simple types. Appendices B and C prove the substitution property. Run `python3 paper/signed.py` with the dependencies listed below. Proof links use 85304bd.
+## Build the papers
 
-# Alternating product rules
+From the repository root, with Python 3.12 and Tectonic 0.17.0 on PATH, run
 
-[Four pages and two proof appendices](../output/pdf/alternating-products.pdf) · [Source](alternating.py) · [Paper review](../reviews/alternating-paper.md) · [Proof](../research/claims/C034.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L76)
+```sh
+python3.12 paper/compile.py
+```
 
-Historical expansion postponement holds with arbitrary axioms when each product has the colour of its codomain and the opposite colour to its domain. The worked example uses both colours on the same type. The diagonal rule is outside the theorem. Run `python3 paper/alternating.py` with the dependencies listed below. Proof links use 45a9809.
+Add a stem such as `signed-rules` to rebuild one paper. The [build script](compile.py) processes one paper at a time, sets a fixed source date, limits each process to 120 seconds and writes to [output/pdf](../output/pdf/). Tectonic fetches its LaTeX packages on first use. The checked bundle digest is `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. A cold download that times out can resume on the next run.
 
-# One unused binder
+Each article needs only its linked TeX source and the shared [tlca23.sty](tlca23.sty) from this project. The references are inline. There are no external figures. The first four pages of each paper give the main argument. Some have proof appendices. The formal check is separate. See [the Lean guide](../formal/README.md).
 
-[Four pages and three proof appendices](../output/pdf/one-unused-binder.pdf) · [Source](constant.py) · [Paper review](../reviews/constant-paper.md) · [Root test](../research/claims/C025.md) · [Fixed system](../research/claims/C024.md)
+Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
 
-The first argument of K is enough to test historical EP. The example shows why the assigned type must be allowed to reduce. Page 4 gives a fixed system and the version testing a closed term. The preservation test remains open. Rebuild with `python3 paper/constant.py` and the fonts below. Proof links use 06149d4.
+## Closed walks in the product rules
 
-# One application of two variables
+[Four pages and three proof appendices](../output/pdf/signed-rules.pdf) · [LaTeX](signed-rules.tex) · [Paper review](../reviews/signed-paper.md) · [Proof](../research/claims/C036.md) · [Lean theorems](../formal/FrontierResearch/SignedRules.lean#L20-L73)
 
-[Four pages and two proof appendices](../output/pdf/two-variables.pdf) · [Source](pair.py) · [Review](../reviews/pair-paper.md) · [Full argument](../research/claims/C019.md)
+From the result sort of a product rule, move to either input. If every return to the starting sort uses an even number of moves to the domain, historical expansion postponement holds. This works for individual derivations as well as whole systems. Appendix A separates the printed direction and checks the converse on simple types. Appendices B and C prove the substitution property. Proof links use 85304bd.
 
-A test of all specifications asks for any well-formed result of f x for independently declared variables. The paper gives both implications and shows where one extra sort is used. The test remains open. Run `python3 paper/pair.py` using the tools below. Lean links use af1236f.
+## Alternating product rules
 
-# Keeping the codomain under the binder
+[Four pages and two proof appendices](../output/pdf/alternating-products.pdf) · [LaTeX](alternating-products.tex) · [Paper review](../reviews/alternating-paper.md) · [Proof](../research/claims/C034.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L76)
 
-[Four-page PDF](../output/pdf/stored-codomain.pdf) · [Source](marks.py) · [Review](../reviews/marks-paper.md) · [Full argument](../research/claims/C017.md)
+Historical expansion postponement holds with arbitrary axioms when each product has the colour of its codomain and the opposite colour to its domain. The worked example uses both colours on the same type. The diagonal rule is outside the theorem. Proof links use 45a9809.
 
-Start here for historical EP from strong normalization of the binary marked calculus. The corollary for ordinary weak normalization uses a cited external theorem. Run `python3 paper/marks.py` with the tools below. The Lean links use f7f6de3.
+## One unused binder
 
-# When one sort suffices
+[Four pages and three proof appendices](../output/pdf/one-unused-binder.pdf) · [LaTeX](one-unused-binder.tex) · [Paper review](../reviews/constant-paper.md) · [Root test](../research/claims/C025.md) · [Fixed system](../research/claims/C024.md)
 
-[Four-page PDF](../output/pdf/one-sort.pdf) · [Source](sorts.py) · [Review](../reviews/sorts-paper.md)
+The first argument of K is enough to test historical EP. The example shows why the assigned type must be allowed to reduce. Page 4 gives a fixed system and the version testing a closed term. The preservation test remains open. Proof links use 06149d4.
 
-Start here for the equivalences with ★:★ and the limit of restoring exact types. The underlying one-sort question remains open. Run `python3 paper/sorts.py` with the tools below. The Lean links use fbe378b.
+## One application of two variables
 
-# Passing one lambda to another
+[Four pages and two proof appendices](../output/pdf/two-variables.pdf) · [LaTeX](two-variables.tex) · [Review](../reviews/pair-paper.md) · [Full argument](../research/claims/C019.md)
 
-[Four pages and four proof appendices](../output/pdf/passing-a-lambda.pdf) · [Source](functions.py) · [Review](../reviews/functions-paper.md) · [Full statement](../research/claims/C013.md)
+A test of all specifications asks for any well-formed result of f x for independently declared variables. The paper gives both implications and shows where one extra sort is used. The test remains open. Lean links use af1236f.
 
-Start here for the exact test after substitution and the case of disjoint domain and result sorts. The example on page 1 separates the printed rule from the historical question. Page 4 shows why the application proof can ask twice for a reduct of the same function.
+## Keeping the codomain under the binder
 
-Run `python3 paper/functions.py` using the fonts and tools listed below. The Lean links are pinned to ce97d0f.
+[Four-page PDF](../output/pdf/stored-codomain.pdf) · [LaTeX](stored-codomain.tex) · [Review](../reviews/marks-paper.md) · [Full argument](../research/claims/C017.md)
 
-# One open call tests cofinality
+Start here for historical EP from strong normalization of the binary marked calculus. The corollary for ordinary weak normalization uses a cited external theorem. The Lean links use f7f6de3.
 
-[Four-page PDF](../output/pdf/one-open-call.pdf) · [Source](probe.py) · [Review](../reviews/probe-paper.md)
+## When one sort suffices
 
-Theorem 1 tests whether a relation on raw terms can follow any β reduction, possibly by reducing further. Theorem 2 realizes the test with a typed example. Theorem 3 isolates the product formation step still needed for historical EP.
+[Four-page PDF](../output/pdf/one-sort.pdf) · [LaTeX](one-sort.tex) · [Review](../reviews/sorts-paper.md)
 
-Run `python3 paper/probe.py` using the tools listed below. The PDF links to revision 619d73a.
+Start here for the equivalences with ★:★ and the limit of restoring exact types. The underlying one-sort question remains open. The Lean links use fbe378b.
 
-# One test for expansion postponement
+## Passing one lambda to another
 
-[Four-page PDF](../output/pdf/parallel-development.pdf) · [Source](parallel.py) · [Review](../reviews/parallel-paper.md)
+[Four pages and four proof appendices](../output/pdf/passing-a-lambda.pdf) · [LaTeX](passing-a-lambda.tex) · [Review](../reviews/functions-paper.md) · [Full statement](../research/claims/C013.md)
 
-Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open.
+Start here for the exact test after substitution and the case of disjoint domain and result sorts. The example on page 1 separates the printed rule from the historical question. Page 4 shows why the application proof can ask twice for a reduct of the same function. The Lean links are pinned to ce97d0f.
 
-Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All notes share [layout.py](layout.py).
+## One open call tests cofinality
 
-# One codomain for two premises
+[Four-page PDF](../output/pdf/one-open-call.pdf) · [LaTeX](one-open-call.tex) · [Review](../reviews/probe-paper.md)
 
-[Four-page PDF](../output/pdf/one-codomain.pdf) · [Source](build.py)
+Theorem 1 tests whether a relation on raw terms can follow any β reduction, possibly by reducing further. Theorem 2 realizes the test with a typed example. Theorem 3 isolates the product formation step still needed for historical EP. The PDF links to revision 619d73a.
 
-This note proves a local characterization and separates the printed replacement from historical EP. The unrestricted condition remains open here.
+## One test for expansion postponement
 
-To rebuild, run `python3 paper/build.py` with ReportLab 4.4.9 on macOS using the STIX Two Text, Arial, Arial Bold and Arial Unicode fonts in the system supplemental fonts directory. The mathematical verification does not require these fonts. Use `python3.12 scripts/check_formal.py` with Lean 4.33.1.
+[Four-page PDF](../output/pdf/parallel-development.pdf) · [LaTeX](parallel-development.tex) · [Review](../reviews/parallel-paper.md)
 
-The PDF links to the exact proof sources at be88607. The build uses ReportLab's invariant mode, so its internal timestamp is fixed.
+Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open. This paper links to revision 609de5b.
+
+## One codomain for two premises
+
+[Four-page PDF](../output/pdf/one-codomain.pdf) · [LaTeX](one-codomain.tex)
+
+This note proves a local characterization and separates the printed replacement from historical EP. The unrestricted condition remains open here. The PDF links to proof revision be88607.

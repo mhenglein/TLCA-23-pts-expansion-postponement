@@ -1,0 +1,278 @@
+% Working paper. Compile from paper/ with tectonic parallel-development.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{One test for expansion postponement}{609de5b1a021f16b29f738af4eab26e1c1100c7b}{4}
+\renewcommand{\bodytype}{\fontsize{11.65bp}{15.25bp}\selectfont}
+\begin{document}
+
+% Page 1
+\PaperPage{The criterion}{One test for expansion postponement}
+
+\Para{Can every expansion in a typing proof wait until the last step?
+For Pollack’s historical rule, one test on lambdas suffices.
+We choose the binder’s type after repairing the argument.
+The universal test remains open.
+The printed TLCA rule differs in two places and fails as a replacement for ordinary conversion (page 4).}
+
+\Heading{Theorem 1\enspace/\enspace A single complete development}
+
+\Para{Fix any pure type specification.
+Write \(R\) for typing by reduction alone, \(\Rto\) for zero or more \(\beta\) contractions, and \(m^{+}\) for contracting all redexes already present in \(m\), in parallel.
+Write \(\Gamma \rightsquigarrow \Delta\) when a suffix of \(\Gamma\) is reduced declaration by declaration, each new type checked in \(R\) at some sort in its new prefix.
+The suffix may be empty.}
+
+\Para{Historical expansion postponement (EP) holds exactly when the following test always succeeds.
+Take any \(\Gamma \rightsquigarrow \Delta\) and any two \(R\) premises of an abstraction as follows.}
+
+\begin{formulas}
+  \(\Gamma,x\ty A \judg{R} b \ty B\)\qquad \(\Gamma \judg{R} \Pi x\ty A.B \ty s\)\par
+\end{formulas}
+
+\Para{Find \(v\) and \(W\) satisfying all three conditions.}
+
+\begin{formulas}
+  \(\lambda x\ty A^{+}.b^{+} \Rto v\)\qquad \(\Pi x\ty A.B \Rto W\)\qquad \(\Delta \judg{R} v \ty W\)\par
+\end{formulas}
+
+\Para{The test may reduce the subject further.
+EP itself must keep the original subject, context and type.
+Page 3 proves why the weaker output of the test suffices.}
+
+\Heading{The exact rules}
+
+\Para{Take any set of sorts, any relation of axiom pairs and any relation of product triples.
+Use variables, sorts, application, annotated \(\lambda\) and dependent \(\Pi\) up to bound names.
+Reduction includes annotations.
+Substitution avoids capture.
+In each rule \(J\) is either \(R\) throughout or ordinary typing \(D\) throughout.
+Write \(\Xi = \Gamma,x\ty A\) with \(x\) fresh.}
+
+\begin{formulas}
+  \Rule{Axiom}{\(\judg{J} s \ty t\) for any axiom \((s,t)\).}
+  \Rule{Start}{\(\Gamma \judg{J} A \ty s\) gives \(\Xi \judg{J} x \ty A\).}
+  \Rule{Weaken}{\(\Gamma \judg{J} m \ty T\) and \(\Gamma \judg{J} A \ty s\) give \(\Xi \judg{J} m \ty T\).}
+  \Rule{Product}{\(\Gamma \judg{J} A \ty s\) and \(\Xi \judg{J} B \ty t\) give \(\Gamma \judg{J} \Pi x\ty A.B \ty u\) for a triple \((s,t,u)\).}
+  \Rule{Abstract}{\(\Xi \judg{J} b \ty B\) and \(\Gamma \judg{J} \Pi x\ty A.B \ty s\) give \(\Gamma \judg{J} \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \Rule{Apply}{\(\Gamma \judg{J} f \ty \Pi x\ty A.B\) and \(\Gamma \judg{J} a \ty A\) give \(\Gamma \judg{J} f\,a \ty B[a/x]\).}
+\end{formulas}
+
+\Para{\(R\) can change a type \(B\) to \(A\) when \(B \Rto A\).
+\(D\) can change \(B\) to \(A\) when \(B\) and \(A\) are \(\beta\)-convertible and \(\Gamma \judg{D} A \ty s\).
+EP asks that \(\Gamma \judg{D} m \ty A\) imply either \(\Gamma \judg{R} m \ty A\) or one final expansion from \(\Gamma \judg{R} m \ty B\) and \(\Gamma \judg{R} A \ty s\) with \(A \Rto B\).
+Both premises must use \(R\) alone.}
+
+\Sources{%
+  \Proof{Rules}{69}{Rules}\sep
+  \Proof{Parallel}{76}{Test}\sep
+  \Proof{Parallel}{184}{Lean equivalence}\sep
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed question}}
+
+% Page 2
+\PaperPage{Why one round suffices}{How to keep the remaining rounds}
+
+\Heading{Parallel reduction}
+
+\Para{A round \(m \Rightarrow u\) fixes variables and sorts and may step in both components of an application, product or lambda.
+At \((\lambda x\ty A.b)\,a\) it may instead take \(b \Rightarrow y\) and \(a \Rightarrow c\) and return \(y[c/x]\).
+Identity is allowed.
+The complete development \(m^{+}\) uses this last option at every existing redex.
+It leaves newly created redexes for later.
+Any finite reduction is a sequence of rounds and conversely.}
+
+\Para{If \(m \Rightarrow u\) then \(u \Rightarrow m^{+}\).
+Induct on the step.
+A contraction uses parallel substitution, proved by induction with lifted substitutions.
+If a redex was left intact, contract it now using both induction steps.
+Otherwise use congruence, even for a newly exposed lambda.}
+
+\Heading{Projection}
+
+\Para{Two steps from \(m\) thus meet in one step each.
+Slide a step along a path, one diamond at a time.
+Repeat for \(k\) steps.
+If \(m \Rto v\) and \(m\) reaches \(u\) in \(k\) rounds, some \(z\) satisfies}
+
+\begin{formulas}
+  \(v \Rightarrow \cdots \Rightarrow z\) (\(k\) rounds)\qquad \(u \Rto z\).\par
+\end{formulas}
+
+\Para{Meet \(u\) at \(T\) in \(\Delta\) by finding \(v,W\) with \(u \Rto v,T \Rto W\) and \(\Delta \judg{R} v \ty W\).
+If every \(R\) judgment can meet a one-round request in its own context, it can meet any finite request.
+Repair the first round.
+Project the rest onto the typed output and induct on the smaller count.
+Zero rounds are immediate.}
+
+\Heading{Substitution and inversion}
+
+\Para{For \(J = D\) or \(R,\Gamma,x\ty A \judg{J} b \ty B\) and \(\Gamma \judg{J} a \ty A\) give \(\Gamma \judg{J} b[a/x] \ty B[a/x]\).
+In general, substitute into a valid context by typing each image at its substituted declaration.
+Induct on typing, lifting under binders.
+At abstraction the product supplies the domain.
+Paths respect substitution.
+Variable images give insertion under binders.}
+
+\Heading{Iterate first on lambdas alone}
+
+\Para{From \(\Gamma \judg{R} \lambda x\ty A.b \ty T\) recover \(\Gamma,x\ty A \judg{R} b \ty B\) and \(\Gamma \judg{R} \Pi x\ty A.B \ty s\) with \(\Pi x\ty A.B \Rto T\).
+Peel reductions and insert weakenings before \(x\).
+Likewise a product at sort \(u\) gives the formation premises and a triple ending in \(u\), since sorts cannot reduce.}
+
+\Para{By the triangle, the endpoint of any single round reduces to \(\lambda x\ty A^{+}.b^{+}\).
+Apply the test with the recovered premises and \(\Gamma \rightsquigarrow \Delta\).
+Join the returned type with \(T\) by confluence, which follows from the same diamonds.
+Reduce to that join.}
+
+\Para{Reducts are still lambdas.
+Iterate by projection with \(\Delta\) fixed after the first step.
+For an empty path use identity.
+Thus if \(\Gamma \rightsquigarrow \Delta\) every request from an \(R\)-typed lambda in \(\Gamma\) can be met in \(\Delta\).}
+
+\Sources{%
+  \Proof{Beta}{166}{Triangle}\sep
+  \Proof{Parallel}{35}{Projection}\sep
+  \Proof{Parallel}{49}{Iteration}\sep
+  \Proof{Parallel}{101}{Lambda paths}}
+
+% Page 3
+\PaperPage{Proof of Theorem 1}{Choose the binder before substituting}
+
+\Heading{From lambdas to arbitrary terms}
+
+\Para{Assume the test.
+For \(\Gamma \judg{R} m \ty T,\Gamma \rightsquigarrow \Delta\) and \(m \Rightarrow u\), meet \(u\) at \(T\) in \(\Delta\) by induction on typing.
+Axioms weaken.
+Variables use reduced declarations.
+Weakening pulls the step back along the shift, then weakens the result.
+Join a trailing type reduction with the returned type.
+In a product repair the domain, extend the context change and repair the codomain.
+Both sorts stay fixed.
+Page 2 covers lambdas.}
+
+\Para{Suppose \(f \ty \Pi x\ty A.B\) and \(a \ty A\).
+For a componentwise step on \(f\,a\), repair \(f\) and \(a\).
+Join their two domain reducts of \(A\).
+Reduce both types to use that domain and apply.
+For new codomain \(Y\) and repaired argument \(d\), substitution gives \(B[a/x] \Rto Y[d/x]\).}
+
+\Para{For a root step \(f = \lambda x\ty L.b,b \Rightarrow y\) and \(a \Rightarrow c\).
+Repair \(c\) to \(d\) with \(\Delta \judg{R} d \ty W\) and \(A \Rto W\).
+Inversion gives \(b \ty C\) under \(x\ty L\), a sorted \(\Pi x\ty L.C\) and \(\Pi x\ty L.C \Rto \Pi x\ty A.B\).
+Thus \(L \Rto A\).
+Use the lambda result on this path.}
+
+\begin{formulas}
+  \(\lambda x\ty L.b \Rto \lambda x\ty W.y\)\par
+\end{formulas}
+
+\Para{We obtain \(\lambda x\ty K.z\) at \(\Pi x\ty X.Y\) in \(\Delta\) with \(W \Rto K,y \Rto z\) and \(B \Rto Y\), by componentwise inversion.
+We need no sorting proof for \(W\).
+Invert the new lambda.
+Its body has type \(F\) under \(x\ty K\) with \(F \Rto Y\).
+Since \(d\) has type \(K\) by reduction, exact substitution gives \(z[d/x]\) at \(F[d/x]\).
+Reduce this type to \(Y[d/x]\).
+We have}
+
+\begin{formulas}
+  \(y[c/x] \Rto z[d/x]\)\qquad \(B[a/x] \Rto Y[d/x]\)\par
+\end{formulas}
+
+\Heading{Lemma\enspace/\enspace Recover the original subject and context}
+
+\Para{Take \(\Delta = \Gamma\).
+Projection now meets every finite request.
+In particular if \(\Gamma \judg{R} B \ty t\) and \(B \Rto C\), some \(F\) with \(C \Rto F\) has \(\Gamma \judg{R} F \ty t\).
+Here \(t\) is a sort and cannot change.}
+
+\Para{We claim that \(\Gamma \judg{D} m \ty A\) gives some \(E\) with \(A \Rto E\) and \(\Gamma \judg{R} m \ty E\).
+We rebuild this judgment by induction on \(D\).
+We never reverse a subject or context reduction.}
+
+\Para{Axiom, start, weakening and product follow because the sort premises stay exact.
+In conversion join the inferred and requested types.
+In application join the two domain reducts as above, keeping \(f\) and a unchanged.}
+
+\Para{At abstraction we have \(b \ty C\) under \(x\ty A\) with \(B \Rto C\) and the original sorted \(\Pi x\ty A.B\) in \(R\).
+Invert it.
+For some triple \((s,t,u)\) we have \(A \ty s\) in \(\Gamma\) and \(B \ty t\) under \(x\ty A\).
+Use the fixed-context fact on \(B \Rto C\) there.
+Reduce the type of \(b\) to \(F\), form \(\Pi x\ty A.F\) by the same triple and abstract the original \(b\).}
+
+\Para{For \(\Gamma \judg{D} m \ty A\), either \(A\) is a sort and \(E = A\), or \(\Gamma \judg{D} A \ty s\) by correctness of types.
+Apply the proved claim also to this last proof.
+Then \(\Gamma \judg{R} A \ty s\), so the single final expansion is legal.}
+
+\Sources{%
+  \Proof{Parallel}{118}{Contraction}\sep
+  \Proof{Parallel}{151}{One round}\sep
+  \Proof{Repair}{37}{Inference}\sep
+  \Proof{Repair}{30}{Final step}}
+
+% Page 4
+\PaperPage{Converse and limits}{Why the type may take longer}
+
+\Heading{The converse and the rule orientation}
+
+\Para{Assume EP.
+Poll’s Theorem 2 gives ordinary subject reduction and correctness of types.
+Hence \(R\) is sound in \(D\).
+For a type reduction the old type is a sort and cannot change, or has a sorting proof that transports to the new type.
+For \(\Gamma \rightsquigarrow \Delta,D\) typing transfers by identity substitution.
+At each declaration the old type is sorted by induction, and conversion types the new variable at that old type.
+Thus in \(\Delta\) the developed lambda has the original product type in \(D\).
+Apply EP and discard its possible final expansion.
+This gives the test with \(v\) equal to the developed lambda.}
+
+\Para{Page 1 follows Pollack’s Table 6 and Poll’s opening display.
+The literal TLCA rule checks \(B\) and requires \(B \Rto A\).
+It duplicates reduction.
+Take the sole sort \(\st\) with \(\st \ty \st\) and the triple \((\st,\st,\st)\).
+In \(x\ty\st\) the type \(Q = (\lambda z\ty\st.z)\,\st\) has sort \(\st\) in \(R\) and reduces to \(\st\).
+Conversion gives \(x \ty Q\).
+The printed rules can only give \(x \ty \st\), since its declaration type cannot reduce.
+Thus the literal replacement fails.}
+
+\Heading{Theorem 2\enspace/\enspace No uniform bound on parallel rounds}
+
+\Para{In this same system let \(A(n)\) be the function ignoring \(n\) arguments of type \(\st\) and returning \(\st\), applied left to right to \(n\) copies of \(\st\).
+Put \(A(0) = \st\).
+For \(n =2\) we get}
+
+\begin{formulas}
+  \(((\lambda x\ty\st.\lambda y\ty\st.\st)\,\st)\,\st \Rightarrow (\lambda y\ty\st.\st)\,\st \Rightarrow \st\)\par
+\end{formulas}
+
+\Para{The function has \(n\) nested product binders ending in \(\st\).
+Each application removes one binder, so \(A(n) \ty \st\) in \(R\).
+For \(n\) positive there are \(n\) application nodes and exactly one visible redex.
+A round leaves \(A(n)\) unchanged or contracts that first application, exposing \(A(n-1)\).
+Consider the closed judgment}
+
+\begin{formulas}
+  \(\judg{R} \lambda w\ty\st.(\lambda x\ty A(n).x)\,\st \ty \Pi w\ty\st.A(n)\).\par
+\end{formulas}
+
+\Para{Give the identity type \(\Pi x\ty A(n).A(n)\).
+Reduce just its domain to \(\st\) and apply to \(\st\).
+The result has type \(A(n)\), so abstraction gives the displayed judgment.
+One development yields \(\lambda w\ty\st.\st\), already normal.
+Its only \(R\) type is \(\Pi w\ty\st.\st\) by lambda inversion and the sole axiom.
+Thus exactly \(n\) rounds on the type are necessary and sufficient.
+One typing rule can use a path of any finite length.}
+
+\Heading{The open step}
+
+\Para{Every example succeeds.
+Does each input to Theorem 1 admit \(v,W\)?
+Confluence joins an inferred body type with a sortable codomain, but supplies no \(R\) sorting proof for the join.
+A counterexample must exclude every such pair.}
+
+\Sources{%
+  \Proof{Subject}{98}{Subject reduction}\sep
+  \Proof{Subject}{130}{Soundness}\sep
+  \Proof{Subject}{144}{Context}\sep
+  \Proof{Regular}{91}{Substitution}\sep
+  \Proof{Delay}{163}{Sharp bound}\sep
+  \Repo{sources/README.md}{Sources}\sep
+  \Repo{output/pdf/one-codomain.pdf}{First note}}
+
+\end{document}

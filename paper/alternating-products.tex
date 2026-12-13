@@ -1,0 +1,421 @@
+% Working paper. Compile from paper/ with tectonic alternating-products.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{Alternating product rules}{45a9809915e49832e19248f21d802702125ff504}{6}
+\begin{document}
+
+% Page 1
+\PaperPage{The theorem}{Alternating product rules}
+
+\Para{Can every expansion of an assigned type wait until the end of a typing proof?
+For the systems below, yes.
+The key is to allow one type to have two different colours.
+Whenever that happens, the type reduces to a finite tree of products and sorts.}
+
+\Heading{Theorem}
+
+\Para{Colour the sorts of any pure type system red or blue.
+Suppose each product rule \((p,q,r)\) satisfies}
+
+\begin{formulas}
+  \(\operatorname{colour}(p) \ne \operatorname{colour}(r) = \operatorname{colour}(q)\).\par
+\end{formulas}
+
+\Para{Then historical expansion postponement holds.
+Axioms are arbitrary.
+The rules may be cyclic, infinite or multivalued.
+No normalization hypothesis is needed.}
+
+\Heading{The exact conclusion}
+
+\Para{Write \(\Rto\) for zero or more compatible \(\beta\) contractions, including in annotations, and \(\equiv\) for conversion.
+Ordinary typing \(D\) allows a change from \(B\) to any convertible \(A\) with a sort.
+Typing \(R\) allows only a change from \(B\) to \(A\) when \(B \Rto A\), without a sort check.
+Page 2 gives the shared rules.}
+
+\Para{For every \(\Gamma \judg{D} m\ty A\) we obtain \(\Gamma \judg{R} m\ty A\) or one final expansion with all three premises}
+
+\begin{formulas}
+  \(\Gamma \judg{R} m\ty B\),\qquad \(\Gamma \judg{R} A\ty s\),\qquad \(A \Rto B\).\par
+\end{formulas}
+
+\Para{This is Pollack and Poll’s direction.
+The TLCA sheet instead sorts \(B\) and prints \(B \Rto A\).
+That step is redundant in \(R\) and its replacement for conversion is false.}
+
+\Heading{A type with two different sort colours}
+
+\Para{Take sorts \(a\) and \(b\) of different colours.
+Allow all four axioms and just \((a,b,b)\) and \((b,a,a)\).
+Write}
+
+\begin{formulas}
+  \(G = \Pi x\ty a.b\),\qquad \(l = \lambda x\ty a.b\),\qquad \(f = \lambda g\ty G.g\,a\).\par
+\end{formulas}
+
+\Para{Use \(a\ty a\) and \(b\ty b\) for \(G\ty b\), then \(a\ty b\) and \(b\ty a\) for \(G\ty a\).
+To see \(l\ty G\), use the body typing \(b\ty b\) and the first formation.
+For \(f\), use \(G\ty a\) and \(b\ty b\) with rule \((a,b,b)\) to sort \(\Pi g\ty G.b\) at \(b\).
+Since \(g\ty G\) accepts \(a\ty a\), we have \(f\ty\Pi g\ty G.b\).
+Thus \(f\,l\ty b\) in \(R\) and \(f\,l \Rto l\,a \Rto b\).}
+
+\Para{In context \(x\ty a\), ask for \(x\) at \(A = (\lambda z\ty b.a)\,b\).
+We have \(A\ty a\) in \(R\) by \((b,a,a)\), and \(A \Rto a\).
+Ordinary conversion works, as does one final expansion.
+The only \(R\) type of \(x\) is \(a\), by its declaration and irreducibility.
+This also separates the printed rule.}
+
+\Para{The diagonal rule \((\st,\st,\st)\) cannot satisfy the theorem.
+The unrestricted historical question remains open.}
+
+\Sources{%
+  \Proof{RuleColour}{76}{Theorem}\sep
+  \Proof{ColourConflictTest}{48}{Example}\sep
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed rule}\sep
+  \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7012C229AB8920E2241988163C817B51/S095679689700292Xa.pdf/div-class-title-expansion-postponement-for-normalising-pure-type-systems-div.pdf\#page=3}{Poll, Problem 5}\sep
+  \Repo{sources/README.md\#which-way-does-the-arrow-go}{Pollack, Table 6}}
+
+% Page 2
+\PaperPage{The argument test}{Two classes that test each other}
+
+\Heading{Shared rules}
+
+\Para{Fix a set of sorts.
+Triples range over finite contexts of distinct names and pairs of finite terms up to renaming bound names.
+Substitution is simultaneous and avoids capture.}
+
+\Para{An axiom holds in the empty context.
+A fresh declaration with a sorted type permits its variable and weakening.
+Given \(\Gamma \vdash A\ty p\) and \(\Gamma,x\ty A \vdash B\ty q\), the rule \((p,q,r)\) forms \(\Gamma \vdash \Pi x\ty A.B\ty r\).
+Abstraction at this product requires both \(b\ty B\) under \(x\ty A\) and a sorting of the product.
+Application to \(d\ty A\) gives \(B[d/x]\).}
+
+\Heading{Testing a term against a class K of triples}
+
+\Para{A term \(m\) at \(T\) in \(\Gamma\) handles reductions if}
+
+\begin{formulas}
+  for every \(m \Rto v\), some \(w,C\) satisfy \(v \Rto w,T \Rto C\) and \(\Gamma \judg{R} w\ty C\).\par
+\end{formulas}
+
+\Para{Call \((\Gamma,m,T)\) legal if \(\Gamma \judg{D} m\ty T\) and \(\Gamma \judg{D} T\ty s\) for some \(s\).
+Call a triple safe for \(K\) if it passes the test below for all choices. \(F(K)\) consists of legal safe triples.}
+
+\Para{Start with a map of variables from \(\Gamma\) into any \(R\)-valid \(\Delta\) preserving every \(D\) and \(R\) judgment of \(\Gamma\).
+In an \(R\)-valid context each declaration type has an \(R\) sort in its preceding context.
+Rename \(m\) and \(T\) by this map.
+Append any finite list of arguments, including none.
+At each step choose a \(D\)-sorted product \(\Pi x\ty A.B\) convertible to the current type.
+Take \(\Delta \judg{D} d\ty A\) with \((\Delta,d,A)\) in \(K\).
+Apply the current term to \(d\) and continue at \(B[d/x]\).
+The final term must handle reductions at every type convertible to the ending type.}
+
+\Para{If \(F(K) = K\), every \(R\) judgment handles reductions, by Appendices \(A\) and \(B\).
+Page 4 uses this fact on a type occurring in the product premise of abstraction.
+The subject of the final judgment never changes.}
+
+\Heading{Two bounds}
+
+\Para{Enlarging \(K\) makes the test harder.
+So \(F\) reverses inclusion and \(G(K) = F(F(K))\) preserves it.
+Take \(L\) to be the intersection of all \(J\) with \(G(J) \subseteq J\) and put \(U = F(L)\).
+For each such \(J,G(L) \subseteq G(J) \subseteq J\).
+Thus \(G(L) \subseteq L\).
+Applying \(G\) shows that \(G(L)\) is itself among the classes intersected.
+Hence \(G(L) = L\), and \(G(U) = U\) as well.
+In particular}
+
+\begin{formulas}
+  \(L = F(U)\),\qquad \(U = F(L)\),\qquad \(L \subseteq U\).\par
+\end{formulas}
+
+\Para{We need only colour the triples in \(U\) outside \(L\).
+We will show that an argument from this difference always has the opposite colour from the starting triple, whenever both belong to the difference.
+Page 4 combines the bounds using that fact.}
+
+\Para{OpenAI’s normalization proof, Proposition 22, also uses opposite signs at products.
+Here the tests operate on typed terms without taking their normal forms.}
+
+\Sources{%
+  \Proof{Rules}{69}{Judgments}\sep
+  \Proof{Spines}{18}{Lists}\sep
+  \Proof{Spines}{34}{Class test}\sep
+  \Proof{Alternating}{34}{Bounds}\sep
+  \href{https://people.csail.mit.edu/carroll/probSem/Documents/Tarski.pdf\#page=2}{Tarski, Theorem 1}\sep
+  \Repo{sources/README.md\#alternating-classes-of-arguments}{Signed fixed points}}
+
+% Page 3
+\PaperPage{The two tree lemmas}{When a type has two colours}
+
+\Heading{A tree cannot distinguish the tests}
+
+\Para{Build trees from sorts and products alone, with no variable occurrences.
+Trees are closed, normal and fixed by substitution.
+By confluence any convertible term reduces to that tree.}
+
+\Para{In any specification, if a list starts at a type reducing to a tree, every list over \(U\) is already over \(L\).
+Induct on the tree.
+The empty list works and a sort permits no argument.
+At a product tree \(\Pi x\ty D.E\) the first chosen product \(\Pi x\ty A.B\) reduces to it.
+Hence \(A \Rto D\) and \(B \Rto E\).}
+
+\Para{The argument triple at \(A\) belongs to \(U\), so it passes against \(L\).
+To show it belongs to \(L\), test against \(U\) after any allowed renaming.
+The renamed type still reduces to \(D\).
+By induction on \(D\) the requested list is over \(L\).
+This supplies the answer.
+The tail of the original list starts at \(B[d/x]\), which reduces to \(E\) since \(E\) is closed.
+Use induction on \(E\).}
+
+\Para{It follows that any member of \(U\) whose type reduces to a tree belongs to \(L\).
+Apply the list result after each renaming.
+No argument was assumed to normalize.}
+
+\Heading{A colour conflict forces a tree}
+
+\Para{Under the product condition, any two \(D\) assignments \(T,V\) to \(m\) satisfy \(S(m,T,V)\).
+Define \(S\) inductively by these three sufficient clauses.}
+
+\Para{1. \(T \equiv V\).\\ 2. \(T \equiv p\) and \(V \equiv q\) for sorts \(p,q\).
+If their colours differ, \(m\) reduces to a tree.\\ 3. \(m \Rto \lambda x\ty A.b,T \equiv \Pi x\ty A.B\) and \(V \equiv \Pi x\ty A.C\), and \(S(b,B,C)\).}
+
+\Para{\(S\) survives conversion of \(T,V\), prefixing steps to \(m\) and arbitrary substitution, by induction on \(S\).
+The tree stays fixed.
+Lift the substitution under \(x\) in clause 3.
+At opposite literal sorts only clause 2 is possible, so \(m\) reduces to a tree.}
+
+\Para{Induct on \(m\), using ordinary generation up to conversion.
+A variable gives clause 1 by lookup.
+A sort is a tree.
+At a product use clause 2.
+If output colours differ, both pairs of input colours differ since there are only two colours.
+Induction gives trees for both components, the second in the same extended context.
+A lambda uses clause 3 on its body.}
+
+\Para{At \(g\,d\) apply induction to \(g\) at products with bodies \(N,H\).
+Clause 1 gives \(N \equiv H\) by joining and projecting, hence \(N[d/x] \equiv H[d/x]\).
+A sort cannot join a product, excluding clause 2.
+In clause 3, \(B \equiv N\) and \(C \equiv H\) by projection.
+Substitute \(d\) in \(S(b,B,C)\), convert to \(N[d/x],H[d/x]\) and prefix \(g\,d \Rto (\lambda x\ty A.b)\,d \Rto b[d/x]\).
+Include any final conversions.}
+
+\Heading{Combining the two lemmas}
+
+\Para{If two convertible subjects have sorts of opposite colours, take a common reduct.
+Ordinary subject reduction gives both sorts there.
+The comparison forces a tree, so both subjects reduce to that tree.}
+
+\Sources{%
+  \Proof{TreeGap}{17}{Lists}\sep
+  \Proof{TreeGap}{52}{Exclusion}\sep
+  \Proof{ColourConflict}{27}{Comparison}\sep
+  \Proof{ColourConflict}{109}{Conflict}}
+
+% Page 4
+\PaperPage{Completing the proof}{Keeping one colour through a list}
+
+\Para{For a triple in \(U\) outside \(L\), choose the colour of any sort of any \(D\)-sorted representative convertible to its type.
+Legality supplies one.
+If two representatives disagree, join them.
+Ordinary subject reduction gives the join both colours, hence a tree reduct by page 3.
+The original type also reduces to that closed normal tree by confluence.
+This puts the triple in \(L\), a contradiction.}
+
+\Heading{How the colour moves}
+
+\Para{After renaming, the initial sorting still holds.
+At each intermediate type \(T\) keep one representative \(X \equiv T\) with a sort of the starting colour.
+Join \(X\) and the chosen product \(\Pi x\ty A.B\) at \(\Pi x\ty D.E\).
+Use subject reduction on \(X \Rto \Pi x\ty D.E\).
+It gives the common product the chosen sort of \(X\), regardless of the original sorting of \(\Pi x\ty A.B\).
+Invert formation. \(D\) has a sort of the opposite colour, and under \(x\ty D\) the type \(E\) has a sort of the starting colour.}
+
+\Para{The actual argument \(d\ty A\) also has type \(D\) by ordinary conversion.
+Thus \(E[d/x]\) has its original sort and represents \(B[d/x]\).
+Continue with this representative.
+\(A\) has representative \(D\).
+So any argument in \(U\) outside \(L\) has opposite colour to the starting triple.
+Intermediate types need no unique colour.}
+
+\Heading{One fixed point}
+
+\Para{Take \(K\) to be \(L\) together with the red triples in \(U\) outside \(L\).
+Members of \(L\) pass against \(K\) since \(K \subseteq U\).
+A red triple in \(K\) outside \(L\) passes against \(L\).
+Every \(K\) list for it uses only \(L\), since no red addition can occur.
+Thus \(K \subseteq F(K)\).}
+
+\Para{Conversely \(F(K) \subseteq F(L) = U\).
+Any member outside \(K\) would be blue.
+Every \(U\) list for it uses only \(K\), since each argument outside \(L\) must be red.
+It therefore passes against \(U\), putting it in \(L\).
+This proves \(F(K) = K\).}
+
+\Heading{Recovering the exact judgment}
+
+\Para{Induct on \(D\) to infer an \(R\) type below the requested one.
+At a sort target the answer is exact.
+Thus axioms, variables, weakening and products transfer directly.
+At conversion join the inferred type with the target and reduce to the join.
+At application the inferred product has reduced components.
+Join its domain with the inferred argument type.
+Reduce both to that join and apply.
+The codomain reduction survives substitution of the unchanged argument.}
+
+\Para{At abstraction the product premise stays exact in \(R\).
+Its codomain \(B\) has its original \(R\) sort under the binder and reduces to the body’s inferred type \(C\).
+Appendix \(B\) shows that \(B\) handles reductions at its sort.
+Apply this to \(B \Rto C\).
+We get a further reduct of \(C\) with that same sort.
+Reduce the body assignment to it, reuse the original rule and abstract.}
+
+\Para{A sort target is exact.
+Otherwise ordinary correctness sorts the target.
+Apply the result just proved to that sorting.
+This supplies the \(R\) premise of the last expansion.}
+
+\Sources{%
+  \Proof{RuleColour}{35}{Representative}\sep
+  \Proof{RuleColour}{49}{Argument}\sep
+  \Proof{Pivotal}{121}{Mixing}\sep
+  \Proof{RuleColour}{76}{Theorem}\sep
+  \Proof{Repair}{37}{Inference}\sep
+  \Proof{Repair}{30}{Last step}}
+
+% Page 5
+\PaperPage{Appendix A   /   substitution}{What the induction must preserve}
+
+\Heading{Safety and handling reductions}
+
+\Para{Fix \(K = F(K)\).
+Write \(H(\Delta,m,T)\) when \(m\) handles reductions at \(T\) as on page 2.
+Write \(\operatorname{Test}(\Delta,m,T)\) when for every \(K\) list starting at \(T\) in \(\Delta\), applying \(m\) to that list satisfies \(H\) at every type convertible to the ending type.
+Using the maps on page 2, set}
+
+\begin{formulas}
+  \(\operatorname{Safe}(\Gamma,m,T)\) iff for every \(\rho \ty \Gamma \to \Delta,\operatorname{Test}(\Delta,m\rho,T\rho)\).\par
+\end{formulas}
+
+\Para{Maps compose and include the identity on \(R\)-valid contexts.
+Thus safety is preserved by these maps.
+Test and Safe survive conversion of \(T\).
+With a first argument the product choices stay the same.
+With none the ending types agree up to conversion.}
+
+\Para{\(H\) itself survives conversion of \(T\).
+Join its returned assignment with the new target and reduce the assignment to the join.
+Also \(H(\Delta,v,T)\) and \(m \Rto v\) imply \(H(\Delta,m,T)\).
+Join any requested reduct of \(m\) with \(v\) and apply \(H\) to the path from \(v\).
+This includes reductions inside annotations.}
+
+\Para{We use product inversion in two forms.
+A reduct of \(\Pi x\ty A.B\) is \(\Pi x\ty X.Y\) with \(A \Rto X\) and \(B \Rto Y\), since a product has no root step.
+Join any two convertible products.
+Projecting the two paths to this common product gives convertible domains and convertible codomains.}
+
+\Heading{Why variables are safe}
+
+\Para{An \(R\)-typed variable stays an \(R\)-typed variable after a permitted map, so it satisfies \(H\).
+Each \(K\) argument satisfies \(H\) by safety and the empty list.
+A variable-headed term \(f\) stays variable-headed.
+Given \(f\,d \Rto w\) we therefore have \(w = f'\,d'\) with \(f \Rto f'\) and \(d \Rto d'\).}
+
+\Para{Suppose \(H\) holds for \(f\) at a type convertible to \(\Pi x\ty A.B\), and for \(d\) at \(A\).
+Change the first target to this product. \(H\) yields \(f' \Rto g\) and \(d' \Rto a\) with \(R\) typings \(g\ty\Pi x\ty X.Y\) and \(a\ty Z\), where \(A \Rto X,A \Rto Z\) and \(B \Rto Y\).
+Join \(X,Z\) at \(D\).
+Reduce the two assignments to \(\Pi x\ty D.Y\) and \(D\), then apply.
+We have \(g\,a\ty Y[a/x]\) and \(B[d/x] \Rto Y[a/x]\).
+This proves \(H\) at the next type.
+Iterate, then use conversion at the end.}
+
+\Heading{The substitution statement}
+
+\Para{For an \(R\) judgment \(\Gamma \vdash m\ty T\) prove \(\operatorname{Test}(\Delta,m\sigma,T\sigma)\) for every \(R\)-valid \(\Delta\) and every substitution \(\sigma\) of the following kind.
+For each declaration \(x\ty A\) in \(\Gamma\) require both \(\Delta \judg{D} \sigma(x)\ty A\sigma\) and \(\operatorname{Safe}(\Delta,\sigma(x),A\sigma)\).
+Only earlier images occur in \(A\sigma\).
+Such substitutions transport \(D\) judgments by ordinary substitution.
+We use ordinary soundness of \(R\), confluence, generation, type correctness and ordinary subject reduction throughout.}
+
+\Para{Composing \(\sigma\) with any permitted map out of \(\Delta\) preserves these two requirements.
+Thus each induction result also gives \(\operatorname{Safe}(\Delta,m\sigma,T\sigma)\).
+At a sort only an empty list is possible.
+Testing there gives a further \(R\)-typed reduct at that exact sort, since sorts are normal.}
+
+\Sources{%
+  \Proof{Spines}{25}{Tests}\sep
+  \Proof{Spines}{99}{Variable step}\sep
+  \Proof{Spines}{126}{Variables}\sep
+  \Proof{Regular}{77}{Substitution}\sep
+  \Proof{Spines}{203}{Transport}\sep
+  \Proof{Subject}{127}{Ordinary typing}}
+
+% Page 6
+\PaperPage{Appendix B   /   the typing induction}{Changing a binder during the proof}
+
+\Heading{Induct on the R derivation}
+
+\Para{Axioms hold by weakening in \(\Delta\).
+A variable uses its image.
+Weakening restricts \(\sigma\) to the old context.
+In the final \(R\)-reduction case, \(T \Rto V\) gives \(T\sigma \equiv V\sigma\), so Test survives by Appendix \(A\).
+At every product subject \(\Pi x\ty A.B\) also retain its formation rule \((p,q,r)\), the \(D\) sorting \(A\ty p\) and the substitution results for \(A\ty p\) and \(B\ty q\).
+Formation supplies these.
+A later type reduction preserves the data.
+Weakening transports the sorting and restricts substitutions, keeping \(x\) fixed in the second result.}
+
+\Heading{Product formation and the new context}
+
+\Para{Write \(A_0 = A\sigma\).
+Write \(B_0\) for \(B\) under the lifted substitution, which fixes \(x\) and weakens all older images.
+Any requested reduct of the product is \(\Pi x\ty A'.B'\), with \(A_0 \Rto A'\) and \(B_0 \Rto B'\).
+Domain induction gives \(A' \Rto X\) with \(\Delta \judg{R} X\ty p\).}
+
+\Para{In \(\Delta,x\ty X\) the variable is safe at \(X\) by Appendix \(A\).
+It is safe at \(A_0\) by conversion.
+In \(D\) it has type \(A_0\) since \(A_0 \Rto X\) and ordinary substitution gives \(A_0\ty p\).
+The older images weaken by the permitted inclusion into \(\Delta,x\ty X\).
+This proves both requirements for the lifted substitution.
+Codomain induction now gives \(B' \Rto Y\) with \(\Delta,x\ty X \judg{R} Y\ty q\).
+Form \(\Pi x\ty X.Y\) at \(r\).}
+
+\Heading{Abstraction with and without arguments}
+
+\Para{For \(\lambda x\ty A.b\) at \(\Pi x\ty A.B\) use the retained formation data.
+Write \(b_0\) for the lifted instance.
+With no arguments, first handle reductions at \(\Pi x\ty A_0.B_0\).
+Any requested reduct is \(\lambda x\ty A'.b'\) with \(A_0 \Rto A'\) and \(b_0 \Rto b'\).
+Choose \(X\) and the lifted substitution as above.
+Under \(x\ty X\) the empty test on \(b_0\) gives \(b' \Rto w,B_0 \Rto C\) and an \(R\) typing \(w\ty C\).}
+
+\Para{Apply codomain induction to this very path \(B_0 \Rto C\).
+It gives \(C \Rto Y\) and \(Y\ty q\) in \(R\) under \(x\ty X\).
+Reduce \(w\)’s assignment to \(Y\), form \(\Pi x\ty X.Y\) and abstract.
+Both \(\lambda x\ty A'.b'\) and \(\Pi x\ty A_0.B_0\) reach the required results.
+Use conversion for any other ending type.}
+
+\Para{With first argument \(d\ty J\), the chosen product \(\Pi x\ty J.E\) is convertible to \(\Pi x\ty A_0.B_0\).
+Product inversion gives \(J \equiv A_0\) and \(E \equiv B_0\).
+Convert \(d\) to \(A_0\) in \(D\) and use safety there from membership in \(K\).
+Extend \(\sigma\) by \(x\) mapped to \(d\).
+Body induction accepts the tail since \(E[d/x] \equiv B_0[d/x]\).
+The applied lambda contracts to this body with the same tail.
+Use the expansion property of \(H\) from Appendix \(A\).}
+
+\Heading{Application and identity}
+
+\Para{At application, ordinary type correctness sorts the function product, hence its domain.
+The substituted argument is legal by ordinary substitution and safe by induction, so it is in \(K\).
+Prefix it to the list for the function.
+Finally an \(R\) proof has an \(R\)-valid context by induction.
+Its variables give identity images.
+Taking the empty list proves \(H\) for that judgment.}
+
+\Sources{%
+  \Proof{Spines}{164}{Lifting}\sep
+  \Proof{Spines}{225}{Products}\sep
+  \Proof{Spines}{245}{Lambdas}\sep
+  \Proof{Spines}{269}{Application}\sep
+  \Proof{Spines}{318}{Induction}\sep
+  \Proof{Spines}{350}{Identity}}
+
+\end{document}

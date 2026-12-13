@@ -1,0 +1,238 @@
+% Working paper. Compile from paper/ with tectonic one-codomain.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage{tlca23}
+\Paper{One codomain for two premises}{be886078acd1c18230ce69ee446dcaf9faec8e37}{4}
+\renewcommand{\bodytype}{\fontsize{11.65bp}{15.25bp}\selectfont}
+\begin{document}
+
+% Page 1
+\PaperPage{The question}{One codomain for two premises}
+
+\Para{To type a function, we check its body and form its dependent function type.
+Both checks must use the same result type.
+Removing expansions can change the first check while leaving the second fixed.}
+
+\Para{We give an exact local criterion for expansion postponement (EP) and a test that every counterexample must pass.
+We do not know whether the criterion always holds.}
+
+\Heading{Theorem 1\enspace/\enspace The local criterion}
+
+\Para{Fix any pure type specification.
+Write \(D\) for ordinary typing, \(R\) for typing with reduction alone, and \(B \Rto C\) for zero or more \(\beta\) contractions.
+In the following display \(\Delta\) is \(\Gamma\) extended by \(x \ty A\).
+Suppose we have all five premises.}
+
+\begin{formulas}
+  \(\Delta \judg{D} b \ty B\)\qquad \(\Gamma \judg{D} \Pi x\ty A.B \ty s\)\par
+  \(\Delta \judg{R} b \ty C\)\qquad \(\Gamma \judg{R} \Pi x\ty A.B \ty s\)\qquad \(B \Rto C\)\par
+\end{formulas}
+
+\Para{EP for this specification is equivalent to the following requirement for every such instance.
+There exist a type \(E\) and a sort \(t\) satisfying}
+
+\begin{formulas}
+  \(B\,\equiv_{\beta}\,E\)\qquad \(\Delta \judg{R} b \ty E\)\qquad \(\Gamma \judg{R} \Pi x\ty A.E \ty t\).\par
+\end{formulas}
+
+\Para{The condition does not insist on \(E = C\).
+We allow any sort \(t\).
+When \(E\) works, confluence lets us reduce the result of abstraction back to a reduct of the requested product.
+We never have to prove that the common reduct itself forms a product before abstraction.}
+
+\Heading{Why the direction matters}
+
+\Para{Take one sort \(\st\) with \(\st \ty \st\) and the product triple \((\st,\st,\st)\).
+Declare \(x \ty \st\).
+Consider the type \(U = (\lambda y\ty\st.y)\,\st\).
+Starting from the axiom, the variable and weakening rules give \(y \ty \st\) and \(\st \ty \st\) in \(y \ty \st\).
+Form \(\Pi y\ty\st.\st\), abstract \(y\), apply to \(\st\), then weaken to \(x \ty \st\).
+This proves \(U \ty \st\) without conversion.}
+
+\Para{Since \(U \Rto \st\), one expansion assigns \(U\) to \(x\).
+Both rules in the printed TLCA display instead reduce the old type.
+Starting at \(x \ty \st\), neither can move.
+Indeed the only possible last steps for \(x\) in this singleton context are start and type changes.
+Weakening cannot introduce the newest variable.
+Thus the literal replacement loses an ordinary judgment.}
+
+\Sources{%
+  The example specializes Poll’s observation after Theorem 4. It leaves historical EP open.
+  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed sheet}\sep
+  \Repo{formal/FrontierResearch.lean\#L46}{Lean example}\sep
+  \Proof{Repair}{131}{Lean criterion}}
+
+% Page 2
+\PaperPage{Definitions}{What may change in a derivation?}
+
+\Para{A specification consists of a set of sorts \(S\), axioms \(\mathrm{Ax} \subseteq S \times S\), and rules \(\mathrm{Ru} \subseteq S \times S \times S\).
+The relations may be multivalued.
+Terms are variables, sorts, applications, annotated abstractions and dependent products.
+Terms are taken up to bound names.
+Substitution avoids capture.
+Reduction contracts \((\lambda x\ty A.b)\,a\) to \(b[a/x]\) anywhere, including in annotations.
+Convertibility \(\equiv_{\beta}\) is its equivalence closure.}
+
+\Heading{Six common rules}
+
+\Para{Write \(\vdash\) throughout a rule for one fixed relation, \(D\) or \(R\).
+A context lists distinct variables in order.
+Each declaration uses only earlier variables.
+In the rules below \(x\) is fresh, \(\Delta = \Gamma,x\ty A\), and \(s,t,u\) are sorts.}
+
+\begin{formulas}
+  \Rule{Axiom}{If \((s,t) \in \mathrm{Ax}\), the empty context derives \(s \ty t\).}
+  \Rule{Start}{\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
+  \Rule{Weaken}{\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
+  \Rule{Product}{\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) if \((s,t,u) \in \mathrm{Ru}\).}
+  \Rule{Abstract}{\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \Rule{Apply}{\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
+\end{formulas}
+
+\Heading{The type change rules}
+
+\Para{Ordinary conversion takes \(\Gamma \judg{D} m \ty B\) and \(\Gamma \judg{D} A \ty s\) with \(B\,\equiv_{\beta}\,A\) to \(\Gamma \judg{D} m \ty A\).
+In \(R\) the only type change takes \(\Gamma \judg{R} m \ty A\) to \(\Gamma \judg{R} m \ty B\) when \(A \Rto B\).
+There is no additional premise on \(B\).}
+
+\Para{EP asks for every \(\Gamma \judg{D} m \ty A\) to have either an \(R\) derivation at \(A\), or this single final inference with both premises entirely in \(R\).}
+
+\begin{formulas}
+  \(\Gamma \judg{R} m \ty B\)\qquad \(\Gamma \judg{R} A \ty s\)\qquad \(A \Rto B\)\par
+  \Rule{Hence}{\(\Gamma \vdash m \ty A\)}
+\end{formulas}
+
+\Para{The printed rule instead sorts \(B\) and requires \(B \Rto A\).
+The historical rule follows Pollack’s Table 6 and Conjecture 3.1, pp. 279–280, his thesis §4.7, and Poll’s opening display.
+We keep the ordinary abstraction rule throughout.}
+
+\Heading{Reduction facts}
+
+\Para{Sorts cannot reduce.
+Products reduce componentwise.
+Convertible terms have a common reduct by Church-Rosser.
+Our Lean proof uses parallel \(\beta\) reduction.
+Each parallel reduct steps in parallel to the complete development of the source.
+Iterating this diamond joins finite paths.}
+
+\Sources{%
+  \Proof{Rules}{93}{Rules and EP}\sep
+  \Proof{Beta}{231}{Common reduct}\sep
+  \Repo{sources/README.md}{Primary sources and hypotheses}}
+
+% Page 3
+\PaperPage{Proof}{From local agreement to a final step}
+
+\Para{Assume the requirement in Theorem 1.
+First prove a uniform assertion by induction on a finite ordinary derivation.}
+
+\begin{formulas}
+  \(\Gamma \judg{D} m \ty A\)\qquad implies \(\exists C\) with \(A \Rto C\)\qquad and \(\Gamma \judg{R} m \ty C\).\par
+\end{formulas}
+
+\Heading{The induction}
+
+\Para{Axioms carry over.
+Every premise ending at a sort keeps that same sort because a sort has no proper reduct.
+This handles start and both premises of product formation.
+In weakening, use the unchanged declaration and weaken the first result.
+Renaming preserves the reduction path.}
+
+\Para{At conversion, let the old type be \(B\) and the requested type \(A\).
+The first induction hypothesis gives \(m\) at a reduct \(C\) of \(B\).
+As \(C\,\equiv_{\beta}\,A\), take a common reduct and reduce the type of \(m\) to it.}
+
+\Para{At application, the hypotheses give \(f\) at a reduct of \(\Pi x\ty A.B\) and \(a\) at a reduct \(A_2\) of \(A\).
+Product inversion gives the function type \(\Pi x\ty A_1.B_1\) with \(A \Rto A_1\) and \(B \Rto B_1\).
+Join \(A_1\) and \(A_2\) at \(U\).
+Reduce the function type to \(\Pi x\ty U.B_1\) and the argument type to \(U\).
+Application gives \(B_1[a/x]\).
+Substitution carries the path from \(B\) to \(B_1\) to a path from \(B[a/x]\) to \(B_1[a/x]\).
+The argument itself never changed.}
+
+\Para{At abstraction, the two input premises and the induction results give exactly the five premises on page 1.
+Choose \(E,t\) as there.
+Abstraction now gives \(\lambda x\ty A.b\) at \(\Pi x\ty A.E\) in \(R\).
+Join \(B\) and \(E\) at \(F\) and reduce this assigned type to \(\Pi x\ty A.F\).
+It is a reduct of \(\Pi x\ty A.B\).
+This finishes the induction.}
+
+\Heading{Recovering the sort premise}
+
+\Para{Ordinary correctness of types says that \(A\) is a sort or \(\Gamma \judg{D} A \ty s\) for some \(s\).
+In the first case \(C = A\).
+In the second, apply the completed uniform assertion to the derivation of \(A \ty s\).
+This gives \(\Gamma \judg{R} A \ty s\) exactly.
+Together with \(\Gamma \judg{R} m \ty C\) and \(A \Rto C\) it supplies the historical last step.}
+
+\Para{For completeness, correctness follows by induction on ordinary typing.
+Axiom and product return sorts.
+Start weakens its formation proof.
+Weakening transports the induction result.
+Abstraction and conversion supply the sorted type directly.
+In application the function type is a product, hence sorted by induction.
+Invert its formation and substitute the argument into the sorted codomain.
+The structural details follow on page 4.}
+
+\Sources{%
+  \Proof{Repair}{37}{Induction}\sep
+  \Proof{Repair}{30}{Last step}\sep
+  \Proof{Regular}{141}{Type correctness}}
+
+% Page 4
+\PaperPage{Converse and limits}{Which examples could refute EP?}
+
+\Heading{The converse}
+
+\Para{Assume EP and the premises on page 1.
+Abstract in \(D\) and remove the possible final expansion from the EP output.
+This gives an \(R\) typing of \(\lambda x\ty A.b\) at some \(T\) with \(\Pi x\ty A.B \Rto T\).
+Invert that \(R\) typing.
+For some \(E\) and \(t\) we obtain}
+
+\begin{formulas}
+  \(\Pi x\ty A.E \Rto T\)\qquad \(\Delta \judg{R} b \ty E\)\qquad \(\Gamma \judg{R} \Pi x\ty A.E \ty t\).\par
+\end{formulas}
+
+\Para{Indeed, induction on the \(R\) proof gives these facts directly at introduction.
+A final reduction composes with the path to \(T\).
+In weakening, only a lambda can become a lambda by shifting variables.
+Weaken the product and insert the new declaration before the bound variable in the body proof.
+No other rule can end the derivation.
+Invert the two product paths to \(T\).
+Their codomains reach the same term, so \(B\,\equiv_{\beta}\,E\).
+This proves necessity.}
+
+\Heading{Structural details}
+
+\Para{In either system one can substitute simultaneously into a valid target context when each source variable is sent to a term of its substituted declared type.
+Induct on the derivation.
+Axioms weaken into the target.
+Start uses the given image, and weakening restricts the map to the preceding context.
+Product and abstraction lift the map by sending the new variable to itself and weakening older images.
+Product supplies the new domain proof directly.
+For abstraction extract it from the transported product by peeling type changes and weakening.
+Domain extraction here needs only ordinary end weakening.}
+
+\Para{Application commutes with substitution by the substitution composition law.
+Type changes transport because substitution preserves \(\beta\) paths.
+Using variables as images gives insertion under a binder.
+Thus inversion of a sorted product recovers the sorted codomain even across weakening.
+Taking one image to be the actual argument gives the substitution used on page 3.}
+
+\Heading{A necessary failure pattern}
+
+\Para{If EP fails, Theorem 1 gives an instance with no \(E,t\).
+The body cannot already have \(R\) type \(B\).
+More strongly, for every \(C \Rto F\), the product \(\Pi x\ty A.F\) has no \(R\) sort at all.
+Otherwise reduce the body’s type from \(C\) to \(F\) and take \(E = F\).
+A counterexample must also rule out all other convertible choices.
+Confluence alone gives no such formation proof.
+Whether this failure pattern is possible remains open here.}
+
+\Sources{%
+  Poll’s Theorem 12 treats normalizing types. Corollary 13 reverses the arrow of Problem 5. Barthe’s Proposition 24 uses a different abstraction rule. Villatoro’s Theorem 1 starts with a cut-free tree.
+  \Repo{sources/README.md}{Source notes}\sep
+  \Proof{Repair}{64}{Inversion}\sep
+  \Proof{Repair}{134}{Failure test}}
+
+\end{document}

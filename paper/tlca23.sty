@@ -1,0 +1,46 @@
+% Shared page design for the ten TLCA 23 working papers.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tlca23}[2026/12/13 TLCA 23 research notes]
+\RequirePackage{lmodern,amsmath,amssymb,geometry,xcolor,fancyhdr,hyperref}
+\geometry{a4paper,left=60bp,right=60bp,top=79bp,bottom=76bp,
+          headheight=19bp,headsep=18bp,footskip=36bp}
+\definecolor{ink}{HTML}{142D41}
+\definecolor{accent}{HTML}{006658}
+\definecolor{quiet}{HTML}{45596C}
+\definecolor{hairline}{HTML}{A9C8C4}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={TLCA 23 research notes},pdfsubject={Expansion postponement in pure type systems}}
+\newcommand{\Paper}[3]{%
+  \hypersetup{pdftitle={#1 | TLCA 23}}%
+  \def\proofrev{#2}\def\lastpage{#3}}
+\newcommand{\smallui}{\sffamily\fontsize{9bp}{11bp}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\smallui\color{accent}\bfseries TLCA\enspace/\enspace23\quad\MakeUppercase{\topic}}
+\fancyhead[R]{\smallui\color{quiet}Working paper\quad/\quad13 December 2026}
+\fancyfoot[L]{\smallui\color{quiet}Expansion postponement in pure type systems}
+\fancyfoot[R]{\smallui\color{quiet}\thepage\quad/\quad\lastpage}
+\renewcommand{\headrule}{\vspace{5bp}{\color{hairline}\hrule height .65bp}}
+\renewcommand{\footrule}{\color{hairline}\hrule height .65bp\vspace{11bp}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\bodytype}{\fontsize{11.4bp}{14.75bp}\selectfont}
+\AtBeginDocument{\color{ink}\raggedright\frenchspacing\bodytype}
+\newcommand{\PaperPage}[2]{%
+  \clearpage\def\topic{#1}%
+  {\sffamily\bfseries\fontsize{22bp}{26bp}\selectfont #2\par}\vspace{10bp}}
+\newcommand{\Heading}[1]{%
+  {\sffamily\bfseries\fontsize{12.6bp}{15bp}\selectfont\color{accent}#1\par}\nobreak\vspace{5bp}}
+\newcommand{\Para}[1]{#1\par\vspace{7bp}}
+\newenvironment{formulas}{%
+  \par\begingroup\advance\leftskip by 14bp\color{accent}\fontsize{11bp}{15.5bp}\selectfont
+}{\par\endgroup\vspace{9bp}}
+\newcommand{\Rule}[2]{\makebox[68bp][l]{\sffamily\bfseries #1}#2\par}
+\newcommand{\Sources}[1]{{\sffamily\fontsize{9.5bp}{12.2bp}\selectfont\color{quiet}#1\par}\vspace{4bp}}
+\newcommand{\sep}{\enspace/\penalty0\enspace}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/\proofrev/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
