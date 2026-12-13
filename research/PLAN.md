@@ -26,3 +26,5 @@
 [A014](approaches/A014.md) rules out any bound on the grade after one round in terms of the previous grade alone. [Q008](questions/Q008.md) asks what can be retained of a product proof when a later substitution exposes new calls.
 
 [A015](approaches/A015.md) reuses the product induction after a selected round. [C010](claims/C010.md) proves the extension and a limit imposed by variable domains. [Q009](questions/Q009.md) tests permission based on the whole redex.
+
+[A016](approaches/A016.md) proves a single test for cofinality even with permissions on whole redexes. [C011](claims/C011.md) uses arbitrary raw substitutions. [Q010](questions/Q010.md) separates the case of typed substitutions.

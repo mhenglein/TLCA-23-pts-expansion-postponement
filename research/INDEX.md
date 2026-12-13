@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test permissions on whole redexes and identity calls.
 
+- [A016: Does one identity call force cofinality on raw terms?](../research/approaches/A016.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Examine the role of typed substitution in the two-annotation test.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -108,6 +112,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test permissions on whole redexes and identity calls.
 
+- [C011: One open call tests cofinality of raw reduction paths](../research/claims/C011.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Examine the role of typed substitution in the two-annotation test.
+
 ## Experiments
 
 No records yet.
@@ -149,3 +157,7 @@ No records yet.
 - [Q009: Can the permitted steps use the body as well as the annotation?](../research/questions/Q009.md) (open)
   - Owner: Unassigned
   - Next: Test permissions on whole redexes and identity calls.
+
+- [Q010: Can the projection be restricted to typed substitutions?](../research/questions/Q010.md) (open)
+  - Owner: Unassigned
+  - Next: Examine the role of typed substitution in the two-annotation test.

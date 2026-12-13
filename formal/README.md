@@ -43,3 +43,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Restricting the contractions
 
 [Residual](FrontierResearch/Residual.lean) proves projection of selected parallel steps and paths across unrestricted reductions. [Layers](FrontierResearch/Layers.lean) extends sort preservation using an earlier family of permitted contractions. It covers all the delay examples at level two. The final matching hypothesis forces all annotations in a one-sort example. The audits for base, Control.witness and Control.barrier use no axioms. The other fifteen new entries report propext and Quot.sound.
+
+## One open test for raw paths
+
+[Probe](FrontierResearch/Probe.lean) shows that a single path forces cofinality under substitution and projection. It checks the two different annotations, a typed identity, the product implication for historical EP, and the negative identity-relation control. The premises audit is axiom free. The other eight entries use propext and Quot.sound.
