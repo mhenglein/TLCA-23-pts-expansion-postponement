@@ -106,9 +106,9 @@ theorem simpleTarget :
   rintro ⟨_,_,d,r,h⟩
   exact normalized.mpr (witness d r h)
 
-private def L₀ := arr base base
-private def K₀ := pi base (pi base base)
-private def marked := lam (markType () K₀ base base s L₀) body
+def L₀ := arr base base
+def K₀ := pi base (pi base base)
+def marked := lam (markType () K₀ base base s L₀) body
 
 /-- Direct checks of a translated trigger including both report
     mechanisms and the actual supply of a literal identity. -/
