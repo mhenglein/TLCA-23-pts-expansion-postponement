@@ -57,6 +57,24 @@ With E,W,J as above in Δ use L = D(E,λd:★.(id_(H(E)) g) d). For a single hol
 
 The telescope closes the instance. x r has type U, so C(idᴾ v) sorts by exact substitution. In C(v), full head computation exposes k (λd:★.g d) in an annotation. The proposal is that any sortable reduct forces the same eta test even when head computation is incomplete. **Checks still required.** Follow all reductions in the telescope and in E. Transport typings from reduced declarations back to the original R-valid prefix. Before the last application contracts, invert every possible intermediate introduction and result type. Thinning only applies after establishing independence. Replacing the eta expressions in T,U by y and its identity application respectively removes the issue. In that control k g can be typed by a raw join. A proof for exact inputs alone also misses the distinction between P and Q.
 
+### A redex in the annotation of an unused parameter
+
+A further proposal fixes a smaller exact call. Keep H and D from the preceding construction and now take
+
+    r⁺ = λz:★.λy:z.λk:(H(z) → ★).λp:k (λd:★.id_z y).★
+    r₀ = λz:★.λy:z.λk:(H(z) → ★).λp:k (λd:★.y).★.
+
+The only redex in r⁺ is (λp:z.p) y inside the annotation of the unused fourth binder. At that site y has exactly z. The respective introduction types have prefix Πz:★.Πy:z and bodies D(z,λd:★.id_z y) and D(z,λd:★.y). The latter is normal. In the previous fixed example inversion also predicts that v admits only Q and r only T. Every proper reduct of (idᴾ v) r loses U. This observation about assigned types alone cannot refute EP.
+
+Use the same Δ,E,W,J as before. Now g ★:J. Set
+
+    A = D(E,λd:★.id_E (g ★))
+    B(f) = ΠΔ.Πg:W.Πq:((★ → A) → ★).q (λt:★.f E (g ★)).
+
+After specialization the inner identity must use E →β J on the assigned input side. It retains output E, which sorts the displayed annotation in the source. The proposed implication from sorting a reduct of B(r₀) to sorting a reduct of J must cover every reduction of r₀ E (g ★). Before its last head contraction the assignment under the t binder must sort. After that step the p annotation must sort directly. Both should force an introduction of λd:★.g ★. Check all intermediate annotations and the return along the original telescope. The normality of the small lambda gives no such context transport on its own.
+
+A control takes E = (λs:★.★) ★, W = (λs:★.★ → ★) ★. Here J = ★ and recovery succeeds despite the unavailable original assignment. For a **closed** normal annotation the empty starting family in [C010](../research/claims/C010.md) suffices for preservation. The family of such annotations is stable under substitution and reduction. The locally bound z in the proposed test need not remain normal under later substitution. The implication for this one exact open annotation remains unverified.
+
 ## Terminal results
 
 [Issue 75](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/75) studies [Q041](../research/questions/Q041.md). Keep the entire quantification over ordinary argument lists and variable maps of [C043](../research/claims/C043.md). Ask for a lambda-free reduct only at stopping points which can reach a product. Here are the proposed special cases in ★:★.
@@ -77,6 +95,17 @@ Although D ↠ ★, the variable X under that binder does not reduce to ★. Ret
 The proposed induction marks the supplied functions and records all surviving argument occurrences as separate fields. Under relative substitution require evidence at every earlier depth. For a contraction inside a supplied template relabel the selected occurrence, replay the path and update its surviving copies from the inside outward. For example (λr:C.r (r (r ★))) (λx:★.p x), C = ★ → ★, has one initial p but endpoint p (p (p ★)). If p decodes to λv:★.g (λt:★.v) v, contracting p x before duplication gives seven copies of a consumed template and eight leaves, still at depth three. Fields must be typable in the actual scope. Invert down to the field and use thinning through fresh binders. If a product-typed field forms a redex with another template, combine the two, discard erased annotations and copy surviving fields separately. For Y the intended normal assignments are Y, Z → Z and Z, with ★ in the first example. Ordinary uniqueness can restore those assignments after some R typing has been obtained.
 
 **Unverified obligations.** Prove that the simultaneous replacement commutes with substitution even at a boundary of two templates. Prove projection, product inversion and formation with the actual scope of each field. The cumulative depth condition is needed to avoid assuming the conclusion at the current depth. In the initial variable-map case the old h stays a variable by [Keeps](../formal/FrontierResearch/BareResult.lean#L80-L93). A later substitution for a freshly bound parameter is a different operation. The investigation reported 179 projection checks, 16 intermediate typings, 256 independent four-copy choices and 512 competing paths. A later six-copy test reported 4,096 choices including 3,072 unequal domain and result choices. These are finite controls without an archived executable here.
+
+### Lower-depth recovery for a computed type
+
+For d:Y put T(d) = d ★ ★. A stronger proposal covers
+
+    k : ΠX:★.X          h : ΠX:★.X → ★
+    P = Πf:Y.h (T(f)) (f (T(f)) (k (T(f)))).
+
+The reason to single out T is independent of the marker induction. For an ordinary d:Y, the open term d X v:X in X:★,v:X cannot reach a product by subject reduction and generation. Substitute ★ for both new variables. All images are variables or ★. They cannot reach lambdas or products. [NeutralImage.product](../formal/FrontierResearch/NeutralImage.lean#L75-L89) therefore rules out a product reduct of T(d). This permits internal lambdas and divergence.
+
+Suppose lower-depth evidence gives R sortings of the actual surviving copies T₁,T₂,T₃ below T(d) and d:Y where needed. In h T₁ (d T₂ (k T₃)) join T₂ and T₃ only for the input of d T₂. Its result retains T₂. Then join T₂ with T₁. If the partial function itself changed, ordinary functionality gives a convertible product assignment. Join that product first. The formation of a surrounding Πv:T₁.T₂ needs the two R sortings themselves. Neither application needs a sorting of the join. A fixed surviving T₃ can replace a convertible assignment in the C031 argument because it is R-sorted and cannot reach a product. This assumes the recovered endpoint is independent of the newer binders. The 4,096 configurations above included 77,830 reported reduction edges counting repetitions. The missing part is the invariant that recovers those actual components at smaller depth under each later substitution.
 
 ### A family of sorted results
 
@@ -135,6 +164,12 @@ U = (λz:Z.Body(z)) f
 The input f has assignment Πm:Q.Q below Z. After substitution each distinguished M(f,y) can reach N(y) = (λv:O(f,y).(λv:D.w (k v)) y) (p f y) in three steps. This expression has sorts b and i. Replace the domain M of each P by N, leaving the copy under h alone. The resulting P′ retains b and gains n. The b sorting permits λu:δ.x t at the new Πu:δ.P′(t) by (s,b,e). Reduce the assigned domain of J f to this new product. Repeat for Y. The n sort permits both enclosing domains at e by (b,n,e), yielding the outer q. Replacing D⁺ in the right input by (λv:D.D) (k t) gives an incomparable input with a common reduct.
 
 The proposed lower bound relies on excluding every other formation, including contractions before duplication. For the first domain A to have e, P must reach n. For the second product to have e with fixed last sort l, its domain must also have e, forcing its own P to reach n. Both copies of M would then need i. In the proposed variant add (i,b,i) and h₀:Πu:D.Πv:c.Πg:F.b and take w = λu:D.Πv:c.h₀ u v L. The permanent lambda L excludes a bare reduct, while the two alternative sorts remain. The claim about all shorter paths and the variant remain provisional. None of these examples shows failure on every reduct.
+
+## How the questions interact
+
+The [shared substitution release](compatible-substitutions.md) in issue 82 recovers a fixed body involving x a when the inner proof passes its replay condition. Its follow-up asks about a second abstraction, including λy:e.z y becoming λy:e.a y. In issue 74 the operation η(g) has the same syntactic shape. The proposed obstruction sits in the sort of the repaired result, and a rigid external k can require this sorting. A change in an unused annotation is therefore worth testing even with an exact inner argument. In issue 75, T(d) offers a different sufficient starting point only when the actual smaller copies have been R-sorted and stay independent of newer binders. Neither proposal supplies a decreasing measure for the second abstraction.
+
+The [three-node question](../formal/FrontierResearch/ExtraArgument/Early/README.md) in issue 83 concerns all R-valid prefixes of Θ and the newest declaration x:U. The earlier prefix may affect those declarations. An ordinary typing of λd:r.x calls for a q-sorted **reduct of U in that prefix** to obtain an R typing. Reducing annotations and forgetting their dependencies cannot establish this. The fixed one-sort test in issue 74 only addresses Q014. The equivalence to the universal problem uses the larger fixed Θ, including its fresh sorts.
 
 ## Boundaries of the evidence
 
