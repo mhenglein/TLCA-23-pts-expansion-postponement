@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Study paths contracting the outer application.
 
-- [C005: It is enough to handle direct calls in the same context](../research/claims/C005.md) (supported)
+- [C005: It is enough to handle direct calls in the same context](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-23
   - Next: Test substitution using the given premise derivations.
 

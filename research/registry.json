@@ -276,12 +276,14 @@
         "formal/FrontierResearch/Root.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/direct-call.md"
+      ]
     },
     {
       "id": "C005",
       "title": "It is enough to handle direct calls in the same context",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C005.md",
       "next_step": "Test substitution using the given premise derivations.",
@@ -292,7 +294,9 @@
         "formal/FrontierResearch/Root.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/direct-call.md"
+      ]
     },
     {
       "id": "Q004",
