@@ -22,3 +22,5 @@
 [A012](approaches/A012.md) gives a direct four-page argument for the lambda test and the exact delay family. It shortens the route from arbitrary requests to EP by requesting the codomain in its original context.
 
 [A013](approaches/A013.md) turns the existential bound into [one prescribed typing](claims/C008.md). The number counts mismatches at exposed calls. [Q007](questions/Q007.md) asks whether an additional development of the product codomain is always possible under substitution. Test whether grading the developed terms gives a decreasing measure.
+
+[A014](approaches/A014.md) rules out any bound on the grade after one round in terms of the previous grade alone. [Q008](questions/Q008.md) asks what can be retained of a product proof when a later substitution exposes new calls.

@@ -491,6 +491,58 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A014",
+      "title": "Can development force unbounded growth of the grade?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A014.md",
+      "next_step": "Test preservation of the original product proof through substitution.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Growth.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/growth.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Grade zero can become arbitrarily expensive in one round",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C009.md",
+      "next_step": "Test preservation of the original product proof through substitution.",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Growth.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/growth.md"
+      ]
+    },
+    {
+      "id": "Q008",
+      "title": "Can the proof of a product be reused across substitution?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q008.md",
+      "next_step": "Test preservation of the original product proof through substitution.",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Growth.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

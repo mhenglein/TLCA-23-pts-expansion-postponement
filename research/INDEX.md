@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test what happens to the grade after exposing a beta redex.
 
+- [A014: Can development force unbounded growth of the grade?](../research/approaches/A014.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test preservation of the original product proof through substitution.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -92,6 +96,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test what happens to the grade after exposing a beta redex.
 
+- [C009: Grade zero can become arbitrarily expensive in one round](../research/claims/C009.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test preservation of the original product proof through substitution.
+
 ## Experiments
 
 No records yet.
@@ -125,3 +133,7 @@ No records yet.
 - [Q007: Does one additional development preserve the product premise?](../research/questions/Q007.md) (open)
   - Owner: Unassigned
   - Next: Test what happens to the grade after exposing a beta redex.
+
+- [Q008: Can the proof of a product be reused across substitution?](../research/questions/Q008.md) (open)
+  - Owner: Unassigned
+  - Next: Test preservation of the original product proof through substitution.

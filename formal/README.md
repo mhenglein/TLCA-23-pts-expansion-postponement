@@ -35,3 +35,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Exact development bound
 
 [Budget](FrontierResearch/Budget.lean) decorates R proofs with natural numbers. Grade coverage and erasure hold without hypotheses. The criterion is EP ↔ Fixed. Each graded judgment specifies exactly which developed term must have which iterated type. The stronger substitution bound, the product criterion, and a sharp family of controls are also audited. Budget.forget uses propext alone. The other nine new audited declarations use propext and Quot.sound. Neither Fixed nor Products has been proved unconditionally.
+
+## Growth of the grade
+
+[Growth](FrontierResearch/Growth.lean) exhibits a closed input of grade zero with minimum grade n after one complete development. The lower bound quantifies over every possible result type and uses propext and Quot.sound. The audits for input, expose, upper and second report only propext.

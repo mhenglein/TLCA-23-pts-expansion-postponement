@@ -12,6 +12,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [C008](research/claims/C008.md) gives an exact type at which to test the developed term. The sole use of EP on the forward route is [Q007](research/questions/Q007.md), advancing a product codomain once under substitution.
 
+[C009](research/claims/C009.md) rules out induction on the grade alone. An input of grade zero can require any minimum grade after one development. [Q008](research/questions/Q008.md) asks whether the original product proof can still be used after substitution.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -26,5 +28,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A011, C007 | TLCA-23 lockstep | Development and delay family 9f664df |
 | A012 | TLCA-23 parallel-note | Paper on the lambda test and delay family 170a6a6 |
 | A013, C008 | TLCA-23 budget | Exact graded test 167bff4 |
+| A014, C009 | TLCA-23 growth | Grade growth 32e9967 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
