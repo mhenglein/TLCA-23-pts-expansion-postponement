@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test a delay depending on the input derivation.
 
+- [A012: Can a fresh reader check the lambda test?](../research/approaches/A012.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test a finite delay depending on the input derivation.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

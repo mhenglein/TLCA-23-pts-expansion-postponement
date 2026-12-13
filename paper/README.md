@@ -1,3 +1,11 @@
+# One test for expansion postponement
+
+[Four-page PDF](../output/pdf/parallel-development.pdf) · [Source](parallel.py) · [Review](../reviews/parallel-paper.md)
+
+Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open.
+
+Run `python3 paper/parallel.py` with the same tools as the first note below. The new paper links to revision 609de5b. Both notes share [layout.py](layout.py).
+
 # One codomain for two premises
 
 [Four-page PDF](../output/pdf/one-codomain.pdf) · [Source](build.py)

@@ -420,6 +420,25 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A012",
+      "title": "Can a fresh reader check the lambda test?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A012.md",
+      "next_step": "Test a finite delay depending on the input derivation.",
+      "depends_on": [
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "paper/parallel.py",
+        "output/pdf/parallel-development.pdf"
+      ],
+      "reviews": [
+        "reviews/parallel-paper.md"
+      ]
     }
   ]
 }

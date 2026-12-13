@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open here.** The [four-page note](output/pdf/one-codomain.pdf) gives the abstraction criterion. A [second equivalence](research/claims/C004.md) isolates applications.
+**Historical EP remains open here.** The [new four-page note](output/pdf/parallel-development.pdf) proves the lambda test and the sharp delay bound. The [first note](output/pdf/one-codomain.pdf) treats a single codomain. A [second equivalence](research/claims/C004.md) isolates applications.
 
 The [parallel proof](research/claims/C006.md) reduces the question to a single development of an introduced lambda. Allow a reduction of the context as in C004. Can the developed annotation and body be reduced further so that the lambda has a reduction-only typing below the original product? This is [Q005](research/questions/Q005.md).
 
@@ -22,5 +22,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A009, C005 | TLCA-23 redex | Direct calls f9701a2 |
 | A010, C006 | TLCA-23 parallel | Parallel projection and lambda criterion aec581f |
 | A011, C007 | TLCA-23 lockstep | Development and delay family 9f664df |
+| A012 | TLCA-23 parallel-note | Paper on the lambda test and delay family 170a6a6 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
