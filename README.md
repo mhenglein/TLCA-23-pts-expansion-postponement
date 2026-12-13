@@ -4,7 +4,7 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**[Odd walks and expansion postponement (PDF)](output/pdf/odd-walk.pdf)** · [Standalone LaTeX](paper/odd-walk.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L72-L77) · [Paper review](reviews/odd-walk-paper.md)
+**[Active sorts and product results (PDF)](output/pdf/active-results.pdf)** · [Standalone LaTeX](paper/active-results.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L53-L58) · [Paper review](reviews/active-results.md)
 
 **New result.** From each product rule’s result draw two arrows to its inputs. A walk is odd if it takes an odd number of domain arrows. Call p active if p:q is an axiom and some rule has second input q. **Historical postponement holds when no odd closed walk reaches a sort that is both active and a product result.** This strengthens the [earlier criterion](research/claims/C045.md). [Proof](research/claims/C048.md) · [Lean](formal/FrontierResearch/InertModel/Quiet.lean#L24-L58) · [Five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean#L24-L66) · [Review](reviews/leaf.md)
 
@@ -16,6 +16,7 @@
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
 | [Odd walks and expansion postponement](output/pdf/odd-walk.pdf) | [LaTeX](paper/odd-walk.tex) |
 | [Substitution at a reduced type](output/pdf/result-family.pdf) | [LaTeX](paper/result-family.tex) |
 | [Where an odd return must go](output/pdf/component.pdf) | [LaTeX](paper/component.tex) |
@@ -42,7 +43,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles all thirteen standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py odd-walk`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles all fourteen standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py active-results`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 

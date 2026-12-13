@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/odd-walk.pdf) · [LaTeX](paper/odd-walk.tex) · [Review](reviews/odd-walk-paper.md)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/active-results.pdf) · [LaTeX](paper/active-results.tex) · [Review](reviews/active-results.md)
 
 [C048](research/claims/C048.md) resolves [Q043](research/questions/Q043.md). Every finite table supporting a failure needs an odd return reaching an active product result. [C045](research/claims/C045.md) needed only activity for its obstruction. The [five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean) separates the two hypotheses. The diagonal case remains outside both.
 
@@ -182,5 +182,6 @@ The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion
 | A067 | TLCA-23 odd-paper | [New paper and two readings](reviews/odd-walk-paper.md) on C045. |
 | A068 | TLCA-23 editions | [Twelve standalone articles](reviews/editions.md) at ad9a6a8. |
 | A069, C048 | TLCA-23 leaf | [Reduction of representatives](reviews/leaf.md) at 725799a. |
+| A070 | TLCA-23 leaf-paper | [Four-page article and review](reviews/active-results.md) on C048. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
