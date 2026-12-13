@@ -1,0 +1,36 @@
+{
+  "LEAN_NUM_THREADS": 1,
+  "entry": "FrontierResearch.BlockedCalls.Product.Finite",
+  "exact_axiom_sets": {
+    "none": 18,
+    "propext": 5,
+    "propext Classical.choice Quot.sound": 11,
+    "propext Quot.sound": 42
+  },
+  "kernel": "leanchecker --fresh",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "normalized_check_sha256": "66ee396365adec9e9d1babfa256e61847f79e198686f3fdbaa9a6e0a338f7364",
+  "public_theorems": 76,
+  "python": "3.12.5",
+  "revision": "1e0746d3b58731a4127ab36cf18f93208816ff30",
+  "scoped_modules": 14,
+  "sha256": {
+    "experiments/blocked-calls/check.py": "c9ef46e284c9dd45104f351b11d7ebfdeb7a5903e0c13389eb5ed16ac785aa8c",
+    "experiments/blocked-calls/product/replay.py": "7a6b5072bcbcdf2d470845bbcf682554e7b9d7e1171d931e874bcd484b08eaa2",
+    "formal/FrontierResearch/BlockedCalls/Product/Boundary.lean": "2bc700a1e77065b08a40f37ab00c72ad7d00ede7f6e199a97ac1ebf60168d289",
+    "formal/FrontierResearch/BlockedCalls/Product/Choices.lean": "3d4bf200e4f9a8b0d26c1376f1a9507767d8b2e8f574974395e222cd4ebc1117",
+    "formal/FrontierResearch/BlockedCalls/Product/Constraint.lean": "3abfff6678c3db4dcab7008aed268e49364266090f6dd4e4dd56528d469d8e40",
+    "formal/FrontierResearch/BlockedCalls/Product/Copy.lean": "54544ba3a3c107760e512246703fa9794ece852082ea943f00b19e3959df4fc0",
+    "formal/FrontierResearch/BlockedCalls/Product/Example.lean": "5e0bf95fc387e7d79b29fb3bee76a015a95aaf0c973cd3f8ff8fedb82a7666f5",
+    "formal/FrontierResearch/BlockedCalls/Product/Finite.lean": "9d672232ad9c85d8e009930ef1703db093cb9a94a6a2d9929399d1758098a0cc",
+    "formal/FrontierResearch/BlockedCalls/Product/Force.lean": "d51356d39c6557ec31f7bec8ff477ef1ea4ff9a9df0e0a5b5c8e4d962379a8b5",
+    "formal/FrontierResearch/BlockedCalls/Product/Hole.lean": "3066c8a60f74fca181be869ccc1f84d53f533775595da0ca6a54383737afca6b",
+    "formal/FrontierResearch/BlockedCalls/Product/Observe.lean": "057768ba12402655ec0f3fbe28fb3d6218249ccc3d9a96588c43eb3710666ae6",
+    "formal/FrontierResearch/BlockedCalls/Product/Prepare.lean": "0a7f77436d02647821c66b07ef59865768992e70eeb6dbfd7eb56ef33a97f325",
+    "formal/FrontierResearch/BlockedCalls/Product/Silent.lean": "3c8fb4010bbe3cd77e1b410ab822dce51a4136aa2ec91de4724085e0d4f0e752",
+    "formal/FrontierResearch/BlockedCalls/Product/Source.lean": "4c0d3a427a91cb5d28de29c33e9a00b73bf8c52c1f2d18ca08ab2976554d0250",
+    "formal/FrontierResearch/BlockedCalls/Product/Specialize.lean": "0d51fcf74bbe71ec2a2dcfc78ca1c846aa6a458821f5edefd4a723a4ffe4e012",
+    "formal/FrontierResearch/BlockedCalls/Product/Switch.lean": "91ccbd06f503a62640e511b9ca10cb6bcf22d967d032c323de44e45a624bed3e"
+  },
+  "status": "PASS"
+}
