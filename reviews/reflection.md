@@ -15,3 +15,9 @@ The earlier rank result leaves the one-sort system open. Replacing sort names do
 ## Independent check
 
 A second reader compared the definitions, judgment and transfer against the original. They checked domain joining, rebuilding the lambda, validity of each context prefix, and the difference between a class equivalence and a solution. Moving the namespaces to match the audited files at a0a3dfa preserved the proof bodies. They raised one scope objection. The first two class equivalences used Type at universe zero even though each forward transfer already worked across universes. At [14b773b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/14b773be3191dc8a1049ea2e0a15d994116334d0) we parameterized the single-sort translation by its target sort and proved Collapse.contains. The converse now instantiates the singleton in the requested universe and returns to the fixed system by that theorem.
+
+The reviewer rechecked the revised converse at 14b773be3191dc8a1049ea2e0a15d994116334d0. PUnit in Sort (u+1) supplies a singleton in Type u. The translation to a chosen sort and the erasure on return keep the exact EP statement. The reader found no remaining scope or proof objection. [The separate control](many-sorts.md) shows why arbitrary multivalued specifications require further work.
+
+## Verification
+
+The combined [clean source revision fbe378b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/fbe378bbc9d328662c66a0cd8811dfb86be2a792) passed the fresh checkout, 35 infrastructure tests, 157 exact declaration audits and kernel replay with Lean 4.33.1. See [the command and scope](many-sorts.md#clean-verification). The later records change no proof, audit or toolchain files.
