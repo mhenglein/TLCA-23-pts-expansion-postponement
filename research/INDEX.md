@@ -106,6 +106,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Investigate the remaining one-sort case in Q014.
 
+- [A026: Can a discarded codomain justify the missing induction?](../research/approaches/A026.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test accessibility restricted to entering the marked codomain of a lambda.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -172,6 +176,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a reduct of the erased assigned type can always be restored.
 
+- [C017: Normalizing binary marks suffice for historical postponement](../research/claims/C017.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test accessibility restricted to entering the marked codomain of a lambda.
+
 ## Experiments
 
 No records yet.
@@ -233,3 +241,7 @@ No records yet.
 - [Q014: Can the one-sort problem be solved directly?](../research/questions/Q014.md) (open)
   - Owner: Unassigned
   - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
+
+- [Q015: Is descent through stored codomains enough without strong normalization?](../research/questions/Q015.md) (open)
+  - Owner: Unassigned
+  - Next: Test accessibility restricted to entering the marked codomain of a lambda.

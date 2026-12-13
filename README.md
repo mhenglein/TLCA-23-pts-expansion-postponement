@@ -6,6 +6,8 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
+**[The weakly normalizing case](research/claims/C017.md).** If every legal expression has a β-normal form, historical EP follows by retaining the result type inside each lambda. [Our Lean proof](formal/FrontierResearch/Intrinsic.lean) starts from strong normalization of terms with binary marks. [Villatoro's Theorem 5.3](https://hexagonmath.org/pdf/2612.00215v1#page=12) supplies that premise. This gives an alternative proof of part of Poll's stated result. [Review and limits](reviews/marks.md)
+
 **[When one sort suffices](output/pdf/one-sort.pdf).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](research/questions/Q014.md). [Lean proof](formal/FrontierResearch/Reflection.lean) · [Full argument](research/claims/C015.md) · [Paper review](reviews/sorts-paper.md)
 
 [Why the transfer needs care](research/claims/C016.md). In a system with 0 : 0 and 0 : 1, erasing sort names permits an extra product type. Restoring its exact shape fails even though postponement holds.

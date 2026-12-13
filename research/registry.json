@@ -991,6 +991,78 @@
       "reviews": [
         "reviews/sorts-paper.md"
       ]
+    },
+    {
+      "id": "A026",
+      "title": "Can a discarded codomain justify the missing induction?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A026.md",
+      "next_step": "Test accessibility restricted to entering the marked codomain of a lambda.",
+      "depends_on": [
+        "C002",
+        "C004",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Marks.lean",
+        "formal/FrontierResearch/Decoration.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Binary.lean",
+        "formal/FrontierResearch/Intrinsic.lean",
+        "formal/FrontierResearch/MarkChecks.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/marks.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Normalizing binary marks suffice for historical postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C017.md",
+      "next_step": "Test accessibility restricted to entering the marked codomain of a lambda.",
+      "depends_on": [
+        "A026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Marks.lean",
+        "formal/FrontierResearch/Decoration.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Binary.lean",
+        "formal/FrontierResearch/Intrinsic.lean",
+        "formal/FrontierResearch/MarkChecks.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/marks.md"
+      ]
+    },
+    {
+      "id": "Q015",
+      "title": "Is descent through stored codomains enough without strong normalization?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q015.md",
+      "next_step": "Test accessibility restricted to entering the marked codomain of a lambda.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Marks.lean",
+        "formal/FrontierResearch/Decoration.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Binary.lean",
+        "formal/FrontierResearch/Intrinsic.lean",
+        "formal/FrontierResearch/MarkChecks.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }

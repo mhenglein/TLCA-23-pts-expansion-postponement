@@ -46,3 +46,5 @@
 [A024](approaches/A024.md) resolves [Q013](questions/Q013.md) negatively in general. [The counterexample](claims/C016.md) still admits postponement. It leaves open weakening the exact image equality to reduction.
 
 [A025](approaches/A025.md) presents the two class equivalences and their limit in [When one sort suffices](../output/pdf/one-sort.pdf). It clarifies the prefix argument after independent review.
+
+[A026](approaches/A026.md) proves [the implication from binary marked normalization](claims/C017.md). This yields a proof for system-wide weak normalization using Villatoro's Theorem 5.3. [Q015](questions/Q015.md) asks whether a more selective descent can work without that assumption.
