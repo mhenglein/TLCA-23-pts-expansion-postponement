@@ -1,3 +1,9 @@
+# One application of two variables
+
+[Four pages and two proof appendices](../output/pdf/two-variables.pdf) · [Source](pair.py) · [Review](../reviews/pair-paper.md) · [Full argument](../research/claims/C019.md)
+
+A test of all specifications asks for any well-formed result of f x for independently declared variables. The paper gives both implications and shows where one extra sort is used. The test remains open. Run `python3 paper/pair.py` using the tools below. Lean links use af1236f.
+
 # Keeping the codomain under the binder
 
 [Four-page PDF](../output/pdf/stored-codomain.pdf) · [Source](marks.py) · [Review](../reviews/marks-paper.md) · [Full argument](../research/claims/C017.md)

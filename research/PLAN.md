@@ -54,3 +54,5 @@
 [A028](approaches/A028.md) refutes the premise of [Q015](questions/Q015.md) in the one-sort system by [a typed looping family](claims/C018.md). The identity has a direct proof despite the infinite possible descent. [Q016](questions/Q016.md) asks which result type the body actually needs.
 
 [A029](approaches/A029.md) proves [a uniform equivalence for two variables](claims/C019.md). The test asks for any sorted assignment to f x after two independent declarations. It needs no prescribed reduction strategy. [Q017](questions/Q017.md) asks whether one can always supply it.
+
+[A030](approaches/A030.md) explains the two-variable equivalence in [four pages and two proof appendices](../output/pdf/two-variables.pdf). The proof uses the test on extensions to recover a particular sort. The selective descent refuted by C018 is unnecessary for the equivalence.

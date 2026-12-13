@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Find a sortable result below an exposed codomain after changing one binder.
 
+- [A030: Can a fresh reader reconstruct the two-variable equivalence?](../research/approaches/A030.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Investigate the existence of a sorted result in Q017.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

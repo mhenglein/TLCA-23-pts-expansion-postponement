@@ -1216,6 +1216,24 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A030",
+      "title": "Can a fresh reader reconstruct the two-variable equivalence?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A030.md",
+      "next_step": "Investigate the existence of a sorted result in Q017.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "output/pdf/two-variables.pdf",
+        "paper/pair.py"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md"
+      ]
     }
   ]
 }
