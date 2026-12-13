@@ -442,3 +442,17 @@ import FrontierResearch
 #print axioms FrontierResearch.SortPathTest.actual
 #print axioms FrontierResearch.SortPathTest.positive
 #print axioms FrontierResearch.SortPathTest.negative
+#print axioms FrontierResearch.Thin.through
+#print axioms FrontierResearch.Thin.lower
+#print axioms FrontierResearch.Thin.drop
+#print axioms FrontierResearch.MoveBinder.change
+#print axioms FrontierResearch.SortRepair.Along.back
+#print axioms FrontierResearch.SortRepair.mixed
+#print axioms FrontierResearch.SortRepair.across
+#print axioms FrontierResearch.SortRepair.repair
+#print axioms FrontierResearch.SortRepair.sufficient
+#print axioms FrontierResearch.SortRepair.criterion
+#print axioms FrontierResearch.SortRepair.mixedCriterion
+#print axioms FrontierResearch.SortRepairTest.both
+#print axioms FrontierResearch.SortRepairTest.strict
+#print axioms FrontierResearch.SortRepairTest.moved
