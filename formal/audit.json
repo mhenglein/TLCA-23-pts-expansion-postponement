@@ -1,10 +1,8 @@
 {
   "version": 1,
   "declarations": [
-    {
-      "name": "FrontierResearch.infrastructure_smoke",
-      "module": "FrontierResearch",
-      "allowed_axioms": []
-    }
+    {"name": "FrontierResearch.Rules.printed_iff", "module": "FrontierResearch.Rules", "allowed_axioms": []},
+    {"name": "FrontierResearch.singleton", "module": "FrontierResearch", "allowed_axioms": []},
+    {"name": "FrontierResearch.separation", "module": "FrontierResearch", "allowed_axioms": []}
   ]
 }

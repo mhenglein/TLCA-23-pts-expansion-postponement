@@ -10,9 +10,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 sources
   - Next: Check the literal counterexample.
 
+- [A002: Test the last inference on a variable](../research/approaches/A002.md) (completed)
+  - Owner: Codex TLCA-23 literal
+  - Next: Check product formation for historical EP.
+
 ## Claims
 
-No records yet.
+- [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (supported)
+  - Owner: Codex TLCA-23 literal
+  - Next: Check product formation for historical EP.
 
 ## Experiments
 

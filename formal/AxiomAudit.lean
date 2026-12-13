@@ -1,4 +1,4 @@
 import FrontierResearch
-
-/- This output is consumed by scripts/check_formal.py. -/
-#print axioms FrontierResearch.infrastructure_smoke
+#print axioms FrontierResearch.Rules.printed_iff
+#print axioms FrontierResearch.singleton
+#print axioms FrontierResearch.separation

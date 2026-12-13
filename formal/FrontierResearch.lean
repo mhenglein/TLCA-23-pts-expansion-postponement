@@ -1,15 +1,50 @@
-/-!
-# Optional formal lane
-
-This file contains an infrastructure smoke theorem only. It is not a result
-about the research problem that a new project will study. Replace it with
-small, named claims once their definitions and hypotheses have been reviewed.
--/
-
+import FrontierResearch.Rules
 namespace FrontierResearch
+open Tm
 
-theorem infrastructure_smoke (p : Prop) : p → p := by
-  intro hp
-  exact hp
+/-- In a one-declaration context, index zero can only get a reduct of its type. -/
+theorem singleton {S : Type _} {P : Spec S} {A T : Tm S}
+    (h : R P [A] (var 0) T) : Red (A.ren Nat.succ) T := by
+  generalize eg : [A] = Γ at h
+  generalize em : (var 0 : Tm S) = m at h
+  induction h with
+  | start _ => cases eg; exact .refl
+  | @wk _ m _ _ _ _ _ _ _ => cases m <;> cases em
+  | reduce _ _ r ih => exact .trans (ih eg em) r
+  | conv e => cases e
+  | _ => cases em
+
+namespace Example
+
+def star : Tm Unit := sort ()
+def P : Spec Unit := ⟨fun _ _ => True, fun _ _ _ => True⟩
+def target := app (lam star (var 0)) star
+
+theorem sorted (k : Mode) : Has P k [star] target star := by
+  have h : Has P k [] star star := .ax trivial
+  have hv : Has P k [star] (var 0) star := .start h
+  have hp : Has P k [] (pi star star) star := .prod h (.wk h h) trivial
+  have hd : Has P k [] target star := .app (.abs hv hp) h
+  exact Has.wk hd h
+
+theorem contracts : Red target star := .beta
+
+theorem ordinary : D P [star] (var 0) target :=
+  .conv rfl (.start (.ax (t := ()) trivial)) (sorted _) (.symm (.red contracts))
+
+theorem historical : Final P [star] (var 0) target :=
+  .inr ⟨star, (), .start (.ax (t := ()) trivial), sorted _, contracts⟩
+
+theorem impossible : ¬ Printed P [star] (var 0) target := by
+  intro h
+  have r : Red (sort ()) target := singleton (Rules.printed_iff.mp h)
+  cases r.fromSort
+
+end Example
+open Example
+
+theorem separation : D P [star] (var 0) target ∧ Final P [star] (var 0) target ∧
+    ¬ Printed P [star] (var 0) target :=
+  ⟨ordinary, historical, impossible⟩
 
 end FrontierResearch

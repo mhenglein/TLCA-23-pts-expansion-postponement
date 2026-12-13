@@ -26,6 +26,38 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Test the last inference on a variable",
+      "status": "completed",
+      "owner": "Codex TLCA-23 literal",
+      "path": "research/approaches/A002.md",
+      "next_step": "Check product formation for historical EP.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rules.lean",
+        "formal/FrontierResearch.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "The replacement as printed loses an ordinary judgment",
+      "status": "supported",
+      "owner": "Codex TLCA-23 literal",
+      "path": "research/claims/C001.md",
+      "next_step": "Check product formation for historical EP.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rules.lean",
+        "formal/FrontierResearch.lean"
+      ],
+      "reviews": []
     }
   ]
 }
