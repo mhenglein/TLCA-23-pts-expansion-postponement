@@ -543,6 +543,61 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A015",
+      "title": "Can exact subject reduction be extended one set of domains at a time?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A015.md",
+      "next_step": "Test permissions on whole redexes and identity calls.",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Layers.lean",
+        "formal/FrontierResearch/Residual.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Extend preservation from one set of permitted calls to another",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C010.md",
+      "next_step": "Test permissions on whole redexes and identity calls.",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Layers.lean",
+        "formal/FrontierResearch/Residual.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "Q009",
+      "title": "Can the permitted steps use the body as well as the annotation?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q009.md",
+      "next_step": "Test permissions on whole redexes and identity calls.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Layers.lean",
+        "formal/FrontierResearch/Residual.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

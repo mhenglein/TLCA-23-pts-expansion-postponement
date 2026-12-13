@@ -39,3 +39,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Growth of the grade
 
 [Growth](FrontierResearch/Growth.lean) exhibits a closed input of grade zero with minimum grade n after one complete development. The lower bound quantifies over every possible result type and uses propext and Quot.sound. The audits for input, expose, upper and second report only propext.
+
+## Restricting the contractions
+
+[Residual](FrontierResearch/Residual.lean) proves projection of selected parallel steps and paths across unrestricted reductions. [Layers](FrontierResearch/Layers.lean) extends sort preservation using an earlier family of permitted contractions. It covers all the delay examples at level two. The final matching hypothesis forces all annotations in a one-sort example. The audits for base, Control.witness and Control.barrier use no axioms. The other fifteen new entries report propext and Quot.sound.

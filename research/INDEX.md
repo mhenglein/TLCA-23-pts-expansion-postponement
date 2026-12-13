@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test preservation of the original product proof through substitution.
 
+- [A015: Can exact subject reduction be extended one set of domains at a time?](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test permissions on whole redexes and identity calls.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -100,6 +104,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test preservation of the original product proof through substitution.
 
+- [C010: Extend preservation from one set of permitted calls to another](../research/claims/C010.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test permissions on whole redexes and identity calls.
+
 ## Experiments
 
 No records yet.
@@ -137,3 +145,7 @@ No records yet.
 - [Q008: Can the proof of a product be reused across substitution?](../research/questions/Q008.md) (open)
   - Owner: Unassigned
   - Next: Test preservation of the original product proof through substitution.
+
+- [Q009: Can the permitted steps use the body as well as the annotation?](../research/questions/Q009.md) (open)
+  - Owner: Unassigned
+  - Next: Test permissions on whole redexes and identity calls.

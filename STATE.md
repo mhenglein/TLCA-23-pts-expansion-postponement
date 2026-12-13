@@ -14,6 +14,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [C009](research/claims/C009.md) rules out induction on the grade alone. An input of grade zero can require any minimum grade after one development. [Q008](research/questions/Q008.md) asks whether the original product proof can still be used after substitution.
 
+[C010](research/claims/C010.md) proves preservation for selected calls with arbitrary input proofs. The final matching assumption forces every annotation in one example. [Q009](research/questions/Q009.md) asks whether using the whole redex avoids this limit.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -29,5 +31,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A012 | TLCA-23 parallel-note | Paper on the lambda test and delay family 170a6a6 |
 | A013, C008 | TLCA-23 budget | Exact graded test 167bff4 |
 | A014, C009 | TLCA-23 growth | Grade growth 32e9967 |
+| A015, C010 | TLCA-23 layers | Restricted preservation and its limit acabdf1 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
