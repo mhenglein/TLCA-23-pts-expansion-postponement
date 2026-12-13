@@ -10,6 +10,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 **[No fixed depth suffices](research/claims/C020.md).** For every n, two declarations force the sorting of any result of f x to visit at least n lambda result types on a single branch. In each example n visits suffice. [The infinite case](research/questions/Q018.md) would need one fixed input. [A longer call](research/claims/C021.md) that also [accepts the identity](research/claims/C022.md) at the matching position requires a type with no normal form.
 
+[Typing one particular cycle](research/claims/C023.md) would give a fixed point operator for every type in ★:★. At the target ★, postponement for that cycle is equivalent to postponement for two smaller inputs. Whether the cycle can be typed is open.
+
 **[The weakly normalizing case](output/pdf/stored-codomain.pdf).** If every legal expression has a β-normal form, historical EP follows by retaining the result type inside each lambda. [Our Lean proof](formal/FrontierResearch/Intrinsic.lean) starts from strong normalization of terms with binary marks. [Villatoro's Theorem 5.3](https://hexagonmath.org/pdf/2612.00215v1#page=12) supplies that premise. This gives an alternative proof of part of Poll's stated result. [Full argument](research/claims/C017.md) · [Proof review](reviews/marks.md) · [Paper review](reviews/marks-paper.md)
 
 **[Why the same induction can fail](research/claims/C018.md).** A closed identity in ★:★ needs no expansion. Yet visiting all possible reductions of its stored result type permits infinite descent for every decoration. [Lean obstruction](formal/FrontierResearch/LoopTest.lean)

@@ -101,3 +101,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Two readings of the same open domain
 
 [Disjoint](FrontierResearch/Disjoint.lean) proves the full path when the open call and an instance give the same directions. [Slot](FrontierResearch/Slot.lean) derives this situation from the two ordinary calls for any number of parameters. [SlotTest](FrontierResearch/SlotTest.lean) checks a shorter self-call that succeeds and a matching length that fails. Two of the 22 new audit entries have no axioms, one uses propext alone and 19 use propext and Quot.sound. [Proof](../research/claims/C022.md) · [Review](../reviews/disjoint.md)
+
+## Typing a concrete cycle
+
+[TypeEquation](FrontierResearch/TypeEquation.lean) handles convertible domains in each mode. [Retraction](FrontierResearch/Retraction.lean) checks the open and concrete calls. [Feedback](FrontierResearch/Feedback.lean) proves equivalence with a uniform operator. [FeedbackTest](FrontierResearch/FeedbackTest.lean) inverts arbitrary typings, rejects all normalizable candidates and proves the exact postponement criterion for this cycle. Among 36 new audit entries, Feedback.polySorted and Feedback.atStar have no axioms and 34 use propext and Quot.sound. [Proof](../research/claims/C023.md) · [Review](../reviews/type-equation.md)

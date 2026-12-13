@@ -62,3 +62,5 @@
 [A032](approaches/A032.md) tests a longer call. [C021](claims/C021.md) gives the short version a sorted result. In the longer version it forces a repeated path through products or a specific bound variable. [Q019](questions/Q019.md) asks whether the open call and the concrete identity can use the same parameter type.
 
 [A033](approaches/A033.md) resolves [Q019](questions/Q019.md). Using both calls forces [the full repeated path](claims/C022.md) even when functions and products are passed. [Q020](questions/Q020.md) asks whether nonnormalizing types can satisfy both simultaneous requirements and force the needed visit.
+
+[A034](approaches/A034.md) shows that [typing one explicit cycle](claims/C023.md) would give a fixed point operator. Postponement at the cycle at ★ reduces to its two inputs. The equation is open. [Q021](questions/Q021.md) tries a different route by restricting every specification to one test of a closed erasing application.

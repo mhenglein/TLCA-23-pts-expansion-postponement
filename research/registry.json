@@ -1424,6 +1424,67 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A034",
+      "title": "Does the recursive type force a genuine fixed point?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A034.md",
+      "next_step": "Test closed erasing applications in a fixed specification.",
+      "depends_on": [
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeEquation.lean",
+        "formal/FrontierResearch/Retraction.lean",
+        "formal/FrontierResearch/Feedback.lean",
+        "formal/FrontierResearch/FeedbackTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/type-equation.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Typing one explicit cycle would give a uniform fixed point",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C023.md",
+      "next_step": "Test closed erasing applications in a fixed specification.",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeEquation.lean",
+        "formal/FrontierResearch/Retraction.lean",
+        "formal/FrontierResearch/Feedback.lean",
+        "formal/FrontierResearch/FeedbackTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/type-equation.md"
+      ]
+    },
+    {
+      "id": "Q021",
+      "title": "Can one closed erasing application in a fixed specification test every system?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q021.md",
+      "next_step": "Test closed erasing applications in a fixed specification.",
+      "depends_on": [
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeEquation.lean",
+        "formal/FrontierResearch/Retraction.lean",
+        "formal/FrontierResearch/Feedback.lean",
+        "formal/FrontierResearch/FeedbackTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -138,6 +138,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the type equation for the two call premises and distinguish it from a looping family.
 
+- [A034: Does the recursive type force a genuine fixed point?](../research/approaches/A034.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test closed erasing applications in a fixed specification.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -228,6 +232,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the type equation for the two call premises and distinguish it from a looping family.
 
+- [C023: Typing one explicit cycle would give a uniform fixed point](../research/claims/C023.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test closed erasing applications in a fixed specification.
+
 ## Experiments
 
 No records yet.
@@ -313,3 +321,7 @@ No records yet.
 - [Q020: Can a nonnormalizing declaration meet both call conditions and force a visit?](../research/questions/Q020.md) (open)
   - Owner: Unassigned
   - Next: Test the type equation for the two call premises and distinguish it from a looping family.
+
+- [Q021: Can one closed erasing application in a fixed specification test every system?](../research/questions/Q021.md) (open)
+  - Owner: Unassigned
+  - Next: Test closed erasing applications in a fixed specification.
