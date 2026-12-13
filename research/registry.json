@@ -2791,6 +2791,29 @@
         "formal/FrontierResearch/Spines.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A058",
+      "title": "Publish the component criterion and its limits",
+      "status": "completed",
+      "owner": "Codex TLCA-23 component-paper",
+      "path": "research/approaches/A058.md",
+      "next_step": "Check Q039 and publish subsequent changes as matching LaTeX and PDF.",
+      "depends_on": [
+        "C041",
+        "A055",
+        "A056"
+      ],
+      "evidence": [
+        "paper/component.tex",
+        "paper/tlca23.sty",
+        "paper/compile.py",
+        "output/pdf/component.pdf",
+        "README.md"
+      ],
+      "reviews": [
+        "reviews/component-paper.md"
+      ]
     }
   ]
 }

@@ -112,3 +112,5 @@
 [A056](approaches/A056.md) consolidates the [results guide](../docs/results.md) and [public papers](../README.md#working-papers). Keep the existing reading links including [two variables](../output/pdf/two-variables.pdf). Next investigate [Q034](questions/Q034.md) at a single component of the rule graph. The [general substitution test](claims/C029.md) remains open.
 
 [A057](approaches/A057.md) proves the two alternatives in [C041](claims/C041.md). [Q034](questions/Q034.md) still permits a binder for a type variable. [Q039](questions/Q039.md) asks whether newly available arguments after a type substitution can break the test at ΠX:t.X. Compare the case of a following dependent binder. The general target stays [C029](claims/C029.md).
+
+[A058](approaches/A058.md) publishes [the component argument](../output/pdf/component.pdf) with its [LaTeX](../paper/component.tex). Continue [Q039](questions/Q039.md) by testing whether a substitution that never supplies a lambda can enable a new head reduction. Keep [C029](claims/C029.md) as the exact general target.

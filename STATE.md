@@ -98,7 +98,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The residual case of [Q034](research/questions/Q034.md) involves the latter. [Q039](research/questions/Q039.md) tests a returned type variable.
 
-[A055](research/approaches/A055.md) covers all [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
+[A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
 | Work | Session | Evidence |
 |---|---|---|
@@ -158,5 +158,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A055 | TLCA-23 latex | [Ten editable papers and matching PDFs](reviews/latex.md#public-verification) verified on public main at 0816011. |
 | A056 | TLCA-23 publication | [Merged work and public paper checks](reviews/publication.md) on 9b9839a. |
 | A057, C041 | TLCA-23 active-walk | Odd returns through a specified sort fe440a7 |
+| A058 | TLCA-23 component-paper | [Four-page refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

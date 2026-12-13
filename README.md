@@ -4,11 +4,11 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**[Read the main working paper (PDF)](output/pdf/signed-rules.pdf)** · [Editable LaTeX](paper/signed-rules.tex) · [Lean proof](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Independent review](reviews/signed-rules.md)
+**[Read the four-page working paper (PDF)](output/pdf/component.pdf)** · [Editable LaTeX](paper/component.tex) · [Lean theorem](formal/FrontierResearch/Component.lean#L41-L75) · [Proof review](reviews/component.md) · [Paper review](reviews/component-paper.md)
 
-**What we proved.** For each product rule, draw arrows from the result sort to both inputs. If every closed walk takes an even number of domain arrows, historical postponement holds for arbitrary axioms. An odd walk alone cannot refute it. [Theorem and examples](research/claims/C036.md).
+**What we proved.** For each product rule, draw arrows from the result sort to both inputs. If every closed walk takes an even number of domain arrows, historical postponement holds for arbitrary axioms. An odd walk alone cannot refute it. [Earlier paper and proof appendices](output/pdf/signed-rules.pdf) · [Lean](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Review](reviews/signed-rules.md).
 
-**A sharper test.** [A failure needs an odd return at a sort t with an axiom t:u](research/claims/C041.md). Either u is a codomain sort in some rule, or u is a domain sort in a rule whose result and codomain are mutually reachable with t. [Lean proof](formal/FrontierResearch/Component.lean#L41-L75) · [Worked example](research/claims/C041.md#example).
+**A sharper test.** [A failure needs an odd return at a sort t with an axiom t:u](research/claims/C041.md). Either u is a codomain sort in some rule, or u is a domain sort in a rule whose result and codomain are mutually reachable with t. [Worked example](research/claims/C041.md#example) · [Why the proof stops](research/claims/C041.md#4-finish-and-limits).
 
 Separately, [direct calls cannot force infinite descent](research/claims/C040.md). An [identity around the called variable](research/questions/Q038.md) remains an open case.
 
@@ -20,6 +20,7 @@ Separately, [direct calls cannot force infinite descent](research/claims/C040.md
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Where an odd return must go](output/pdf/component.pdf) | [LaTeX](paper/component.tex) |
 | [Closed walks in the product rules](output/pdf/signed-rules.pdf) | [LaTeX](paper/signed-rules.tex) |
 | [Alternating product rules](output/pdf/alternating-products.pdf) | [LaTeX](paper/alternating-products.tex) |
 | [One unused binder](output/pdf/one-unused-binder.pdf) | [LaTeX](paper/one-unused-binder.tex) |
@@ -31,7 +32,7 @@ Separately, [direct calls cannot force infinite descent](research/claims/C040.md
 | [One test for expansion postponement](output/pdf/parallel-development.pdf) | [LaTeX](paper/parallel-development.tex) |
 | [One codomain for two premises](output/pdf/one-codomain.pdf) | [LaTeX](paper/one-codomain.tex) |
 
-[Paper guide and reviews](paper/README.md) · [Two-variable Lean proof](formal/FrontierResearch/PairTest.lean) · [Publication checks](reviews/publication.md)
+[Paper guide and reviews](paper/README.md) · [Two-variable Lean proof](formal/FrontierResearch/PairTest.lean) · [First ten publication checks](reviews/publication.md)
 
 ## Reproduce the checks
 
@@ -43,7 +44,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the ten sources in sequence.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles all eleven sources in sequence.
 
 ## Further results
 

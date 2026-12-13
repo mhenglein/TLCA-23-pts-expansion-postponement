@@ -1,8 +1,8 @@
 # Working papers on expansion postponement
 
-[Read the main PDF](../output/pdf/signed-rules.pdf) · [Edit the LaTeX](signed-rules.tex) · [All ten papers](../README.md#working-papers) · [Verification](../reviews/publication.md)
+[Read the latest paper](../output/pdf/component.pdf) · [Edit the LaTeX](component.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/component-paper.md)
 
-**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews below refer to those arguments. For the current typesetting see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55).
+**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews below refer to those arguments. For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
 ## Build the papers
 
@@ -17,6 +17,12 @@ Add a stem such as `signed-rules` to rebuild one paper. The [build script](compi
 Each article needs only its linked TeX source and the shared [tlca23.sty](tlca23.sty) from this project. The references are inline. There are no external figures. The first four pages of each paper give the main argument. Some have proof appendices. The formal check is separate. See [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Where an odd return must go
+
+[Four pages](../output/pdf/component.pdf) · [LaTeX](component.tex) · [Paper review](../reviews/component-paper.md) · [Proof](../research/claims/C041.md) · [Lean](../formal/FrontierResearch/Component.lean#L41-L75)
+
+One group of mutually reachable sorts must contain both an odd return and a sort meeting one of two rule conditions. This extends the [earlier parity result](../output/pdf/signed-rules.pdf). The proof uses the argument classes and comparison from that paper. The new calculation shows exactly when substituting a type argument can break the proof. The links point to fe440a7.
 
 ## Closed walks in the product rules
 

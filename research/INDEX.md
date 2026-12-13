@@ -234,6 +234,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 active-walk
   - Next: Test neutrality after a type argument in Q039.
 
+- [A058: Publish the component criterion and its limits](../research/approaches/A058.md) (completed)
+  - Owner: Codex TLCA-23 component-paper
+  - Next: Check Q039 and publish subsequent changes as matching LaTeX and PDF.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
