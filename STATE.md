@@ -94,7 +94,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C038](research/claims/C038.md) excludes an identity argument in a looping family. It does not exclude all the proposals in [Q020](research/questions/Q020.md). [Q036](research/questions/Q036.md) moves the change of type to the head of a proposed forced application.
 
-[C039](research/claims/C039.md) rules out one open head computation in [Q036](research/questions/Q036.md). Closed families remain possible candidates. [Q037](research/questions/Q037.md) asks about direct calls of a bound variable.
+[C039](research/claims/C039.md) rules out one open head computation in [Q036](research/questions/Q036.md). Closed families remain possible candidates. [C040](research/claims/C040.md) answers [Q037](research/questions/Q037.md). Direct calls cannot force an infinite sequence. [Q038](research/questions/Q038.md) allows an identity around a bound variable.
 
 [A055](research/approaches/A055.md) covers all [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
@@ -152,6 +152,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A051, C037 | TLCA-23 lambda-gap | Two upper lambdas and walks through introductions 903a4eb |
 | A052, C038 | TLCA-23 twin-stream | Descent in a finite common reduct 66c5b93 |
 | A053, C039 | TLCA-23 cast-head | Open head computation and controls 4f98dcc |
+| A054, C040 | TLCA-23 direct-demand | Finite descent through direct calls 36e06eb |
 | A055 | TLCA-23 latex | [Ten editable papers and matching PDFs](reviews/latex.md#public-verification) verified on public main at 0816011. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

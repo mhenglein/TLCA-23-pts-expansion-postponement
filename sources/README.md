@@ -214,3 +214,11 @@ Further checks of expansion postponement, Pure Type Systems and recent formaliza
 ## Repeated open computation
 
 [C039](../research/claims/C039.md), checked on 13 December 2026, uses [weak-head standardization](#reaching-a-product) and ordinary subject reduction. Its example uses the [indexed construction](#a-looping-family-as-a-test-for-induction) as a control. The proof uses neither the printed final direction nor Poll's normalization assumption. This is a test of a proposed counterexample. No claim of priority or general historical solution.
+
+## Demands at a direct call
+
+Checked 13 December 2026 for [C040](../research/claims/C040.md). The new argument in this repository uses ordinary generation and [weak-head projection](#reaching-a-product). The control specializes [the indexed loop](#a-looping-family-as-a-test-for-induction), with one head computation at each index and an explicitly shifted next annotation.
+
+Compare Thierry Coquand, [Some remarks about impredicativity](https://www.cse.chalmers.se/~coquand/itc.pdf#page=55), ITC talk dated 25 November 2020, slides 54–56. The slides distinguish the absence of a definitional retraction in that presentation from the ability to compute successive, changing expressions. We did not use the displayed definitions as proof terms. The PDF had SHA-256 `1d1837741fc1e77268cb536db0faa23c0f398e591ffe7f808371eafa9335ca9f`. The infinite control here proves neither a definitional fixed point nor any failure of EP.
+
+Rechecked indexed web results on the general question, recent formal developments and repository search on 13 December. The [formal project](https://github.com/jiamo/lambda-computability/commit/5474f4f3ff36b73d22cd96af8db49734374cc88d) was still at its 30 October head. The [OpenTCS entry](https://opentcs.cc/problems/expansion-postponement-for-pure-type-systems/) explicitly inherits a 2014 status. These checks do not establish priority. No fully verified unrestricted solution was identified.

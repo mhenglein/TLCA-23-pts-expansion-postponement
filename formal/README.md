@@ -169,3 +169,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Open head computations
 
 [HeadFrame](FrontierResearch/HeadFrame.lean) proves a descent criterion for a repeated expression. It needs only ordinary typing of the endpoint and restricts substitutions to variables i or applications Gᵢ i. [CastHead](FrontierResearch/CastHead.lean) tests equality transport, a terminating instance and two false extensions. [Proof](../research/claims/C039.md) · [Review and 15 audits](../reviews/cast-head.md)
+
+## Direct calls
+
+[Demand](FrontierResearch/Demand.lean) records the first product of each annotation demanded by a direct call and proves stability under raw substitution by terms with records. [DirectDemand](FrontierResearch/DirectDemand.lean) constructs a record from ordinary typing and proves accessibility and absence of infinite paths. [DemandTest](FrontierResearch/DemandTest.lean) checks a nested occurrence, an infinite sequence of identity bodies and the failure under an extra reduction after an untyped substitution. [Argument](../research/claims/C040.md) · [Review and 20 audits](../reviews/direct-demand.md)

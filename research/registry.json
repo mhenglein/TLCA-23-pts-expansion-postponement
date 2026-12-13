@@ -2566,19 +2566,24 @@
     {
       "id": "Q037",
       "title": "Can direct application demand infinitely many successive products?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q037.md",
-      "next_step": "Test finite descent for direct calls in Q037.",
+      "next_step": "No infinite direct sequence exists. Test the wrapper in Q038.",
       "depends_on": [
         "C039"
       ],
       "evidence": [
         "formal/FrontierResearch/HeadFrame.lean",
-        "formal/FrontierResearch/CastHead.lean",
-        "formal/audit.json"
+        "formal/FrontierResearch/Demand.lean",
+        "formal/FrontierResearch/DirectDemand.lean",
+        "formal/FrontierResearch/DemandTest.lean",
+        "formal/audit.json",
+        "research/claims/C040.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/direct-demand.md"
+      ]
     },
     {
       "id": "A055",
@@ -2629,6 +2634,72 @@
       "reviews": [
         "reviews/latex.md"
       ]
+    },
+    {
+      "id": "A054",
+      "title": "Do direct calls force only finitely many product exposures?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A054.md",
+      "next_step": "Test typed substitution for the wrapper in Q038.",
+      "depends_on": [
+        "Q037",
+        "C039",
+        "C018",
+        "C020",
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/Demand.lean",
+        "formal/FrontierResearch/DirectDemand.lean",
+        "formal/FrontierResearch/DemandTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/direct-demand.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "No infinite succession of direct calls in exposed products",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C040.md",
+      "next_step": "Test typed substitution for the wrapper in Q038.",
+      "depends_on": [
+        "A054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/Demand.lean",
+        "formal/FrontierResearch/DirectDemand.lean",
+        "formal/FrontierResearch/DemandTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/direct-demand.md"
+      ]
+    },
+    {
+      "id": "Q038",
+      "title": "Can the finite record follow an identity supplied by a typed substitution?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q038.md",
+      "next_step": "Test typed substitution for the wrapper in Q038.",
+      "depends_on": [
+        "C040",
+        "Q036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/Demand.lean",
+        "formal/FrontierResearch/DirectDemand.lean",
+        "formal/FrontierResearch/DemandTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

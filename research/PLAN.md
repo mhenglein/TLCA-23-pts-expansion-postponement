@@ -106,3 +106,5 @@
 [A052](approaches/A052.md) tests the identity supplied at each step. In [C038](claims/C038.md) the intended identity fails even with conversion. Another family admits it, but leaves the next visit optional. Try [Q036](questions/Q036.md), a sufficient head computation for a negative answer. The unrestricted problem still has the [single substitution formulation](claims/C029.md).
 
 [A053](approaches/A053.md) excludes one form of a repeated open expression in [C039](claims/C039.md). The forced computation for closed inputs in [Q036](questions/Q036.md) remains open. Next test [Q037](questions/Q037.md) by induction on a finite record of direct calls. The unrestricted target remains [C029](claims/C029.md).
+
+[A054](approaches/A054.md) resolves [Q037](questions/Q037.md) by [C040](claims/C040.md). A direct call gives a finite record stable under head steps. [Q038](questions/Q038.md) needs a typed analysis of a new identity application after substitution. On the positive side [Q034](questions/Q034.md) asks which odd returns in the product rules can matter. [C029](claims/C029.md) remains the general test.

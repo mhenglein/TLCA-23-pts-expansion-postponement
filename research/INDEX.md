@@ -218,6 +218,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test finite descent for direct calls in Q037.
 
+- [A054: Do direct calls force only finitely many product exposures?](../research/approaches/A054.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test typed substitution for the wrapper in Q038.
+
 - [A055: Publish every research note in editable LaTeX](../research/approaches/A055.md) (completed)
   - Owner: Codex TLCA-23 latex
   - Next: Keep every paper update paired with its compiled PDF, verify public main and continue the general proof.
@@ -380,6 +384,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test finite descent for direct calls in Q037.
 
+- [C040: No infinite succession of direct calls in exposed products](../research/claims/C040.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test typed substitution for the wrapper in Q038.
+
 ## Experiments
 
 No records yet.
@@ -530,6 +538,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Test whether a head computation can force the application in Q036.
 
-- [Q037: Can direct application demand infinitely many successive products?](../research/questions/Q037.md) (open)
+- [Q037: Can direct application demand infinitely many successive products?](../research/questions/Q037.md) (resolved)
   - Owner: Unassigned
-  - Next: Test finite descent for direct calls in Q037.
+  - Next: No infinite direct sequence exists. Test the wrapper in Q038.
+
+- [Q038: Can the finite record follow an identity supplied by a typed substitution?](../research/questions/Q038.md) (open)
+  - Owner: Unassigned
+  - Next: Test typed substitution for the wrapper in Q038.
