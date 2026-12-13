@@ -1,3 +1,9 @@
+# When one sort suffices
+
+[Four-page PDF](../output/pdf/one-sort.pdf) · [Source](sorts.py) · [Review](../reviews/sorts-paper.md)
+
+Start here for the equivalences with ★:★ and the limit of restoring exact types. The underlying one-sort question remains open. Run `python3 paper/sorts.py` with the tools below. The Lean links use fbe378b.
+
 # Passing one lambda to another
 
 [Four pages and four proof appendices](../output/pdf/passing-a-lambda.pdf) · [Source](functions.py) · [Review](../reviews/functions-paper.md) · [Full statement](../research/claims/C013.md)
@@ -20,7 +26,7 @@ Run `python3 paper/probe.py` using the tools listed below. The PDF links to revi
 
 Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open.
 
-Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All four notes share [layout.py](layout.py).
+Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All notes share [layout.py](layout.py).
 
 # One codomain for two premises
 

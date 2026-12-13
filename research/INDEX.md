@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a reduct of the erased assigned type can always be restored.
 
+- [A025: Can the one-sort equivalences and their limit be reconstructed from a short paper?](../research/approaches/A025.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Investigate the remaining one-sort case in Q014.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

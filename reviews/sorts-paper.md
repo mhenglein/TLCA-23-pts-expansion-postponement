@@ -1,0 +1,15 @@
+# Review of When one sort suffices
+
+13 December 2026 · [Four pages](../output/pdf/one-sort.pdf) · [Source](../paper/sorts.py) · [Equivalences](../research/claims/C015.md) · [Limit](../research/claims/C016.md)
+
+## Fresh reading
+
+A reader with the original printed sheet and [draft e0d72f1](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/e0d72f15d746e7f628040cfb0c516f41ddb3004e) recovered the counterexample x:Y to replacing conversion using the printed orientation. They distinguished it from the historical question. They questioned a possible hidden use of one-sort EP in restoring context validity, the reliance on background results and the unnamed statement of the theorem about disjoint sorts. The example Y : 1 being impossible is needed for the obstruction to exact lifting. The simpler printed counterexample does not use this fact.
+
+[3d4a92c](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/3d4a92cafe7a1385e20f44d9f71379d8158a1618) supplies both prefix judgments. One starts with an R proof in the erased context. Tracing it back supplies the R sorting of the erased declaration. This is why Lemma 2 needs no EP premise. The paper states the cited disjointness result and names the pages supporting the background facts. After checking this revision and the [earlier paper and appendices](../output/pdf/passing-a-lambda.pdf), the reader reconstructed the product replacement argument, lifting, context induction, final sort step, both converses and exact lifting obstruction. They identified a remaining ambiguity about which premise to read at weakening. [58074d0](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/58074d0a6b9dd89d6914fa274daba3e273af1d83) explicitly uses the declaration sorting at start and weakening. Checked the edited paragraph against Reflection.last. No proof change.
+
+The reader did not use Lean and noted that a prose check alone does not certify functional uniqueness or product replacement. Both are proved in [Uniqueness](../formal/FrontierResearch/Uniqueness.lean). The independent formal checks are recorded in [the transfer review](reflection.md) and [the example review](many-sorts.md). For the last example the paper applies Functions.disjoint. The Lean example uses the more general Ranks.postponement. Both apply since neither input domain sort is 3.
+
+## Reproduction
+
+Rebuilt the published version from a clean Git archive of 58074d0 with `python3 paper/sorts.py` using [the documented tools](../paper/README.md). The result was byte-identical, SHA-256 `42a914983934c6ba2cc2988140f3b75160325a1e5d09d3b1084703af9201de4c`. The draft link checker initially tried to decode a linked PDF as text. We corrected it to verify the PDF signature separately. Checked all 26 distinct destinations and their in-page bounds with pypdf. The 21 Lean anchors and three other local references were read back at fbe378b. The 13 base URLs returned HTTP 200 in the check of 3d4a92c. The last clarification left the links unchanged. Inspected all four pages after rendering with Poppler, including the revised last page. The paper changes no formal file.

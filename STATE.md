@@ -40,6 +40,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 Exact assigned images in [Q013](research/questions/Q013.md) can be restored whenever a compatible ordinary body type can replace the codomain in an ordinary product. This suffices for the transfer to [Q014](research/questions/Q014.md).
 
+[When one sort suffices](output/pdf/one-sort.pdf) gives the class equivalences and the obstruction to exact lifting in four pages.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -65,5 +67,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A022, C014 | TLCA-23 ranks | Argument lists and product ranks 73198f0 |
 | A023, C015 | TLCA-23 reflection | Sort erasure and restoration 14b773b |
 | A024, C016 | TLCA-23 multivalued | Exact restoration fails 3fbba95 |
+| A025 | TLCA-23 sorts-note | Paper on sort restoration 58074d0 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

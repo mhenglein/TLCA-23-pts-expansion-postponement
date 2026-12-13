@@ -6,7 +6,7 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
-**[A reduction to one sort](research/claims/C015.md).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](research/questions/Q014.md). [Lean proof](formal/FrontierResearch/Reflection.lean)
+**[When one sort suffices](output/pdf/one-sort.pdf).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](research/questions/Q014.md). [Lean proof](formal/FrontierResearch/Reflection.lean) · [Full argument](research/claims/C015.md) · [Paper review](reviews/sorts-paper.md)
 
 [Why the transfer needs care](research/claims/C016.md). In a system with 0 : 0 and 0 : 1, erasing sort names permits an extra product type. Restoring its exact shape fails even though postponement holds.
 
