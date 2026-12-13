@@ -75,7 +75,10 @@
         "formal/FrontierResearch/Beta.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "A004",
@@ -91,7 +94,10 @@
         "formal/FrontierResearch/Regular.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "A005",
@@ -108,12 +114,15 @@
         "formal/FrontierResearch/Repair.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "C002",
       "title": "A local characterization of historical EP",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C002.md",
       "next_step": "Test cofinal formation of products.",
@@ -124,7 +133,10 @@
         "formal/FrontierResearch/Repair.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "Q002",
@@ -141,6 +153,76 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A006",
+      "title": "Can a reader recover the local proof?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 paper",
+      "path": "research/approaches/A006.md",
+      "next_step": "Keep the application criterion separate from this paper.",
+      "depends_on": [
+        "C001",
+        "C002"
+      ],
+      "evidence": [
+        "output/pdf/one-codomain.pdf",
+        "paper/build.py"
+      ],
+      "reviews": [
+        "reviews/paper.md"
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "Isolate sort-typed applications under context reduction",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A007.md",
+      "next_step": "Test the converse and isolate the application redex.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Application.lean"
+      ],
+      "reviews": [
+        "reviews/application.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "It suffices to test applications typed by a sort",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C003.md",
+      "next_step": "Test the converse and isolate the application redex.",
+      "depends_on": [
+        "A007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Application.lean"
+      ],
+      "reviews": [
+        "reviews/application.md"
+      ]
+    },
+    {
+      "id": "Q003",
+      "title": "Does a sort-typed application always have a further sortable reduct?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q003.md",
+      "next_step": "Test the converse and isolate the application redex.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Application.lean"
+      ],
+      "reviews": [
+        "reviews/application.md"
+      ]
     }
   ]
 }

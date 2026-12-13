@@ -26,15 +26,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test cofinal formation of products.
 
+- [A006: Can a reader recover the local proof?](../research/approaches/A006.md) (completed)
+  - Owner: Codex TLCA-23 paper
+  - Next: Keep the application criterion separate from this paper.
+
+- [A007: Isolate sort-typed applications under context reduction](../research/approaches/A007.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test the converse and isolate the application redex.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-23 literal
   - Next: Check product formation for historical EP.
 
-- [C002: A local characterization of historical EP](../research/claims/C002.md) (supported)
+- [C002: A local characterization of historical EP](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-23
   - Next: Test cofinal formation of products.
+
+- [C003: It suffices to test applications typed by a sort](../research/claims/C003.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test the converse and isolate the application redex.
 
 ## Experiments
 
@@ -49,3 +61,7 @@ No records yet.
 - [Q002: Can one always choose the shared codomain?](../research/questions/Q002.md) (open)
   - Owner: Unassigned
   - Next: Test cofinal formation of products.
+
+- [Q003: Does a sort-typed application always have a further sortable reduct?](../research/questions/Q003.md) (open)
+  - Owner: Unassigned
+  - Next: Test the converse and isolate the application redex.
