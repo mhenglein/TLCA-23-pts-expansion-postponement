@@ -214,3 +214,153 @@ Verified main at claim was `709d0ebafd00a586b90e6f0bba708c5a404ef2a6`. This bran
 The [scoped receipt](../results/blocked-calls/replay.json) records the fresh build, the digest of whitespace-normalized `#check` output for 96 public theorems, exact per-theorem axiom checks and fresh kernel replay from `FrontierResearch.BlockedCalls.Full`. That root imports all 20 scoped modules counting itself. The checker lists the exact axiom groups. It rejected a deleted inventory entry, changed signature, substituted `sorryAx` and omitted audit in separate checks on the readback. The control proofs have no random seed or search cutoff. A bounded failure would be UNKNOWN.
 
 The repository command checks infrastructure and its experiment manifest separately. The scoped Lean proof is outside the shared audit and imports on this branch. See [issue 67](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/67) for the final revision, repository checks and release. Shared records and integration remain with the lead.
+
+## 7. Follow-up on fixed-context losses
+
+13 December 2026. Start at the proof and handoff in `0c5d647`. Keep exactly `Loss P Γ Y M` and ordinary D. First reduce the infinite-sequence question to the existence of a single finite typed start with a Book but no Book for its reached product. Try to locate the transition in the original typed syntax, keeping the open declaration of a supplied argument and its specialized type distinct. Test a construction in ★:★ and check the real Blocked and Q038 requirements independently if a sequence is found. Test positive and negative controls and keep any bounded failure UNKNOWN.
+
+### Plan for the higher-order case
+
+Generalize the earlier sort-parameter program to a closed recursive term of any type, used inside a context that can call it. Compare a real head computation with a finite unfolding ending at a fresh variable. First show the latter can expose a product at sufficient depth by counting actual head steps. Then put the residual recursive term back, under the original typing. Show that expanding only some closed applications, even beneath binders, cannot repair a missing product record when those applications themselves have Books. Check this on a recursive function where exposing a product requires calling the function passed in. The target is an unbounded implication. A few successful truncations alone would not justify it.
+
+### Result and scope
+
+**Existence is still open.** The statement in section 6 about the missing converse is superseded for the existential question. The new result makes the following three statements equivalent.
+
+1. In some pure type specification, some ordinarily typed start admits an infinite Loss sequence with one fixed context.
+2. In ★:★ with (★,★,★), there is an infinite **Blocked** sequence of closed types, all D-sorted at ★.
+3. In that same one-sort system, there is a closed product P with ∅ D P : ★, P →* (★ → ★), and ¬`Acc Project P`.
+
+Here 3 uses **weak** normalization to one prescribed type. The reduction may erase a subterm. It need not bound the reductions of the subterms inspected by Project. Statement 3 is [`simpleTarget`](../formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean) together with the [sort reduction](../formal/FrontierResearch/BlockedCalls/LossChain/Collapse.lean). The scope matters. In the first statement the context stays fixed throughout the sequence, but we do not prescribe it. We can translate a given sequence into a Blocked one in the same one-sort context before closing it. The reverse route can start in another context. Neither direction gives an infinite Q038 chain.
+
+### One local defect suffices
+
+For a **given** specification P and context Γ, write `Run P Γ r` for a sequence W with an ordinary typing of W₀ in Γ and r Wᵢ₊₁ Wᵢ at every i. Then
+
+    Run P Γ (Loss P Γ)
+      ↔ ∃ Y T, Γ D Y : T and Fails Y
+      ↔ ∃ L b Y, Split P Γ L b Y.
+
+In fact any one Loss edge, even without a typing of the head prefix, gives the second line. The redex has its own typing in Γ. Generation at its identity argument types Y at a sort in Γ, and the supplied, ready and missing fields of Split give Fails Y. Section 2 gives the sequence from that one failure. This also proves the equivalence with a single Split even if its contractum has no head path to a product. It is the **child** that supplies the new start. The negative field in Fails is unbounded. This equivalence supplies no decision procedure. [Fixed.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Fixed.lean)
+
+Erasing all sort names preserves each Loss with the same redex, binder indices and argument positions. Relate two terms by `Shape` when their only possible differences are sort labels. In either direction a step has a matching step by substitution, and direct uses, literal wrappers and finite Hit witnesses transport. For the extra inspections in Hit, match the given open head paths. Induct on the Book on one side. Pull the requests, triggers and product paths on the other side back across the symmetric relation. The induction hypotheses give precisely the products needed there. Thus presence **and absence** of a Book are invariant, including after the contraction. The ordinary typing is carried forward by [Collapse.typing](../formal/FrontierResearch/Collapse.lean). This proves `eraseLoss`. The converse for the universal question is inclusion of the diagonal system, with a lifted singleton if the sort universe changes. [Shape.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Shape.lean) · [Collapse.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Collapse.lean)
+
+### From Loss to actual Blocked steps
+
+This supplies an existential converse to section 2 in ★:★. One cannot simply read the extra codomain entries as ordinary reports. We make them visible by adding expressions to annotations. Each added expression reduces away.
+
+Write `Coat m n` for the finite translation in [Probe.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Probe.lean). Copy variables and sorts, and translate applications and products componentwise. At λu:L.b, recursively translate L,b to X,y.
+
+* Leave the binder as λu:X.y if the open body is quiet. This means no lifted substitution into b gives a Hit at u. For an ordinarily typed open body, absence of the original Hit suffices by `Hit.reflect`.
+* Otherwise use L ⇝ Πv:D.E and E ⇝ Πa:F.G. Translate the latter product to Z, using the **extra premise of the original Book** at this lambda. Z is a product, say Πa:F′.G′. In place of X use the following annotation, with fresh binders and the indicated weakenings implicit.
+
+      q = λv:D. λk:Z. λa:F′. k a
+      K = the product type of q
+      X′ = ((λw:K. I(★)) q) X
+
+  In particular X is an argument at its original depth. X′ ⇝ X in two steps. The binder k in q reports Z by a direct use at precisely the depth of v. We require b ≠ u at such a marked binder. The Hit implies this inequality.
+
+**Typing and transport.** Build the translation by induction on the finite Book, using generation and ordinary subject reduction to type the extra product in D :: Γ. Weakening types k a, and the diagonal rule sorts the products for q and K. The changed domain reduces back to L. For the translated body use the identity substitution between contexts, converting the newest declaration back to L. In an application the translated argument reduces to the old one, so ordinary conversion restores the original assigned result type. The construction preserves the given typing exactly. No new record is requested from a reduct outside the original induction. [Build.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Build.lean)
+
+The raw relation permits arbitrary expressions at the erased type and binder positions K,D,F′ of the displayed probe after substitution. This is needed since the left and right substitutions can differ. The translated copy of the product Z must still be related to the original product under the lifted maps. Quietness persists by composition. A body different from the newest variable stays different under lifting by freshness. Thus the relation transports through any pair of pointwise related substitutions. Head steps match one for one since none enters annotations. Literal identities remain literal. Direct uses and wrappers persist, including under a marked annotation by following its final argument. Every translation reduces compatibly to the source. [Transport.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Transport.lean)
+
+**Recovering the Book.** Suppose m is ready, Coat m n and `Acc Project n`. Induct on this accessibility. Match the path to m's first product. Recover a Book for that product structurally from the induction hypotheses on reports in the translated product.
+
+* Each old direct report persists, with a possible two-step prefix X′ ⇝ X. Each wrapped report persists with the translated **identity annotation** at the use. Matching the corresponding head paths gives the requested Books by the induction hypotheses.
+* For the extra entry, a quiet binder rules out its trigger by the identity substitution. At a marked binder the new direct report is the translated first product of the open codomain. Determinism identifies both original head products. Use the induction hypothesis at this report with the zero-step path.
+
+Hence m is covered. This argument uses no Book hypothesis after the initial translation. In a Loss step from m to Y, the translated head contraction supplies I(Z) with Coat Y Z. The translated open receiver body reduces back to the original one, so the original Hit still gives activity by compatible reduction. If Z were Project-accessible, recovery would cover Y. This is exactly `Blocked Z n`. [Recovery.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Recovery.lean)
+
+**Coherence.** Translate the first typed failure once. Choose each next translated term at the actual supply just found. For an arbitrary sequence W, its first child W₁ has a Book and a sorting in the original Γ. Starting there gives Zᵢ with Γ D Zᵢ : ★, Zᵢ →* Wᵢ₊₁, ¬`Acc Project Zᵢ` and `Blocked Zᵢ₊₁ Zᵢ` for every i. This is [`tail`](../formal/FrontierResearch/BlockedCalls/LossChain/Sequences.lean). If the very first start already has a Book and fails, [`translate`](../formal/FrontierResearch/BlockedCalls/LossChain/Sequences.lean) also gives a sequence from an expansion of that start. We have no pointwise implication that the unmodified Wᵢ themselves admit those Blocked steps.
+
+### Closing the context and prescribing the normal form
+
+The [closing argument](../formal/FrontierResearch/BlockedCalls/LossChain/Closed.lean) uses a closed R inhabitant H of ΠT:★.T. In the C018 construction take Δ x = E x → (ΠT:★.T), drop F from the body of h₀ and take the same initial call. Under h₀'s binders c Δ y has type Δ (d x) and accepts S c, now returning the desired type. The remaining C018 checks are unchanged. `inhabit` checks this syntax using the sound R certificate checker. We require no reduction of H to a value.
+
+For any typed context construct an ordinary substitution into the empty context. At a new declaration x:T, the old substitution σ sorts Tσ, so choose H (Tσ) for x. Weakening of the older declarations gives the remaining lookups. Apply this **one substitution** to the entire translated sequence. Ordinary substitution preserves sorting. The existing `Blocked.sub` preserves the exact edges, and `reflectProject` preserves failure of accessibility in this direction. We use closure *after* translation. Substituting for an arbitrary variable j in (u j) a can destroy the variable-argument test in Hit. No closure lemma for Loss under general substitutions is used here.
+
+For the final reduction write B = ★ → ★. Given a closed D-sorted M failing Project-accessibility, take M ⇝ Πx:A.C. Such a path exists since otherwise there are no Project children. The open term k (H A) is typable at k:M. Let R be the product type of λk:M.k (H A). Form
+
+    D₀ = (λw:R.★) (λk:M.k (H A))
+    Y  = Πr:D₀. ★.
+
+Then Y has sort ★. One contraction in its domain gives B. Its first product is Y itself. The direct call of k reports M without any reduction in Y, so Y also fails Project-accessibility.
+
+Conversely, given **any** such closed product Y reducing to B and failing Project-accessibility, use the fixed receiver
+
+    out(u) = Πk:((B → ★) → ★). k (λh:B. (u h) ★)
+    put(Y) = (λu:B → B. out(u)) I(Y).
+
+Ordinary conversion gives the required type to I(Y). The supply is active, so this gives one typed Blocked edge. Section 2 now gives a Loss sequence in some fixed context. [Normal.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean) proves both `normalized` and `simpleTarget`.
+
+This construction also checks the limits of the implication. In this conditional example the **only** possible Need child of put(Y) is Y. It is a literal product and cannot supply another identity by head evaluation. Thus put(Y) is Blocked-accessible. It has **no Loss edge** since a Book on the product Y would cover Y. The displayed Q038 wrapper selects B, which stops. Other selections may be inside Y. We prove that one actual selection exists, with no claim about termination of all the other selections in this conditional construction. The existence of the requisite Y remains unknown.
+
+### Which recursive programs can fail
+
+Consider any fixed specification. Let Wᵢ, Gᵢ be closed in the sense of invariance under every substitution, and assume
+
+    Wᵢ ⇝⁺ Gᵢ Wᵢ₊₁,     Book Wᵢ for each i.
+
+The head path must take at least one step. We allow any type at the recursive input. Write C for a term with a distinguished free variable, and use the following finite terms, keeping every older variable in place.
+
+    M      = C[W₀]
+    U(i,0) = z
+    U(i,k+1) = Gᵢ U(i+1,k)
+    Nₖ     = C[U(0,k)]       with z a fresh variable.
+
+At a given k, the typings to check are Γ D Wₖ : L and Γ,z:L D Nₖ : T. They are hypotheses, since a use of conversion in the original application can depend on the concrete tail.
+
+* **One successful trial.** At any k with those typings, coverage of Nₖ gives coverage of M.
+* **Eventual failure.** If M is ready and lacks coverage, every sufficiently deep Nₖ is ready. At all such depths with the indicated typings, Nₖ lacks coverage too. If C has an ordinary typing and a Book, and all Gᵢ have Books, every such Nₖ then fails and gives an infinite Loss sequence in Γ,z:L.
+
+The first assertion rules out M as a failing **child** in an infinite sequence. Coverage of the final product alone does not check every earlier head state of an arbitrary starting term.
+
+**Why a finite depth suffices for readiness.** [Approximation.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Approximation.lean) relates two terms at budget k. Copy syntax componentwise with the same budget. At zero allow an arbitrary pair. At k+1 allow a nonempty head path on the left to a term related to the right at k. This relation is downward closed in k, respects renaming and respects related substitutions, by induction using the β substitution law.
+
+When the left side takes one head step with positive budget, we can advance both sides by zero or more further head steps to a pair at the preceding budget. If an unfolding was chosen, its first contraction agrees with that step by determinism. Otherwise match a root step by substitution, or lift the induction on the function part of an application. A literal product at positive budget must face a product. Induct along the given finite path to a product, allowing any head suffix as the starting point. One more than the length of the path suffices. Wᵢ and U(i,k) are related at k by construction. Insert this pair into C, weakening M to keep the fresh slot. This proves the eventual readiness assertion.
+
+**Why coverage transfers back.** In [Delay.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Delay.lean), `Later m n` copies syntax componentwise, with one extra possibility at an application on each side. A closed application m with a Book may reach a term t by head steps with Later t n. This is an inductive relation. It models selected expansions, even inside annotations. It respects substitution since the hidden left applications are closed. Every right head path has a matching left head path ending at related terms. Use induction on the relation for one step, first consuming any such hidden prefix, then match the root by substitution or lift a function step.
+
+Suppose n is typed. A direct use or a wrapper of a tracked variable in m cannot come from a hidden closed application. The inner part of a wrapper with a free variable argument cannot be hidden either. A Hit cannot come from a hidden application, since a closed term has no free use even in a reduct. To transport the extra inspections, use the ordinary typing of n to obtain the right head products. Match those paths on the left. Determinism identifies them with the products already prescribed by the left witness. This proves `Later.hit`. Now induct on the Book of n. At a hidden application use its supplied Book. Otherwise, for each left request or trigger use its right counterpart, the matched head products and induction. This gives a Book for m. Matching the path to a first product similarly gives `Later.covered`. [Products.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Products.lean)
+
+Finally close only the last slot of Nₖ with Wₖ. This application term is never a literal identity since it must take a head step. Section 2's substitution lemma therefore transports a covered finite trial without any extra check on its annotation. Wᵢ is related by Later to the corresponding unfolded expression with its real tail inserted, by induction on the number of unfoldings. Apply this inside C and transport coverage back. For the second assertion, U(i,k) has a Book under every renaming when all Gᵢ do, by closedness, and is a variable or application. Thus the same substitution lemma gives Book Nₖ. Use the fixed-context equivalence. [Truncation.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Truncation.lean) · [Programs.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Programs.lean)
+
+### Controls and failed constructions
+
+**A real marked lambda.** With B = ★ → ★ take L = B → B, body out(u) as above, Z = B and D = B. The probe has type Πv:B. B → B. The marked lambda applied to I(B) has an R typing at ★. Its open body has a Hit, so it cannot use the quiet rule. The added binder both reports B and allows a matching Q038 selection. The supplied identity is active. The supply fails the Blocked test since B is covered. See [`markerControl`](../formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean).
+
+**A recursive function.** We tried to let the recursive argument compute a function before a product becomes available. Specialize C018 with result A instead of ★ and step G instead of F.
+
+    bit = ★ → ★ → ★
+    yes = λa:★. λb:★. a
+    no  = λa:★. λb:★. (λc:★. b) ★
+    A   = bit → ★ → ★
+    G   = λw:A. λb:bit. λx:★. b (w no x) x
+    Δ x = E x → A
+    h₀  = λx:U. λy:σ x Δ. λc:E x. G (c Δ y (S c))
+    Wᵢ  = cᵢ Δ hᵢ (S cᵢ).
+
+Use [C018](../research/claims/C018.md) for U, σ, E, S, cᵢ and the update of hᵢ. As before Wᵢ ⇝⁺ G Wᵢ₊₁. The seed has an R typing at A. Ordinary generation gives the typing of the next argument at A. No Wᵢ contains a literal identity. Even the choice no returns its argument through an extra contraction to ensure this. For typed identity-free terms a Book follows by structural induction. For the extra fields, an identity-free ready term with a Book is covered, since any failure would supply a literal identity on its head path by section 2. Identity-freedom persists on that path. Apply this argument to the annotation and then to its exposed codomain. [Function.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Function.lean) · [`freeRecord`](../formal/FrontierResearch/BlockedCalls/LossChain/Programs.lean)
+
+For the actual argument use the supplier and receiver of section 5.
+
+    Y(w) = Πr:★. (λt:A. ★) w
+    C[w] = w yes (M(Y(w))).
+
+M is the function of the annotation from section 5. A single unfolding ends at z no (M(Y(G z))), with z the new variable. It cannot reach a product. Two unfoldings reach M(Y(G (G z))). In both the two-step trial and the real program, the first product retains the copy in Y. The product has a Book. In the trial the copy is identity-free and the wrapped binder requests its literal product Y. The extra field at the binder h:B cannot descend into B's codomain ★. Hence the open trial covers the real program by `Tower.one`.
+
+[Example.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Example.lean) checks the precise boundary. The closed program has an R typing. It has an **active Mismatch**, with exactly one possible Need child Y(W₀). The two calls of the recursive function and the two boolean branches supply no ready literal identity. Then M supplies I(Y(W₀)) and reaches its product. Y(W₀) is itself a covered product, so there is no outgoing Loss or Blocked edge. The displayed wrapper actually selects B. Other choices can inspect the copy of W₀ in Y. They are direct selections in identity-free syntax, hence also Project steps there, and remain so under further head paths. All full Q038 selections from this example are accessible. These are unbounded negative controls. The older [discarding loop](../formal/FrontierResearch/BlockedCalls/Control.lean) has no active supply, so `active` still excludes every Loss step there.
+
+**Limits and next question.** Semantically, replacing the recursive tail by an opaque variable can break typing. For example, the evident try of giving the fixed receiver an identity at a fresh X:★ already fails. Generation requires X ≡ B. A variable and the displayed product have no common reduct. The theorem on finite unfoldings imposes the actual open typing and makes no inference when it is missing. No general typed sequence, accessibility proof, or conclusion on historical postponement follows. Next, in a typed recursive program where all the finite trials have coverage whenever ready, can the use of the concrete tail in conversion invalidate the open typing at every sufficiently large depth? A positive example would isolate where the finite trial argument needs a different abstraction.
+
+### Follow-up reproduction
+
+The [scoped checker](../experiments/blocked-calls/loss/replay.py) reuses the previous checker in a separate module instance. Source and checker revision `5d8288768967ce1c036e225a22d43f663d7349fd` follows the handoff at `0c5d6471c5d5c8712a6d865b91f289658600fb97`. Main at continuation was `0a65950090c1bc82af386dcdef580ebc0370f063`. The earlier work and original base remain as recorded above.
+
+From a clean checkout run
+
+    export LEAN_NUM_THREADS=1
+    python3.12 -B experiments/blocked-calls/loss/replay.py
+    python3.12 scripts/reproduce.py --output /tmp/tlca23-loss-infrastructure
+
+Choose a fresh external output directory. The first command after export checks all 79 public theorems in the 17 new modules and replays `FrontierResearch.BlockedCalls.LossChain.Normal` with its imports. The [receipt](../results/blocked-calls/loss/replay.json) pins the source files, exact normalized statement digest and axiom counts. Separate checks on the returned text rejected a removed name, a dropped negation, an injected `sorryAx` in place of `Quot.sound`, and an omitted audit line. No seed or search bound is used. The finite certificate checks above only support the positive typings by soundness. No negative claim uses a fuel cutoff. The second command checks repository infrastructure independently. The shared import list, registry and audits remain with the lead.
