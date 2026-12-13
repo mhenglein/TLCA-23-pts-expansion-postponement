@@ -4,6 +4,7 @@ import FrontierResearch.Probe
 import FrontierResearch.Erasure
 import FrontierResearch.ManySorts
 import FrontierResearch.MarkChecks
+import FrontierResearch.Intrinsic
 namespace FrontierResearch
 open Tm
 

@@ -178,3 +178,11 @@ import FrontierResearch
 #print axioms FrontierResearch.MarkChecks.Control.exampleTag
 #print axioms FrontierResearch.MarkChecks.Control.exampleOutput
 #print axioms FrontierResearch.MarkChecks.Control.discarded
+#print axioms FrontierResearch.Intrinsic.injective
+#print axioms FrontierResearch.Intrinsic.instanceEq
+#print axioms FrontierResearch.Intrinsic.reflect
+#print axioms FrontierResearch.Intrinsic.equality
+#print axioms FrontierResearch.Intrinsic.strong
+#print axioms FrontierResearch.Intrinsic.parses
+#print axioms FrontierResearch.Intrinsic.transfer
+#print axioms FrontierResearch.Intrinsic.postponement

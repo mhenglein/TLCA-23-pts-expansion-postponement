@@ -1340,6 +1340,67 @@
       "name": "FrontierResearch.MarkChecks.Control.discarded",
       "module": "FrontierResearch.MarkChecks",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.injective",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.instanceEq",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.reflect",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.equality",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.strong",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.parses",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.transfer",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Intrinsic.postponement",
+      "module": "FrontierResearch.Intrinsic",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
