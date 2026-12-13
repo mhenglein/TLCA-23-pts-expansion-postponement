@@ -50,10 +50,13 @@ For \(\Gamma\judg{D}m\ty T\), Pollack's conjecture asks for the identical judgme
 \end{formulas}
 \Para{The TLCA display checks \(L\ty s\) and \(L\Rto T\), duplicating reduction.
 In the example the old product has sort \(\st\) in \(R\) and reduces to the new one. A final expansion thus recovers it, and the printed rule cannot.
-Poll proved the historical direction for normalizing systems. The general case remains open here.}
+The general case remains open here.}
+
+\Para{Poll studied reduction without a sort check assuming all assigned types have normal forms. Our source notes discuss Lemma 10 and the reversed arrow in Corollary 13.
+Barthe's injective result uses a different abstraction premise. We use neither argument.}
 
 \Sources{\href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}\sep
-\Repo{sources/README.md\#which-way-does-the-arrow-go}{Pollack, Table 6 and Poll, p. 91}\sep
+\Repo{sources/README.md\#which-way-does-the-arrow-go}{Pollack, Poll and Barthe}\sep
 \Proof{Rules}{69-L99}{Rules}\sep \Proof{FamilySubst}{78-L102}{Lean theorem}\sep
 \Proof{FamilyTest}{39-L76}{Example}}
 
@@ -61,8 +64,9 @@ Poll proved the historical direction for normalizing systems. The general case r
 
 \Heading{1. Keep track of the newest variables}
 
-\Para{A typed map \(\sigma\) from \(\Gamma\) to \(\Delta\) assigns each variable its substituted declaration type in \(D\), in a \(D\)-valid target.
-Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.}
+\Para{A typed map \(\sigma\) sends each variable of \(\Gamma\) to a term in a \(D\)-valid \(\Delta\).
+For each lookup \(x\ty A\) we require \(\Delta\judg{D}\sigma(x)\ty A\sigma\).
+Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). The first \(n\) images may be arbitrary typed terms. Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.}
 
 \Para{To test \(T\) at level \(n\), take any typed map from \(n\) to zero and start at \(T\sigma\).
 In the same target context repeat the following step any finite number of times.}
@@ -191,11 +195,13 @@ Under an \(R\)-sorted substituted domain, lift \(\sigma\), increasing \(n\) by o
 Use Keep for the new variable. Weaken older images and reduce their assignments as required by transport.
 Product formation preserves both sorts exactly.}
 
-\Para{For abstraction first transform the premise sorting its product.
-Invert that exact sorting, then transform the body under the substituted declaration.
-Formation in step 5 restores its changed assignment at the required codomain sort.
-Rebuild the product and abstraction using Descend.
-A trailing reduction uses projection.}
+\Para{For abstraction let \(\Delta\) be the target. After substitution the product premise gives
+\(\Delta\judg{R}\arr{x\ty C}{E}\ty r\).
+Inversion gives a rule \((p,q,r)\), \(\Delta\judg{R}C\ty p\) and
+\(\Delta,x\ty C\judg{R}E\ty q\).
+In that extended context the body receives \(F\) with \(E\chg F\).
+Formation in step 5 yields \(F\ty q\). Rebuild \(\arr{x\ty C}{F}\ty r\) and the abstraction.
+Use Descend for its assignment. A trailing reduction uses projection.}
 
 \Para{In the theorem \(\Gamma\) is valid by inversion of the body derivation.
 Choose a bare reduct \(Y\) of \(A\). By normality \(X\Rto Y\).
@@ -205,7 +211,8 @@ Lookup and reduction give the new variable the required assignment. Older variab
 
 \Heading{The limit}
 
-\Para{Back in the one-sort system of page 1, \(H\) from page 2 is bare and sorted.
+\Para{Now change the system to \(\st\ty\st\) with rule \((\st,\st,\st)\).
+The same \(H\) is bare and sorted. Here \(\st\to\st\) has sort \(\st\).
 With \(g\ty(\st\to\st)\to\st\), supply \(g\,(\lambda z\ty\st.\,z)\) to \(H\).
 This normal result contains a lambda. Stability fails, yet here any assignment convertible to the normal \(H\) reduces to it and exact substitution works.
 Without stability, can we always find even one \(R\)-typable reduct of \(b[a/x]\), at any type?
