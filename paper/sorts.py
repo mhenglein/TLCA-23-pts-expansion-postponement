@@ -1,7 +1,7 @@
 """Rebuild the one-sort note, with proof links pinned to the audited source."""
 from layout import end, eq, gray, link, page, proof, section, setup, text as paragraph, title
 
-c, repo, sources = setup("one-sort.pdf", "One sort for two classes of pure type systems",
+c, repo, sources = setup("one-sort.pdf", "When one sort suffices",
                          "fbe378bbc9d328662c66a0cd8811dfb86be2a792")
 sheet = "https://tlca.di.unito.it/opltlca/problem23.pdf"
 poll = "https://doi.org/10.1017/S095679689700292X"
@@ -17,7 +17,7 @@ def refs(*items):
 
 page(1, "The question")
 title("When one sort suffices")
-text("A pure type system specifies sorts, axiom pairs (s,t) and product rules (s,t,u). Consider the system with just ★, the axiom ★ : ★ and the rule (★,★,★). If we could postpone expansions in this single system, how far would that take us?")
+text("A pure type system specifies sorts, axioms (s,t) and rules (s,t,u). Take just one sort ★, the axiom ★ : ★ and the rule (★,★,★). What would postponement here imply?")
 section("Theorem 1   /   Three equivalent statements")
 text("1. Historical expansion postponement (EP) holds in the one-sort system above.")
 text("2. EP holds in every functional system. Each sort has at most one axiom output. Each pair of sorts has at most one product output.")
@@ -28,9 +28,10 @@ text("Terms are variables, sorts, applications, annotated lambdas and products, 
 eq("Axiom      ⊢ s : t in the empty context for an axiom (s,t).<br/>Start      Γ ⊢ A : s gives Δ ⊢ x : A.<br/>Weaken      Γ ⊢ m : T and Γ ⊢ A : s give Δ ⊢ m : T.<br/>Product      Γ ⊢ A : s and Δ ⊢ B : t give Γ ⊢ Πx:A.B : u for a rule (s,t,u).<br/>Abstract      Δ ⊢ b : B and Γ ⊢ Πx:A.B : s give Γ ⊢ λx:A.b : Πx:A.B.<br/>Apply      Γ ⊢ f : Πx:A.B and Γ ⊢ a : A give Γ ⊢ f a : B[a/x].")
 text("D permits changing B to T if B ≡ T and Γ ⊢D T : s. R permits changing B to T if B ↠ T, with no sorting premise. EP requires each Γ ⊢D m : T to have an R proof or just one final step from")
 eq("Γ ⊢R m : B      Γ ⊢R T : s      T ↠ B.")
-text("Both premises must be free of expansion. This is the reading of Pollack and Poll. The TLCA sheet instead sorts B and asks for B ↠ T. That step is already a reduction. Page 4 gives a counterexample to replacing ordinary conversion that way.")
+text("Both premises must be free of expansion. This is the reading of Pollack and Poll. The TLCA sheet instead sorts B and asks for B ↠ T. That step is already a reduction. So for input using only the printed rules, relabel every printed expansion as a reduction. For ordinary input the printed replacement fails, as shown on page 4.")
+text("Links point to Lean. Our earlier paper (linked on page 2) proves the background facts on pp. 5–7 and a sufficient condition used only in the example. EP holds if no product output sort is a product domain sort (pp. 1–4 and 8).")
 refs(proof("Functional", "Reflection", 220), proof("All pairs", "Reflection", 226),
-     link("Printed sheet", sheet), link("Poll (1998)", poll), link("Sources and rule comparison", sources))
+     link("Printed sheet", sheet), link("Poll (1998)", poll), link("Sources", sources), link("Lean audit", repo + "formal/audit.json"))
 end()
 
 page(2, "Restoring ordinary products")
@@ -50,7 +51,7 @@ refs(proof("Generation", "Uniqueness", 21), proof("Uniqueness", "Uniqueness", 70
      proof("Replacement", "Uniqueness", 108), proof("Functional case", "Uniqueness", 117),
      proof("All pairs", "Uniqueness", 133))
 refs(proof("Type correctness", "Regular", 141), proof("Subject reduction", "Subject", 127),
-     proof("R implies D", "Subject", 130), link("Proofs of the background facts, pp. 5–7", repo + "output/pdf/passing-a-lambda.pdf"))
+     proof("R implies D", "Subject", 130), link("Earlier paper and proof appendices", repo + "output/pdf/passing-a-lambda.pdf"))
 end()
 
 page(3, "Proof of Lemma 2")
@@ -74,7 +75,7 @@ end()
 page(4, "Conclusion and limit")
 title("Where the proof stops")
 section("Recovering the context and the last step")
-text("In Lemma 2 the R-validity of Γ still needs proof. Induct on its length, allowing arbitrary judgments in D over Γ and in R over |Γ|. For a last declaration x:A, each proof gives a sorting of that declaration in its prefix. Follow the proof to start or weakening, taking the product premise at a lambda. Apply induction to the two prefix judgments. In this now valid prefix, page 3 with the identity map restores the sorting of A in R. The empty context needs nothing. Use the identity again in Γ to finish Lemma 2.")
+text("Lemma 2 assumes an R proof over |Γ|. No EP is needed here. Prove R-validity of Γ by length induction from any D proof over Γ and any R proof over |Γ|. The empty case is immediate. For Γ = Δ,x:A, trace each proof to start or weakening, taking the product premise at a lambda and the first premise at other rules. This gives Δ ⊢D A : s and |Δ| ⊢R |A| : ★. Induction gives R-validity of Δ. Page 3 on these two sortings with the identity map gives Δ ⊢R A : s. Extend by A. Use the identity again on the two original proofs to finish Lemma 2.")
 text("Erasure preserves D and R by induction on typing. The one-sort system has the required axiom and rule, and erasure commutes with substitution and reduction. Assume EP there. Erase Γ ⊢D m : T and discard any final expansion from its one-sort answer. Lemma 2 gives Γ ⊢R m : V with V ≡ T. Join V and T at W and reduce the assignment to W.")
 text("We have proved uniformly that some reduct of each ordinary type is attainable in R. If T is a sort then W = T. Otherwise Γ ⊢D T : s. Use the completed result on this judgment to get Γ ⊢R T : s since s cannot reduce. This licenses exactly the final expansion to T.")
 text("Conversely, the one-sort system belongs to both classes. Even if the singleton is taken in another universe, relabel ★ by its unique sort, apply EP, then erase the returned proof. This works in any system containing o:o and (o,o,o). Erasing after relabelling restores each original one-sort term. This proves Theorem 1.")
@@ -82,7 +83,7 @@ section("A system where Lemma 2 fails")
 eq("Axioms      0 : 0, 0 : 1, 1 : 2.       Rules (0,0,3), (2,1,3).")
 text("Use natural numbers as sorts and only these axioms and rules. Put Y = (λz:0.0) 0. The first rule gives Y : 0 and Y ↠ 0. In context y:Y, reduce the assigned type of y to 0. The second rule gives Πx:1.0 : 3, so λx:1.y has this product type in R. After erasure we may instead keep |Y| as codomain, since |Y| : ★. Thus λx:★.y has type Πx:★.|Y| in the erased context.")
 text("Yet Y : 1 is impossible even in D. Otherwise generation gives the head type Πz:L.B with B[0/z] ≡ 1 and a sorted introduction product Πz:0.E with E ≡ B. Since 0 lacks sort 2, only the first rule can form this product. Hence E : 0 under z:0. Substituting 0 gives E[0/z] : 0. It reduces to 1 by confluence, forcing 1 : 0 by subject reduction, impossible.")
-text("Any R introduction for λx:1.y uses a codomain below Y, either Y or 0. The former would require Y : 1 since 1 has only sort 2. The latter stays 0 under reduction. Neither restores |Y|. EP still holds by the disjoint-sorts theorem, as no product accepts domain sort 3.")
+text("Any R introduction for λx:1.y uses a codomain below Y, either Y or 0. The former would require Y : 1 since 1 has only sort 2. The latter stays 0 under reduction. Neither restores |Y|. EP still holds by the result cited on page 1. The sole output 3 is never a domain sort.")
 text("The same Y witnesses the printed failure on page 1. In context x:0, D assigns x the type Y by conversion. R can only assign 0, and the printed step adds nothing. A historical final expansion works because Y has sort 0 in R and reduces to 0.")
 refs(proof("Context", "Reflection", 185), proof("Transfer", "Collapse", 138), proof("Final step", "Repair", 30),
      proof("Converse", "Collapse", 80), proof("Example", "ManySorts", 131),
