@@ -5,6 +5,7 @@ import FrontierResearch.Erasure
 import FrontierResearch.ManySorts
 import FrontierResearch.MarkChecks
 import FrontierResearch.Intrinsic
+import FrontierResearch.LoopTest
 namespace FrontierResearch
 open Tm
 

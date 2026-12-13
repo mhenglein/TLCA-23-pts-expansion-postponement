@@ -178,4 +178,17 @@ theorem certificate {m : Ty} {k} (p : accepts k m = true) : R P [] m s := by
 theorem witness : accepts 28 seed = true := by rfl
 theorem typed : R P [] seed s := certificate witness
 
+/-- Reject applying the sort as a function. The rejection is confirmed
+    separately from ordinary generation, for every proposed target. -/
+theorem negative : check 28 [] (app s s) = none ∧ ∀ T, ¬ D P [] (app s s) T := by
+  refine ⟨rfl, ?_⟩
+  intro T bad
+  cases Uniqueness.view bad with
+  | app f _ _ =>
+    cases Uniqueness.view f with
+    | ax _ c =>
+      obtain ⟨_, p, q⟩ := c.join
+      obtain ⟨_, _, rfl, _, _⟩ := q.pi_inv
+      cases p.fromSort
+
 end FrontierResearch.Certify
