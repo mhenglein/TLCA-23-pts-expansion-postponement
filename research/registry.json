@@ -2285,10 +2285,10 @@
     {
       "id": "Q033",
       "title": "Can all the walks use actual lambda terms with reduction-only proofs?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q033.md",
-      "next_step": "Test using actual reduction-only lambda proofs throughout the walks in Q033.",
+      "next_step": "C037 proves the walk criterion. Try the empty tail in Q035.",
       "depends_on": [
         "C035"
       ],
@@ -2390,6 +2390,76 @@
       "reviews": [
         "reviews/signed-paper.md"
       ]
+    },
+    {
+      "id": "A051",
+      "title": "Lambda introductions on the walks and in the first argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A051.md",
+      "next_step": "Test whether the lower tail can be empty in Q035.",
+      "depends_on": [
+        "Q033",
+        "C013",
+        "C033",
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Functions.lean",
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/GapTerm.lean",
+        "formal/FrontierResearch/GapWalk.lean",
+        "formal/FrontierResearch/FirstGap.lean",
+        "formal/FrontierResearch/GapTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/lambda-gap.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "A failing test with two typed lambdas and only lower arguments after them",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C037.md",
+      "next_step": "Test whether the lower tail can be empty in Q035.",
+      "depends_on": [
+        "A051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Functions.lean",
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/GapTerm.lean",
+        "formal/FrontierResearch/GapWalk.lean",
+        "formal/FrontierResearch/FirstGap.lean",
+        "formal/FrontierResearch/GapTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/lambda-gap.md"
+      ]
+    },
+    {
+      "id": "Q035",
+      "title": "Can the two upper lambdas fail with no further arguments?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q035.md",
+      "next_step": "Test whether the lower tail can be empty in Q035.",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Functions.lean",
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/GapTerm.lean",
+        "formal/FrontierResearch/GapWalk.lean",
+        "formal/FrontierResearch/FirstGap.lean",
+        "formal/FrontierResearch/GapTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

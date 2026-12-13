@@ -157,3 +157,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Closed walks in the rules
 
 [RuleRoute](FrontierResearch/RuleRoute.lean) counts domain steps modulo two. [Barrier](FrontierResearch/Barrier.lean) compares lists after substitution. [ConflictList](FrontierResearch/ConflictList.lean) excludes opposite parities at a gap. [LocalSign](FrontierResearch/LocalSign.lean) proves the finite case. [SignedRules](FrontierResearch/SignedRules.lean#L20-L73) gives the local and unrestricted-size versions and the rank corollary. [SignedTest](FrontierResearch/SignedTest.lean) checks a product with a variable child, both strictness examples and failure of the converse. [Proof](../research/claims/C036.md) · [Review and 35 audits](../reviews/signed-rules.md)
+
+## Two lambdas and the later arguments
+
+[GapTerm](FrontierResearch/GapTerm.lean) reflects lambda exposure through variable maps. [GapWalk](FrontierResearch/GapWalk.lean) moves both endpoints of every dependency. [FirstGap](FrontierResearch/FirstGap.lean#L71-L125) gives the equivalence using one pair and [GapTest](FrontierResearch/GapTest.lean) covers a moving binder, repeated arguments, identification of variables and a successful call. [Proof](../research/claims/C037.md) · [Review and 29 audits](../reviews/lambda-gap.md)

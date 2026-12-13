@@ -90,6 +90,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [Closed walks in the product rules](output/pdf/signed-rules.pdf) proves [C036](research/claims/C036.md) in four pages with three appendices. The [paper review](reviews/signed-paper.md) records the reconstruction. This leaves [C032](research/claims/C032.md) open for arbitrary specifications.
 
+[C037](research/claims/C037.md) resolves [Q033](research/questions/Q033.md) and also locates two upper lambdas in one context with matching R typings. The immediate substitution works. A failure occurs on some later reduction after a possibly empty list of lower arguments. [Q035](research/questions/Q035.md) asks whether this list can always be empty.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -141,5 +143,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A048, C035 | TLCA-23 directed | Repeated forward walks of opposite parity 27c96f5 |
 | A049, C036 | TLCA-23 signed-rules | Even domain parity on closed rule walks 56491e1 |
 | A050 | TLCA-23 signed-paper | Closed walks and EP 224c6c0 |
+| A051, C037 | TLCA-23 lambda-gap | Two upper lambdas and walks through introductions 903a4eb |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

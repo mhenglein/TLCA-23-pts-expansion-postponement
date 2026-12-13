@@ -206,6 +206,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Check the role of active sorts in Q034.
 
+- [A051: Lambda introductions on the walks and in the first argument](../research/approaches/A051.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether the lower tail can be empty in Q035.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -352,6 +356,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether an odd walk must be able to reach an active sort in Q034.
 
+- [C037: A failing test with two typed lambdas and only lower arguments after them](../research/claims/C037.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether the lower tail can be empty in Q035.
+
 ## Experiments
 
 No records yet.
@@ -486,10 +494,14 @@ No records yet.
   - Owner: Unassigned
   - Next: C036 proves the rank criterion. Try Q034 for some odd walks.
 
-- [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (open)
+- [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (resolved)
   - Owner: Unassigned
-  - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
+  - Next: C037 proves the walk criterion. Try the empty tail in Q035.
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
   - Owner: Unassigned
   - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+
+- [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether the lower tail can be empty in Q035.
