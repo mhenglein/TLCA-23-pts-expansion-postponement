@@ -874,6 +874,64 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A023",
+      "title": "Can all functional systems be reduced to one sort?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A023.md",
+      "next_step": "Test reduction-only regularity and the exact matched call in the one-sort system.",
+      "depends_on": [
+        "Q013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Collapse.lean",
+        "formal/FrontierResearch/Uniqueness.lean",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/reflection.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "One sort suffices for two classes of specifications",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C015.md",
+      "next_step": "Test reduction-only regularity and the exact matched call in the one-sort system.",
+      "depends_on": [
+        "A023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Collapse.lean",
+        "formal/FrontierResearch/Uniqueness.lean",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/reflection.md"
+      ]
+    },
+    {
+      "id": "Q014",
+      "title": "Can the one-sort problem be solved directly?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q014.md",
+      "next_step": "Test reduction-only regularity and the exact matched call in the one-sort system.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Collapse.lean",
+        "formal/FrontierResearch/Uniqueness.lean",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

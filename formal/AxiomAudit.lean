@@ -148,3 +148,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Reflection.totalEP
 #print axioms FrontierResearch.Reflection.allFunctional
 #print axioms FrontierResearch.Reflection.allTotal
+#print axioms FrontierResearch.Collapse.intoSort
+#print axioms FrontierResearch.Collapse.contains

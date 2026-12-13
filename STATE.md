@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [C014](research/claims/C014.md) proves it when every rule (s,t,u) has rank(s) &lt; rank(u) and rank(t) ≤ rank(u). The two inequalities control every later argument even if one type has several sorts.
+**Historical EP remains open in general.** [C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
+
+[C014](research/claims/C014.md) proves it when every rule (s,t,u) has rank(s) &lt; rank(u) and rank(t) ≤ rank(u). The two inequalities control every later argument even if one type has several sorts.
 
 [C013](research/claims/C013.md) proves it for every specification where the result sorts and domain sorts of product rules are disjoint. The general test now needs only an exact substitution of a lambda. The remaining issue is how to follow contractions after that substitution.
 
@@ -36,6 +38,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Q013](research/questions/Q013.md) asks whether a proof in the one-sort system can be lifted to an ordinary judgment with its original sort names.
 
+Exact assigned images in [Q013](research/questions/Q013.md) can be restored whenever a compatible ordinary body type can replace the codomain in an ordinary product. This suffices for the transfer to [Q014](research/questions/Q014.md).
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -59,5 +63,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A020, C013 | TLCA-23 functions | Exact substitution and disjoint rules ce97d0f |
 | A021 | TLCA-23 functions-note | Paper and proof appendices 7e23cd7 |
 | A022, C014 | TLCA-23 ranks | Argument lists and product ranks 73198f0 |
+| A023, C015 | TLCA-23 reflection | Sort erasure and restoration 14b773b |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

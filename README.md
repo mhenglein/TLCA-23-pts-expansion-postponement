@@ -6,6 +6,8 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
+**[A reduction to one sort](research/claims/C015.md).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](research/questions/Q014.md). [Lean proof](formal/FrontierResearch/Reflection.lean)
+
 **[A broader positive case](research/claims/C014.md).** Assign a natural number to each sort. For every product rule (s,t,u), require rank(s) &lt; rank(u) and rank(t) ≤ rank(u). Then historical postponement holds. This covers functions that take functions as arguments. A single type can have several sorts. [Lean proof](formal/FrontierResearch/Ranks.lean)
 
 **[A simple special case](research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example satisfies this condition.

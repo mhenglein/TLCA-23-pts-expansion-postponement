@@ -1136,6 +1136,22 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.intoSort",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.contains",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
