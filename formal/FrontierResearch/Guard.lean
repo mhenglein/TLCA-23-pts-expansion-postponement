@@ -2,12 +2,12 @@ import FrontierResearch.Companion
 
 namespace FrontierResearch.Guard
 open Tm
-universe u
-variable {S Z : Type u} {P : Spec S} {Γ : List (Tm S)} {q : S}
+universe u v
+variable {S : Type u} {Z : Type v} {P : Spec S} {Γ : List (Tm S)} {q : S}
   {m n T : Tm S}
 
 /-- Exactly one fresh sort. Every new rule has at least one fresh input. -/
-def spec (P : Spec S) (q : S) : Spec (Option S) where
+def extendBy (P : Spec S) (left right : S → Prop) : Spec (Option S) where
   ax
     | some a, some b => P.ax a b
     | none, none => True
@@ -15,9 +15,12 @@ def spec (P : Spec S) (q : S) : Spec (Option S) where
   rule
     | some a, some b, some c => P.rule a b c
     | none, none, none => True
-    | none, some b, none => b = q
-    | some a, none, none => a = q
+    | none, some b, none => left b
+    | some a, none, none => right a
     | _, _, _ => False
+
+def spec (P : Spec S) (q : S) : Spec (Option S) :=
+  extendBy P (· = q) (· = q)
 
 def changeSort (f : S → Z) : Tm S → Tm Z
   | var i => var i
@@ -122,7 +125,8 @@ theorem cons : Old (x :: Δ) ↔ Clean x ∧ Old Δ := by simp [Old]
 
 /-- A fresh sort cannot leak into the assigned type of an old subject.
     This induction uses the absence of expansion inside R. -/
-theorem reflect (h : R (spec P q) Δ x V) (g : Old Δ) (c : Clean x) :
+theorem reflectExtension (q : S) {left right : S → Prop}
+    (h : R (extendBy P left right) Δ x V) (g : Old Δ) (c : Clean x) :
     Clean V ∧ R P (Δ.map (back q)) (back q x) (back q V) := by
   induction h with
   | @ax s t a =>
@@ -170,6 +174,10 @@ theorem reflect (h : R (spec P q) Δ x V) (g : Old Δ) (c : Clean x) :
   | reduce _ _ r i =>
     obtain ⟨z, w⟩ := i g c
     exact ⟨cleanRed r z, .reduce rfl w (reduces _ r)⟩
+
+theorem reflect (h : R (spec P q) Δ x V) (g : Old Δ) (c : Clean x) :
+    Clean V ∧ R P (Δ.map (back q)) (back q x) (back q V) :=
+  reflectExtension q h g c
 
 theorem recover {r : Option S} (d : Red (up m) y)
     (h : R (spec P q) (Γ.map up) y (sort r)) :
