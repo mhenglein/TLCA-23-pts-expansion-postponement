@@ -4,7 +4,57 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question. [Lean](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Checks](reviews/typed-diamond.md)
+**[Three typed corners and expansion postponement (PDF)](output/pdf/three-corners.pdf)** · [Editable LaTeX](paper/three-corners.tex) · [Lean theorem](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Paper review](reviews/three-corners.md)
+
+**[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question.
+
+**Remaining gap.** In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Both contract once more to W, which reduces to every common reduct. Does any reduct of W have a reduction-only type? [Proof and controls](reviews/typed-diamond.md) · [Reproduce](#reproduce-the-checks)
+
+**Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
+
+## Reproduce the checks
+
+From the repository root with Python 3.12, Lean 4.33.1 and Tectonic 0.17.0, run
+
+```sh
+LEAN_NUM_THREADS=1 python3.12 scripts/check_formal.py
+python3.12 paper/compile.py
+python3.12 scripts/check.py
+```
+
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py three-corners`.
+
+The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
+
+## Working papers
+
+| Read the PDF | Editable source |
+| --- | --- |
+| [Three typed corners and expansion postponement](output/pdf/three-corners.pdf) | [LaTeX](paper/three-corners.tex) |
+| [Testing expansion postponement with a closed identity](output/pdf/closed-identity.pdf) | [LaTeX](paper/closed-identity.tex) |
+| [One declaration suffices to test expansion postponement](output/pdf/one-declaration.pdf) | [LaTeX](paper/one-declaration.tex) |
+| [Expansion postponement in one fixed specification](output/pdf/normal-domains.pdf) | [LaTeX](paper/normal-domains.tex) |
+| [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
+| [Odd walks and expansion postponement](output/pdf/odd-walk.pdf) | [LaTeX](paper/odd-walk.tex) |
+| [Substitution at a reduced type](output/pdf/result-family.pdf) | [LaTeX](paper/result-family.tex) |
+| [Where an odd return must go](output/pdf/component.pdf) | [LaTeX](paper/component.tex) |
+| [Closed walks in the product rules](output/pdf/signed-rules.pdf) | [LaTeX](paper/signed-rules.tex) |
+| [Alternating product rules](output/pdf/alternating-products.pdf) | [LaTeX](paper/alternating-products.tex) |
+| [One unused binder](output/pdf/one-unused-binder.pdf) | [LaTeX](paper/one-unused-binder.tex) |
+| [One application of two variables](output/pdf/two-variables.pdf) | [LaTeX](paper/two-variables.tex) |
+| [Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) | [LaTeX](paper/stored-codomain.tex) |
+| [When one sort suffices](output/pdf/one-sort.pdf) | [LaTeX](paper/one-sort.tex) |
+| [Passing one lambda to another](output/pdf/passing-a-lambda.pdf) | [LaTeX](paper/passing-a-lambda.tex) |
+| [One open call tests cofinality](output/pdf/one-open-call.pdf) | [LaTeX](paper/one-open-call.tex) |
+| [One test for expansion postponement](output/pdf/parallel-development.pdf) | [LaTeX](paper/parallel-development.tex) |
+| [One codomain for two premises](output/pdf/one-codomain.pdf) | [LaTeX](paper/one-codomain.tex) |
+
+[Paper guide and reviews](paper/README.md) · [Two-variable Lean proof](formal/FrontierResearch/PairTest.lean) · [Edition checks](reviews/editions.md)
+
+## Further results
+
+<details>
+<summary>Earlier tests and sufficient conditions</summary>
 
 **[Testing expansion postponement with a closed identity (PDF)](output/pdf/closed-identity.pdf)** · [Editable LaTeX](paper/closed-identity.tex) · [Lean](formal/FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Review](reviews/identity-paper.md)
 
@@ -26,48 +76,6 @@ In [the earlier fixed system](research/claims/C054.md), it suffices to ask wheth
 
 **Limit of this condition.** With ★:★ and (★,★,★), the same sort has all three properties. Both [that case](research/questions/Q014.md) and the [general substitution test](research/claims/C029.md) remain open.
 
-**Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
-
-## Working papers
-
-| Read the PDF | Editable source |
-| --- | --- |
-| [Testing expansion postponement with a closed identity](output/pdf/closed-identity.pdf) | [LaTeX](paper/closed-identity.tex) |
-| [One declaration suffices to test expansion postponement](output/pdf/one-declaration.pdf) | [LaTeX](paper/one-declaration.tex) |
-| [Expansion postponement in one fixed specification](output/pdf/normal-domains.pdf) | [LaTeX](paper/normal-domains.tex) |
-| [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
-| [Odd walks and expansion postponement](output/pdf/odd-walk.pdf) | [LaTeX](paper/odd-walk.tex) |
-| [Substitution at a reduced type](output/pdf/result-family.pdf) | [LaTeX](paper/result-family.tex) |
-| [Where an odd return must go](output/pdf/component.pdf) | [LaTeX](paper/component.tex) |
-| [Closed walks in the product rules](output/pdf/signed-rules.pdf) | [LaTeX](paper/signed-rules.tex) |
-| [Alternating product rules](output/pdf/alternating-products.pdf) | [LaTeX](paper/alternating-products.tex) |
-| [One unused binder](output/pdf/one-unused-binder.pdf) | [LaTeX](paper/one-unused-binder.tex) |
-| [One application of two variables](output/pdf/two-variables.pdf) | [LaTeX](paper/two-variables.tex) |
-| [Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) | [LaTeX](paper/stored-codomain.tex) |
-| [When one sort suffices](output/pdf/one-sort.pdf) | [LaTeX](paper/one-sort.tex) |
-| [Passing one lambda to another](output/pdf/passing-a-lambda.pdf) | [LaTeX](paper/passing-a-lambda.tex) |
-| [One open call tests cofinality](output/pdf/one-open-call.pdf) | [LaTeX](paper/one-open-call.tex) |
-| [One test for expansion postponement](output/pdf/parallel-development.pdf) | [LaTeX](paper/parallel-development.tex) |
-| [One codomain for two premises](output/pdf/one-codomain.pdf) | [LaTeX](paper/one-codomain.tex) |
-
-[Paper guide and reviews](paper/README.md) · [Two-variable Lean proof](formal/FrontierResearch/PairTest.lean) · [Edition checks](reviews/editions.md)
-
-## Reproduce the checks
-
-From the repository root with Python 3.12, Lean 4.33.1 and Tectonic 0.17.0, run
-
-```sh
-python3.12 scripts/check_formal.py
-python3.12 paper/compile.py
-python3.12 scripts/check.py
-```
-
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py closed-identity`.
-
-The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
-
-## Further results
-
 * [A test with one contraction in each declaration](research/claims/C059.md) works inside a broader class of specifications. [Four-sort control](formal/FrontierResearch/InertInput.lean#L206-L222)
 * [Substitutions](research/claims/C055.md) give a test for [one abstraction](research/claims/C056.md) and a descent by [two declarations at a time](research/claims/C058.md) for matching nested cases.
 * [Blocked calls](research/claims/C052.md) reduce to [one change of a closed function](research/claims/C061.md). A real change of choices can still leave every path finite. [Unverified arguments and objections](notes/parallel-readings.md)
@@ -82,5 +90,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 * [Identity arguments](research/claims/C046.md). An infinite path would require repeated uses of supplied identities. [A typed loop](formal/FrontierResearch/WrappedCalls/Loop.lean) rules out the simpler argument that counts unused supplies too. [Remaining condition](research/questions/Q044.md)
 
 [Argument tests at a returned variable](research/claims/C042.md) · [One function argument](research/questions/Q040.md) · [Direct calls](research/claims/C040.md) · [Identity wrappers](research/questions/Q038.md)
+
+</details>
 
 [Results, limits and open tests](docs/results.md) · [Printed rule counterexample](research/claims/C001.md) · [Current state](STATE.md) · [Plan](research/PLAN.md) · [Research index](research/INDEX.md)

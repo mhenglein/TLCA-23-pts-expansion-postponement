@@ -1,8 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/closed-identity.pdf) · [LaTeX](paper/closed-identity.tex) · [Review](reviews/identity-paper.md) · [Previous paper](output/pdf/one-declaration.pdf)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/three-corners.pdf) · [LaTeX](paper/three-corners.tex) · [Review](reviews/three-corners.md) · [Previous paper](output/pdf/closed-identity.pdf)
 
-[C066](research/claims/C066.md) asks for a common R-typable reduct of two one-step reducts of a single closed term. All three inputs have the very same sort e in Ω. One may restrict to incomparable sides with a fourth corner that reduces to every common reduct. Its typing at any descendant remains open. [Lean](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Review](reviews/typed-diamond.md)
+[C066](research/claims/C066.md) asks for a common R-typable reduct of two one-step reducts of a single closed term. All three inputs have the very same sort e in Ω. One may restrict to incomparable sides with a fourth corner that reduces to every common reduct. Does any reduct of the fourth corner have an R typing? [Lean](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Review](reviews/typed-diamond.md)
 
 [C065](research/claims/C065.md) settles the two comparable directions in the closed product test in Q. In that system, a term with any R type and ordinary sort b must have R sort b **on the same subject**. It remains to find a common R-typable reduct for incomparable pairs. Raw paths and an arbitrary endpoint type suffice. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
 

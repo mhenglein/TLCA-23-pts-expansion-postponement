@@ -1,0 +1,161 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 three-corners.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Three typed corners and expansion postponement | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\emptyctx}{\varnothing}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/15c597cbdf59e443f212ade492642102b41d031b/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\title{Three typed corners and expansion postponement}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Contract either of two redexes in a closed term. Suppose the original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? In one fixed pure type system this question is equivalent to expansion postponement in all pure type systems. We can even prescribe a fourth corner through which every common reduct factors. Existence of a typable common reduct remains open.
+\end{abstract}
+
+\section{The question}
+A pure type specification consists of sorts, axioms \(s\ty t\) and product rules \((p,q,r)\). A domain of sort \(p\) and a body of sort \(q\) under that declaration form a product of sort \(r\). Abstraction requires the body typing and a sorting of the whole assigned product. We use the usual start, weakening and application rules \cite{rules}. Write \(\one\) for one compatible \(\beta\)-contraction, including under binders and in annotations, \(\red\) for zero or more and \(\equiv\) for conversion.
+
+Ordinary typing \(D\) permits conversion of \(m\ty B\) to \(m\ty T\) given \(B\equiv T\) and \(T\ty s\). In \(R\) one may change the assignment only by \(B\red T\), without a sorting premise. The historical assertion \(\EE\) of Pollack and Poll \cite{pollack,poll} asks that in every specification each \(\Gamma\D m\ty T\) hold in \(R\) or follow by
+\[
+ \frac{\Gamma\R m\ty B\qquad\Gamma\R T\ty s\qquad T\red B}{\Gamma\vdash m\ty T}.
+\]
+Both premises use \(R\) throughout. The printed arrow in \cite{adams} checks \(B\ty s\) and \(B\red T\), which duplicates reduction and fails to replace conversion \cite{rules}.
+
+\begin{theorem}\label{main}
+In the fixed system \(\Omega\) below, the following test is equivalent to \(\EE\). Whenever \(S\one X\), \(S\one Y\) and
+\[
+ \emptyctx\R S\ty e,\qquad \emptyctx\R X\ty e,\qquad \emptyctx\R Y\ty e,
+\]
+there exist \(Z,T\) with \(X\red Z\), \(Y\red Z\) and \(\emptyctx\R Z\ty T\).
+\end{theorem}
+Confluence supplies the two paths. The issue is the last judgement. Intermediate terms on either path need no typing. We will show that the following special case suffices.
+\[
+\begin{array}{ccc}
+ S &\one& X\\[-2pt]
+ {\scriptstyle\beta}\!\downarrow &&\downarrow\!{\scriptstyle\beta}\\[-2pt]
+ Y &\one& W
+\end{array}
+\qquad
+ \forall Z.\ (X\red Z\ \land\ Y\red Z)\ \Longrightarrow\ W\red Z .
+\]
+\newpage
+
+\section{A diamond for an arbitrary call}
+For each pair \(t\) of finite lists of axioms and product rules on natural numbers, take sorts \((t,n)\) for \(n\in\mathbb N\). Copy exactly the listed entries at that tag. Add one fresh sort \(e\), the axiom \(e\ty e\) and rules \((p,e,e)\) for every sort \(p\), including \(e\). This is \(\Omega\) \cite{calls}.
+
+We use the established direct-call criterion \cite{calls}. It states that \(\EE\) is equivalent to the following implication in \(\Omega\) for every dependent context \(\Gamma\).
+\[
+ \Gamma\R (\lambda x\ty A.b)\,a\ty T
+ \quad\Longrightarrow\quad
+ \exists v,U.\ b[a/x]\red v\ \text{ and }\ \Gamma\R v\ty U .
+\]
+There is no relation required between \(U\) and \(T\). We show how to force the conclusion using only three closed typings at \(e\).
+
+Invert the call. Before reductions of the assigned product there is a body type \(B\) with
+\[
+ \Gamma,x\ty A\R b\ty B,\quad \Gamma\R \Pi x\ty A.B\ty p,\quad
+ \Gamma\R a\ty L,\quad A\red L .
+\]
+Indeed application gives the actual domain \(L\). Generation for the lambda through weakening and type reduction gives the introduced product, whose domain reduces to \(L\). Let \(F=\lambda x\ty A.b\). Extend \(\Gamma\) by a fresh \(h\ty\Pi x\ty A.\Pi u\ty B.e\), obtaining \(\Delta\). The declaration is sorted by inverting the product above and using the new rules twice.
+
+We use typed substitution in \(R\) \cite{context}. If a substitution supplies each variable at its substituted declaration in a valid target context, it transports the whole judgement. Induct on the derivation, lifting the substitution under each binder and using stability of reduction under substitution. In particular we may insert \(h\) \emph{before} \(x\) in the derivation of \(b\ty B\). Weaken the sorting of \(A\) to \(\Delta\), then extend the identity on \(\Gamma\) by \(x\mapsto x\). This gives \(\Delta,x\ty A\R b\ty B\).
+
+\begin{lemma}\label{square}
+The following terms form a diamond \(S\one X\one W\) and \(S\one Y\one W\). In \(\Delta\) the terms \(S,X,Y\) have \(R\) type \(e\).
+\[
+\begin{aligned}
+ S&=(\lambda z\ty A.h\,z\,(F\,z))\,a, & X&=(\lambda x\ty A.h\,x\,b)\,a,\\
+ Y&=h\,a\,(F\,a), & W&=h\,a\,(b[a/x]).
+\end{aligned}
+\]
+Moreover every common reduct of \(X,Y\) is a reduct of \(W\).
+\end{lemma}
+\begin{proof}
+Contract \(F\,z\) inside \(S\) or contract the outside redex. The remaining step on each side is immediate. At a fresh \(z\ty A\), the argument \(F\,z\) has type \(B[z/x]\). At \(x\ty A\) the argument \(b\) has type \(B\). Thus both outer functions in \(S,X\) have type \(\Pi x\ty A.e\). Reduce its domain to \(L\) to apply each to \(a\). Likewise reduce the domains of the assigned products of \(h,F\) to \(L\). This gives \(h\,a\ty\Pi u\ty B[a/x].e\) and \(F\,a\ty B[a/x]\), which type \(Y\). No sorting of \(B[a/x]\) was used.
+
+Every reduct of \(Y\) retains head \(h\). To reach that head from \(X\) the outer redex must be contracted. Any internal steps taken first yield a reduct of \(W\) after that contraction, by compatibility of substitution with reduction.
+\end{proof}
+\newpage
+
+\section{Closing and reopening the context}
+Write \([M]=\Pi\Delta.M\), binding the declarations in order with the oldest outermost. Each of \([S],[X],[Y]\) has type \(e\) in the empty context by repeated use of \((p,e,e)\). All four arrows remain single contractions. Any common reduct of \([X],[Y]\) has a prefix obtained by reducing the original domains componentwise. Its body is a common reduct of \(X,Y\). By Lemma~\ref{square} the entire term therefore reduces from \([W]\).
+
+\begin{lemma}\label{open}
+Let \(\Delta\) be \(R\)-valid. If a reduct of \(\Pi\Delta.M\) has an \(R\) type in the empty context, some reduct of \(M\) has an \(R\) type in \(\Delta\).
+\end{lemma}
+\begin{proof}
+Induct on the length of \(\Delta\). The empty case is immediate. For \(\Delta=\Delta_0,y\ty C\), apply induction to \(\Pi y\ty C.M\) under \(\Delta_0\). Its typed reduct has form \(\Pi y\ty C'.M'\) with \(C\red C'\) and \(M\red M'\). Product inversion gives a typing of \(M'\) under \(\Delta_0,y\ty C'\). The restored prefix sorts \(C\), so \(\Delta_0,y\ty C\) is valid. There \(y\) can take type \(C'\) by reduction. Typed substitution by the identity restores the declaration in the whole derivation of \(M'\), including any remaining dependent products.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume \(\EE\). For any input take a common reduct by confluence. Soundness of \(R\) and ordinary subject reduction from \(X\) assign it \(e\) in \(D\). By \(\EE\) it has type \(e\) in \(R\), since no proper reduction starts at a sort.
+
+Conversely apply the test to the closed diamond. By factorization and Lemma~\ref{open} some reduct of \(W\) has an \(R\) type in \(\Delta\). That reduct is \(h\,a'\,v\), with \(b[a/x]\red v\). Invert application to type \(v\). The fresh \(h\) is absent from \(b[a/x]\), hence also from \(v\). We use the precise strengthening lemma \cite{thin}. If \(\Gamma\) is valid and a reduct of a term weakened past \(h\) has an \(R\) type in \(\Gamma,h\ty H\), then removing that last declaration gives a typing of the corresponding reduct in \(\Gamma\). It needs no condition on the assigned type. Thus the direct-call test holds.
+\end{proof}
+
+The reverse argument used only diamonds with the factorization of Lemma~\ref{square}. If either side reduces to the other, the latter itself works. Hence it suffices to consider incomparable sides in such diamonds. Requiring the fourth term itself to have type \(e\) in all such diamonds gives another equivalent test by the forward proof.
+
+\begin{example}
+Take \(A=(\lambda u\ty e.e)\,e\), \(b=x\), \(a=B=e\) and empty \(\Gamma\). The variable \(x\ty A\) can receive \(e\) by reduction. The argument \(e\) cannot receive \(A\) in \(R\), since its assignments are literal sorts. Yet \(h\,e\,e\) has type \(e\) by reducing the first domain of \(h\). The sides are incomparable. The head of \(Y\) prevents a reduction to \(X\), and reaching \(Y\) from \(X\) would require \(e\red F\,e\).
+\end{example}
+\newpage
+
+\section{What a counterexample must show}
+The fourth term \(W\) need not be normal. In a diamond satisfying the factorization condition, a common reduct with some \(R\) type exists exactly when a reduct of the fourth corner has an \(R\) type. The forward implication uses factorization. The reverse simply concatenates the two paths. A negative instance must therefore exclude \emph{every} reduct of that corner, at \emph{every} type. Failure to infer one assignment at the corner would not suffice.
+
+Dropping all three typing premises makes a negative example easy. Keep \(A,a,\Delta\) from the example but replace \(b\) by \(e\,e\). The same four reductions and factorization hold syntactically. In any reduct of \([W]\), the body still ends with argument \(e\,e\). A typing would type this argument, forcing the sort \(e\) to have a product type. This is impossible in \(R\). These terms do not refute the theorem's test.
+
+The variable \(h\) and the two sides of the diamond occur in the project's earlier work on dependent declarations and in the diagonal investigation \cite{earlier}. The latter considers only \(\star\ty\star\) with \((\star,\star,\star)\). Here we use both contractions of one source, close all three typings at the same sort in \(\Omega\), and reopen an arbitrary reduced dependent prefix. This gives no answer for the diagonal case in isolation. The earlier criterion for convertible pairs \cite{pairs} does not require a common source.
+
+\section{Lean verification}
+Lean 4.33.1 checks the \Lean{TypedDiamond}{11-L19}{diamond definition},
+\Lean{TypedDiamond}{40-L70}{factorization and closure} and
+\Lean{TypedDiamond}{74-L83}{reopening} of the original context.
+The proof uses \Lean{ContextForce}{211-L221}{transport back along reduction}
+and \Lean{ContextForce}{11-L16}{strengthening}.
+See the \Lean{TypedDiamondTest}{10-L34}{test statements},
+\Lean{TypedDiamondTest}{36-L75}{construction},
+\Lean{TypedDiamondTest}{77-L108}{four equivalences} and
+\Lean{TypedDiamondControl}{34-L93}{controls}.
+Run \texttt{python3.12 scripts/check\_formal.py} at the
+\GH{formal/README.md}{repository root}. No finite search supplies a premise.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules} and \Cite{001}, the printed direction.
+\bibitem{calls} TLCA 23 research notes. \Cite{024}, the system \(\Omega\). \Cite{029} and \Lean{HeadCall}{13-L20}{direct calls}, \Lean{HeadCall}{73-L75}{universal criterion}.
+\bibitem{context} TLCA 23 research notes. \Lean{Regular}{50-L89}{Typed substitution} and \Lean{Regular}{99-L124}{insertion under a binder}.
+\bibitem{thin} TLCA 23 research notes. \Lean{Thin}{116-L131}{Strengthening after reduction}.
+\bibitem{earlier} TLCA 23 research notes. \Lean{ContextInput}{9-L34}{Dependent declarations}, \Cite{047} and \GH{notes/parallel-readings.md\#five-nodes-and-a-dependent-change}{the diagonal proposal}.
+\bibitem{pairs} TLCA 23 research notes. \Cite{065}, typable common reducts of closed terms.
+\end{thebibliography}\endgroup
+\end{document}

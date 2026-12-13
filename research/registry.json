@@ -3867,6 +3867,27 @@
       ]
     },
     {
+      "id": "A085",
+      "title": "Present the three-corner criterion",
+      "status": "completed",
+      "owner": "Codex TLCA-23 three corners",
+      "path": "research/approaches/A085.md",
+      "next_step": "Retain the strict diamond as the open universal test.",
+      "depends_on": [
+        "C029",
+        "C065",
+        "C066"
+      ],
+      "evidence": [
+        "paper/three-corners.tex",
+        "output/pdf/three-corners.pdf",
+        "formal/FrontierResearch/TypedDiamondTest.lean"
+      ],
+      "reviews": [
+        "reviews/three-corners.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",

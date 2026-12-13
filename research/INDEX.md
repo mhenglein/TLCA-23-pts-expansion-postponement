@@ -342,6 +342,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 typed diamond
   - Next: Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.
 
+- [A085: Present the three-corner criterion](../research/approaches/A085.md) (completed)
+  - Owner: Codex TLCA-23 three corners
+  - Next: Retain the strict diamond as the open universal test.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
