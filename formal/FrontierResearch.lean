@@ -6,6 +6,7 @@ import FrontierResearch.ManySorts
 import FrontierResearch.MarkChecks
 import FrontierResearch.Intrinsic
 import FrontierResearch.LoopTest
+import FrontierResearch.PairTest
 namespace FrontierResearch
 open Tm
 
