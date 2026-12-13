@@ -6,6 +6,12 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[Odd walks and reachable applications](../research/claims/C045.md).** Historical EP holds whenever no odd closed rule walk reaches an active sort. Interpret a variable before substitution, allowing it to stand for a product. A separate parity argument handles the other types. [Lean theorem](../formal/FrontierResearch/InertModel/Quiet.lean#L12-L53) · [Example needing the last step](../formal/FrontierResearch/InertModel/Example.lean#L56-L105) · [Review](../reviews/inert-model.md) · [Next case](../research/questions/Q043.md)
+
+**[If historical EP fails](../research/claims/C047.md)** then a two-variable call in a finite extension has just one possible R assignment, normal and of size five, with no R sort. This is a conditional existence result. [Lean](../formal/FrontierResearch/PairWitness/Finite.lean#L72-L79) · [Full proof](../notes/pair-witness.md) · [Inconclusive diagnostic](../experiments/records/E001.md)
+
+**[Identity arguments](../research/claims/C046.md)** give two necessary conditions for infinite paths. Counting every supply fails on a typed loop. The restricted visit bound and the separate many-wrapper argument have different scopes. [Proof](../notes/wrapped-calls.md) · [Lean](../formal/FrontierResearch/WrappedCalls/Chain.lean#L44-L65) · [Review](../reviews/wrapped-calls.md)
+
 ## Two directions for the last rule
 
 **The printed replacement is false. The historical result here is partial.** The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) sorts the old type and reduces it to the new one. [Pollack and Poll](../sources/README.md) require the new type to be sorted and to reduce to the old one.
@@ -32,7 +38,7 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 ## What a failure would require
 
-**[One independent function argument](../research/claims/C044.md)** suffices to detect any failure in the class of specifications where no odd closed walk can reach an active sort. Use an enlargement with two fresh sorts. It suffices to test whether the upper and lower classes agree at a particular term λY:o.λf:T.h Y (f a₁ … aₖ). This holds for T = A → A at a free variable A. The [general test](../research/questions/Q042.md) is open. [Lean proof](../formal/FrontierResearch/WrapTable.lean#L183-L199) · [Controls](../formal/FrontierResearch/WrapTest.lean) · [Review](../reviews/wrap-gap.md)
+**[One independent function argument](../research/claims/C044.md)** suffices to detect any failure in the class of specifications where no odd closed walk can reach an active sort. Use an enlargement with two fresh sorts. It suffices to test whether the upper and lower classes agree at a particular term λY:o.λf:T.h Y (f a₁ … aₖ). This holds for T = A → A at a free variable A. [C045](../research/claims/C045.md) now settles [this test](../research/questions/Q042.md) for every tight pair. [Lean proof](../formal/FrontierResearch/WrapTable.lean#L183-L199) · [Controls](../formal/FrontierResearch/WrapTest.lean) · [Review](../reviews/wrap-gap.md)
 
 **[Two typed lambdas suffice to witness a failed test](../research/claims/C037.md)** if historical postponement fails. Both pass all tests using the lower class of arguments. Giving the second to the first at its exact annotation suffices to make a test fail, possibly after more lower arguments. Both the call and its immediate contractum have reduction-only proofs. The argument walks can use lambda introductions at every vertex. [Lean proof](../formal/FrontierResearch/FirstGap.lean#L71-L125) · [Walks](../formal/FrontierResearch/GapWalk.lean#L63-L90) · [Review](../reviews/lambda-gap.md)
 

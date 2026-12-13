@@ -33,6 +33,8 @@ import FrontierResearch.FreshTest
 import FrontierResearch.FamilyTest
 import FrontierResearch.WrapTest
 import FrontierResearch.InertModel
+import FrontierResearch.WrappedCalls
+import FrontierResearch.PairWitness
 namespace FrontierResearch
 open Tm
 

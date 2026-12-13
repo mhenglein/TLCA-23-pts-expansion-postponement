@@ -6,7 +6,7 @@ Use Lean 4.33.1 with Lake and Python 3.11 or later. No additional Lean packages 
 python3.12 scripts/check_formal.py
 ```
 
-The checker compares the actual axiom sets to [the inventory](audit.json) and runs leanchecker on each named module. The original printed-rule comparison uses no axioms. The inventory gives the exact dependencies for the later results.
+The checker compares the actual axiom sets to [the inventory](audit.json) and checks that the compiled library imports every local source. It then runs `leanchecker --fresh FrontierResearch` once on the whole import closure. [Coverage evidence](../reviews/replay-once.md) The original printed-rule comparison uses no axioms. The inventory gives the exact dependencies for the later results.
 
 [Rules](FrontierResearch/Rules.lean) defines the two typing relations and the two possible final steps. [The witness](FrontierResearch.lean) proves separation. EP itself is a proposition, still open here.
 
@@ -188,4 +188,18 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 
 ## One independent function argument
 
-[WrapGap](FrontierResearch/WrapGap.lean) treats any finite list of independent domains with class agreement. [WrapTransfer](FrontierResearch/WrapTransfer.lean#L276-L305) turns a failed list at a lambda-free type with R-sorted endpoints into a gap at one displayed term. [WrapSort](FrontierResearch/WrapSort.lean) recovers the endpoints for inert sorts. [WrapTable](FrontierResearch/WrapTable.lean#L183-L199) gives the exact equivalence with Q034. [WrapTest](FrontierResearch/WrapTest.lean) checks System F and two controls. [Proof and scope](../research/claims/C044.md) · [Open test](../research/questions/Q042.md) · [Review and 31 audits](../reviews/wrap-gap.md)
+[WrapGap](FrontierResearch/WrapGap.lean) treats any finite list of independent domains with class agreement. [WrapTransfer](FrontierResearch/WrapTransfer.lean#L276-L305) turns a failed list at a lambda-free type with R-sorted endpoints into a gap at one displayed term. [WrapSort](FrontierResearch/WrapSort.lean) recovers the endpoints for inert sorts. [WrapTable](FrontierResearch/WrapTable.lean#L183-L199) gives the exact equivalence with Q034. [WrapTest](FrontierResearch/WrapTest.lean) checks System F and two controls. [Proof and scope](../research/claims/C044.md) · [Resolved test](../research/questions/Q042.md) · [Review and 31 audits](../reviews/wrap-gap.md)
+
+## Odd walks and reachable applications
+
+[The exact theorem](FrontierResearch/InertModel/Quiet.lean#L12-L53) applies to all specifications in which no odd closed walk reaches an active sort. The [worked example](FrontierResearch/InertModel/Example.lean#L56-L105) has two sorts for one type and needs the final expansion. [The corollary](FrontierResearch/InertModel.lean#L6-L10) settles Q042.
+
+Start with [values and candidates](FrontierResearch/InertModel/Candidate.lean), [substitution](FrontierResearch/InertModel/Eval.lean), [worlds](FrontierResearch/InertModel/World.lean) and the [two-argument test](FrontierResearch/InertModel/Relation.lean). The [comparison](FrontierResearch/InertModel/Compare.lean) and [parity proof](FrontierResearch/InertModel/Fixed.lean) give a fixed point. [Application](FrontierResearch/InertModel/Apply.lean) and [introduction](FrontierResearch/InertModel/Intro.lean) lead to the [induction and repair](FrontierResearch/InertModel/Fundamental.lean). [Ordinary proof](../research/claims/C045.md) · [Readings and 106 audits](../reviews/inert-model.md)
+
+## Two first-round handoffs
+
+[WrappedCalls](FrontierResearch/WrappedCalls.lean) imports the conditional descent proof, quantitative bound and the typed loop. [C046](../research/claims/C046.md) distinguishes matching and unrestricted annotations. [Review of 78 declarations](../reviews/wrapped-calls.md).
+
+[PairWitness](FrontierResearch/PairWitness.lean) imports the finite equivalence, conditional witness construction, size bound, iteration results and controls. [C047](../research/claims/C047.md) concerns one assigned type of five syntax nodes. [Review of 46 new declarations and six earlier controls](../reviews/pair-witness.md).
+
+For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel and inventory passed. A separate [diagnostic](../experiments/records/E001.md) now returns UNKNOWN. The reproduction receipt distinguishes the formal gate from this inconclusive search.

@@ -1202,7 +1202,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q017.md",
-      "next_step": "Find a sortable result below an exposed codomain after changing one binder.",
+      "next_step": "Use the finite witness of C047. Test repeated visits with one preceding argument in Q045.",
       "depends_on": [
         "C019"
       ],
@@ -2212,7 +2212,7 @@
       "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q032.md",
-      "next_step": "C036 proves the rank criterion. Try Q034 for some odd walks.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C014",
         "C034"
@@ -2312,7 +2312,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A049.md",
-      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "Q032",
         "C035",
@@ -2338,7 +2338,7 @@
       "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C036.md",
-      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "A049"
       ],
@@ -2358,10 +2358,10 @@
     {
       "id": "Q034",
       "title": "Must an odd closed walk be able to reach an active sort?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C036"
       ],
@@ -2374,11 +2374,15 @@
         "formal/FrontierResearch/SignedTest.lean",
         "formal/audit.json",
         "research/claims/C043.md",
-        "research/claims/C044.md"
+        "research/claims/C044.md",
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean"
       ],
       "reviews": [
         "reviews/result-family.md",
-        "reviews/wrap-gap.md"
+        "reviews/wrap-gap.md",
+        "reviews/inert-model.md"
       ]
     },
     {
@@ -2387,7 +2391,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A050.md",
-      "next_step": "Check the role of active sorts in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C033",
         "C035",
@@ -2697,7 +2701,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q038.md",
-      "next_step": "Test typed substitution for the wrapper in Q038.",
+      "next_step": "Test the necessary condition in Q044 for matching annotations. Keep mere conversion separate.",
       "depends_on": [
         "C040",
         "Q036"
@@ -2717,7 +2721,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 publication",
       "path": "research/approaches/A056.md",
-      "next_step": "Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.",
+      "next_step": "Publish C045 as editable LaTeX and matching PDF.",
       "depends_on": [
         "A055",
         "C040",
@@ -2880,7 +2884,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q040.md",
-      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
+      "next_step": "Q042 is settled. Test arbitrary independent functional domains in the diagonal specification.",
       "depends_on": [
         "C042"
       ],
@@ -2990,7 +2994,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/approaches/A062.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "Q034",
         "Q040",
@@ -3018,7 +3022,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/claims/C044.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "A062"
       ],
@@ -3037,18 +3041,320 @@
     {
       "id": "Q042",
       "title": "Does the test with a single function argument always pass after adding two sorts?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q042.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C044"
       ],
       "evidence": [
         "formal/FrontierResearch/WrapSort.lean",
-        "formal/FrontierResearch/WrapTable.lean"
+        "formal/FrontierResearch/WrapTable.lean",
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "A063",
+      "title": "Interpreting type variables in two contexts",
+      "status": "completed",
+      "owner": "Codex TLCA-23 inert-model",
+      "path": "research/approaches/A063.md",
+      "next_step": "Test active sorts that are never product results in Q043.",
+      "depends_on": [
+        "Q034",
+        "C014",
+        "C035",
+        "C036",
+        "C041",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Binders.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Candidate.lean",
+        "formal/FrontierResearch/InertModel/Compare.lean",
+        "formal/FrontierResearch/InertModel/Env.lean",
+        "formal/FrontierResearch/InertModel/Eval.lean",
+        "formal/FrontierResearch/InertModel/Example.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Validity.lean",
+        "formal/FrontierResearch/InertModel/World.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Expansion postponement when odd walks cannot reach an active sort",
+      "status": "established",
+      "owner": "Codex TLCA-23 inert-model",
+      "path": "research/claims/C045.md",
+      "next_step": "Test active sorts that are never product results in Q043.",
+      "depends_on": [
+        "A063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Binders.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Candidate.lean",
+        "formal/FrontierResearch/InertModel/Compare.lean",
+        "formal/FrontierResearch/InertModel/Env.lean",
+        "formal/FrontierResearch/InertModel/Eval.lean",
+        "formal/FrontierResearch/InertModel/Example.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Validity.lean",
+        "formal/FrontierResearch/InertModel/World.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "Q043",
+      "title": "Can an active sort matter if it is never the result of a product rule?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q043.md",
+      "next_step": "Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel/Apply.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A064",
+      "title": "Follow an identity supplied by substitution",
+      "status": "completed",
+      "owner": "Codex TLCA-23 wrapped-calls",
+      "path": "research/approaches/A064.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "C040",
+        "Q036",
+        "Q038"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md",
+        "formal/FrontierResearch/WrappedCalls.lean",
+        "formal/FrontierResearch/WrappedCalls/Chain.lean",
+        "formal/FrontierResearch/WrappedCalls/Checks.lean",
+        "formal/FrontierResearch/WrappedCalls/Descent.lean",
+        "formal/FrontierResearch/WrappedCalls/FrameTest.lean",
+        "formal/FrontierResearch/WrappedCalls/Frames.lean",
+        "formal/FrontierResearch/WrappedCalls/Loop.lean",
+        "formal/FrontierResearch/WrappedCalls/Occurrence.lean",
+        "formal/FrontierResearch/WrappedCalls/Projection.lean",
+        "formal/FrontierResearch/WrappedCalls/Provenance.lean",
+        "formal/FrontierResearch/WrappedCalls/Record.lean",
+        "formal/FrontierResearch/WrappedCalls/Supply.lean",
+        "formal/audit.json",
+        "experiments/wrapped-calls/check.py",
+        "results/wrapped-calls/replay.json"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Necessary conditions on infinite selections through identities",
+      "status": "established",
+      "owner": "Codex TLCA-23 wrapped-calls",
+      "path": "research/claims/C046.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "A064"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md",
+        "formal/FrontierResearch/WrappedCalls.lean",
+        "formal/FrontierResearch/WrappedCalls/Chain.lean",
+        "formal/FrontierResearch/WrappedCalls/Checks.lean",
+        "formal/FrontierResearch/WrappedCalls/Descent.lean",
+        "formal/FrontierResearch/WrappedCalls/FrameTest.lean",
+        "formal/FrontierResearch/WrappedCalls/Frames.lean",
+        "formal/FrontierResearch/WrappedCalls/Loop.lean",
+        "formal/FrontierResearch/WrappedCalls/Occurrence.lean",
+        "formal/FrontierResearch/WrappedCalls/Projection.lean",
+        "formal/FrontierResearch/WrappedCalls/Provenance.lean",
+        "formal/FrontierResearch/WrappedCalls/Record.lean",
+        "formal/FrontierResearch/WrappedCalls/Supply.lean",
+        "formal/audit.json",
+        "experiments/wrapped-calls/check.py",
+        "results/wrapped-calls/replay.json"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "Q044",
+      "title": "Can an ordinary typing start an infinite sequence of blocked supplies?",
+      "status": "open",
+      "owner": "Codex TLCA-23 blocked-calls",
+      "path": "research/questions/Q044.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "A065",
+      "title": "Force one normal assignment at a two-variable call",
+      "status": "completed",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "research/approaches/A065.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "C019",
+        "C029",
+        "C041",
+        "C043",
+        "Q017"
+      ],
+      "evidence": [
+        "notes/pair-witness.md",
+        "formal/FrontierResearch/PairWitness.lean",
+        "formal/FrontierResearch/PairWitness/Calls.lean",
+        "formal/FrontierResearch/PairWitness/Controls.lean",
+        "formal/FrontierResearch/PairWitness/Copies.lean",
+        "formal/FrontierResearch/PairWitness/Descent.lean",
+        "formal/FrontierResearch/PairWitness/Failure.lean",
+        "formal/FrontierResearch/PairWitness/Finite.lean",
+        "formal/FrontierResearch/PairWitness/Fork.lean",
+        "formal/FrontierResearch/PairWitness/Lift.lean",
+        "formal/FrontierResearch/PairWitness/Minimal.lean",
+        "formal/FrontierResearch/PairWitness/Principal.lean",
+        "formal/FrontierResearch/PairWitness/Rank.lean",
+        "formal/FrontierResearch/PairWitness/Record.lean",
+        "formal/FrontierResearch/PairWitness/Stages.lean",
+        "formal/FrontierResearch/PairWitness/Stream.lean",
+        "formal/FrontierResearch/PairWitness/Terminal.lean",
+        "formal/audit.json",
+        "experiments/pair-witness/check.py"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "One normal assignment of five nodes suffices if postponement fails",
+      "status": "established",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "research/claims/C047.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "A065"
+      ],
+      "evidence": [
+        "notes/pair-witness.md",
+        "formal/FrontierResearch/PairWitness.lean",
+        "formal/FrontierResearch/PairWitness/Calls.lean",
+        "formal/FrontierResearch/PairWitness/Controls.lean",
+        "formal/FrontierResearch/PairWitness/Copies.lean",
+        "formal/FrontierResearch/PairWitness/Descent.lean",
+        "formal/FrontierResearch/PairWitness/Failure.lean",
+        "formal/FrontierResearch/PairWitness/Finite.lean",
+        "formal/FrontierResearch/PairWitness/Fork.lean",
+        "formal/FrontierResearch/PairWitness/Lift.lean",
+        "formal/FrontierResearch/PairWitness/Minimal.lean",
+        "formal/FrontierResearch/PairWitness/Principal.lean",
+        "formal/FrontierResearch/PairWitness/Rank.lean",
+        "formal/FrontierResearch/PairWitness/Record.lean",
+        "formal/FrontierResearch/PairWitness/Stages.lean",
+        "formal/FrontierResearch/PairWitness/Stream.lean",
+        "formal/FrontierResearch/PairWitness/Terminal.lean",
+        "formal/audit.json",
+        "experiments/pair-witness/check.py"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "Q045",
+      "title": "Can a preceding argument defeat the bound on product visits?",
+      "status": "open",
+      "owner": "Codex TLCA-23 extra-argument",
+      "path": "research/questions/Q045.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "C047"
+      ],
+      "evidence": [
+        "notes/pair-witness.md"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Finite table and raw reduction checks for the pair test",
+      "status": "inconclusive",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "experiments/records/E001.md",
+      "next_step": "Do not infer witness existence or absence from these controls.",
+      "depends_on": [
+        "A065"
+      ],
+      "evidence": [
+        "experiments/pair-witness/probe.py",
+        "results/pair-witness/probe.json",
+        "experiments/manifest.json"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "A066",
+      "title": "One fresh replay for the library",
+      "status": "completed",
+      "owner": "Codex TLCA-23 replay-once",
+      "path": "research/approaches/A066.md",
+      "next_step": "Maintain coverage on changes to the library or pinned Lean version.",
+      "depends_on": [],
+      "evidence": [
+        "scripts/check_formal.py",
+        "scripts/ReplayImports.lean",
+        "tests/test_formal.py"
+      ],
+      "reviews": [
+        "reviews/replay-once.md"
+      ]
     }
   ]
 }

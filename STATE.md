@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
+**Historical EP remains open in general.** [C045](research/claims/C045.md) proves it when no odd closed walk reaches an active sort. [Q043](research/questions/Q043.md) asks if such an active sort needs to occur as a product result. The diagonal case remains outside both conditions.
+
+[One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
 
 [One application of two variables](output/pdf/two-variables.pdf) proves [C019](research/claims/C019.md), which reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
 
@@ -96,11 +98,13 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C039](research/claims/C039.md) rules out one open head computation in [Q036](research/questions/Q036.md). Closed families remain possible candidates. [C040](research/claims/C040.md) answers [Q037](research/questions/Q037.md). Direct calls cannot force an infinite sequence. [Q038](research/questions/Q038.md) allows an identity around a bound variable.
 
-[C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The residual case of [Q034](research/questions/Q034.md) involves the latter. [C042](research/claims/C042.md) answers [Q039](research/questions/Q039.md) at ΠX:t.X. More arguments are possible even in passing instances. [Q040](research/questions/Q040.md) allows a functional domain.
+[C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The latter was the difficult case of [Q034](research/questions/Q034.md). [C042](research/claims/C042.md) answers [Q039](research/questions/Q039.md) at ΠX:t.X. More arguments are possible even in passing instances. [Q040](research/questions/Q040.md) allows a functional domain.
 
 [C043](research/claims/C043.md) gives exact substitution and change of a sorted declaration when every resulting type reduces to a lambda-free term, including the inert region of [Q034](research/questions/Q034.md). It leaves arbitrary further reductions open. [Q041](research/questions/Q041.md) asks about terminal applications.
 
-[C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both remain open. [Issue 65](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/65) explores a separate interpretation of type arguments.
+[C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both are now proved by C045.
+
+[C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) is the next visit test in issue 68. [E001](experiments/records/E001.md) is inconclusive.
 
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
@@ -167,5 +171,9 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A060, C043 | TLCA-23 result-family | [Substitution at a family of result types](reviews/result-family.md) at b6ec501. |
 | A061 | TLCA-23 family-paper | [Substitution at a reduced type](output/pdf/result-family.pdf) with [build and readings](reviews/result-family-paper.md). |
 | A062, C044 | TLCA-23 wrap-gap | [One function argument](reviews/wrap-gap.md) at 83bd34a. |
+| A063, C045 | TLCA-23 inert-model | [Two-context proof and controls](reviews/inert-model.md) at 3734892. |
+| A064, C046 | TLCA-23 wrapped-calls | [First round](reviews/wrapped-calls.md) at 7d52530. |
+| A065, C047, E001 | TLCA-23 pair-witness | [First round](reviews/pair-witness.md) at 685fb36. |
+| A066 | TLCA-23 replay-once | [Coverage and clean check](reviews/replay-once.md) at 8cf6319. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
