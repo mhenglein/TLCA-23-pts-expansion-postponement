@@ -52,3 +52,5 @@
 [A027](approaches/A027.md) presents the marked proof and its external hypothesis in [Keeping the codomain under the binder](../output/pdf/stored-codomain.pdf). Only the recursive call on the codomain needs to follow a reduction before using induction.
 
 [A028](approaches/A028.md) refutes the premise of [Q015](questions/Q015.md) in the one-sort system by [a typed looping family](claims/C018.md). The identity has a direct proof despite the infinite possible descent. [Q016](questions/Q016.md) asks which result type the body actually needs.
+
+[A029](approaches/A029.md) proves [a uniform equivalence for two variables](claims/C019.md). The test asks for any sorted assignment to f x after two independent declarations. It needs no prescribed reduction strategy. [Q017](questions/Q017.md) asks whether one can always supply it.

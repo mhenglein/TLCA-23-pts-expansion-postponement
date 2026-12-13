@@ -118,6 +118,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test a type returned by exposing products only at application.
 
+- [A029: Is any sorted type for two variables enough?](../research/approaches/A029.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Find a sortable result below an exposed codomain after changing one binder.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -192,6 +196,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test a type returned by exposing products only at application.
 
+- [C019: Some sorted result for two variables is equivalent to universal EP](../research/claims/C019.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Find a sortable result below an exposed codomain after changing one binder.
+
 ## Experiments
 
 No records yet.
@@ -261,3 +269,7 @@ No records yet.
 - [Q016: Can the needed codomain be obtained from the head of the body?](../research/questions/Q016.md) (open)
   - Owner: Unassigned
   - Next: Test a type returned by exposing products only at application.
+
+- [Q017: Does each typable two-variable application have some sorted result?](../research/questions/Q017.md) (open)
+  - Owner: Unassigned
+  - Next: Find a sortable result below an exposed codomain after changing one binder.

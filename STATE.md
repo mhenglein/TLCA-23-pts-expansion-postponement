@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
+**Historical EP remains open in general.** [C019](research/claims/C019.md) reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
+
+[C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
 
 [C016](research/claims/C016.md) shows that some erased types cannot be restored exactly, even when EP holds. This limits the transfer method.
 
@@ -77,5 +79,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A026, C017 | TLCA-23 marks | Intrinsic marked induction f7f6de3 |
 | A027 | TLCA-23 marks-note | Paper on the normalizing case 1397800 |
 | A028, C018 | TLCA-23 loop | Typed obstruction to selective descent 078c3b7 |
+| A029, C019 | TLCA-23 pair | Two-variable criterion af1236f |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

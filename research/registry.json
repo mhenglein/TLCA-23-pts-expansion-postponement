@@ -1145,6 +1145,77 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A029",
+      "title": "Is any sorted type for two variables enough?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A029.md",
+      "next_step": "Find a sortable result below an exposed codomain after changing one binder.",
+      "depends_on": [
+        "C002",
+        "C004",
+        "C015",
+        "C016",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Pair.lean",
+        "formal/FrontierResearch/Companion.lean",
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/GuardTest.lean",
+        "formal/FrontierResearch/PairTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/pair.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Some sorted result for two variables is equivalent to universal EP",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C019.md",
+      "next_step": "Find a sortable result below an exposed codomain after changing one binder.",
+      "depends_on": [
+        "A029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Pair.lean",
+        "formal/FrontierResearch/Companion.lean",
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/GuardTest.lean",
+        "formal/FrontierResearch/PairTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/pair.md"
+      ]
+    },
+    {
+      "id": "Q017",
+      "title": "Does each typable two-variable application have some sorted result?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q017.md",
+      "next_step": "Find a sortable result below an exposed codomain after changing one binder.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Pair.lean",
+        "formal/FrontierResearch/Companion.lean",
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/GuardTest.lean",
+        "formal/FrontierResearch/PairTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }

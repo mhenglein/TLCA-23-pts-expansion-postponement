@@ -6,6 +6,8 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
+**[A test using only f x](research/claims/C019.md).** Declare x and f with types formed independently in the same context. If f x can be typed using only reductions, can it always be given some type that itself has a sort using only reductions? Across all specifications, [Lean proves](formal/FrontierResearch/PairTest.lean) that this question is equivalent to historical postponement. [The existence question remains open](research/questions/Q017.md).
+
 **[The weakly normalizing case](output/pdf/stored-codomain.pdf).** If every legal expression has a β-normal form, historical EP follows by retaining the result type inside each lambda. [Our Lean proof](formal/FrontierResearch/Intrinsic.lean) starts from strong normalization of terms with binary marks. [Villatoro's Theorem 5.3](https://hexagonmath.org/pdf/2612.00215v1#page=12) supplies that premise. This gives an alternative proof of part of Poll's stated result. [Full argument](research/claims/C017.md) · [Proof review](reviews/marks.md) · [Paper review](reviews/marks-paper.md)
 
 **[Why the same induction can fail](research/claims/C018.md).** A closed identity in ★:★ needs no expansion. Yet visiting all possible reductions of its stored result type permits infinite descent for every decoration. [Lean obstruction](formal/FrontierResearch/LoopTest.lean)
@@ -18,7 +20,7 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 **[A simple special case](research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example satisfies this condition.
 
-**[The exact remaining test](research/claims/C013.md).** Pass one lambda to another at the exact type written on the binder. Substitution works immediately. After any further reductions of the resulting body, can we reduce a little more and type it without expansion at a reduct of its original type? A positive answer for all such calls proves historical postponement. One counterexample refutes it.
+**[A second equivalent test](research/claims/C013.md).** Pass one lambda to another at the exact type written on the binder. Substitution works immediately. After any further reductions of the resulting body, can we reduce a little more and type it without expansion at a reduct of its original type? A positive answer for all such calls proves historical postponement. One counterexample refutes it.
 
 Run `python3.12 scripts/check_formal.py` with Lean 4.33.1 for the axiom audits and kernel replay. Run `python3.12 scripts/check.py` for the repository checks.
 
