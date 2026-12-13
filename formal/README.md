@@ -67,3 +67,5 @@ The mathematical judgments append the newest declaration on the right. [Rules](F
 ## Forgetting sort names
 
 [Collapse](FrontierResearch/Collapse.lean) maps all sorts to the one sort of Delay.P and proves that reductions lift back. [Uniqueness](FrontierResearch/Uniqueness.lean) isolates an ordinary product formation condition and proves it under either functionality or availability of products for every pair of sorts. [Reflection](FrontierResearch/Reflection.lean) restores the exact image of an assigned type using that condition. Its final two equivalences concern EP for classes of specifications. They leave EP in Delay.P undecided. [Full argument](../research/claims/C015.md). Of 27 new public theorems, Reflection.oneSort is axiom-free. Collapse.renames and Uniqueness.lookupEq use only propext. The remaining 24 use propext and Quot.sound.
+
+[ManySorts](FrontierResearch/ManySorts.lean) exhibits a specification satisfying EP but failing exact restoration. The source and one-sort typings setup and image use no axioms. The four theorems ep, noImage, notReflects and result use propext and Quot.sound. [Example and proof](../research/claims/C016.md).

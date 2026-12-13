@@ -42,3 +42,5 @@
 [A022](approaches/A022.md) gives [a criterion for finite sequences of arguments and a theorem for ranked systems](claims/C014.md). The weak inequality on the codomain is needed by the proof. Q012 stays open with only the domain comparison. [Q013](questions/Q013.md) asks how much the one-sort system controls other systems with cycles.
 
 [A023](approaches/A023.md) proves [exact restoration of assigned types](claims/C015.md) for two classes of systems. [Q014](questions/Q014.md) asks whether expansion postponement holds in their common one-sort test case. This is distinct from the test of the multivalued boundary in Q013.
+
+[A024](approaches/A024.md) resolves [Q013](questions/Q013.md) negatively in general. [The counterexample](claims/C016.md) still admits postponement. It leaves open weakening the exact image equality to reduction.

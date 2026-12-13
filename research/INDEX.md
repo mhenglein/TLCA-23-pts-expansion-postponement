@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
 
+- [A024: Can exact sort restoration fail even when EP holds?](../research/approaches/A024.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a reduct of the erased assigned type can always be restored.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -160,6 +164,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
 
+- [C016: Restoring an exact erased type can fail even when EP holds](../research/claims/C016.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a reduct of the erased assigned type can always be restored.
+
 ## Experiments
 
 No records yet.
@@ -214,9 +222,9 @@ No records yet.
   - Owner: Unassigned
   - Next: Test ranks on domain and result sorts and track new calls after substitution.
 
-- [Q013: Can an R proof after forgetting all sort names be lifted back?](../research/questions/Q013.md) (open)
-  - Owner: Unassigned
-  - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
+- [Q013: Can an R proof after forgetting all sort names be lifted back?](../research/questions/Q013.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: C015 proves restoration for two classes. C016 refutes it in general. Test weakening the image condition to reduction.
 
 - [Q014: Can the one-sort problem be solved directly?](../research/questions/Q014.md) (open)
   - Owner: Unassigned

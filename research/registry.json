@@ -861,19 +861,22 @@
     {
       "id": "Q013",
       "title": "Can an R proof after forgetting all sort names be lifted back?",
-      "status": "open",
-      "owner": "Unassigned",
+      "status": "resolved",
+      "owner": "Codex TLCA-23",
       "path": "research/questions/Q013.md",
-      "next_step": "Test lifting R from the one-sort system while retaining the product at abstraction.",
+      "next_step": "C015 proves restoration for two classes. C016 refutes it in general. Test weakening the image condition to reduction.",
       "depends_on": [
         "C014"
       ],
       "evidence": [
-        "formal/FrontierResearch/Spines.lean",
-        "formal/FrontierResearch/Ranks.lean",
+        "formal/FrontierResearch/Reflection.lean",
+        "formal/FrontierResearch/ManySorts.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/reflection.md",
+        "reviews/many-sorts.md"
+      ]
     },
     {
       "id": "A023",
@@ -932,6 +935,43 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A024",
+      "title": "Can exact sort restoration fail even when EP holds?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A024.md",
+      "next_step": "Test whether a reduct of the erased assigned type can always be restored.",
+      "depends_on": [
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManySorts.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/many-sorts.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Restoring an exact erased type can fail even when EP holds",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C016.md",
+      "next_step": "Test whether a reduct of the erased assigned type can always be restored.",
+      "depends_on": [
+        "A024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManySorts.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/many-sorts.md"
+      ]
     }
   ]
 }

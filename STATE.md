@@ -2,7 +2,9 @@
 
 **Historical EP remains open in general.** [C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
 
-[C014](research/claims/C014.md) proves it when every rule (s,t,u) has rank(s) &lt; rank(u) and rank(t) ≤ rank(u). The two inequalities control every later argument even if one type has several sorts.
+[C016](research/claims/C016.md) shows that some erased types cannot be restored exactly, even when EP holds. This limits the transfer method.
+
+[C014](research/claims/C014.md) proves EP when every rule (s,t,u) has rank(s) &lt; rank(u) and rank(t) ≤ rank(u). The two inequalities control every later argument even if one type has several sorts.
 
 [C013](research/claims/C013.md) proves it for every specification where the result sorts and domain sorts of product rules are disjoint. The general test now needs only an exact substitution of a lambda. The remaining issue is how to follow contractions after that substitution.
 
@@ -36,8 +38,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Passing one lambda to another](output/pdf/passing-a-lambda.pdf) proves C013 and the printed counterexample in four pages, with four proof appendices.
 
-[Q013](research/questions/Q013.md) asks whether a proof in the one-sort system can be lifted to an ordinary judgment with its original sort names.
-
 Exact assigned images in [Q013](research/questions/Q013.md) can be restored whenever a compatible ordinary body type can replace the codomain in an ordinary product. This suffices for the transfer to [Q014](research/questions/Q014.md).
 
 | Work | Session | Evidence |
@@ -64,5 +64,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A021 | TLCA-23 functions-note | Paper and proof appendices 7e23cd7 |
 | A022, C014 | TLCA-23 ranks | Argument lists and product ranks 73198f0 |
 | A023, C015 | TLCA-23 reflection | Sort erasure and restoration 14b773b |
+| A024, C016 | TLCA-23 multivalued | Exact restoration fails 3fbba95 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
