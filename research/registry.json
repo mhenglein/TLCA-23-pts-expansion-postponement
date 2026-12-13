@@ -666,6 +666,25 @@
         "sources/sha256.txt"
       ],
       "reviews": []
+    },
+    {
+      "id": "A018",
+      "title": "Can a fresh reader reconstruct the one-call test?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A018.md",
+      "next_step": "Test the restriction to typed substitutions in the projection argument.",
+      "depends_on": [
+        "C011",
+        "A017"
+      ],
+      "evidence": [
+        "paper/probe.py",
+        "output/pdf/one-open-call.pdf"
+      ],
+      "reviews": [
+        "reviews/probe-paper.md"
+      ]
     }
   ]
 }

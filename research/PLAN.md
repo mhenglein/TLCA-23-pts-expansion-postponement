@@ -30,3 +30,5 @@
 [A016](approaches/A016.md) proves a single test for cofinality even with permissions on whole redexes. [C011](claims/C011.md) uses arbitrary raw substitutions. [Q010](questions/Q010.md) separates the case of typed substitutions.
 
 [A017](approaches/A017.md) records additional prior criteria, the delayed lambda rule, a qualification to Poll’s substitution argument and a non-normalizing example covered by existing work. Keep restrictions on the specification distinct from restrictions on the reduction paths.
+
+[A018](approaches/A018.md) gives the four-page argument for [C011](claims/C011.md). Distinguish closure under arbitrary substitution on raw terms from the typed test that forces cofinality. The next question concerns the use of the two distinct annotations under a typing constraint.

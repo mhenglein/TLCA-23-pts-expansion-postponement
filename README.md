@@ -1,8 +1,10 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Reviews](reviews)
+[One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Reviews](reviews)
 
 **The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
+
+**[One identity call tests which reductions a proof can follow](research/claims/C011.md).** Under the closure laws in the paper, handling this call forces the chosen paths to reach a further reduct of every requested term. We still need those paths to preserve product formation. If Πx:A.B is sorted without expansion and B moves to C along a chosen path, can we also sort Πx:A.C without expansion? [The next test](research/questions/Q010.md) restricts substitution to typed terms.
 
 **[An exact type to test](research/claims/C008.md).** A number k attached to a reduction-only proof determines a single judgment. Develop its term once and its assigned type 1+k times, leaving the context fixed. Historical postponement is equivalent to every such judgment being derivable without expansion. One failure would disprove it. The [remaining product step](research/questions/Q007.md) is open.
 

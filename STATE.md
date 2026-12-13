@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open here.** The [new four-page note](output/pdf/parallel-development.pdf) proves the lambda test and the sharp delay bound. The [first note](output/pdf/one-codomain.pdf) treats a single codomain. A [second equivalence](research/claims/C004.md) isolates applications.
+**Historical EP remains open here.** [One open call tests cofinality](output/pdf/one-open-call.pdf) shows why the choice of paths alone does not settle it. We must still show that the selected changes to the codomain of a sorted product preserve its formation without expansion.
+
+The [second four-page note](output/pdf/parallel-development.pdf) proves the lambda test and the sharp delay bound. The [first note](output/pdf/one-codomain.pdf) treats a single codomain. A [second equivalence](research/claims/C004.md) isolates applications.
 
 The [parallel proof](research/claims/C006.md) reduces the question to a single development of an introduced lambda. Allow a reduction of the context as in C004. Can the developed annotation and body be reduced further so that the lambda has a reduction-only typing below the original product? This is [Q005](research/questions/Q005.md).
 
@@ -20,6 +22,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Further source checks](sources/README.md) cover earlier criteria, Siles’s delayed premise and the jiamo level theorem. They also record an objection to the induction in Poll’s Lemma 10. No repository proof uses it.
 
+[Two independent readings](reviews/probe-paper.md) checked the one-call argument and the distinction between the printed and historical rules.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -38,5 +42,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A015, C010 | TLCA-23 layers | Restricted preservation and its limit acabdf1 |
 | A016, C011 | TLCA-23 probe | A single open call a4c2a57 |
 | A017 | TLCA-23 bibliography | Source comparison and four additional digests |
+| A018 | TLCA-23 probe-note | Reviewed paper 867d6b0 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

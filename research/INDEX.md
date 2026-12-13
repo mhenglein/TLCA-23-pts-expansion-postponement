@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Compare any recovered full texts and keep the product-normalization obligation explicit.
 
+- [A018: Can a fresh reader reconstruct the one-call test?](../research/approaches/A018.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test the restriction to typed substitutions in the projection argument.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

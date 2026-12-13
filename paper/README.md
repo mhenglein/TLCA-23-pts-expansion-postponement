@@ -1,10 +1,18 @@
+# One open call tests cofinality
+
+[Four-page PDF](../output/pdf/one-open-call.pdf) · [Source](probe.py) · [Review](../reviews/probe-paper.md)
+
+Theorem 1 tests whether a relation on raw terms can follow any β reduction, possibly by reducing further. Theorem 2 realizes the test with a typed example. Theorem 3 isolates the product formation step still needed for historical EP.
+
+Run `python3 paper/probe.py` using the tools listed below. The PDF links to revision 619d73a.
+
 # One test for expansion postponement
 
 [Four-page PDF](../output/pdf/parallel-development.pdf) · [Source](parallel.py) · [Review](../reviews/parallel-paper.md)
 
 Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open.
 
-Run `python3 paper/parallel.py` with the same tools as the first note below. The new paper links to revision 609de5b. Both notes share [layout.py](layout.py).
+Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All three notes share [layout.py](layout.py).
 
 # One codomain for two premises
 
