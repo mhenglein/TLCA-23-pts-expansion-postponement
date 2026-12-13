@@ -13,6 +13,7 @@ import FrontierResearch.SlotTest
 import FrontierResearch.FeedbackTest
 import FrontierResearch.UniversalTest
 import FrontierResearch.ConstantTest
+import FrontierResearch.SortPathTest
 namespace FrontierResearch
 open Tm
 
