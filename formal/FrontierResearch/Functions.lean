@@ -102,10 +102,10 @@ theorem necessary (ep : EP P) : Matched P := by
   exact ⟨_, _, .refl, p, d⟩
 
 /-- A second request to the same function hypothesis makes its actual
-    annotation accept d. Keep both codomain paths for the final type. -/
-private theorem matchBinder (gf : Handles P Γ f (pi A B)) (rf : Red f (lam L b))
+    annotation accept d. The new binder reduces from both L and W. -/
+theorem matchBinder (gf : Handles P Γ f (pi A B)) (rf : Red f (lam L b))
     (hd : R P Γ d W) (aw : Red A W) :
-    ∃ K z E C s, Red b z ∧ Red B C ∧ Red E C ∧ R P (K :: Γ) z E ∧
+    ∃ K z E C s, Red L K ∧ Red W K ∧ Red b z ∧ Red B C ∧ Red E C ∧ R P (K :: Γ) z E ∧
       R P Γ (pi K E) (sort s) ∧ R P Γ d K := by
   obtain ⟨_, _, p, q, g⟩ := gf rf
   obtain ⟨_, _, rfl, lx, _⟩ := fromLam p
@@ -121,7 +121,8 @@ private theorem matchBinder (gf : Handles P Γ f (pi A B)) (rf : Red f (lam L b)
   obtain ⟨_, _, h, body, prod⟩ := Repair.generation g
   obtain ⟨_, _, e, _, ec⟩ := h.pi_inv
   cases e
-  exact ⟨_, _, _, _, _, bz, bc, ec, body, prod, .reduce rfl hd (wz.trans zk)⟩
+  exact ⟨_, _, _, _, _, lx.trans (xa.trans (rz.trans zk)), wz.trans zk, bz, bc, ec,
+    body, prod, .reduce rfl hd (wz.trans zk)⟩
 
 private theorem along (r : Red b c) (p : Red a d) : Red (b.inst a) (c.inst d) :=
   .trans (r.sub (single _)) (arg _ p)
@@ -141,13 +142,13 @@ theorem combine (h : Matched P) : Combine P := by
   rcases split yu with ⟨X, v, cv⟩ | ⟨b, d, yb, cd, ub⟩
   · obtain ⟨_, _, p, aw, gd⟩ := ga (ac.trans cv)
     obtain ⟨_, _, rfl, _, _⟩ := fromLam p
-    obtain ⟨_, _, _, _, _, yz, bc, ec, gz, gp, d⟩ := matchBinder gf fg gd aw
+    obtain ⟨_, _, _, _, _, _, _, yz, bc, ec, gz, gp, d⟩ := matchBinder gf fg gd aw
     have step := along yz (cv.trans p)
     obtain ⟨_, uj, zj⟩ := Conv.join (.trans (.symm (.red yu)) (.red step))
     obtain ⟨_, _, jv, ct, m⟩ := (h gz gp d zj).reduce (ec.sub (single _))
     exact ⟨_, _, uj.trans jv, (along bc (ac.trans (cv.trans p))).trans ct, m⟩
   · obtain ⟨_, _, p, aw, gd⟩ := ga (ac.trans cd)
-    obtain ⟨_, _, _, _, _, bz, bc, ec, gz, _, d⟩ :=
+    obtain ⟨_, _, _, _, _, _, _, bz, bc, ec, gz, _, d⟩ :=
       matchBinder gf (fg.trans (.lam .refl yb)) gd aw
     exact ⟨_, _, ub.trans (along bz p), along bc (ac.trans (cd.trans p)),
       .reduce rfl (instantiate gz d) (ec.sub (single _))⟩

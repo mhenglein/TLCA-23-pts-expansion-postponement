@@ -24,6 +24,7 @@ import FrontierResearch.ColourTest
 import FrontierResearch.ColourConflictTest
 import FrontierResearch.DirectedTest
 import FrontierResearch.SignedTest
+import FrontierResearch.GapTest
 namespace FrontierResearch
 open Tm
 

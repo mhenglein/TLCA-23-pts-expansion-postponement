@@ -77,26 +77,26 @@ theorem Safe.move (g : Safe P K Γ m T) (w : Future P Γ Δ ρ) :
   exact g ⟨v.valid, fun h => by simpa only [ren_ren] using v.ordinary (w.ordinary h),
     fun h => by simpa only [ren_ren] using v.only (w.only h)⟩
 
-private theorem changeH (h : Handles P Γ m T) (c : Conv T U) : Handles P Γ m U := by
+theorem changeH (h : Handles P Γ m T) (c : Conv T U) : Handles P Γ m U := by
   intro n r
   obtain ⟨v, w, p, q, g⟩ := h r
   obtain ⟨_, l, k⟩ := Conv.join (.trans c.symm (.red q))
   exact ⟨_, _, p, l, .reduce rfl g k⟩
 
-private theorem expandH (h : Handles P Γ n T) (r : Red m n) : Handles P Γ m T := by
+theorem expandH (h : Handles P Γ n T) (r : Red m n) : Handles P Γ m T := by
   intro x p
   obtain ⟨_, a, b⟩ := Conv.join (.trans (.symm (.red r)) (.red p))
   obtain ⟨_, _, q, k, g⟩ := h a
   exact ⟨_, _, b.trans q, k, g⟩
 
-private theorem feedRed (r : Red m n) (args : List (Tm S)) : Red (feed m args) (feed n args) := by
+theorem feedRed (r : Red m n) (args : List (Tm S)) : Red (feed m args) (feed n args) := by
   induction args generalizing m n with
   | nil => exact r
   | cons a rest i => exact i (.app r .refl)
 
-private def Stuck (m : Tm S) := ∀ {A b}, Red m (lam A b) → False
+def Stuck (m : Tm S) := ∀ {A b}, Red m (lam A b) → False
 
-private theorem neutralStep (h : Stuck f) (g : Handles P Γ f (pi A B))
+theorem neutralStep (h : Stuck f) (g : Handles P Γ f (pi A B))
     (d : Handles P Γ a A) : Stuck (app f a) ∧ Handles P Γ (app f a) (B.inst a) := by
   constructor
   · intro L b p
