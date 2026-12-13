@@ -314,6 +314,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 inert-input
   - Next: Look for a failed input in the fixed table of C060.
 
+- [A078: Close the dependent prefix of the three-node test](../research/approaches/A078.md) (completed)
+  - Owner: Codex TLCA-23 singleton
+  - Next: Test a root contraction on the left and an internal contraction on the right.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -559,6 +563,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C061: A single contraction in the closed-product test](../research/claims/C061.md) (established)
   - Owner: Codex TLCA-23 blocked-calls
   - Next: Can the changed supplier keep creating surviving wrappers? Check actual selection separately.
+
+- [C062: One declaration for a three-node subject](../research/claims/C062.md) (established)
+  - Owner: Codex TLCA-23 singleton
+  - Next: Decide whether some reduct of the first closed product always has the second sort.
 
 ## Experiments
 

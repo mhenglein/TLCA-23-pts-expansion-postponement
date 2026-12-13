@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[One declaration](../research/claims/C062.md).** Extending Θ by two sorts allows a single variable in the context of a fixed normal subject. A closed two-lambda term with varying annotation gives another equivalent question. [Proof and limits](../reviews/singleton.md)
+
 **[Three nodes](../research/claims/C054.md) and [seven nodes](../research/claims/C060.md).** The former counts a fixed subject. The latter counts the unique product exposed in a restricted test for its declaration. Either universal test is equivalent to historical EP. The second test can still involve arbitrary finite tables, even with every earlier declaration successful.
 
 [Blocked supplies](../research/claims/C052.md) · [One supplier](../research/claims/C061.md) · [Infinite visits](../research/claims/C053.md) · [Substitution plans](../research/claims/C055.md) · [One lambda](../research/claims/C056.md) · [Nested lambdas](../research/claims/C058.md) · [Fork in the extension](../research/claims/C057.md) · [Inert inputs](../research/claims/C059.md) · [Evidence](../reviews/parallel-integration.md)

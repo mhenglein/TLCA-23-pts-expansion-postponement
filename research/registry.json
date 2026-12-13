@@ -3713,6 +3713,27 @@
       ]
     },
     {
+      "id": "A078",
+      "title": "Close the dependent prefix of the three-node test",
+      "status": "completed",
+      "owner": "Codex TLCA-23 singleton",
+      "path": "research/approaches/A078.md",
+      "next_step": "Test a root contraction on the left and an internal contraction on the right.",
+      "depends_on": [
+        "C047",
+        "C054",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Singleton.lean",
+        "formal/FrontierResearch/SingletonTest.lean",
+        "formal/FrontierResearch/SingletonControl.lean"
+      ],
+      "reviews": [
+        "reviews/singleton.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -3964,6 +3985,29 @@
       ],
       "reviews": [
         "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "One declaration for a three-node subject",
+      "status": "established",
+      "owner": "Codex TLCA-23 singleton",
+      "path": "research/claims/C062.md",
+      "next_step": "Decide whether some reduct of the first closed product always has the second sort.",
+      "depends_on": [
+        "A078",
+        "C047",
+        "C054",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Singleton.lean",
+        "formal/FrontierResearch/SingletonTest.lean",
+        "formal/FrontierResearch/SingletonControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/singleton.md"
       ]
     }
   ]
