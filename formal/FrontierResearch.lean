@@ -31,6 +31,8 @@ import FrontierResearch.DemandTest
 import FrontierResearch.ComponentTest
 import FrontierResearch.FreshTest
 import FrontierResearch.FamilyTest
+import FrontierResearch.WrapTest
+import FrontierResearch.InertModel
 namespace FrontierResearch
 open Tm
 

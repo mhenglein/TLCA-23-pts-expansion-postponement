@@ -32,6 +32,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 ## What a failure would require
 
+**[One independent function argument](../research/claims/C044.md)** suffices to detect any failure in the class of specifications where no odd closed walk can reach an active sort. Use an enlargement with two fresh sorts. It suffices to test whether the upper and lower classes agree at a particular term λY:o.λf:T.h Y (f a₁ … aₖ). This holds for T = A → A at a free variable A. The [general test](../research/questions/Q042.md) is open. [Lean proof](../formal/FrontierResearch/WrapTable.lean#L183-L199) · [Controls](../formal/FrontierResearch/WrapTest.lean) · [Review](../reviews/wrap-gap.md)
+
 **[Two typed lambdas suffice to witness a failed test](../research/claims/C037.md)** if historical postponement fails. Both pass all tests using the lower class of arguments. Giving the second to the first at its exact annotation suffices to make a test fail, possibly after more lower arguments. Both the call and its immediate contractum have reduction-only proofs. The argument walks can use lambda introductions at every vertex. [Lean proof](../formal/FrontierResearch/FirstGap.lean#L71-L125) · [Walks](../formal/FrontierResearch/GapWalk.lean#L63-L90) · [Review](../reviews/lambda-gap.md)
 
 **[Every failure forces repeated forward walks](../research/claims/C035.md)** in the argument tests. Each triple in a sequence reaches the next by both an odd and an even number of forward steps. Both lengths are positive. This need not give a directed cycle. [Lean proof](../formal/FrontierResearch/Directed.lean#L94-L120) · [Examples](../formal/FrontierResearch/DirectedTest.lean)

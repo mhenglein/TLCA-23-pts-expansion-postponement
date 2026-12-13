@@ -185,3 +185,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Substitution and changes of declaration
 
 [BareResult](FrontierResearch/BareResult.lean) types lambda-free subjects and defines the condition on all finite lists. [ResultFamily](FrontierResearch/ResultFamily.lean) carries a change under products and into applications. [FamilySubst](FrontierResearch/FamilySubst.lean#L40-L102) proves simultaneous substitution and the two main consequences. [FamilyRoute](FrontierResearch/FamilyRoute.lean) supplies the sort and arrow conditions and the exact remaining tests. [FamilyTest](FrontierResearch/FamilyTest.lean) checks positive and negative examples. [Proof and scope](../research/claims/C043.md) · [Review and 37 audits](../reviews/result-family.md)
+
+## One independent function argument
+
+[WrapGap](FrontierResearch/WrapGap.lean) treats any finite list of independent domains with class agreement. [WrapTransfer](FrontierResearch/WrapTransfer.lean#L276-L305) turns a failed list at a lambda-free type with R-sorted endpoints into a gap at one displayed term. [WrapSort](FrontierResearch/WrapSort.lean) recovers the endpoints for inert sorts. [WrapTable](FrontierResearch/WrapTable.lean#L183-L199) gives the exact equivalence with Q034. [WrapTest](FrontierResearch/WrapTest.lean) checks System F and two controls. [Proof and scope](../research/claims/C044.md) · [Open test](../research/questions/Q042.md) · [Review and 31 audits](../reviews/wrap-gap.md)
