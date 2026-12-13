@@ -76,3 +76,5 @@
 [A039](approaches/A039.md) proves the sufficiency proposed in [Q024](questions/Q024.md). [Two tests in one fixed system](claims/C027.md) use only R inputs. It remains open whether the second follows from the first. [Q025](questions/Q025.md) seeks one sorted product out of any possible exposures.
 
 [A040](approaches/A040.md) answers the sufficiency question in [Q025](questions/Q025.md). For each typable application reaching a product, [one typable body](claims/C028.md) suffices, even at an unspecified type. The fixed Ω suffices for all systems. [Q026](questions/Q026.md) asks for existence and suggests working on one head contraction without prescribing a later path.
+
+[A041](approaches/A041.md) proves that recovering any typing of any reduct after one substitution suffices. [C029](claims/C029.md) handles arbitrary additional reductions and nonconvertible function types. [Q027](questions/Q027.md) asks for an actual recovery and proposes a relation on the mismatched types.

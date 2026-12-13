@@ -125,3 +125,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## One typable product body
 
 [ProductHead](FrontierResearch/ProductHead.lean) defines both tests and recovers a sorting after changing a binder. [HeadPair](FrontierResearch/HeadPair.lean) proves the two-variable test and both universal equivalences. [HeadTable](FrontierResearch/HeadTable.lean) reduces the universal question to either test in Ω. [HeadTest](FrontierResearch/HeadTest.lean) characterizes a possible refutation and checks the three examples. [Proof](../research/claims/C028.md) · [Review and 27 new audits](../reviews/product-head.md)
+
+## Typability after one substitution
+
+[WeakHead](FrontierResearch/WeakHead.lean) standardizes to a product and projects a head step across extra reductions. [SortPaths.commonDomain](FrontierResearch/SortPaths.lean#L86-L100) and [HeadCall](FrontierResearch/HeadCall.lean) keep further arguments typable even at unrelated result types. [RootSubst](FrontierResearch/RootSubst.lean) gives a substitution criterion and the exact quantifiers of failure. [HeadCallTest](FrontierResearch/HeadCallTest.lean) contains the controls. [Proof](../research/claims/C029.md) · [Review and 27 audits](../reviews/head-call.md)

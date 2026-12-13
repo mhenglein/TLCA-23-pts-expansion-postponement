@@ -70,6 +70,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C028](research/claims/C028.md) proves that an R typing of one reachable product body suffices, even when tested just in Ω. [Q026](research/questions/Q026.md) asks whether such a body always exists.
 
+[C029](research/claims/C029.md) reduces the universal problem to one substitution in Ω. Any typing of any reduct suffices. [Q027](research/questions/Q027.md) asks whether this is always possible.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -111,5 +113,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A038, C026 | TLCA-23 sort-paths | Changing a sort eac2af7 |
 | A039, C027 | TLCA-23 sort-repair | Pointwise equivalences 8269456 |
 | A040, C028 | TLCA-23 product-head | Product exposure c267c8b |
+| A041, C029 | TLCA-23 head-call | Weak-head projection and substitution 39c6888 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

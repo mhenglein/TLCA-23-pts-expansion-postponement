@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Decide the existence of a typable product body in Q026.
 
+- [A041: Can one always recover a typing after the first head contraction?](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Recover a typing after a strict mismatch in Q027.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -280,6 +284,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Decide the existence of a typable product body in Q026.
 
+- [C029: One substitution only needs a typable reduct at some type](../research/claims/C029.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Recover a typing after a strict mismatch in Q027.
+
 ## Experiments
 
 No records yet.
@@ -388,4 +396,8 @@ No records yet.
 
 - [Q026: Does some reachable product have a typable body?](../research/questions/Q026.md) (open)
   - Owner: Unassigned
-  - Next: Decide the existence of a typable product body in Q026.
+  - Next: C029 verifies the first contraction route. The existence question is equivalent to Q027.
+
+- [Q027: Must a mismatched substitution have a typable reduct?](../research/questions/Q027.md) (open)
+  - Owner: Unassigned
+  - Next: Recover a typing after a strict mismatch in Q027.

@@ -6,6 +6,8 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
+**[One substitution suffices](research/claims/C029.md).** Suppose b is typable under x:A and a is typable at a reduct of A, both by reductions alone. Does b[a/x] have any reduct typable at any type by reductions alone? [Lean proves the equivalence](formal/FrontierResearch/RootSubst.lean#L34-L41) to universal postponement, even if we ask only in Ω. [Existence remains open](research/questions/Q027.md).
+
 **[One typable product body suffices](research/claims/C028.md).** Suppose f a has a type by reductions alone and can reduce to a product. Can it reach at least one product Πx:X.Y where Y has some type by reductions alone under x:X? [Lean proves](formal/FrontierResearch/HeadTable.lean#L78-L85) this is equivalent to historical EP across all specifications, even if we ask the question in just one fixed system. [Finding such a body remains open](research/questions/Q026.md).
 
 **[It suffices to check the first argument of a constant function](research/claims/C025.md).** Suppose (λz:B.λd:s.z) b has type T by reductions alone. Can we give λd:s.b a type below T by reductions alone? [This is open](research/questions/Q023.md). The [Lean equivalence](formal/FrontierResearch/ConstantTable.lean) needs only one fixed system. An example shows why keeping T exactly can fail.

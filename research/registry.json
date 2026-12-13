@@ -1811,7 +1811,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q026.md",
-      "next_step": "Decide the existence of a typable product body in Q026.",
+      "next_step": "C029 verifies the first contraction route. The existence question is equivalent to Q027.",
       "depends_on": [
         "C028"
       ],
@@ -1820,6 +1820,72 @@
         "formal/FrontierResearch/HeadPair.lean",
         "formal/FrontierResearch/HeadTable.lean",
         "formal/FrontierResearch/HeadTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A041",
+      "title": "Can one always recover a typing after the first head contraction?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A041.md",
+      "next_step": "Recover a typing after a strict mismatch in Q027.",
+      "depends_on": [
+        "C026",
+        "C028",
+        "Q026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/HeadCall.lean",
+        "formal/FrontierResearch/RootSubst.lean",
+        "formal/FrontierResearch/HeadCallTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/head-call.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "One substitution only needs a typable reduct at some type",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C029.md",
+      "next_step": "Recover a typing after a strict mismatch in Q027.",
+      "depends_on": [
+        "A041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/HeadCall.lean",
+        "formal/FrontierResearch/RootSubst.lean",
+        "formal/FrontierResearch/HeadCallTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/head-call.md"
+      ]
+    },
+    {
+      "id": "Q027",
+      "title": "Must a mismatched substitution have a typable reduct?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q027.md",
+      "next_step": "Recover a typing after a strict mismatch in Q027.",
+      "depends_on": [
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/HeadCall.lean",
+        "formal/FrontierResearch/RootSubst.lean",
+        "formal/FrontierResearch/HeadCallTest.lean",
         "formal/audit.json"
       ],
       "reviews": []
