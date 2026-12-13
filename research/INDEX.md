@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test a finite delay depending on the input derivation.
 
+- [A013: Can the input derivation bound the exact type after development?](../research/approaches/A013.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test what happens to the grade after exposing a beta redex.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -84,6 +88,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test a delay depending on the input derivation.
 
+- [C008: One prescribed type suffices to test expansion postponement](../research/claims/C008.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test what happens to the grade after exposing a beta redex.
+
 ## Experiments
 
 No records yet.
@@ -113,3 +121,7 @@ No records yet.
 - [Q006: Can the delay be finite for each individual input?](../research/questions/Q006.md) (open)
   - Owner: Unassigned
   - Next: Test a delay depending on the input derivation.
+
+- [Q007: Does one additional development preserve the product premise?](../research/questions/Q007.md) (open)
+  - Owner: Unassigned
+  - Next: Test what happens to the grade after exposing a beta redex.

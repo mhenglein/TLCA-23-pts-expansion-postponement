@@ -10,6 +10,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [C007](research/claims/C007.md) proves simultaneous development for aligned calls. A separate family needs exactly n rounds on the assigned product for each n. [Q006](research/questions/Q006.md) asks for a finite delay for each input.
 
+[C008](research/claims/C008.md) gives an exact type at which to test the developed term. The sole use of EP on the forward route is [Q007](research/questions/Q007.md), advancing a product codomain once under substitution.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -23,5 +25,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A010, C006 | TLCA-23 parallel | Parallel projection and lambda criterion aec581f |
 | A011, C007 | TLCA-23 lockstep | Development and delay family 9f664df |
 | A012 | TLCA-23 parallel-note | Paper on the lambda test and delay family 170a6a6 |
+| A013, C008 | TLCA-23 budget | Exact graded test 167bff4 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

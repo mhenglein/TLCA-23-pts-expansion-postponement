@@ -439,6 +439,58 @@
       "reviews": [
         "reviews/parallel-paper.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Can the input derivation bound the exact type after development?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A013.md",
+      "next_step": "Test what happens to the grade after exposing a beta redex.",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Budget.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/budget.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "One prescribed type suffices to test expansion postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C008.md",
+      "next_step": "Test what happens to the grade after exposing a beta redex.",
+      "depends_on": [
+        "A013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Budget.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/budget.md"
+      ]
+    },
+    {
+      "id": "Q007",
+      "title": "Does one additional development preserve the product premise?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q007.md",
+      "next_step": "Test what happens to the grade after exposing a beta redex.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Budget.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

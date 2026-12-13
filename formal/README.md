@@ -31,3 +31,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Coordinating the two developments
 
 [Development](FrontierResearch/Development.lean) proves one complete development preserves R typing on a fragment with a domain check at visible redexes. [Delay](FrontierResearch/Delay.lean) proves a sharp lower bound for all parallel paths in a family outside that fragment. It includes the successful case of one proper domain reduction and the eventual typing for each example. The audits of forget and tick use propext alone. The eleven other new audits use propext and Quot.sound.
+
+## Exact development bound
+
+[Budget](FrontierResearch/Budget.lean) decorates R proofs with natural numbers. Grade coverage and erasure hold without hypotheses. The criterion is EP ↔ Fixed. Each graded judgment specifies exactly which developed term must have which iterated type. The stronger substitution bound, the product criterion, and a sharp family of controls are also audited. Budget.forget uses propext alone. The other nine new audited declarations use propext and Quot.sound. Neither Fixed nor Products has been proved unconditionally.

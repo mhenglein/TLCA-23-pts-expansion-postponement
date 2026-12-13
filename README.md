@@ -4,6 +4,8 @@
 
 **The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
 
+**[An exact type to test](research/claims/C008.md).** A number k attached to a reduction-only proof determines a single judgment. Develop its term once and its assigned type 1+k times, leaving the context fixed. Historical postponement is equivalent to every such judgment being derivable without expansion. One failure would disprove it. The [remaining product step](research/questions/Q007.md) is open.
+
 **[One complete development of a lambda suffices as a test](research/claims/C006.md).** Start with a lambda typed without expansion. Reduce a suffix of the context, checking each new declaration. Contract the redexes already present in the annotation and body in parallel. Can any further reduct of this lambda be typed without expansion at a reduct of the original product? [This is open](research/questions/Q005.md).
 
 A closed example needs two rounds on its type even though its term finishes in one round. [The exact delay can be any natural number](research/claims/C007.md). Each example succeeds after finitely many rounds.
