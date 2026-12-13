@@ -20,10 +20,12 @@ private theorem Link.up (l : Link P Γ Δ ρ) (d : R P Δ A (sort s)) (e : erase
     cases h with
     | zero =>
       refine ⟨_, .zero, ?_⟩
+      simp only [erase] at e ⊢
       rw [renames, e, ren_ren, ren_ren]; rfl
     | succ k =>
       obtain ⟨_, g, eq⟩ := l.vars k
       refine ⟨_, .succ g, ?_⟩
+      simp only [erase] at eq ⊢
       rw [renames, eq, ren_ren, ren_ren]; rfl
 
 private theorem Link.drop (l : Link P (X :: Γ) Δ ρ) : Link P Γ Δ (fun i => ρ (i+1)) where
@@ -78,7 +80,9 @@ private theorem lambdaCase (change : Reforms P) (body : Lifts P (X :: Γ) v Y)
       have a := (dom rfl).sorted l da ea
       obtain ⟨E, k, c, eq⟩ := body (l.up a ea) db eb
       obtain ⟨_, p⟩ := change dp (Subject.sound k) c
-      have pe : erase (pi A E) = (pi X Y).ren ρ := by rw [erase, ea, eq]; rfl
+      have pe : erase (pi A E) = (pi X Y).ren ρ := by
+        simp only [erase] at ea eq ⊢
+        rw [paint, ea, eq]; rfl
       exact ⟨_, .abs k (prod.sorted l p pe), (piCod A c).trans ct, pe⟩
   | _ => cases e
 
@@ -100,6 +104,7 @@ private theorem applicationCase {f a} (gf : Lifts P Γ f (pi X Y)) (ga : Lifts P
         obtain ⟨_, av, zv⟩ := Conv.join (.trans p q.symm)
         refine ⟨B.inst b, .app (.reduce rfl k (.pi av .refl)) (.reduce rfl j zv),
           (convSub r (single b)).trans ct, ?_⟩
+        simp only [erase] at eq eb ⊢
         rw [instanceEq, (Tm.pi.inj eq).2, eb, ren_inst]
       | _ => cases eq
   | _ => cases e
@@ -163,10 +168,10 @@ private theorem identityLink (h : Valid P .only Δ) : Link P (Δ.map erase) Δ i
     | nil => cases g
     | cons A Δ ih =>
       cases g with
-      | zero => exact ⟨_, .zero, renames _ _⟩
+      | zero => exact ⟨_, .zero, renames () _ _⟩
       | succ k =>
         obtain ⟨_, l, rfl⟩ := ih k
-        exact ⟨_, .succ l, renames _ _⟩
+        exact ⟨_, .succ l, renames () _ _⟩
 
 private theorem last {k : Mode} (h : Has P k (A :: Δ) m T) :
     ∃ s, Has P k Δ A (sort s) := by
@@ -209,10 +214,19 @@ theorem functionalEP (fn : Functional P) (ep : EP Delay.P) : EP P :=
 theorem totalEP (all : Products P) (ep : EP Delay.P) : EP P :=
   transfer (total all) ep
 
-theorem allFunctional : EP Delay.P ↔ ∀ {S : Type} (P : Spec S), Functional P → EP P :=
-  ⟨fun ep _ _ fn => functionalEP fn ep, fun h => h _ oneSort.1⟩
+/-- The same one-element example in any requested universe. -/
+private def singleSpec : Spec PUnit.{u+1} := ⟨fun _ _ => True, fun _ _ _ => True⟩
 
-theorem allTotal : EP Delay.P ↔ ∀ {S : Type} (P : Spec S), Products P → EP P :=
-  ⟨fun ep _ _ all => totalEP all ep, fun h => h _ oneSort.2⟩
+theorem allFunctional : EP Delay.P ↔ ∀ {S : Type u} (P : Spec S), Functional P → EP P := by
+  refine ⟨fun ep _ _ fn => functionalEP fn ep, ?_⟩
+  intro h
+  have k := h singleSpec.{u} ⟨fun _ _ => rfl, fun _ _ => rfl⟩
+  exact contains (o := PUnit.unit) trivial trivial k
+
+theorem allTotal : EP Delay.P ↔ ∀ {S : Type u} (P : Spec S), Products P → EP P := by
+  refine ⟨fun ep _ _ all => totalEP all ep, ?_⟩
+  intro h
+  have k := h singleSpec.{u} (fun _ _ => ⟨PUnit.unit, trivial⟩)
+  exact contains (o := PUnit.unit) trivial trivial k
 
 end FrontierResearch.Reflection
