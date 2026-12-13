@@ -21,3 +21,11 @@ All twelve tests passed. A fixture with a child module checks the actual argumen
 In the clean checkout of [83bd34a](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/83bd34aae4874b26914c862b5b49ae70e2cb91d3), an independent list of paths under formal/FrontierResearch plus the root agreed with all 136 project names from the compiled header. The safe reader emitted the same import list as the toolchain's scoped import operation. Fresh kernel replay passed. We stopped the old per-module loop after the original full prefix replay. Its interrupted receipt records exit −15. The [combined run](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/66) checks the new end-to-end command on all released sources.
 
 Only a clean checkout rules out stale local build files. This test uses Lean's own kernel. Mathematical interpretation and the choice of audited declarations still need separate review.
+
+## End-to-end result
+
+[Combined formal check](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/8cf631970ba56c0e2e335db39a6cb772526fa3a3) on 13 December 2026, Lean 4.33.1 and Python 3.12.5. All 38 tests, the exact axiom comparison for 1,173 declarations and fresh kernel replay of 180 local modules passed. All 486 tracked files matched the source hashes, including 185 formal inputs. Exit code 0. The empty experiment manifest at that revision gave INFRASTRUCTURE_ONLY. The [separate diagnostic](../experiments/records/E001.md) has since been registered. Its UNKNOWN status has no bearing on the kernel check.
+
+```sh
+LEAN_NUM_THREADS=1 python3.12 scripts/reproduce.py --formal --output "$(mktemp -d -t TLCA-23-check.XXXXXXXX)/results"
+```

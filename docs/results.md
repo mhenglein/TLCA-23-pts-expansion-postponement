@@ -8,6 +8,10 @@ We have no verified general solution to the historical question. A proof of equi
 
 **[Odd walks and reachable applications](../research/claims/C045.md).** Historical EP holds whenever no odd closed rule walk reaches an active sort. Interpret a variable before substitution, allowing it to stand for a product. A separate parity argument handles the other types. [Lean theorem](../formal/FrontierResearch/InertModel/Quiet.lean#L12-L53) · [Example needing the last step](../formal/FrontierResearch/InertModel/Example.lean#L56-L105) · [Review](../reviews/inert-model.md) · [Next case](../research/questions/Q043.md)
 
+**[If historical EP fails](../research/claims/C047.md)** then a two-variable call in a finite extension has just one possible R assignment, normal and of size five, with no R sort. This is a conditional existence result. [Lean](../formal/FrontierResearch/PairWitness/Finite.lean#L72-L79) · [Full proof](../notes/pair-witness.md) · [Inconclusive diagnostic](../experiments/records/E001.md)
+
+**[Identity arguments](../research/claims/C046.md)** give two necessary conditions for infinite paths. Counting every supply fails on a typed loop. The restricted visit bound and the separate many-wrapper argument have different scopes. [Proof](../notes/wrapped-calls.md) · [Lean](../formal/FrontierResearch/WrappedCalls/Chain.lean#L44-L65) · [Review](../reviews/wrapped-calls.md)
+
 ## Two directions for the last rule
 
 **The printed replacement is false. The historical result here is partial.** The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) sorts the old type and reduces it to the new one. [Pollack and Poll](../sources/README.md) require the new type to be sorted and to reduce to the old one.

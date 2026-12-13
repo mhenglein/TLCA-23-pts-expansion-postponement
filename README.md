@@ -43,7 +43,12 @@ python3.12 scripts/check.py
 
 The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles all twelve sources in sequence. For just the latest paper use `python3.12 paper/compile.py result-family`.
 
+The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
+
 ## Further results
+
+* [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. No such failure is known here. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Next visit test](research/questions/Q045.md)
+* [Identity arguments](research/claims/C046.md). An infinite path would require repeated uses of supplied identities. [A typed loop](formal/FrontierResearch/WrappedCalls/Loop.lean) rules out the simpler argument that counts unused supplies too. [Remaining condition](research/questions/Q044.md)
 
 [Argument tests at a returned variable](research/claims/C042.md) · [One function argument](research/questions/Q040.md) · [Direct calls](research/claims/C040.md) · [Identity wrappers](research/questions/Q038.md)
 

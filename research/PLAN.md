@@ -9,6 +9,8 @@
 
 ## Paper publication
 
+[Issues 70](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/70) and [71](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/71) set the layout for this release and future updates. Use self-contained editable LaTeX on A4 with 11pt Latin Modern, 3 cm margins, numbered mathematical statements and proofs, conventional displays, references and a separate Lean verification section. Preserve all previous claims, qualifications, credits, link targets and PDF URLs. Check the comparison, clean builds, renders and public copies. Keep the scorecard link to [two variables](../output/pdf/two-variables.pdf).
+
 [Issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) applies now and to **every subsequent paper update**. Maintain editable, compilable LaTeX and all local dependencies. Build each matching PDF from clean source, inspect the pages, preserve accurate attribution and label open problems. Link every source and PDF directly from the root README. Publish together on public main. Check the public bytes, links, commit and workflow results before recording completion. Follow the [paper guide](../paper/README.md) and [verification record](../reviews/latex.md). The proof goal stays open.
 
 ## 13 December 2026
@@ -124,3 +126,5 @@
 [A062](approaches/A062.md) proves [C044](claims/C044.md). The test in [Q042](questions/Q042.md) is a special case of [Q040](questions/Q040.md). For [Q034](questions/Q034.md) try keeping a type variable abstract while supplying a value and a separate class of arguments in an R-valid context. Test the substitution equation at a product that returns a type variable. The standing [paper requirement](#paper-publication) continues.
 
 [A063](approaches/A063.md) resolves [Q034](questions/Q034.md) and [Q042](questions/Q042.md) by [C045](claims/C045.md). At an inert representative use arbitrary candidates for abstract variables. Elsewhere solve the signed equation. The next test is [Q043](questions/Q043.md). Compare two interpretations at typed subjects when active sorts have no product rules returning them. Publish the two-context proof in [LaTeX and PDF](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/70).
+
+[A064](approaches/A064.md) integrates the [necessary supply conditions](claims/C046.md). Follow [Q044](questions/Q044.md) in issue 67. [A065](approaches/A065.md) integrates the [finite test](claims/C047.md). Follow [Q045](questions/Q045.md) in issue 68. Neither first-round result decides the respective open question. [A066](approaches/A066.md) verifies the import closure and replays all compiled proofs in one fresh environment.

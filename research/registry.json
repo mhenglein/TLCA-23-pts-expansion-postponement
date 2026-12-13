@@ -1202,7 +1202,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q017.md",
-      "next_step": "Find a sortable result below an exposed codomain after changing one binder.",
+      "next_step": "Use the finite witness of C047. Test repeated visits with one preceding argument in Q045.",
       "depends_on": [
         "C019"
       ],
@@ -2701,7 +2701,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q038.md",
-      "next_step": "Test typed substitution for the wrapper in Q038.",
+      "next_step": "Test the necessary condition in Q044 for matching annotations. Keep mere conversion separate.",
       "depends_on": [
         "C040",
         "Q036"
@@ -3145,6 +3145,216 @@
         "formal/FrontierResearch/InertModel/Apply.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A064",
+      "title": "Follow an identity supplied by substitution",
+      "status": "completed",
+      "owner": "Codex TLCA-23 wrapped-calls",
+      "path": "research/approaches/A064.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "C040",
+        "Q036",
+        "Q038"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md",
+        "formal/FrontierResearch/WrappedCalls.lean",
+        "formal/FrontierResearch/WrappedCalls/Chain.lean",
+        "formal/FrontierResearch/WrappedCalls/Checks.lean",
+        "formal/FrontierResearch/WrappedCalls/Descent.lean",
+        "formal/FrontierResearch/WrappedCalls/FrameTest.lean",
+        "formal/FrontierResearch/WrappedCalls/Frames.lean",
+        "formal/FrontierResearch/WrappedCalls/Loop.lean",
+        "formal/FrontierResearch/WrappedCalls/Occurrence.lean",
+        "formal/FrontierResearch/WrappedCalls/Projection.lean",
+        "formal/FrontierResearch/WrappedCalls/Provenance.lean",
+        "formal/FrontierResearch/WrappedCalls/Record.lean",
+        "formal/FrontierResearch/WrappedCalls/Supply.lean",
+        "formal/audit.json",
+        "experiments/wrapped-calls/check.py",
+        "results/wrapped-calls/replay.json"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Necessary conditions on infinite selections through identities",
+      "status": "established",
+      "owner": "Codex TLCA-23 wrapped-calls",
+      "path": "research/claims/C046.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "A064"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md",
+        "formal/FrontierResearch/WrappedCalls.lean",
+        "formal/FrontierResearch/WrappedCalls/Chain.lean",
+        "formal/FrontierResearch/WrappedCalls/Checks.lean",
+        "formal/FrontierResearch/WrappedCalls/Descent.lean",
+        "formal/FrontierResearch/WrappedCalls/FrameTest.lean",
+        "formal/FrontierResearch/WrappedCalls/Frames.lean",
+        "formal/FrontierResearch/WrappedCalls/Loop.lean",
+        "formal/FrontierResearch/WrappedCalls/Occurrence.lean",
+        "formal/FrontierResearch/WrappedCalls/Projection.lean",
+        "formal/FrontierResearch/WrappedCalls/Provenance.lean",
+        "formal/FrontierResearch/WrappedCalls/Record.lean",
+        "formal/FrontierResearch/WrappedCalls/Supply.lean",
+        "formal/audit.json",
+        "experiments/wrapped-calls/check.py",
+        "results/wrapped-calls/replay.json"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "Q044",
+      "title": "Can an ordinary typing start an infinite sequence of blocked supplies?",
+      "status": "open",
+      "owner": "Codex TLCA-23 blocked-calls",
+      "path": "research/questions/Q044.md",
+      "next_step": "Study recursive supplies in issue 67.",
+      "depends_on": [
+        "C046"
+      ],
+      "evidence": [
+        "notes/wrapped-calls.md"
+      ],
+      "reviews": [
+        "reviews/wrapped-calls.md"
+      ]
+    },
+    {
+      "id": "A065",
+      "title": "Force one normal assignment at a two-variable call",
+      "status": "completed",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "research/approaches/A065.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "C019",
+        "C029",
+        "C041",
+        "C043",
+        "Q017"
+      ],
+      "evidence": [
+        "notes/pair-witness.md",
+        "formal/FrontierResearch/PairWitness.lean",
+        "formal/FrontierResearch/PairWitness/Calls.lean",
+        "formal/FrontierResearch/PairWitness/Controls.lean",
+        "formal/FrontierResearch/PairWitness/Copies.lean",
+        "formal/FrontierResearch/PairWitness/Descent.lean",
+        "formal/FrontierResearch/PairWitness/Failure.lean",
+        "formal/FrontierResearch/PairWitness/Finite.lean",
+        "formal/FrontierResearch/PairWitness/Fork.lean",
+        "formal/FrontierResearch/PairWitness/Lift.lean",
+        "formal/FrontierResearch/PairWitness/Minimal.lean",
+        "formal/FrontierResearch/PairWitness/Principal.lean",
+        "formal/FrontierResearch/PairWitness/Rank.lean",
+        "formal/FrontierResearch/PairWitness/Record.lean",
+        "formal/FrontierResearch/PairWitness/Stages.lean",
+        "formal/FrontierResearch/PairWitness/Stream.lean",
+        "formal/FrontierResearch/PairWitness/Terminal.lean",
+        "formal/audit.json",
+        "experiments/pair-witness/check.py"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "One normal assignment of five nodes suffices if postponement fails",
+      "status": "established",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "research/claims/C047.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "A065"
+      ],
+      "evidence": [
+        "notes/pair-witness.md",
+        "formal/FrontierResearch/PairWitness.lean",
+        "formal/FrontierResearch/PairWitness/Calls.lean",
+        "formal/FrontierResearch/PairWitness/Controls.lean",
+        "formal/FrontierResearch/PairWitness/Copies.lean",
+        "formal/FrontierResearch/PairWitness/Descent.lean",
+        "formal/FrontierResearch/PairWitness/Failure.lean",
+        "formal/FrontierResearch/PairWitness/Finite.lean",
+        "formal/FrontierResearch/PairWitness/Fork.lean",
+        "formal/FrontierResearch/PairWitness/Lift.lean",
+        "formal/FrontierResearch/PairWitness/Minimal.lean",
+        "formal/FrontierResearch/PairWitness/Principal.lean",
+        "formal/FrontierResearch/PairWitness/Rank.lean",
+        "formal/FrontierResearch/PairWitness/Record.lean",
+        "formal/FrontierResearch/PairWitness/Stages.lean",
+        "formal/FrontierResearch/PairWitness/Stream.lean",
+        "formal/FrontierResearch/PairWitness/Terminal.lean",
+        "formal/audit.json",
+        "experiments/pair-witness/check.py"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "Q045",
+      "title": "Can a preceding argument defeat the bound on product visits?",
+      "status": "open",
+      "owner": "Codex TLCA-23 extra-argument",
+      "path": "research/questions/Q045.md",
+      "next_step": "Test a preceding argument in issue 68.",
+      "depends_on": [
+        "C047"
+      ],
+      "evidence": [
+        "notes/pair-witness.md"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Finite table and raw reduction checks for the pair test",
+      "status": "inconclusive",
+      "owner": "Codex TLCA-23 pair-witness",
+      "path": "experiments/records/E001.md",
+      "next_step": "Do not infer witness existence or absence from these controls.",
+      "depends_on": [
+        "A065"
+      ],
+      "evidence": [
+        "experiments/pair-witness/probe.py",
+        "results/pair-witness/probe.json",
+        "experiments/manifest.json"
+      ],
+      "reviews": [
+        "reviews/pair-witness.md"
+      ]
+    },
+    {
+      "id": "A066",
+      "title": "One fresh replay for the library",
+      "status": "completed",
+      "owner": "Codex TLCA-23 replay-once",
+      "path": "research/approaches/A066.md",
+      "next_step": "Maintain coverage on changes to the library or pinned Lean version.",
+      "depends_on": [],
+      "evidence": [
+        "scripts/check_formal.py",
+        "scripts/ReplayImports.lean",
+        "tests/test_formal.py"
+      ],
+      "reviews": [
+        "reviews/replay-once.md"
+      ]
     }
   ]
 }

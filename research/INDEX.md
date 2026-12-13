@@ -258,6 +258,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 inert-model
   - Next: Test active sorts that are never product results in Q043.
 
+- [A064: Follow an identity supplied by substitution](../research/approaches/A064.md) (completed)
+  - Owner: Codex TLCA-23 wrapped-calls
+  - Next: Study recursive supplies in issue 67.
+
+- [A065: Force one normal assignment at a two-variable call](../research/approaches/A065.md) (completed)
+  - Owner: Codex TLCA-23 pair-witness
+  - Next: Test a preceding argument in issue 68.
+
+- [A066: One fresh replay for the library](../research/approaches/A066.md) (completed)
+  - Owner: Codex TLCA-23 replay-once
+  - Next: Maintain coverage on changes to the library or pinned Lean version.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -440,9 +452,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 inert-model
   - Next: Test active sorts that are never product results in Q043.
 
+- [C046: Necessary conditions on infinite selections through identities](../research/claims/C046.md) (established)
+  - Owner: Codex TLCA-23 wrapped-calls
+  - Next: Study recursive supplies in issue 67.
+
+- [C047: One normal assignment of five nodes suffices if postponement fails](../research/claims/C047.md) (established)
+  - Owner: Codex TLCA-23 pair-witness
+  - Next: Test a preceding argument in issue 68.
+
 ## Experiments
 
-No records yet.
+- [E001: Finite table and raw reduction checks for the pair test](../experiments/records/E001.md) (inconclusive)
+  - Owner: Codex TLCA-23 pair-witness
+  - Next: Do not infer witness existence or absence from these controls.
 
 ## Questions
 
@@ -512,7 +534,7 @@ No records yet.
 
 - [Q017: Does each typable two-variable application have some sorted result?](../research/questions/Q017.md) (open)
   - Owner: Unassigned
-  - Next: Find a sortable result below an exposed codomain after changing one binder.
+  - Next: Use the finite witness of C047. Test repeated visits with one preceding argument in Q045.
 
 - [Q018: Can one closed input force all finite depths?](../research/questions/Q018.md) (open)
   - Owner: Unassigned
@@ -596,7 +618,7 @@ No records yet.
 
 - [Q038: Can the finite record follow an identity supplied by a typed substitution?](../research/questions/Q038.md) (open)
   - Owner: Unassigned
-  - Next: Test typed substitution for the wrapper in Q038.
+  - Next: Test the necessary condition in Q044 for matching annotations. Keep mere conversion separate.
 
 - [Q039: Can an exposed product add a failing test at a returned type variable?](../research/questions/Q039.md) (open)
   - Owner: Unassigned
@@ -617,3 +639,11 @@ No records yet.
 - [Q043: Can an active sort matter if it is never the result of a product rule?](../research/questions/Q043.md) (open)
   - Owner: Unassigned
   - Next: Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.
+
+- [Q044: Can an ordinary typing start an infinite sequence of blocked supplies?](../research/questions/Q044.md) (open)
+  - Owner: Codex TLCA-23 blocked-calls
+  - Next: Study recursive supplies in issue 67.
+
+- [Q045: Can a preceding argument defeat the bound on product visits?](../research/questions/Q045.md) (open)
+  - Owner: Codex TLCA-23 extra-argument
+  - Next: Test a preceding argument in issue 68.

@@ -104,6 +104,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both are now proved by C045.
 
+[C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) is the next visit test in issue 68. [E001](experiments/records/E001.md) is inconclusive.
+
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
 | Work | Session | Evidence |
@@ -170,5 +172,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A061 | TLCA-23 family-paper | [Substitution at a reduced type](output/pdf/result-family.pdf) with [build and readings](reviews/result-family-paper.md). |
 | A062, C044 | TLCA-23 wrap-gap | [One function argument](reviews/wrap-gap.md) at 83bd34a. |
 | A063, C045 | TLCA-23 inert-model | [Two-context proof and controls](reviews/inert-model.md) at 3734892. |
+| A064, C046 | TLCA-23 wrapped-calls | [First round](reviews/wrapped-calls.md) at 7d52530. |
+| A065, C047, E001 | TLCA-23 pair-witness | [First round](reviews/pair-witness.md) at 685fb36. |
+| A066 | TLCA-23 replay-once | [Coverage and clean check](reviews/replay-once.md) at 8cf6319. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
