@@ -231,3 +231,9 @@ For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel 
 ## The outer product rules
 
 [Split](FrontierResearch/OuterRules.lean#L63-L78) compares the outer formations in any dependent context. [Products at q](FrontierResearch/OuterRulesProduct.lean#L88-L116) allow an arbitrary R typing of the reduct. [Necessary conditions](FrontierResearch/OuterRulesRoot.lean#L101-L127) concern a failure in the e against q case. [Controls](FrontierResearch/OuterRulesControl.lean) · [Review](../reviews/outer-rules.md)
+
+## The closed identity call
+
+[Terms](FrontierResearch/ClosedIdentity.lean#L12-L51) · [Every reduct](FrontierResearch/ClosedIdentityResidual.lean#L15-L79) · [Projection](FrontierResearch/ClosedIdentityProjection.lean) · [All three equivalences](FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Input inversion](FrontierResearch/ClosedIdentityInput.lean#L17-L105) · [Controls](FrontierResearch/ClosedIdentityControl.lean) · [Review](../reviews/closed-identity.md)
+
+Q adds just (a,a,a) to P. It checks a closed application to the identity, with no restriction on the two type annotations in the general test. A b-sorted reduct of X is necessary and sufficient after the first root step on an R-typed call. The proof projects the special packed inputs back to Θ.

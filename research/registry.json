@@ -3775,6 +3775,31 @@
       ]
     },
     {
+      "id": "A081",
+      "title": "Test a closed call with a fixed identity",
+      "status": "completed",
+      "owner": "Codex TLCA-23 closed-identity",
+      "path": "research/approaches/A081.md",
+      "next_step": "Check the two directions of the type change separately.",
+      "depends_on": [
+        "C029",
+        "C047",
+        "C062",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ClosedIdentity.lean",
+        "formal/FrontierResearch/ClosedIdentityResidual.lean",
+        "formal/FrontierResearch/ClosedIdentityProjection.lean",
+        "formal/FrontierResearch/ClosedIdentityTest.lean",
+        "formal/FrontierResearch/ClosedIdentityInput.lean",
+        "formal/FrontierResearch/ClosedIdentityControl.lean"
+      ],
+      "reviews": [
+        "reviews/closed-identity.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4072,6 +4097,33 @@
       ],
       "reviews": [
         "reviews/outer-rules.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "A closed application to the identity",
+      "status": "established",
+      "owner": "Codex TLCA-23 closed-identity",
+      "path": "research/claims/C064.md",
+      "next_step": "Transfer a b sorting from a convertible representative to a reduct of X.",
+      "depends_on": [
+        "A081",
+        "C029",
+        "C047",
+        "C062",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ClosedIdentity.lean",
+        "formal/FrontierResearch/ClosedIdentityResidual.lean",
+        "formal/FrontierResearch/ClosedIdentityProjection.lean",
+        "formal/FrontierResearch/ClosedIdentityTest.lean",
+        "formal/FrontierResearch/ClosedIdentityInput.lean",
+        "formal/FrontierResearch/ClosedIdentityControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/closed-identity.md"
       ]
     }
   ]

@@ -2,6 +2,8 @@
 
 **Historical EP remains open in general.** [Latest PDF](output/pdf/one-declaration.pdf) · [LaTeX](paper/one-declaration.tex) · [Review](reviews/one-declaration.md)
 
+[C064](research/claims/C064.md) reduces historical EP to the closed call **(λg:(X → Y). λx:X. λd:b. g x) (λy:X.y)** in a system adding one rule to P. If the call is R-typed then Y has a b-sorted reduct. Some reduct of the first contractum is R-typable exactly when X has one too. Does this always hold? [Lean](formal/FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Review](reviews/closed-identity.md)
+
 [C063](research/claims/C063.md) gives three cases for the two closed products. In the e against q case, any failure requires a used argument which cannot receive the original annotation on any reduct. [A checked example](formal/FrontierResearch/OuterRulesControl.lean#L54-L77) meets both conditions and still succeeds. [Verification](reviews/outer-rules.md)
 
 [C062](research/claims/C062.md) reduces the historical question to one declaration in an extension of Θ by two sorts. Equivalently, two closed products of sorts a and b can have the same domain and reach the same term by contracting once in each body. Must some reduct of the first product have R sort b? [Proof and controls](reviews/singleton.md) · [Issue 87](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/87)

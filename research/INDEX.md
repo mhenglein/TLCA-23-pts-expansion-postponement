@@ -326,6 +326,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 outer-rules
   - Next: Test the closed identity call.
 
+- [A081: Test a closed call with a fixed identity](../research/approaches/A081.md) (completed)
+  - Owner: Codex TLCA-23 closed-identity
+  - Next: Check the two directions of the type change separately.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -579,6 +583,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C063: Which product formations can fail?](../research/claims/C063.md) (established)
   - Owner: Codex TLCA-23 outer-rules
   - Next: Recover a typing after the used, unmatched call or exclude every reduct.
+
+- [C064: A closed application to the identity](../research/claims/C064.md) (established)
+  - Owner: Codex TLCA-23 closed-identity
+  - Next: Transfer a b sorting from a convertible representative to a reduct of X.
 
 ## Experiments
 
