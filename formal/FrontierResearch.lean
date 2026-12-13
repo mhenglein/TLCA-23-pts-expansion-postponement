@@ -54,6 +54,7 @@ import FrontierResearch.ExtraArgument.Persistence
 import FrontierResearch.ExtraArgument.Runs
 import FrontierResearch.SingletonControl
 import FrontierResearch.OuterRulesControl
+import FrontierResearch.ClosedIdentityControl
 namespace FrontierResearch
 open Tm
 
