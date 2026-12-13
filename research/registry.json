@@ -2583,10 +2583,10 @@
     {
       "id": "A055",
       "title": "Publish every research note in editable LaTeX",
-      "status": "active",
+      "status": "completed",
       "owner": "Codex TLCA-23 latex",
       "path": "research/approaches/A055.md",
-      "next_step": "Verify the published files, links and checks at the public default branch.",
+      "next_step": "Keep every paper update paired with its compiled PDF, verify public main and continue the general proof.",
       "depends_on": [
         "C001",
         "C002",
