@@ -1541,7 +1541,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q022.md",
-      "next_step": "Prove preservation for internal erasing contractions and test which non-erasing steps can be added.",
+      "next_step": "C025 reduces this question to Q023. Examine the case of a strict mismatch.",
       "depends_on": [
         "C024"
       ],
@@ -1551,6 +1551,67 @@
         "formal/FrontierResearch/Universal.lean",
         "formal/FrontierResearch/Erasing.lean",
         "formal/FrontierResearch/UniversalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A036",
+      "title": "One use of the first argument of a constant function",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A036.md",
+      "next_step": "Decide the root test when the first argument needs a genuine final expansion.",
+      "depends_on": [
+        "Q022",
+        "C024",
+        "C002",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ConstantCall.lean",
+        "formal/FrontierResearch/ConstantTable.lean",
+        "formal/FrontierResearch/ConstantTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/constant-call.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "The first argument of the constant function tests expansion postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C025.md",
+      "next_step": "Decide the root test when the first argument needs a genuine final expansion.",
+      "depends_on": [
+        "A036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ConstantCall.lean",
+        "formal/FrontierResearch/ConstantTable.lean",
+        "formal/FrontierResearch/ConstantTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/constant-call.md"
+      ]
+    },
+    {
+      "id": "Q023",
+      "title": "Can the first argument of a constant function force more than one expansion?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q023.md",
+      "next_step": "Decide the root test when the first argument needs a genuine final expansion.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ConstantCall.lean",
+        "formal/FrontierResearch/ConstantTable.lean",
+        "formal/FrontierResearch/ConstantTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

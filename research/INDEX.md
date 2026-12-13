@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.
 
+- [A036: One use of the first argument of a constant function](../research/approaches/A036.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Decide the root test when the first argument needs a genuine final expansion.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -244,6 +248,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.
 
+- [C025: The first argument of the constant function tests expansion postponement](../research/claims/C025.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Decide the root test when the first argument needs a genuine final expansion.
+
 ## Experiments
 
 No records yet.
@@ -336,4 +344,8 @@ No records yet.
 
 - [Q022: Can a contraction in the last domain destroy the closed typing?](../research/questions/Q022.md) (open)
   - Owner: Unassigned
-  - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.
+  - Next: C025 reduces this question to Q023. Examine the case of a strict mismatch.
+
+- [Q023: Can the first argument of a constant function force more than one expansion?](../research/questions/Q023.md) (open)
+  - Owner: Unassigned
+  - Next: Decide the root test when the first argument needs a genuine final expansion.

@@ -109,3 +109,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## One fixed specification and one internal contraction
 
 [FiniteTable](FrontierResearch/FiniteTable.lean) extracts the rules of any individual proof and renames the needed sorts. [Universal](FrontierResearch/Universal.lean) contains Ω and its projection to one selected table. It reuses [Guard](FrontierResearch/Guard.lean) with more general permissions for mixed product rules. [Erasing](FrontierResearch/Erasing.lean) closes and reopens the context. [UniversalTest](FrontierResearch/UniversalTest.lean) proves the equivalences at every universe, states the classical contrapositive and checks the examples. The [audit breakdown](../reviews/universal-table.md#verification) covers 53 additional entries, including the dependence on classical equality for arbitrary sorts. [Proof](../research/claims/C024.md)
+
+## The first argument of a constant function
+
+[ConstantCall](FrontierResearch/ConstantCall.lean) contains the three criteria for arbitrary systems, with the root step, a surrounding sort-valued function, or an unused binder on a final judgment. [ConstantTable](FrontierResearch/ConstantTable.lean) restricts the root test and closed sample test to Ω. [ConstantTest](FrontierResearch/ConstantTest.lean) isolates a necessary strict mismatch and gives a typed case where the original assignment cannot be kept after contraction. [Proof](../research/claims/C025.md) · [Review and 42 new audit entries](../reviews/constant-call.md)

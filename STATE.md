@@ -60,6 +60,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C024](research/claims/C024.md) answers Q021. A single contraction inside a discarded argument in one fixed specification tests historical EP across every specification. [Q022](research/questions/Q022.md) asks whether this preserves typing.
 
+[C025](research/claims/C025.md) narrows C024 to one fixed contraction. Equivalently one can ask if Final survives an unused binder. [Q023](research/questions/Q023.md) isolates the strict mismatch.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -96,5 +98,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A033, C022 | TLCA-23 disjoint | Two readings 5a6325e |
 | A034, C023 | TLCA-23 type-equation | Cycle and fixed point 12d4163 |
 | A035, C024 | TLCA-23 universal-table | Fixed system, finite tables and one contraction 16351a0 |
+| A036, C025 | TLCA-23 constant-call | Root test and unused binder d305cef |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

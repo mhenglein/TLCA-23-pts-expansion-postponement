@@ -6,6 +6,8 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
+**[It suffices to check the first argument of a constant function](research/claims/C025.md).** Suppose (λz:B.λd:s.z) b has type T by reductions alone. Can we give λd:s.b a type below T by reductions alone? [This is open](research/questions/Q023.md). The [Lean equivalence](formal/FrontierResearch/ConstantTable.lean) needs only one fixed system. An example shows why keeping T exactly can fail.
+
 **[A single contraction tests every specification](research/claims/C024.md).** In one fixed system let e:e. The closed term (λz:e.e) K reduces to e in one step. If it has type e by reductions alone, must it keep that typing after one contraction inside K? [Lean proves](formal/FrontierResearch/UniversalTest.lean) this is equivalent to historical EP across all specifications. [The internal step remains open](research/questions/Q022.md). It also suffices to settle all finite systems.
 
 **[A test using only f x](research/claims/C019.md).** Declare x and f with types formed independently in the same context. If f x can be typed using only reductions, can it always be given some type that itself has a sort using only reductions? Across all specifications, [Lean proves](formal/FrontierResearch/PairTest.lean) that this question is equivalent to historical postponement. [The existence question remains open](research/questions/Q017.md).
