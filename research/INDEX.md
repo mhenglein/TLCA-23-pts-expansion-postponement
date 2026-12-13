@@ -8,7 +8,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Compare the rule displays with the conjecture](../research/approaches/A001.md) (completed)
   - Owner: Codex TLCA-23 sources
-  - Next: Check the literal counterexample.
+  - Next: Recheck recent work before any priority claim.
 
 - [A002: Test the last inference on a variable](../research/approaches/A002.md) (completed)
   - Owner: Codex TLCA-23 literal
@@ -16,7 +16,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-- [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (supported)
+- [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-23 literal
   - Next: Check product formation for historical EP.
 

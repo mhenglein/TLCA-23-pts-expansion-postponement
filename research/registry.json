@@ -7,12 +7,14 @@
       "status": "completed",
       "owner": "Codex TLCA-23 sources",
       "path": "research/approaches/A001.md",
-      "next_step": "Check the literal counterexample.",
+      "next_step": "Recheck recent work before any priority claim.",
       "depends_on": [],
       "evidence": [
         "sources/README.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/source-check.md"
+      ]
     },
     {
       "id": "Q001",
@@ -46,7 +48,7 @@
     {
       "id": "C001",
       "title": "The replacement as printed loses an ordinary judgment",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-23 literal",
       "path": "research/claims/C001.md",
       "next_step": "Check product formation for historical EP.",
@@ -57,7 +59,9 @@
         "formal/FrontierResearch/Rules.lean",
         "formal/FrontierResearch.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/literal.md"
+      ]
     }
   ]
 }
