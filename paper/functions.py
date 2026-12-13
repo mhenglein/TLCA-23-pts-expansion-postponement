@@ -4,7 +4,7 @@ from layout import end, eq, gray, link, page, proof, section, setup, text as par
 c, repo, sources = setup("passing-a-lambda.pdf", "Passing one lambda to another",
                          "ce97d0fcf423bf45f247dcfc8b9449eb9b4fdecd")
 sheet = "https://tlca.di.unito.it/opltlca/problem23.pdf"
-poll = "https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=2"
+poll = "https://doi.org/10.1017/S095679689700292X"
 
 
 def text(s):
@@ -32,7 +32,7 @@ text("EP holds exactly when this test always succeeds. In particular EP holds if
 section("An example that needs the last expansion")
 text("Take distinct sorts o and i, the sole axiom o:o and the sole product rule (o,o,i). The rule condition holds. In context x:o the type A = (λy:o.y) o has sort o in R and reduces to o. Thus conversion and one historical expansion each give x:A. A variable can only receive a reduct of its declaration in R. So x can only have type o by the printed rules.")
 refs(proof("The test", "Functions", 93), proof("Equivalence", "Functions", 155),
-     proof("Example", "Functions", 209), link("TLCA 23", sheet), link("Poll, p. 1", poll),
+     proof("Example", "Functions", 209), link("TLCA 23", sheet), link("Poll (1998)", poll),
      link("Source notes", sources))
 end()
 
@@ -70,13 +70,13 @@ end()
 
 page(4, "Application and consequence")
 title("Ask for the function twice")
-text("To finish the split, write the path in k parallel rounds. A round may contract any subset of current redexes, recursively reducing both body and argument before a chosen contraction. For a round m ⇒ n the triangle lemma gives n ⇒ m⁺. Applied twice it gives m⁺ ⇒ n⁺. Thus development preserves reduction. Induction on k gives U below the k-fold development of y[v/x]. If an iterate of v before round k finishes is already a lambda, use the first case. Otherwise page 3 gives the equation at every round, proving the second case.")
+text("To finish the split, write the path in k parallel rounds. A round may contract any subset of current redexes, recursively reducing both body and argument before a chosen contraction. For a round m ⇒ n the triangle lemma gives n ⇒ m⁺. Applied twice it gives m⁺ ⇒ n⁺. Thus development preserves reduction. Induction on k gives U below the k-fold development of y[v/x]. If one of the first k terms v, v⁺, … is a lambda, use the first case. Otherwise page 3 gives the equation at every round, proving the second case.")
 text("For example with ★:★ and (★,★,★), take y = x ★ and v = λw:★.w. Both terms are normal. Their instance reduces to ★, which separate developments cannot produce.")
 section("The application implication")
 text("Suppose f at Πx:A.B and a at A handle requests. Take f a ↠ U. Until the first outer contraction the two components reduce separately. If there is none, follow each component request, join the two returned domains as on page 2 and apply. Otherwise")
 eq("f ↠ λx:L.y      a ↠ v      y[v/x] ↠ U.")
 text("We will request some λx:L.b from f and some reduct of v from a. Let the argument answer be d at W below A. The first function answer is a lambda at a product whose domain A′ is below A. By lambda generation its annotation reduces to A′, so L ↠ A′. Join A′ and W at Z. Now ask the original function hypothesis for λx:Z.b. This request needs no typing at Z. Its answer is a lambda λx:K.z with b ↠ z and W ↠ Z ↠ K. Thus d has type K in R.")
-text("Generation gives z:E under x:K and a sorted Πx:K.E in R. Indeed, strip final reductions and transport weakening below the binder. The assigned codomain C satisfies E ↠ C by generation and B ↠ C by the function hypothesis.")
+text("Generation gives z:E under x:K and a sorted Πx:K.E in R. Indeed, strip final reductions and transport weakening below the binder. The assigned codomain C satisfies E ↠ C by generation and B ↠ C by the function hypothesis. Here K can be a proper reduct of the earlier domain.")
 text("If the split gives y′ and v′, request b = y′ and the argument v′. Then U ↠ z[d/x]. Exact substitution types this term at E[d/x]. Reduce to C[d/x], below B[a/x].")
 text("Otherwise request b = y and a lambda below v. Its answer d is still a lambda. Join U and z[d/x] at J, both being below y[v/x]. Apply the test on page 1 to z, K, E, d and the path to J. The returned subject is below U. Join its type, below E[d/x], with C[d/x]. The join is below B[a/x]. This proves the implication.")
 section("Why the rule condition works")
