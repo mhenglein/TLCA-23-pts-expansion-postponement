@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the restriction to typed substitutions in the projection argument.
 
+- [A019: Can an erased argument replace two incompatible annotations?](../research/approaches/A019.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a direct call can require an argument that is already a lambda.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -124,6 +128,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Examine the role of typed substitution in the two-annotation test.
 
+- [C012: Typed substitution and a fresh last argument](../research/claims/C012.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a direct call can require an argument that is already a lambda.
+
 ## Experiments
 
 No records yet.
@@ -169,3 +177,7 @@ No records yet.
 - [Q010: Can the projection be restricted to typed substitutions?](../research/questions/Q010.md) (open)
   - Owner: Unassigned
   - Next: Examine the role of typed substitution in the two-annotation test.
+
+- [Q011: Can both sides of a direct application be restricted to lambdas?](../research/questions/Q011.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether a direct call can require an argument that is already a lambda.

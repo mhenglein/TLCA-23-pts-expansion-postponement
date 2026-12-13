@@ -24,6 +24,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Two independent readings](reviews/probe-paper.md) checked the one-call argument and the distinction between the printed and historical rules.
 
+[C012](research/claims/C012.md) forces cofinality on ordinary typed terms via a fresh erased argument. A variable-headed test works with an additional product rule. [Q011](research/questions/Q011.md) asks if a possible failure must involve a lambda argument.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -43,5 +45,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A016, C011 | TLCA-23 probe | A single open call a4c2a57 |
 | A017 | TLCA-23 bibliography | Source comparison and four additional digests |
 | A018 | TLCA-23 probe-note | Reviewed paper 867d6b0 |
+| A019, C012 | TLCA-23 erasure | Typed paths and fresh argument 6312dcc |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

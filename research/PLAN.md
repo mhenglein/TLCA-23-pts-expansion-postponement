@@ -32,3 +32,5 @@
 [A017](approaches/A017.md) records additional prior criteria, the delayed lambda rule, a qualification to Poll’s substitution argument and a non-normalizing example covered by existing work. Keep restrictions on the specification distinct from restrictions on the reduction paths.
 
 [A018](approaches/A018.md) gives the four-page argument for [C011](claims/C011.md). Distinguish closure under arbitrary substitution on raw terms from the typed test that forces cofinality. The next question concerns the use of the two distinct annotations under a typing constraint.
+
+[A019](approaches/A019.md) uses a fresh last argument to force cofinality with ordinary typed substitutions. [C012](claims/C012.md) gives a test for every specification and a variable-headed version under an extra rule condition. [Q011](questions/Q011.md) asks if a possible failure of EP must involve passing a lambda as an argument.

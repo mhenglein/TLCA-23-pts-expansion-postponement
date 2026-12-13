@@ -685,6 +685,58 @@
       "reviews": [
         "reviews/probe-paper.md"
       ]
+    },
+    {
+      "id": "A019",
+      "title": "Can an erased argument replace two incompatible annotations?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A019.md",
+      "next_step": "Test whether a direct call can require an argument that is already a lambda.",
+      "depends_on": [
+        "C011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/erasure.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "Typed substitution and a fresh last argument",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C012.md",
+      "next_step": "Test whether a direct call can require an argument that is already a lambda.",
+      "depends_on": [
+        "A019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/erasure.md"
+      ]
+    },
+    {
+      "id": "Q011",
+      "title": "Can both sides of a direct application be restricted to lambdas?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q011.md",
+      "next_step": "Test whether a direct call can require an argument that is already a lambda.",
+      "depends_on": [
+        "C012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

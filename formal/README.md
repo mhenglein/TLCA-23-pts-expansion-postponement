@@ -47,3 +47,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## One open test for raw paths
 
 [Probe](FrontierResearch/Probe.lean) shows that a single path forces cofinality under substitution and projection. It checks the two different annotations, a typed identity, the product implication for historical EP, and the negative identity-relation control. The premises audit is axiom free. The other eight entries use propext and Quot.sound.
+
+## Paths with ordinary typed substitution
+
+[Erasure](FrontierResearch/Erasure.lean) checks cofinality on ordinary typed inputs via a fresh erased argument. The version with three open variables requires a hypothesis on product rules. The two-sort control shows that one cannot simply omit the hypothesis. Both EP criteria still require product formation. Control.input has no axioms. The other twelve audited declarations use propext and Quot.sound.
