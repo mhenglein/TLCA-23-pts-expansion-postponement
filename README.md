@@ -2,7 +2,7 @@
 
 **Can every use of conversion be replaced by reductions and at most one final expansion, keeping the exact context, term and type?**
 
-**The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go) remains open in general.** The printed rule reduces the old type again. In the [historical rule](research/problem.md), to give m type A, first derive m : B and A : s by reductions alone, with A reducing to B. Both derivations must be free of expansion, including every context, product, abstraction and application premise.
+**The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
 **[Read the main working paper (PDF)](output/pdf/signed-rules.pdf)** · [Editable LaTeX](paper/signed-rules.tex) · [Lean proof](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Independent review](reviews/signed-rules.md)
 

@@ -21,3 +21,9 @@ Repeated the [clean build and byte comparison](latex.md#clean-build) from `9b983
 | [Two variables](../output/pdf/two-variables.pdf) | `a6a2b4172b2d2d4a8643f676dba24371154f3a66ea27d650382d93e45d66bcb3` |
 
 The [proof review](direct-demand.md) records 824 exact axiom audits and fresh kernel replay of 119 modules on the unchanged formal sources. Publication changes only documentation. No theorem or experiment required another run.
+
+## Independent reading
+
+A separate reader checked the shortened README, paper guide and results against the original README and claims. The reader found no mathematical contradiction. We made both sort premises and directions explicit, limited the status to what we have verified, specified finite supporting tables and restored the scope of direct calls under binders and inside annotations. All 120 distinct file or web destinations from the old README remain available in the README or results guide.
+
+The [local checks](../scripts/check.py) passed, including 35 tests. The generated index and links passed after the publication edits. See [issue 56](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/56) for remote evidence.

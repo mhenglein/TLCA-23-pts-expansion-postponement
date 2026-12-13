@@ -4,17 +4,17 @@
 
 [Paper review](../reviews/signed-paper.md) · [LaTeX verification](../reviews/latex.md) · [Shared style](../paper/tlca23.sty)
 
-The historical question remains open. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
+We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
 ## Two directions for the last rule
 
-**The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](../sources/README.md) require the new type to be sorted and to reduce to the old one.
+**The printed replacement is false. The historical result here is partial.** The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) sorts the old type and reduces it to the new one. [Pollack and Poll](../sources/README.md) require the new type to be sorted and to reduce to the old one.
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](../formal/FrontierResearch/Functions.lean#L201-L229)
 
 ## Systems where postponement holds
 
-**[A failure needs an odd closed walk](../research/claims/C036.md)** in every set of rules supporting the judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](../formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](../formal/FrontierResearch/SignedTest.lean)
+**[A failure needs an odd closed walk](../research/claims/C036.md)** in every finite subtable supporting the failing judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](../formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](../formal/FrontierResearch/SignedTest.lean)
 
 **[Alternating product rules suffice](../research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. This test misses the rule (★,★,★). [Paper](../output/pdf/alternating-products.pdf) · [Paper review](../reviews/alternating-paper.md) · [Proof review](../reviews/tree-colour.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](../formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
 
@@ -38,7 +38,7 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 ## Limits of proposed examples and inductions
 
-**[Direct calls cannot force an infinite chain](../research/claims/C040.md)** in an ordinarily typed term. Stop head evaluation at the first product. Choose any lambda there that applies its bound variable directly and continue at its annotation. These choices must end. Putting an identity around that variable leaves [an open case](../research/questions/Q038.md). [Lean proof](../formal/FrontierResearch/DirectDemand.lean#L90-L137) · [Controls](../formal/FrontierResearch/DemandTest.lean) · [Review](../reviews/direct-demand.md)
+**[Direct calls cannot force an infinite chain](../research/claims/C040.md)** in an ordinarily typed term. Stop head evaluation at the first product. Choose any lambda inside that product whose body applies its bound variable directly. Count calls inside annotations, under further binders or at the start of a longer application. Continue at the chosen lambda’s annotation. These choices must end. Putting an identity around that variable leaves [an open case](../research/questions/Q038.md). [Lean proof](../formal/FrontierResearch/DirectDemand.lean#L90-L137) · [Controls](../formal/FrontierResearch/DemandTest.lean) · [Review](../reviews/direct-demand.md)
 
 **[One repeated open expression cannot force the next call](../research/claims/C039.md)** by replacing parameters p with G p and evaluating only at the head. Ordinary typing of the product reached suffices. Allowing even one reduction under a product breaks the argument. [Lean proof](../formal/FrontierResearch/HeadFrame.lean#L247-L262) · [Tests](../formal/FrontierResearch/CastHead.lean) · [Review](../reviews/cast-head.md)
 
