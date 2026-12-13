@@ -338,6 +338,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 same-subject
   - Next: Find a typable common reduct for the incomparable products.
 
+- [A084: Three typed corners](../research/approaches/A084.md) (completed)
+  - Owner: Codex TLCA-23 typed diamond
+  - Next: Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -599,6 +603,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C065: Typable common reducts of closed terms](../research/claims/C065.md) (established)
   - Owner: Codex TLCA-23 same-subject
   - Next: For an incomparable pair prove existence of one typable join, or exclude them all.
+
+- [C066: Three typed corners of a closed diamond](../research/claims/C066.md) (established)
+  - Owner: Codex TLCA-23 typed diamond
+  - Next: Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.
 
 ## Experiments
 

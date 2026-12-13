@@ -241,3 +241,7 @@ Q adds just (a,a,a) to P. It checks a closed application to the identity, with n
 ## Sort b and closed pairs
 
 [Comparison](FrontierResearch/SameSubject.lean) keeps every product domain in the R assignment. [Product cases](FrontierResearch/SameSubjectProduct.lean) and [generation](FrontierResearch/SameSubjectTest.lean#L30-L85) show that an arbitrary R typing and an ordinary b sorting of the same subject give an R sorting at b in Q. [Common reduct criteria](FrontierResearch/SameSubjectPairs.lean) give three universal equivalences. Intermediate subjects on the raw paths need no R typing. [Controls](FrontierResearch/SameSubjectControl.lean) · [Review](../reviews/same-subject.md)
+
+## Three typed corners
+
+[Raw paths and reopening](FrontierResearch/TypedDiamond.lean) preserve the condition on all common reducts through dependent products. [Four tests](FrontierResearch/TypedDiamondTest.lean#L10-L34) and [equivalences](FrontierResearch/TypedDiamondTest.lean#L85-L108) use the fixed Ω of the direct-call theorem. [Controls](FrontierResearch/TypedDiamondControl.lean) · [Review](../reviews/typed-diamond.md)

@@ -4,11 +4,13 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question. [Lean](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Checks](reviews/typed-diamond.md)
+
 **[Testing expansion postponement with a closed identity (PDF)](output/pdf/closed-identity.pdf)** · [Editable LaTeX](paper/closed-identity.tex) · [Lean](formal/FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Review](reviews/identity-paper.md)
 
 [One closed application](research/claims/C064.md) tests the historical conjecture. Apply **λg:(X → Y). λx:X. λd:b. g x** to the identity at X. If the call has a reduction-only type, must some reduct after its first root step have one too? An answer on any such reduct already gives a typing at the first step itself. Only X and Y vary. Their sizes are unbounded.
 
-**[What remains](research/claims/C065.md)**. Two convertible closed terms each have a reduction-only type. Must they have a common reduct with any reduction-only type? This is equivalent to historical postponement. In the fixed test it suffices to consider [two products where neither reduces to the other](formal/FrontierResearch/SameSubjectPairs.lean#L11-L21). A raw common reduct always exists. Its typing is the gap. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
+**[An earlier test](research/claims/C065.md).** Two convertible closed terms each have a reduction-only type. Must they have a common reduct with any reduction-only type? This is equivalent to historical postponement. In the fixed test it suffices to consider [two products where neither reduces to the other](formal/FrontierResearch/SameSubjectPairs.lean#L11-L21). A raw common reduct always exists. Its typing is the gap. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
 
 **[One declaration suffices to test expansion postponement (PDF)](output/pdf/one-declaration.pdf)** · [Editable LaTeX](paper/one-declaration.tex) · [Lean](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Review](reviews/one-declaration.md)
 

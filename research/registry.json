@@ -3845,6 +3845,28 @@
       ]
     },
     {
+      "id": "A084",
+      "title": "Three typed corners",
+      "status": "completed",
+      "owner": "Codex TLCA-23 typed diamond",
+      "path": "research/approaches/A084.md",
+      "next_step": "Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.",
+      "depends_on": [
+        "C024",
+        "C029",
+        "C047",
+        "C065"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypedDiamond.lean",
+        "formal/FrontierResearch/TypedDiamondTest.lean",
+        "formal/FrontierResearch/TypedDiamondControl.lean"
+      ],
+      "reviews": [
+        "reviews/typed-diamond.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4195,6 +4217,28 @@
       ],
       "reviews": [
         "reviews/same-subject.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "Three typed corners of a closed diamond",
+      "status": "established",
+      "owner": "Codex TLCA-23 typed diamond",
+      "path": "research/claims/C066.md",
+      "next_step": "Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.",
+      "depends_on": [
+        "A084",
+        "C024",
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypedDiamond.lean",
+        "formal/FrontierResearch/TypedDiamondTest.lean",
+        "formal/FrontierResearch/TypedDiamondControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/typed-diamond.md"
       ]
     }
   ]
