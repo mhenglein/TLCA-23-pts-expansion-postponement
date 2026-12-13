@@ -10,6 +10,7 @@ import FrontierResearch.PairTest
 import FrontierResearch.DescentTest
 import FrontierResearch.DiagonalTest
 import FrontierResearch.SlotTest
+import FrontierResearch.FeedbackTest
 namespace FrontierResearch
 open Tm
 
