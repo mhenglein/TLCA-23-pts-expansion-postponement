@@ -114,7 +114,6 @@ theorem viaIff (P : Spec S) : Universal P Blocked ↔ Universal P Via := by
   | intro m _ ih =>
     exact .intro _ (fun x h => ih _ ⟨x,h,fun _ _ k => ⟨var,by rw [sub_id]; exact k⟩⟩)
 
-
 /-- If a chain of full selections has a tail witnessed by Via, that
     tail forces the same new obstruction as matching selections. -/
 theorem actual (W : Nat → Tm S) (g : D P Γ (W 0) T)

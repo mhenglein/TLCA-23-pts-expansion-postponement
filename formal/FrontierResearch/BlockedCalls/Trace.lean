@@ -125,9 +125,8 @@ theorem Hit.required (h : Hit i m) (d : D P Γ m T) (l : Lookup Γ i L) : Double
 theorem atBinder (h : Hit 0 b) (d : D P (L :: Γ) b T) : Double L :=
   dropDouble (h.required d .zero)
 
-
-/-- A substitution fixing a younger variable, whose other images do
-    not contain that variable. -/
+/-- Only the image of i may contain i, and in that case its
+    image must be i itself. -/
 def Protect (i : Nat) (σ : Nat → Tm S) :=
   ∀ j, (j = i ∧ σ j = var i) ∨ ∃ t ρ, (∀ k, ρ k ≠ i) ∧ σ j = Tm.ren (S := S) ρ t
 

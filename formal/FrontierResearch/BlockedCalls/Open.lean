@@ -28,7 +28,7 @@ theorem Skew.active (h : Skew Y m) : Active Y m := by
   obtain ⟨v,_,_,_,_,_,_,_,_,p,k,w,t,_⟩ := h
   exact ⟨v,_,_,p,k.consume t,w⟩
 
-private theorem det {x : Tm S} (h : WeakHead.Step m n) (r : WeakHead.Step m x) :
+theorem stepUnique {x : Tm S} (h : WeakHead.Step m n) (r : WeakHead.Step m x) :
     n = x := by
   induction h generalizing x with
   | root => cases r with | root => rfl | left j => cases j
@@ -53,9 +53,9 @@ private theorem peelPath {x z : Tm S} (k : Head m (pi A B))
     cases p with
     | nil =>
       subst t
-      exact ⟨_,_,.nil,e,⟨_,_,k⟩,rfl,det s q⟩
+      exact ⟨_,_,.nil,e,⟨_,_,k⟩,rfl,stepUnique s q⟩
     | cons j p =>
-      cases det s j
+      cases stepUnique s j
       obtain ⟨_,_,w,d⟩ := ih p eq
       exact ⟨_,_,.cons e w,d⟩
 
@@ -141,8 +141,6 @@ theorem reflect (d : D P Γ m T) (r : Ready m) (g : Skew Y (m.sub σ)) :
           exact no k'
         | cons g _ => cases g
       | _ => cases l
-
-
 
 /-- One bound for all instances, with no product or normalization
     hypothesis on the images. Only some literal identities are tested. -/

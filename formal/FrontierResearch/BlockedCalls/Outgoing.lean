@@ -90,7 +90,6 @@ theorem Checked.atSort (d : D P (sort s :: Γ) m T) (r : Ready m) (h : Checked m
     rintro Y ⟨r,_,_,j,w,u⟩
     exact h _ ⟨r,_,_,.cons z j,w,u⟩
 
-
 /-- A prefix with no ready identity arguments. This also excludes
     the possibility of any other supply on the same prefix. -/
 inductive Silent : Tm S → Tm S → Prop

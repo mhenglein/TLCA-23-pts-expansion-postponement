@@ -58,7 +58,7 @@ private theorem Allowed.under (g : Allowed σ m) (h : ∀ {i}, Hit (i+1) n → H
     exact g i L w (h u) _
   | _ => rw [w] at e; cases e
 
-private theorem notImage {ρ : Nat → Nat} (r : ∀ j, ρ j ≠ i)
+theorem outsideWrap {ρ : Nat → Nat} (r : ∀ j, ρ j ≠ i)
     (w : Wrap i (m.ren ρ) Y) : False := by
   have up : ∀ {i} {ρ : Nat → Nat}, (∀ j, ρ j ≠ i) → ∀ j, under ρ j ≠ i+1 := by
     rintro i ρ e (_|j) eq
@@ -129,7 +129,7 @@ private theorem recover (p : Protect i σ) (g : Allowed σ m) (w : Wrap i (m.sub
     rcases p j with ⟨_,e⟩|⟨t,ρ,r,e⟩
     · rw [sub,e] at w; cases w
     rw [sub,e] at w
-    exact (notImage r w).elim
+    exact (outsideWrap r w).elim
   | sort => cases w
   | app f a u v =>
     change Wrap i (app (f.sub σ) (a.sub σ)) Y at w
@@ -156,8 +156,6 @@ private theorem recover (p : Protect i σ) (g : Allowed σ m) (w : Wrap i (m.sub
       exact (u p (g.part (.dom ·)) h).imp_left fun ⟨_,_,k,j,d,c⟩ => ⟨_,_,k,.dom j,d,c⟩
     | cod h =>
       exact (v p.up (g.under (.cod ·)) h).imp_left fun ⟨_,_,k,j,d,c⟩ => ⟨_,_,.up k,.cod j,d,c⟩
-
-
 
 /-- Transport uses the OLD typing and the old finite record. No
     induction hypothesis for a newly substituted typing is needed. -/

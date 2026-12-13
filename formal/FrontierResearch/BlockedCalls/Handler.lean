@@ -127,20 +127,10 @@ theorem Least.last (h : Least P (app f a)) (j : D P Γ f (pi A B))
     exact v.inv ⟨_,_,suffix p k,b⟩
   exact q
 
-
-
 private theorem backward (p : Head m n) (h : Acc Project n) : Acc Project m := by
   constructor
   rintro Y ⟨_,_,k,q⟩
   exact h.inv ⟨_,_,suffix p k,q⟩
-
-private theorem uniqueStep {x : Tm S} (h : Step m n) (r : Step m x) : n = x := by
-  induction h generalizing x with
-  | root => cases r with | root => rfl | left j => cases j
-  | left _ ih =>
-    cases r with
-    | root => contradiction
-    | left e => rw [ih e]
 
 /-- The handler need not be open-ready, and may change each time.
     Each unfolding must do at least one actual head contraction. -/
@@ -187,10 +177,10 @@ theorem handlers (W F : Nat → Tm S)
       apply backward (.cons k .nil)
       cases v with
       | nil =>
-        cases uniqueStep k w
+        cases stepUnique k w
         exact ih rfl (i+1) (f.trans v')
       | cons g v =>
-        cases uniqueStep k g
+        cases stepUnique k g
         exact ih rfl (i+1) (v.trans (.cons w (f.trans v')))
     · obtain ⟨_,_,p⟩ := g
       cases p with | cons g _ => cases g

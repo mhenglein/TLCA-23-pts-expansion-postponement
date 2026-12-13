@@ -54,13 +54,13 @@ private theorem first (n : Nat) :
   rw [Stream.contractPi l.x l.y]
   exact .nil
 
-private def result (n : Nat) := pi s (DescentTest.family n).B
+def finiteCodomain (n : Nat) := pi s (DescentTest.family n).B
 
-theorem unequal (n : Nat) : Different (result (n+1)) (finite (n+1)) ∧
-    Red (result (n+1)) (pi s (DescentTest.family (n+1)).T) := by
+theorem unequal (n : Nat) : Different (finiteCodomain (n+1)) (finite (n+1)) ∧
+    Red (finiteCodomain (n+1)) (pi s (DescentTest.family (n+1)).T) := by
   refine ⟨?_,.pi .refl (DescentTest.family (n+1)).q⟩
   intro A B C F h k ρ e
-  rw [same h (Head.nil (m := result (n+1))) rfl rfl,
+  rw [same h (Head.nil (m := finiteCodomain (n+1))) rfl rfl,
       same k (first n) rfl rfl] at e
   cases e
 
