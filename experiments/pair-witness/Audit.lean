@@ -1,6 +1,7 @@
 import FrontierResearch.PairWitness.Controls
 import FrontierResearch.PairWitness.Copies
 import FrontierResearch.PairWitness.Minimal
+import FrontierResearch.PairWitness.Rank
 import FrontierResearch.PairTest
 import FrontierResearch.ComponentTest
 
@@ -40,6 +41,11 @@ import FrontierResearch.ComponentTest
 #print axioms FrontierResearch.PairWitness.Record.Safe.head
 #print axioms FrontierResearch.PairWitness.Record.accessible
 #print axioms FrontierResearch.PairWitness.Record.finite
+#print axioms FrontierResearch.PairWitness.Rank.older
+#print axioms FrontierResearch.PairWitness.Rank.self
+#print axioms FrontierResearch.PairWitness.Rank.bound
+#print axioms FrontierResearch.PairWitness.Rank.finite
+#print axioms FrontierResearch.PairWitness.Rank.long
 #print axioms FrontierResearch.PairWitness.Controls.strict
 #print axioms FrontierResearch.PairWitness.Controls.mismatch
 #print axioms FrontierResearch.PairWitness.Controls.passing
