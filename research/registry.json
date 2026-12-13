@@ -3355,6 +3355,71 @@
       "reviews": [
         "reviews/replay-once.md"
       ]
+    },
+    {
+      "id": "A067",
+      "title": "Publishing the odd-walk criterion",
+      "status": "completed",
+      "owner": "Codex TLCA-23 odd-paper",
+      "path": "research/approaches/A067.md",
+      "next_step": "Keep the paper and proof scope aligned. Test Q043 separately.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "paper/odd-walk.tex",
+        "output/pdf/odd-walk.pdf",
+        "paper/compile.py",
+        "formal/FrontierResearch/InertModel/Quiet.lean"
+      ],
+      "reviews": [
+        "reviews/odd-walk-paper.md"
+      ]
+    },
+    {
+      "id": "A068",
+      "title": "Standalone mathematical editions of the twelve earlier papers",
+      "status": "completed",
+      "owner": "Codex TLCA-23 editions",
+      "path": "research/approaches/A068.md",
+      "next_step": "Preserve the standalone sources and PDF links at every update.",
+      "depends_on": [
+        "A055",
+        "A058",
+        "A061"
+      ],
+      "evidence": [
+        "paper/README.md",
+        "paper/compile.py",
+        "README.md",
+        "paper/alternating-products.tex",
+        "paper/component.tex",
+        "paper/one-codomain.tex",
+        "paper/one-open-call.tex",
+        "paper/one-sort.tex",
+        "paper/one-unused-binder.tex",
+        "paper/parallel-development.tex",
+        "paper/passing-a-lambda.tex",
+        "paper/result-family.tex",
+        "paper/signed-rules.tex",
+        "paper/stored-codomain.tex",
+        "paper/two-variables.tex",
+        "output/pdf/alternating-products.pdf",
+        "output/pdf/component.pdf",
+        "output/pdf/one-codomain.pdf",
+        "output/pdf/one-open-call.pdf",
+        "output/pdf/one-sort.pdf",
+        "output/pdf/one-unused-binder.pdf",
+        "output/pdf/parallel-development.pdf",
+        "output/pdf/passing-a-lambda.pdf",
+        "output/pdf/result-family.pdf",
+        "output/pdf/signed-rules.pdf",
+        "output/pdf/stored-codomain.pdf",
+        "output/pdf/two-variables.pdf"
+      ],
+      "reviews": [
+        "reviews/editions.md"
+      ]
     }
   ]
 }

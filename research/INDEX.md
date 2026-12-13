@@ -270,6 +270,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 replay-once
   - Next: Maintain coverage on changes to the library or pinned Lean version.
 
+- [A067: Publishing the odd-walk criterion](../research/approaches/A067.md) (completed)
+  - Owner: Codex TLCA-23 odd-paper
+  - Next: Keep the paper and proof scope aligned. Test Q043 separately.
+
+- [A068: Standalone mathematical editions of the twelve earlier papers](../research/approaches/A068.md) (completed)
+  - Owner: Codex TLCA-23 editions
+  - Next: Preserve the standalone sources and PDF links at every update.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

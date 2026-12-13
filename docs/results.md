@@ -1,8 +1,8 @@
 # Results, limits and open tests
 
-[Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
+[Odd-walk paper](../output/pdf/odd-walk.pdf) · [Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
 
-[Paper review](../reviews/signed-paper.md) · [LaTeX verification](../reviews/latex.md) · [Shared style](../paper/tlca23.sty)
+[New paper review](../reviews/odd-walk-paper.md) · [Edition checks](../reviews/editions.md) · [Standalone builds](../paper/README.md#build-the-papers)
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 

@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [C045](research/claims/C045.md) proves it when no odd closed walk reaches an active sort. [Q043](research/questions/Q043.md) asks if such an active sort needs to occur as a product result. The diagonal case remains outside both conditions.
+**Historical EP remains open in general.** [Latest PDF](output/pdf/odd-walk.pdf) · [LaTeX](paper/odd-walk.tex) · [Review](reviews/odd-walk-paper.md)
+
+[C045](research/claims/C045.md) proves it when no odd closed walk reaches an active sort. [Q043](research/questions/Q043.md) asks if such an active sort needs to occur as a product result. The diagonal case remains outside both conditions.
 
 [One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
 
@@ -42,15 +44,15 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Q012](research/questions/Q012.md) asks how far the result for disjoint sorts can extend when a product may itself be a domain.
 
-[Passing one lambda to another](output/pdf/passing-a-lambda.pdf) proves C013 and the printed counterexample in four pages, with four proof appendices.
+[Passing one lambda to another](output/pdf/passing-a-lambda.pdf) proves C013 and the printed counterexample in four sections with four proof appendices.
 
 Exact assigned images in [Q013](research/questions/Q013.md) can be restored whenever a compatible ordinary body type can replace the codomain in an ordinary product. This suffices for the transfer to [Q014](research/questions/Q014.md).
 
-[When one sort suffices](output/pdf/one-sort.pdf) gives the class equivalences and the obstruction to exact lifting in four pages.
+[When one sort suffices](output/pdf/one-sort.pdf) gives the class equivalences and the obstruction to exact lifting in five pages.
 
 [C017](research/claims/C017.md) gives historical EP from normalization of binary marks. The system-wide weak normalization corollary uses a separate external theorem. [Q015](research/questions/Q015.md) tests descent only where needed in a stored codomain.
 
-[Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) gives the four-page proof of C017. The review distinguishes the raw terms in the induction from the decorated endpoints.
+[Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) gives the proof of C017. The review distinguishes the raw terms in the induction from the decorated endpoints.
 
 [C018](research/claims/C018.md) refutes the selective descent hypothesis of [Q015](research/questions/Q015.md). Every decoration of one closed identity permits infinite descent. The identity itself has an R proof. [Q016](research/questions/Q016.md) asks what result type the body actually needs.
 
@@ -90,7 +92,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C036](research/claims/C036.md) answers [Q032](research/questions/Q032.md). Historical EP holds if every closed walk from product results to inputs has an even number of domain steps. For one judgment a single supporting finite table with this property suffices. The [examples](formal/FrontierResearch/SignedTest.lean) prove the converse false. [Q034](research/questions/Q034.md) tests allowing some odd walks. The unrestricted [one-contraction test](research/claims/C032.md) remains open.
 
-[Closed walks in the product rules](output/pdf/signed-rules.pdf) proves [C036](research/claims/C036.md) in four pages with three appendices. The [paper review](reviews/signed-paper.md) records the reconstruction. This leaves [C032](research/claims/C032.md) open for arbitrary specifications.
+[Closed walks in the product rules](output/pdf/signed-rules.pdf) proves [C036](research/claims/C036.md) in four sections with three appendices. The [paper review](reviews/signed-paper.md) records the reconstruction. This leaves [C032](research/claims/C032.md) open for arbitrary specifications.
 
 [C037](research/claims/C037.md) resolves [Q033](research/questions/Q033.md) and also locates two upper lambdas in one context with matching R typings. The immediate substitution works. A failure occurs on some later reduction after a possibly empty list of lower arguments. [Q035](research/questions/Q035.md) asks whether this list can always be empty.
 
@@ -104,7 +106,9 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both are now proved by C045.
 
-[C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) is the next visit test in issue 68. [E001](experiments/records/E001.md) is inconclusive.
+[C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) has a [reported counterexample to the visit bound](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/68) awaiting integration review. [Issue 72](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/72) asks about fixed annotations in a smaller table. [E001](experiments/records/E001.md) is inconclusive.
+
+The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/05d4eb44784d489268a6fe305734ee756eb157eb) includes #61 and #62, C044 and C045. [Research checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646574) and [Lean checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646611) passed at that revision. [Issue 73](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/73) has the next comparison attempt on Q043.
 
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
@@ -166,7 +170,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A055 | TLCA-23 latex | [Ten editable papers and matching PDFs](reviews/latex.md#public-verification) verified on public main at 0816011. |
 | A056 | TLCA-23 publication | [Merged work and public paper checks](reviews/publication.md) on 9b9839a. |
 | A057, C041 | TLCA-23 active-walk | Odd returns through a specified sort fe440a7 |
-| A058 | TLCA-23 component-paper | [Four-page refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
+| A058 | TLCA-23 component-paper | [Refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
 | A059, C042 | TLCA-23 fresh-spine | [Domain before substitution](reviews/fresh-spine.md) at 8710415. |
 | A060, C043 | TLCA-23 result-family | [Substitution at a family of result types](reviews/result-family.md) at b6ec501. |
 | A061 | TLCA-23 family-paper | [Substitution at a reduced type](output/pdf/result-family.pdf) with [build and readings](reviews/result-family-paper.md). |
@@ -175,5 +179,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A064, C046 | TLCA-23 wrapped-calls | [First round](reviews/wrapped-calls.md) at 7d52530. |
 | A065, C047, E001 | TLCA-23 pair-witness | [First round](reviews/pair-witness.md) at 685fb36. |
 | A066 | TLCA-23 replay-once | [Coverage and clean check](reviews/replay-once.md) at 8cf6319. |
+| A067 | TLCA-23 odd-paper | [New paper and two readings](reviews/odd-walk-paper.md) on C045. |
+| A068 | TLCA-23 editions | [Twelve standalone articles](reviews/editions.md) at ad9a6a8. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
