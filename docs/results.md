@@ -14,6 +14,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 ## Systems where postponement holds
 
+**[Where the odd return must go](../research/claims/C041.md).** Failure requires an odd return at a sort t with an axiom t:u. Either u occurs as a codomain sort or u is a domain sort in a rule whose result and codomain are mutually reachable with t. This decides an [example where a reachable application sort has no path back](../formal/FrontierResearch/ComponentTest.lean#L7-L65). The [type-variable case](../research/questions/Q039.md) remains open.
+
 **[A failure needs an odd closed walk](../research/claims/C036.md)** in every finite subtable supporting the failing judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](../formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](../formal/FrontierResearch/SignedTest.lean)
 
 **[Alternating product rules suffice](../research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. This test misses the rule (★,★,★). [Paper](../output/pdf/alternating-products.pdf) · [Paper review](../reviews/alternating-paper.md) · [Proof review](../reviews/tree-colour.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](../formal/FrontierResearch/ColourConflictTest.lean#L8-L55)

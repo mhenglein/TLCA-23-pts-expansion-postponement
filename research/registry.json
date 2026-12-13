@@ -2356,7 +2356,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "next_step": "C041 leaves the type binder in the same component. Check the new lists in Q039.",
       "depends_on": [
         "C036"
       ],
@@ -2723,6 +2723,74 @@
       "reviews": [
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A057",
+      "title": "Locate the obstruction inside one component of the rule graph",
+      "status": "completed",
+      "owner": "Codex TLCA-23 active-walk",
+      "path": "research/approaches/A057.md",
+      "next_step": "Test neutrality after a type argument in Q039.",
+      "depends_on": [
+        "Q034",
+        "C036",
+        "C035",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RuleRoute.lean",
+        "formal/FrontierResearch/ConflictList.lean",
+        "formal/FrontierResearch/LocalSign.lean",
+        "formal/FrontierResearch/SignedRules.lean",
+        "formal/FrontierResearch/RigidList.lean",
+        "formal/FrontierResearch/Component.lean",
+        "formal/FrontierResearch/ComponentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/component.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "Where a failing judgment forces an odd return",
+      "status": "established",
+      "owner": "Codex TLCA-23 active-walk",
+      "path": "research/claims/C041.md",
+      "next_step": "Test neutrality after a type argument in Q039.",
+      "depends_on": [
+        "A057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RuleRoute.lean",
+        "formal/FrontierResearch/ConflictList.lean",
+        "formal/FrontierResearch/LocalSign.lean",
+        "formal/FrontierResearch/SignedRules.lean",
+        "formal/FrontierResearch/RigidList.lean",
+        "formal/FrontierResearch/Component.lean",
+        "formal/FrontierResearch/ComponentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/component.md"
+      ]
+    },
+    {
+      "id": "Q039",
+      "title": "Can an exposed product add a failing test at a returned type variable?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q039.md",
+      "next_step": "Test neutrality after a type argument in Q039.",
+      "depends_on": [
+        "C041",
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ComponentTest.lean",
+        "formal/FrontierResearch/Spines.lean"
+      ],
+      "reviews": []
     }
   ]
 }

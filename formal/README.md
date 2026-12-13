@@ -173,3 +173,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Direct calls
 
 [Demand](FrontierResearch/Demand.lean) records the first product of each annotation demanded by a direct call and proves stability under raw substitution by terms with records. [DirectDemand](FrontierResearch/DirectDemand.lean) constructs a record from ordinary typing and proves accessibility and absence of infinite paths. [DemandTest](FrontierResearch/DemandTest.lean) checks a nested occurrence, an infinite sequence of identity bodies and the failure under an extra reduction after an untyped substitution. [Argument](../research/claims/C040.md) · [Review and 20 audits](../reviews/direct-demand.md)
+
+## Odd walks at particular sorts
+
+[Component.obstruction](FrontierResearch/Component.lean#L41-L50) locates a necessary condition in every finite supporting table. [Component.postponement](FrontierResearch/Component.lean#L68-L75) proves historical EP for every specification avoiding it. [RigidList.transfer](FrontierResearch/RigidList.lean#L115-L146) compares the argument lists after ordinary typed substitutions that preserve specified variables. [ComponentTest](FrontierResearch/ComponentTest.lean) checks a strict last expansion and the limits at type arguments. [Statement and proof](../research/claims/C041.md).

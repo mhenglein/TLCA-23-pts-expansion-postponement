@@ -230,6 +230,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 publication
   - Next: Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.
 
+- [A057: Locate the obstruction inside one component of the rule graph](../research/approaches/A057.md) (completed)
+  - Owner: Codex TLCA-23 active-walk
+  - Next: Test neutrality after a type argument in Q039.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -392,6 +396,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test typed substitution for the wrapper in Q038.
 
+- [C041: Where a failing judgment forces an odd return](../research/claims/C041.md) (established)
+  - Owner: Codex TLCA-23 active-walk
+  - Next: Test neutrality after a type argument in Q039.
+
 ## Experiments
 
 No records yet.
@@ -532,7 +540,7 @@ No records yet.
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
   - Owner: Unassigned
-  - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+  - Next: C041 leaves the type binder in the same component. Check the new lists in Q039.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -549,3 +557,7 @@ No records yet.
 - [Q038: Can the finite record follow an identity supplied by a typed substitution?](../research/questions/Q038.md) (open)
   - Owner: Unassigned
   - Next: Test typed substitution for the wrapper in Q038.
+
+- [Q039: Can an exposed product add a failing test at a returned type variable?](../research/questions/Q039.md) (open)
+  - Owner: Unassigned
+  - Next: Test neutrality after a type argument in Q039.

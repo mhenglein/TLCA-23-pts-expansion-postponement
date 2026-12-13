@@ -110,3 +110,5 @@
 [A054](approaches/A054.md) resolves [Q037](questions/Q037.md) by [C040](claims/C040.md). A direct call gives a finite record stable under head steps. [Q038](questions/Q038.md) needs a typed analysis of a new identity application after substitution. On the positive side [Q034](questions/Q034.md) asks which odd returns in the product rules can matter. [C029](claims/C029.md) remains the general test.
 
 [A056](approaches/A056.md) consolidates the [results guide](../docs/results.md) and [public papers](../README.md#working-papers). Keep the existing reading links including [two variables](../output/pdf/two-variables.pdf). Next investigate [Q034](questions/Q034.md) at a single component of the rule graph. The [general substitution test](claims/C029.md) remains open.
+
+[A057](approaches/A057.md) proves the two alternatives in [C041](claims/C041.md). [Q034](questions/Q034.md) still permits a binder for a type variable. [Q039](questions/Q039.md) asks whether newly available arguments after a type substitution can break the test at ΠX:t.X. Compare the case of a following dependent binder. The general target stays [C029](claims/C029.md).

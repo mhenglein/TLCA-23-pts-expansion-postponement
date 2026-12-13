@@ -6,7 +6,11 @@
 
 **[Read the main working paper (PDF)](output/pdf/signed-rules.pdf)** · [Editable LaTeX](paper/signed-rules.tex) · [Lean proof](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Independent review](reviews/signed-rules.md)
 
-**What we proved.** For each product rule, draw arrows from the result sort to both inputs. If every closed walk takes an even number of domain arrows, historical postponement holds for arbitrary axioms. An odd walk alone cannot refute it. [Theorem and examples](research/claims/C036.md). Separately, [direct calls cannot force infinite descent](research/claims/C040.md). An [identity around the called variable](research/questions/Q038.md) remains an open case.
+**What we proved.** For each product rule, draw arrows from the result sort to both inputs. If every closed walk takes an even number of domain arrows, historical postponement holds for arbitrary axioms. An odd walk alone cannot refute it. [Theorem and examples](research/claims/C036.md).
+
+**A sharper test.** [A failure needs an odd return at a sort t with an axiom t:u](research/claims/C041.md). Either u is a codomain sort in some rule, or u is a domain sort in a rule whose result and codomain are mutually reachable with t. [Lean proof](formal/FrontierResearch/Component.lean#L41-L75) · [Worked example](research/claims/C041.md#example).
+
+Separately, [direct calls cannot force infinite descent](research/claims/C040.md). An [identity around the called variable](research/questions/Q038.md) remains an open case.
 
 **What remains.** [One substitution test](research/claims/C029.md) in a fixed countable system is equivalent to the whole historical problem. Suppose Γ,x:A ⊢R b:B and Γ ⊢R a:X, with A and X β-convertible. R allows only reductions of assigned types. Does b[a/x] have any reduct with any R type in Γ? Only the test relaxes the required judgment.
 
