@@ -3,6 +3,7 @@ import FrontierResearch.Layers
 import FrontierResearch.Probe
 import FrontierResearch.Erasure
 import FrontierResearch.ManySorts
+import FrontierResearch.MarkChecks
 namespace FrontierResearch
 open Tm
 

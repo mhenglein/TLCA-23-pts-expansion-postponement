@@ -1194,6 +1194,152 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Marks.Steps.trans",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Marks.Steps.app",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Marks.Steps.lam",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Marks.Steps.pi",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Marks.Steps.keep",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Marks.descend",
+      "module": "FrontierResearch.Marks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Decoration.forget",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Decoration.rename",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Decoration.decorate",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Decoration.substitute",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Decoration.parallel",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Decoration.follow",
+      "module": "FrontierResearch.Decoration",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkedEP.infer",
+      "module": "FrontierResearch.MarkedEP",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkedEP.ofCovered",
+      "module": "FrontierResearch.MarkedEP",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkedEP.postponement",
+      "module": "FrontierResearch.MarkedEP",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Binary.project",
+      "module": "FrontierResearch.Binary",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Binary.typed",
+      "module": "FrontierResearch.Binary",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Binary.postponement",
+      "module": "FrontierResearch.Binary",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkChecks.ofProducts",
+      "module": "FrontierResearch.MarkChecks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkChecks.Control.exampleTag",
+      "module": "FrontierResearch.MarkChecks",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.MarkChecks.Control.exampleOutput",
+      "module": "FrontierResearch.MarkChecks",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.MarkChecks.Control.discarded",
+      "module": "FrontierResearch.MarkChecks",
+      "allowed_axioms": []
     }
   ]
 }
