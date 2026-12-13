@@ -1854,7 +1854,7 @@
       "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C029.md",
-      "next_step": "Recover a typing after a strict mismatch in Q027.",
+      "next_step": "C043 handles stable declarations. Test the weaker terminal condition in Q041.",
       "depends_on": [
         "A041"
       ],
@@ -1864,10 +1864,12 @@
         "formal/FrontierResearch/HeadCall.lean",
         "formal/FrontierResearch/RootSubst.lean",
         "formal/FrontierResearch/HeadCallTest.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "research/claims/C043.md"
       ],
       "reviews": [
-        "reviews/head-call.md"
+        "reviews/head-call.md",
+        "reviews/result-family.md"
       ]
     },
     {
@@ -1941,7 +1943,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q028.md",
-      "next_step": "C032 proves equivalence with universal EP. Test the alternating classes of Q030.",
+      "next_step": "C043 handles stable declarations. Test the weaker terminal condition in Q041.",
       "depends_on": [
         "C030"
       ],
@@ -1950,9 +1952,12 @@
         "formal/FrontierResearch/ChangeSubst.lean",
         "formal/FrontierResearch/ChangeDomain.lean",
         "formal/FrontierResearch/ChangeTest.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "research/claims/C043.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/result-family.md"
+      ]
     },
     {
       "id": "A043",
@@ -2356,7 +2361,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "C042 excludes ΠX:t.X. Test an intervening function argument in Q040.",
+      "next_step": "After C043 handle later reductions of the unchanged substitution. Also test Q040.",
       "depends_on": [
         "C036"
       ],
@@ -2367,9 +2372,12 @@
         "formal/FrontierResearch/LocalSign.lean",
         "formal/FrontierResearch/SignedRules.lean",
         "formal/FrontierResearch/SignedTest.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "research/claims/C043.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/result-family.md"
+      ]
     },
     {
       "id": "A050",
@@ -2877,6 +2885,72 @@
       "evidence": [
         "formal/FrontierResearch/FreshDomain.lean",
         "formal/FrontierResearch/FreshTest.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A060",
+      "title": "Open product types in the substitution test",
+      "status": "completed",
+      "owner": "Codex TLCA-23 result-family",
+      "path": "research/approaches/A060.md",
+      "next_step": "Try a terminal variable application with a functional argument in Q041.",
+      "depends_on": [
+        "Q028",
+        "Q034",
+        "C029",
+        "C030",
+        "C031",
+        "C032",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BareResult.lean",
+        "formal/FrontierResearch/ResultFamily.lean",
+        "formal/FrontierResearch/FamilySubst.lean",
+        "formal/FrontierResearch/FamilyRoute.lean",
+        "formal/FrontierResearch/FamilyTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/result-family.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Retyping a substitution when every result has a lambda-free reduct",
+      "status": "established",
+      "owner": "Codex TLCA-23 result-family",
+      "path": "research/claims/C043.md",
+      "next_step": "Try a terminal variable application with a functional argument in Q041.",
+      "depends_on": [
+        "A060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BareResult.lean",
+        "formal/FrontierResearch/ResultFamily.lean",
+        "formal/FrontierResearch/FamilySubst.lean",
+        "formal/FrontierResearch/FamilyRoute.lean",
+        "formal/FrontierResearch/FamilyTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/result-family.md"
+      ]
+    },
+    {
+      "id": "Q041",
+      "title": "Can the lambda-free test stop at nonproducts?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q041.md",
+      "next_step": "Try a terminal variable application with a functional argument in Q041.",
+      "depends_on": [
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BareResult.lean",
+        "formal/FrontierResearch/FamilyTest.lean"
       ],
       "reviews": []
     }

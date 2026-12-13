@@ -242,6 +242,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 fresh-spine
   - Next: Test one independent function argument before returning X in Q040.
 
+- [A060: Open product types in the substitution test](../research/approaches/A060.md) (completed)
+  - Owner: Codex TLCA-23 result-family
+  - Next: Try a terminal variable application with a functional argument in Q041.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -358,7 +362,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C029: One substitution only needs a typable reduct at some type](../research/claims/C029.md) (established)
   - Owner: Codex TLCA-23
-  - Next: Recover a typing after a strict mismatch in Q027.
+  - Next: C043 handles stable declarations. Test the weaker terminal condition in Q041.
 
 - [C030: Exact substitution when parts of the declaration reduce to products of sorts](../research/claims/C030.md) (established)
   - Owner: Codex TLCA-23
@@ -411,6 +415,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C042: A failing test must meet a product domain or a previous binder](../research/claims/C042.md) (established)
   - Owner: Codex TLCA-23 fresh-spine
   - Next: Test one independent function argument before returning X in Q040.
+
+- [C043: Retyping a substitution when every result has a lambda-free reduct](../research/claims/C043.md) (established)
+  - Owner: Codex TLCA-23 result-family
+  - Next: Try a terminal variable application with a functional argument in Q041.
 
 ## Experiments
 
@@ -528,7 +536,7 @@ No records yet.
 
 - [Q028: What if both declarations have R sorts?](../research/questions/Q028.md) (open)
   - Owner: Unassigned
-  - Next: C032 proves equivalence with universal EP. Test the alternating classes of Q030.
+  - Next: C043 handles stable declarations. Test the weaker terminal condition in Q041.
 
 - [Q029: Does a single change inside a function declaration suffice to test EP?](../research/questions/Q029.md) (resolved)
   - Owner: Unassigned
@@ -552,7 +560,7 @@ No records yet.
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
   - Owner: Unassigned
-  - Next: C042 excludes ΠX:t.X. Test an intervening function argument in Q040.
+  - Next: After C043 handle later reductions of the unchanged substitution. Also test Q040.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -577,3 +585,7 @@ No records yet.
 - [Q040: Can one independent function argument matter at a returned type variable?](../research/questions/Q040.md) (open)
   - Owner: Unassigned
   - Next: Test one independent function argument before returning X in Q040.
+
+- [Q041: Can the lambda-free test stop at nonproducts?](../research/questions/Q041.md) (open)
+  - Owner: Unassigned
+  - Next: Try a terminal variable application with a functional argument in Q041.

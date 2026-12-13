@@ -181,3 +181,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Domains before substitution
 
 [NeutralImage](FrontierResearch/NeutralImage.lean) reflects a lambda and locates a product after simultaneous substitution. [FreshSpine](FrontierResearch/FreshSpine.lean#L119-L178) proves the restriction on both kinds of argument classes. [FreshDomain](FrontierResearch/FreshDomain.lean) proves conversion invariance and agreement at ΠX:t.X with optional independent nonproduct domains. [FreshTest](FrontierResearch/FreshTest.lean) exhibits a longer list, a new contraction, both kinds of obstruction and their limits. [Proof and scope](../research/claims/C042.md) · [Review and 27 audits](../reviews/fresh-spine.md)
+
+## Substitution and changes of declaration
+
+[BareResult](FrontierResearch/BareResult.lean) types lambda-free subjects and defines the condition on all finite lists. [ResultFamily](FrontierResearch/ResultFamily.lean) carries a change under products and into applications. [FamilySubst](FrontierResearch/FamilySubst.lean#L40-L102) proves simultaneous substitution and the two main consequences. [FamilyRoute](FrontierResearch/FamilyRoute.lean) supplies the sort and arrow conditions and the exact remaining tests. [FamilyTest](FrontierResearch/FamilyTest.lean) checks positive and negative examples. [Proof and scope](../research/claims/C043.md) · [Review and 37 audits](../reviews/result-family.md)

@@ -98,6 +98,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The residual case of [Q034](research/questions/Q034.md) involves the latter. [C042](research/claims/C042.md) answers [Q039](research/questions/Q039.md) at ΠX:t.X. More arguments are possible even in passing instances. [Q040](research/questions/Q040.md) allows a functional domain.
 
+[C043](research/claims/C043.md) gives exact substitution and change of a sorted declaration when every resulting type reduces to a lambda-free term, including the inert region of [Q034](research/questions/Q034.md). It leaves arbitrary further reductions open. [Q041](research/questions/Q041.md) asks about terminal applications.
+
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
 | Work | Session | Evidence |
@@ -160,5 +162,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A057, C041 | TLCA-23 active-walk | Odd returns through a specified sort fe440a7 |
 | A058 | TLCA-23 component-paper | [Four-page refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
 | A059, C042 | TLCA-23 fresh-spine | [Domain before substitution](reviews/fresh-spine.md) at 8710415. |
+| A060, C043 | TLCA-23 result-family | [Substitution at a family of result types](reviews/result-family.md) at b6ec501. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

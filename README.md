@@ -12,6 +12,8 @@
 
 [The two argument classes](research/claims/C042.md) agree at every type convertible to ΠX:t.X. If they disagree, following product codomains before substitution must reveal a domain that reduces to a product or a previous binder. [Lean](formal/FrontierResearch/FreshSpine.lean#L157-L178) · [Open case](research/questions/Q040.md).
 
+[Substitution works without changing the term](research/claims/C043.md) if every result after any typed variable map and finite list of ordinary arguments has a lambda-free reduct. This includes types at sorts unable to reach an active sort. [Lean](formal/FrontierResearch/FamilySubst.lean#L78-L102) · [Open case](research/questions/Q041.md).
+
 Separately, [direct calls cannot force infinite descent](research/claims/C040.md). An [identity around the called variable](research/questions/Q038.md) remains an open case.
 
 **What remains.** [One substitution test](research/claims/C029.md) in a fixed countable system is equivalent to the whole historical problem. Suppose Γ,x:A ⊢R b:B and Γ ⊢R a:X, with A and X β-convertible. R allows only reductions of assigned types. Does b[a/x] have any reduct with any R type in Γ? Only the test relaxes the required judgment.
