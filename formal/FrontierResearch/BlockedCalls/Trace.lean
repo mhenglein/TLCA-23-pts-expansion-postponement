@@ -23,7 +23,7 @@ private theorem pullRen {ρ : Nat → Nat} (d : Red (m.ren ρ) n) :
   obtain ⟨_,k,e⟩ := Subject.pull _ _ p
   exact ⟨_,r.trans k.red,e⟩
 
-private theorem readyRen {ρ : Nat → Nat} (r : Ready (m.ren ρ)) : Ready m := by
+theorem readyRen {ρ : Nat → Nat} (r : Ready (m.ren ρ)) : Ready m := by
   obtain ⟨_,_,h⟩ := r
   obtain ⟨t,d,e⟩ := pullRen h.red
   cases t <;> cases e
