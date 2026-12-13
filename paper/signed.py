@@ -1,7 +1,7 @@
 """Build the signed-rules note with the dependencies in paper/README.md."""
 from layout import end, eq, gray, link, page as header, proof, section, setup, text as paragraph, title
 
-c, repo, sources = setup("signed-rules.pdf", "Closed walks and expansion postponement",
+c, repo, sources = setup("signed-rules.pdf", "Closed walks in the product rules",
                          "85304bde9ac5c9ca101ed90ae1bbbbacdf28ba31")
 sheet = "https://tlca.di.unito.it/opltlca/problem23.pdf"
 poll = "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7012C229AB8920E2241988163C817B51/S095679689700292Xa.pdf/div-class-title-expansion-postponement-for-normalising-pure-type-systems-div.pdf"
@@ -66,15 +66,16 @@ end()
 page(3, "From arguments to product rules")
 title("Following one sort through a list")
 section("A closed set of gaps cannot be coloured")
-text("Suppose we have such a nonempty red and blue set. Put K equal to L with the red members added. Put J equal to U with the blue members removed. Then L ⊆ K ⊆ J ⊆ U.")
+text("For such a nonempty set, add its reds to L to get K. Remove its blues from U to get J. Then L ⊆ K ⊆ J ⊆ U.")
 text("We have K ⊆ F(J). Members of L pass against U. A red gap passes against L. Failure against J would give an arrow to a blue gap in J, impossible. Also F(K) ⊆ J. Anyone passing against K belongs to U. A blue gap passes against K only if there is an arrow to a red gap outside K, since it fails against U. This too is impossible. Hence K,J strictly refines our maximal pair.")
 section("Where to start in the rule table")
 text("A representative of a type T in Γ at sort p is any X ≡ T with Γ ⊢D X:p. Mark every sort of every representative of every gap type. Some sort is marked by legality. Choose a marked s from which every reachable marked sort can return to s. Indeed move to a reachable marked sort that cannot return whenever possible. No previous start can recur. Each move ends among the finitely many rule inputs.")
-text("If s reaches p with both parities, no mark is reachable from p. Otherwise extend both walks to that mark and then back to s. One resulting closed walk counts an odd number of domain moves.")
+text("If s reaches p with both parities, no mark is reachable from p. Otherwise extend both walks to that mark and back to s. One return would be odd.")
 section("The missing argument")
 text("Given a representative X at r, join X and the chosen product Πx:A.B at Πx:D.E by confluence. Ordinary subject reduction gives this last product sort r. Invert formation for a rule (p,q,r) with D:p and E:q under x:D. Since A ↠ D, the argument d:A has type D by ordinary conversion. So E[d/x]:q. Thus D represents A at p and E[d/x] represents B[d/x] at q.")
-text("If a list over K is missing over J at the same ending type, some argument belongs to K outside J. Take the first one in a chosen derivation. Otherwise the same list still works. Follow the codomain steps up to that argument, then its domain step. Its type has a representative reached with odd parity.")
-text("In particular for x → y, use a failing list after adding y to M. This list cannot exist over M at that ending type, since its application would then pass. The missing argument is y. Any starting representative survives the permitted renaming, so from any sort of a representative for x we can reach one for y by a walk of odd parity.")
+text("If a K list fails over J at that ending type, take the first triple outside J in its derivation. There is one, or the derivation works unchanged. Until then take only r → q. The next type B[d/x] has representative E[d/x] at q. This uses the actual argument d. The separate edge r → p leads to D, the representative for the argument type. Take a domain step only at the missing triple. For example, if the second triple is missing we get")
+eq("(p,q,r) and (p′,q′,q)       walk r → q → p′.")
+text("For x → y a failing list after adding y cannot work over M at the same ending type. The missing triple is y. Every starting representative survives the permitted renaming. Thus from each such sort for x we reach one for y with exactly one domain step.")
 section("Lists after substitution")
 text("Call T in Γ clear if after every D-typed substitution into any D-valid Δ, every U list at the substituted type is an L list at the same ending type. This persists under typed substitution by composition, and under conversion by reusing the same first product or the ending conversion for an empty list.")
 refs(proof("Refinement", "Directed", 41), proof("Start", "RuleRoute", 67),
