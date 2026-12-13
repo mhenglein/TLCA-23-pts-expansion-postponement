@@ -1234,6 +1234,68 @@
       "reviews": [
         "reviews/pair-paper.md"
       ]
+    },
+    {
+      "id": "A031",
+      "title": "Can a typed loop force descent in actual proof trees?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A031.md",
+      "next_step": "Test whether any fixed finite initial declaration can force the descent indefinitely.",
+      "depends_on": [
+        "C018",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Descent.lean",
+        "formal/FrontierResearch/Forcing.lean",
+        "formal/FrontierResearch/Stream.lean",
+        "formal/FrontierResearch/DescentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/descent.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Two variables can force arbitrarily many visits to a lambda's result type",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C020.md",
+      "next_step": "Test whether any fixed finite initial declaration can force the descent indefinitely.",
+      "depends_on": [
+        "A031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Descent.lean",
+        "formal/FrontierResearch/Forcing.lean",
+        "formal/FrontierResearch/Stream.lean",
+        "formal/FrontierResearch/DescentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/descent.md"
+      ]
+    },
+    {
+      "id": "Q018",
+      "title": "Can one closed input force all finite depths?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q018.md",
+      "next_step": "Test whether any fixed finite initial declaration can force the descent indefinitely.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Descent.lean",
+        "formal/FrontierResearch/Forcing.lean",
+        "formal/FrontierResearch/Stream.lean",
+        "formal/FrontierResearch/DescentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

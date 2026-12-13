@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Investigate the existence of a sorted result in Q017.
 
+- [A031: Can a typed loop force descent in actual proof trees?](../research/approaches/A031.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -204,6 +208,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Find a sortable result below an exposed codomain after changing one binder.
 
+- [C020: Two variables can force arbitrarily many visits to a lambda's result type](../research/claims/C020.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
+
 ## Experiments
 
 No records yet.
@@ -277,3 +285,7 @@ No records yet.
 - [Q017: Does each typable two-variable application have some sorted result?](../research/questions/Q017.md) (open)
   - Owner: Unassigned
   - Next: Find a sortable result below an exposed codomain after changing one binder.
+
+- [Q018: Can one closed input force all finite depths?](../research/questions/Q018.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
