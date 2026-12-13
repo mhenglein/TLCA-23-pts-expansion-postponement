@@ -1,4 +1,4 @@
-import FrontierResearch.Subject
+import FrontierResearch.Root
 namespace FrontierResearch
 open Tm
 

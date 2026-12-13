@@ -13,3 +13,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Subject.sound
 #print axioms FrontierResearch.Subject.criterion
 #print axioms FrontierResearch.Subject.failure
+#print axioms FrontierResearch.Root.follow
+#print axioms FrontierResearch.Root.criterion
