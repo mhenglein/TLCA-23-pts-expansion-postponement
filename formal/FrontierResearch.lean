@@ -38,6 +38,14 @@ import FrontierResearch.PairWitness
 import FrontierResearch.PairedSortTest
 import FrontierResearch.PairedFit
 import FrontierResearch.DomainTest
+import FrontierResearch.BlockedCalls.LossChain.Surface
+import FrontierResearch.CompatibleSubstitutions.Controls
+import FrontierResearch.CompatibleSubstitutions.OneHeadTest
+import FrontierResearch.ExtraArgument.Bound
+import FrontierResearch.ExtraArgument.Early.Rigid
+import FrontierResearch.ExtraArgument.Early.Short
+import FrontierResearch.ExtraArgument.Persistence
+import FrontierResearch.ExtraArgument.Runs
 namespace FrontierResearch
 open Tm
 
