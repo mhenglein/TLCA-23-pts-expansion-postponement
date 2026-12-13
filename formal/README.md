@@ -93,3 +93,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## How far the sorting proof must descend
 
 [Descent](FrontierResearch/Descent.lean) extracts a finite trace from each R proof. Its cost counts moves from a lambda to its introduction product on a specified branch. [Forcing](FrontierResearch/Forcing.lean) proves that every reduct of one pattern forces a further visit. [Stream](FrontierResearch/Stream.lean) constructs one step in a family of closed declarations. [DescentTest.sharp](FrontierResearch/DescentTest.lean) attains the minimum n for every n. The theorem refute in the same file is conditional on an infinite sequence with one fixed initial term. The finite construction does not provide it. All 22 new audit entries use exactly propext and Quot.sound. [Proof](../research/claims/C020.md) · [Review](../reviews/descent.md)
+
+## Calls that pass a function back to itself
+
+[Saturation](FrontierResearch/Saturation.lean) simulates reductions outside substituted variable heads. [SpineDepth](FrontierResearch/SpineDepth.lean) reflects paths in products through substitution. [Diagonal](FrontierResearch/Diagonal.lean) proves the path condition for cycles in ordinary typing. [DiagonalTest](FrontierResearch/DiagonalTest.lean) rules out direct forwarding at normalizable types and checks four concrete examples. Of 23 new audit entries, five have no axioms, one uses only propext and 17 use propext and Quot.sound. [Proof](../research/claims/C021.md) · [Review](../reviews/spine-loop.md)

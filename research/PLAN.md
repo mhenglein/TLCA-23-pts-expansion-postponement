@@ -58,3 +58,5 @@
 [A030](approaches/A030.md) explains the two-variable equivalence in [four pages and two proof appendices](../output/pdf/two-variables.pdf). The proof uses the test on extensions to recover a particular sort. The selective descent refuted by C018 is unnecessary for the equivalence.
 
 [A031](approaches/A031.md) forces [arbitrarily many nested visits to introduction products](claims/C020.md) even for the subject f x. [Q018](questions/Q018.md) asks for one fixed input that forces every finite lower bound. The current examples each have a sorted result.
+
+[A032](approaches/A032.md) tests a longer call. [C021](claims/C021.md) gives the short version a sorted result. In the longer version it forces a repeated path through products or a specific bound variable. [Q019](questions/Q019.md) asks whether the open call and the concrete identity can use the same parameter type.

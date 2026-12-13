@@ -1296,6 +1296,67 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A032",
+      "title": "Can a longer call force its own repetition?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A032.md",
+      "next_step": "Compare stops at a free variable with stops at a bound variable in the same type.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/DiagonalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/spine-loop.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "A repeated call forces a product path or a specific bound head",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C021.md",
+      "next_step": "Compare stops at a free variable with stops at a bound variable in the same type.",
+      "depends_on": [
+        "A032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/DiagonalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/spine-loop.md"
+      ]
+    },
+    {
+      "id": "Q019",
+      "title": "Can a live argument help when the same slot must accept the identity?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q019.md",
+      "next_step": "Compare stops at a free variable with stops at a bound variable in the same type.",
+      "depends_on": [
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/DiagonalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

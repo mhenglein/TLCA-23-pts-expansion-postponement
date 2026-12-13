@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
 
+- [A032: Can a longer call force its own repetition?](../research/approaches/A032.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Compare stops at a free variable with stops at a bound variable in the same type.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -212,6 +216,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
 
+- [C021: A repeated call forces a product path or a specific bound head](../research/claims/C021.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Compare stops at a free variable with stops at a bound variable in the same type.
+
 ## Experiments
 
 No records yet.
@@ -289,3 +297,7 @@ No records yet.
 - [Q018: Can one closed input force all finite depths?](../research/questions/Q018.md) (open)
   - Owner: Unassigned
   - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
+
+- [Q019: Can a live argument help when the same slot must accept the identity?](../research/questions/Q019.md) (open)
+  - Owner: Unassigned
+  - Next: Compare stops at a free variable with stops at a bound variable in the same type.
