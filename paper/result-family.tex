@@ -35,7 +35,8 @@ We need no sorting premise on \(X\).}
 
 \Para{Take \(\st\ty\st\), rule \((\st,\st,\st)\), and \(Z\ty\st\).
 Put \(X=\arr{z\ty\st}{Z}\) and \(A=(\lambda u\ty\st.\,X)\,\st\).
-Then \(A\Rto X\). By product injectivity for conversion, the only results up to conversion are the renamed product and its free result variable, both bare.}
+Then \(A\Rto X\). Up to conversion the empty list returns the renamed \(X\).
+One argument returns the renamed \(Z\) by product injectivity for conversion. A variable cannot take another argument.}
 
 \Para{Under \(x\ty A\), the term \(\lambda d\ty\st.\,x\) has type \(\arr{d\ty\st}{A}\).
 Substitute a fresh \(f\ty X\). We get \(\lambda d\ty\st.\,f\) at \(\arr{d\ty\st}{X}\).
@@ -44,15 +45,18 @@ Its old type is impossible in \(R\). Lookup gives \(f\) only reducts of the norm
 \Heading{The open question}
 
 \Para{Ordinary typing \(D\) instead permits a change to a convertible type with a sort.
-For \(\Gamma\judg{D}m\ty T\), Pollack's conjecture asks for the identical judgment in \(R\) or one final expansion from}
+For \(\Gamma\judg{D}m\ty T\), Pollack asks for the identical judgment in \(R\) or one final expansion.
+Compare the two possible last steps, writing \(\vdash\) for the output judgment.}
 \begin{formulas}
-\(\Gamma\judg{R}m\ty L,\qquad \Gamma\judg{R}T\ty s,\qquad T\Rto L.\)
+\hspace{14bp}\(\begin{array}{c@{\qquad\qquad}c}
+\textsf{Historical} & \textsf{TLCA display}\\[5bp]
+\dfrac{\Gamma\judg{R}m\ty L\quad\Gamma\judg{R}T\ty s\quad T\Rto L}{\Gamma\vdash m\ty T} &
+\dfrac{\Gamma\judg{R}m\ty L\quad\Gamma\judg{R}L\ty s\quad L\Rto T}{\Gamma\vdash m\ty T}
+\end{array}\)
 \end{formulas}
-\Para{The TLCA display checks \(L\ty s\) and \(L\Rto T\), duplicating reduction.
-In the example the old product has sort \(\st\) in \(R\) and reduces to the new one. A final expansion thus recovers it, and the printed rule cannot.
-The general case remains open here.}
+\Para{In the example the old product has sort \(\st\) in \(R\) and reduces to the new one. The historical step recovers it. The printed step duplicates reduction. The general historical case remains open here.}
 
-\Para{Poll studied reduction without a sort check assuming all assigned types have normal forms. Our source notes discuss Lemma 10 and the reversed arrow in Corollary 13.
+\Para{Poll studied reduction without a sort check assuming all assigned types have normal forms. Our notes discuss a proof issue in Lemma 10 and the reversed arrow in Corollary 13.
 Barthe's injective result uses a different abstraction premise. We use neither argument.}
 
 \Sources{\href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}\sep
@@ -66,7 +70,7 @@ Barthe's injective result uses a different abstraction premise. We use neither a
 
 \Para{A typed map \(\sigma\) sends each variable of \(\Gamma\) to a term in a \(D\)-valid \(\Delta\).
 For each lookup \(x\ty A\) we require \(\Delta\judg{D}\sigma(x)\ty A\sigma\).
-Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). The first \(n\) images may be arbitrary typed terms. Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.}
+Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). Only the newest \(n\) may map to arbitrary terms. The older images stay variables when we lift the map. Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.}
 
 \Para{To test \(T\) at level \(n\), take any typed map from \(n\) to zero and start at \(T\sigma\).
 In the same target context repeat the following step any finite number of times.}
@@ -100,7 +104,7 @@ Convert the argument to its sorted domain.
 Substitution gives a representative of the next result at a reachable sort.
 At the end the bare representative is normal, so the stopping term reduces to it.}
 
-\Heading{3. Why a fixed set of results would fail}
+\Heading{3. Why shifts of old results are insufficient}
 
 \Para{In System F take \(\st\ty\Box\), rules \((\st,\st,\st),(\Box,\st,\st)\), and \(H=\arr{X\ty\st}{X}\).
 No sort is active. Taking \(H\) as its own type argument returns \(H\), as often as desired.
