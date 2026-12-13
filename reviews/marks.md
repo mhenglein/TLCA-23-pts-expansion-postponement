@@ -24,3 +24,9 @@ Ran `LEAN_NUM_THREADS=1 python3.12 scripts/reproduce.py --formal` with a distinc
 
 - [14d4b64](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/14d4b64daa2e033fbbab1aaa5746d626bfb105ff). Before the intrinsic bridge, 35 infrastructure tests, all 179 exact declaration audits and kernel replay passed.
 - [f7f6de3](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f7f6de3974a25aeca514633d4a966e1ec3af8804). After the bridge, 35 infrastructure tests, all 187 exact declaration audits and kernel replay passed. No experiments registered in either run. No external Lean build was run.
+
+## Independent recheck
+
+The reviewer who raised the saturation objection checked 50cefce against the published [E4 source](https://github.com/FrancisRVillatoro/pts-k-normalization/tree/9aca8e11d14c05584b8c284cbf08e9cdfd140310/E4). They accepted the intrinsic syntax, both branches of the reduction relation, the common-reduct conversion, parsing of whole judgments and transfer by reflection. They found their earlier objection resolved. They confirmed that the published strong normalization statement covers the local subject-only hypothesis.
+
+The reviewer retained one qualification. A single end-to-end Lean proof from system-wide weak normalization would require connecting the two independently defined calculi and importing the external normalization proof. Their package uses Lean 4.34.1. The standalone build uses Lean 4.33.1. The local theorem therefore starts from Intrinsic.Normalizes explicitly. C017 credits the cited external theorem for the paper corollary.
