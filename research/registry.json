@@ -2239,6 +2239,67 @@
       "reviews": [
         "reviews/alternating-paper.md"
       ]
+    },
+    {
+      "id": "A048",
+      "title": "Directed walks to the same argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A048.md",
+      "next_step": "Test using actual reduction-only lambda proofs throughout the walks in Q033.",
+      "depends_on": [
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Maximal.lean",
+        "formal/FrontierResearch/Interval.lean",
+        "formal/FrontierResearch/Directed.lean",
+        "formal/FrontierResearch/DirectedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/directed.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "A failure forces repeated directed walks of opposite parity",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C035.md",
+      "next_step": "Test using actual reduction-only lambda proofs throughout the walks in Q033.",
+      "depends_on": [
+        "A048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Maximal.lean",
+        "formal/FrontierResearch/Interval.lean",
+        "formal/FrontierResearch/Directed.lean",
+        "formal/FrontierResearch/DirectedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/directed.md"
+      ]
+    },
+    {
+      "id": "Q033",
+      "title": "Can all the walks use actual lambda terms with reduction-only proofs?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q033.md",
+      "next_step": "Test using actual reduction-only lambda proofs throughout the walks in Q033.",
+      "depends_on": [
+        "C035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Maximal.lean",
+        "formal/FrontierResearch/Interval.lean",
+        "formal/FrontierResearch/Directed.lean",
+        "formal/FrontierResearch/DirectedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

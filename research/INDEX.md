@@ -194,6 +194,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to combine colours with ranks in Q032.
 
+- [A048: Directed walks to the same argument](../research/approaches/A048.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -332,6 +336,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to combine ranks with colours in Q032.
 
+- [C035: A failure forces repeated directed walks of opposite parity](../research/claims/C035.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
+
 ## Experiments
 
 No records yet.
@@ -465,3 +473,7 @@ No records yet.
 - [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (open)
   - Owner: Unassigned
   - Next: Try to combine ranks with colours in Q032.
+
+- [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (open)
+  - Owner: Unassigned
+  - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.

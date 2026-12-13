@@ -90,3 +90,5 @@
 [A046](approaches/A046.md) resolves [Q031](questions/Q031.md). [C034](claims/C034.md) proves EP when product rules alternate, with no condition on axioms. At a type reducing to a tree, the argument tests agree for every specification. [Q032](questions/Q032.md) asks about combining colours with ranks.
 
 [A047](approaches/A047.md) gives a [short paper](../output/pdf/alternating-products.pdf) on C034 with the full substitution argument. [Q032](questions/Q032.md) and the single contraction test in [C032](claims/C032.md) remain open.
+
+[A048](approaches/A048.md) proves [C035](claims/C035.md). A failure forces a sequence with even and odd nonempty directed walks to each next triple. The sequence need not return to its start. [Q033](questions/Q033.md) asks for actual lambdas on the walks. The maximal interval argument also suggests taking a gap of minimum rank in [Q032](questions/Q032.md).

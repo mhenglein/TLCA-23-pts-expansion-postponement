@@ -149,3 +149,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Alternating product rules without an axiom condition
 
 [TreeGap](FrontierResearch/TreeGap.lean) excludes product trees from every difference of the two classes. [ColourConflict](FrontierResearch/ColourConflict.lean) proves that a conflict of colours forces a tree when the products alternate. [RuleColour](FrontierResearch/RuleColour.lean) propagates one sort through a list and proves EP. [ColourConflictTest](FrontierResearch/ColourConflictTest.lean) checks two uses of a function type with opposite colours and the limit of the tree implication. [Proof](../research/claims/C034.md) · [Review and 18 audits](../reviews/tree-colour.md)
+
+## Directed walks of opposite parity
+
+[Maximal](FrontierResearch/Maximal.lean) proves the chain-union principle. [Interval](FrontierResearch/Interval.lean) applies it to the argument classes and [Directed](FrontierResearch/Directed.lean#L73-L120) gives the criterion with repeated forward walks. [DirectedTest](FrontierResearch/DirectedTest.lean) separates nonempty walks, directed returns and graph kernels. These are abstract controls. [Proof](../research/claims/C035.md) · [Review and 27 audits](../reviews/directed.md)

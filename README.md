@@ -8,6 +8,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 **[Alternating product rules suffice](research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. The rule (★,★,★) is still open. [Lean theorem](formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
 
+**[Every failure forces repeated forward walks](research/claims/C035.md)** in the argument tests below. Each triple in a sequence reaches the next by both an odd and an even number of forward steps. Both lengths are positive. This need not give a directed cycle. [Lean proof](formal/FrontierResearch/Directed.lean#L94-L120) · [Examples](formal/FrontierResearch/DirectedTest.lean)
+
 **[Any failure forces a finite odd walk](research/claims/C033.md)** among tests on typed arguments. Each step records an argument whose admission changes a test. The walk may traverse an arrow in either direction. [Lean proof](formal/FrontierResearch/OddWalk.lean#L72-L90)
 
 **[One contraction in one declaration](research/claims/C032.md)** suffices to test the full historical question. Change g's type from Πz:A.h z ((λx:A.b) z) to Πz:A.h z b[z/x]. If λd:e.g a had a type before, does any reduct have any type after the change? Both declarations have sort e by reductions alone. [Lean equivalence](formal/FrontierResearch/ContextForce.lean#L120-L160) · [Why the old type can fail](formal/FrontierResearch/ContextTest.lean#L56-L72)

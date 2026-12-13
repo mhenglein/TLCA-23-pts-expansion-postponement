@@ -84,6 +84,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [Alternating product rules](output/pdf/alternating-products.pdf) gives a direct proof of C034 from the two argument classes of C033. [The paper review](reviews/alternating-paper.md) covers both appendices. Historical EP for the diagonal rule and the general problem remain open.
 
+[C035](research/claims/C035.md) strengthens the odd-walk criterion. Each failure gives nonempty even and odd walks to the same next triple, repeated indefinitely and following arrows forward. [Q033](research/questions/Q033.md) asks whether every intermediate triple can have a lambda subject with a reduction-only proof.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -132,5 +134,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A045, C033 | TLCA-23 alternating | Pivotal arguments and two colours e6bca40 |
 | A046, C034 | TLCA-23 tree-colour | Arbitrary axioms under alternating product rules 45a9809 |
 | A047 | TLCA-23 colour-paper | Alternating product rules 2cbd194 |
+| A048, C035 | TLCA-23 directed | Repeated forward walks of opposite parity 27c96f5 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
