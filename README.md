@@ -1,6 +1,6 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[Odd domain parity](research/claims/C036.md) · [Lean theorem](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Independent review](reviews/signed-rules.md) · [Earlier paper](output/pdf/alternating-products.pdf) · [Prior work](sources/README.md)
+[Closed walks in the product rules](output/pdf/signed-rules.pdf) · [Lean theorem](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Proof review](reviews/signed-rules.md) · [Paper review](reviews/signed-paper.md) · [Prior work](sources/README.md)
 
 **The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](sources/README.md) require the new type to be sorted and to reduce to the old one.
 

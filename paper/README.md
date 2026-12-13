@@ -1,3 +1,9 @@
+# Closed walks in the product rules
+
+[Four pages and three proof appendices](../output/pdf/signed-rules.pdf) · [Source](signed.py) · [Paper review](../reviews/signed-paper.md) · [Proof](../research/claims/C036.md) · [Lean theorems](../formal/FrontierResearch/SignedRules.lean#L20-L73)
+
+From the result sort of a product rule, move to either input. If every return to the starting sort uses an even number of moves to the domain, historical expansion postponement holds. This works for individual derivations as well as whole systems. Appendix A separates the printed direction and checks the converse on simple types. Appendices B and C prove the substitution property. Run `python3 paper/signed.py` with the dependencies listed below. Proof links use 85304bd.
+
 # Alternating product rules
 
 [Four pages and two proof appendices](../output/pdf/alternating-products.pdf) · [Source](alternating.py) · [Paper review](../reviews/alternating-paper.md) · [Proof](../research/claims/C034.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L76)

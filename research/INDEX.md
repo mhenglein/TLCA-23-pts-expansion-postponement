@@ -202,6 +202,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether an odd walk must be able to reach an active sort in Q034.
 
+- [A050: A short proof using closed walks of product rules](../research/approaches/A050.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Check the role of active sorts in Q034.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

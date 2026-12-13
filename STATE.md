@@ -88,6 +88,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C036](research/claims/C036.md) answers [Q032](research/questions/Q032.md). Historical EP holds if every closed walk from product results to inputs has an even number of domain steps. For one judgment a single supporting finite table with this property suffices. The [examples](formal/FrontierResearch/SignedTest.lean) prove the converse false. [Q034](research/questions/Q034.md) tests allowing some odd walks. The unrestricted [one-contraction test](research/claims/C032.md) remains open.
 
+[Closed walks in the product rules](output/pdf/signed-rules.pdf) proves [C036](research/claims/C036.md) in four pages with three appendices. The [paper review](reviews/signed-paper.md) records the reconstruction. This leaves [C032](research/claims/C032.md) open for arbitrary specifications.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -138,5 +140,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A047 | TLCA-23 colour-paper | Alternating product rules 2cbd194 |
 | A048, C035 | TLCA-23 directed | Repeated forward walks of opposite parity 27c96f5 |
 | A049, C036 | TLCA-23 signed-rules | Even domain parity on closed rule walks 56491e1 |
+| A050 | TLCA-23 signed-paper | Closed walks and EP 224c6c0 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
