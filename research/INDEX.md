@@ -200,11 +200,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A049: Signed walks in the product rules](../research/approaches/A049.md) (completed)
   - Owner: Codex TLCA-23
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [A050: A short proof using closed walks of product rules](../research/approaches/A050.md) (completed)
   - Owner: Codex TLCA-23
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [A051: Lambda introductions on the walks and in the first argument](../research/approaches/A051.md) (completed)
   - Owner: Codex TLCA-23
@@ -252,11 +252,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A062: Testing one functional argument at a returned variable](../research/approaches/A062.md) (completed)
   - Owner: Codex TLCA-23 wrap-gap
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [A063: Interpreting type variables in two contexts](../research/approaches/A063.md) (completed)
   - Owner: Codex TLCA-23 inert-model
-  - Next: Test active sorts that are never product results in Q043.
+  - Next: C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [A064: Follow an identity supplied by substitution](../research/approaches/A064.md) (completed)
   - Owner: Codex TLCA-23 wrapped-calls
@@ -272,11 +272,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A067: Publishing the odd-walk criterion](../research/approaches/A067.md) (completed)
   - Owner: Codex TLCA-23 odd-paper
-  - Next: Keep the paper and proof scope aligned. Test Q043 separately.
+  - Next: Keep the paper and proof scope aligned. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [A068: Standalone mathematical editions of the twelve earlier papers](../research/approaches/A068.md) (completed)
   - Owner: Codex TLCA-23 editions
   - Next: Preserve the standalone sources and PDF links at every update.
+
+- [A069: Comparing representatives at active sorts without product results](../research/approaches/A069.md) (completed)
+  - Owner: Codex TLCA-23 leaf
+  - Next: Test Q014 where a single sort is both active and a product result.
 
 ## Claims
 
@@ -422,7 +426,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C036: Odd domain parity is necessary for failure](../research/claims/C036.md) (established)
   - Owner: Codex TLCA-23
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [C037: A failing test with two typed lambdas and only lower arguments after them](../research/claims/C037.md) (established)
   - Owner: Codex TLCA-23
@@ -454,11 +458,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One function argument tests the case of an odd walk away from active sorts](../research/claims/C044.md) (established)
   - Owner: Codex TLCA-23 wrap-gap
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [C045: Expansion postponement when odd walks cannot reach an active sort](../research/claims/C045.md) (established)
   - Owner: Codex TLCA-23 inert-model
-  - Next: Test active sorts that are never product results in Q043.
+  - Next: C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [C046: Necessary conditions on infinite selections through identities](../research/claims/C046.md) (established)
   - Owner: Codex TLCA-23 wrapped-calls
@@ -467,6 +471,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C047: One normal assignment of five nodes suffices if postponement fails](../research/claims/C047.md) (established)
   - Owner: Codex TLCA-23 pair-witness
   - Next: Test a preceding argument in issue 68.
+
+- [C048: An odd return must reach an active product result](../research/claims/C048.md) (established)
+  - Owner: Codex TLCA-23 leaf
+  - Next: Test Q014 where a single sort is both active and a product result.
 
 ## Experiments
 
@@ -602,7 +610,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (resolved)
   - Owner: Unassigned
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (resolved)
   - Owner: Unassigned
@@ -610,7 +618,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (resolved)
   - Owner: Unassigned
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -642,11 +650,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q042: Does the test with a single function argument always pass after adding two sorts?](../research/questions/Q042.md) (resolved)
   - Owner: Unassigned
-  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+  - Next: C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.
 
-- [Q043: Can an active sort matter if it is never the result of a product rule?](../research/questions/Q043.md) (open)
+- [Q043: Can an active sort matter if it is never the result of a product rule?](../research/questions/Q043.md) (resolved)
   - Owner: Unassigned
-  - Next: Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.
+  - Next: C048 proves the sufficient condition. Test Q014 where a single sort is both active and a product result.
 
 - [Q044: Can an ordinary typing start an infinite sequence of blocked supplies?](../research/questions/Q044.md) (open)
   - Owner: Codex TLCA-23 blocked-calls

@@ -2212,7 +2212,7 @@
       "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q032.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C014",
         "C034"
@@ -2312,7 +2312,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A049.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "Q032",
         "C035",
@@ -2338,7 +2338,7 @@
       "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C036.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "A049"
       ],
@@ -2361,7 +2361,7 @@
       "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C036"
       ],
@@ -2391,7 +2391,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A050.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C033",
         "C035",
@@ -2994,7 +2994,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/approaches/A062.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "Q034",
         "Q040",
@@ -3022,7 +3022,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/claims/C044.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "A062"
       ],
@@ -3044,7 +3044,7 @@
       "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q042.md",
-      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
+      "next_step": "C045 settles Q034 and Q042. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C044"
       ],
@@ -3065,7 +3065,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 inert-model",
       "path": "research/approaches/A063.md",
-      "next_step": "Test active sorts that are never product results in Q043.",
+      "next_step": "C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "Q034",
         "C014",
@@ -3103,7 +3103,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 inert-model",
       "path": "research/claims/C045.md",
-      "next_step": "Test active sorts that are never product results in Q043.",
+      "next_step": "C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "A063"
       ],
@@ -3133,18 +3133,23 @@
     {
       "id": "Q043",
       "title": "Can an active sort matter if it is never the result of a product rule?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q043.md",
-      "next_step": "Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.",
+      "next_step": "C048 proves the sufficient condition. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C045"
       ],
       "evidence": [
         "research/claims/C045.md",
-        "formal/FrontierResearch/InertModel/Apply.lean"
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "research/claims/C048.md",
+        "formal/FrontierResearch/InertModel/Leaf.lean",
+        "formal/FrontierResearch/InertModel/LeafTest.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/leaf.md"
+      ]
     },
     {
       "id": "A064",
@@ -3362,7 +3367,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 odd-paper",
       "path": "research/approaches/A067.md",
-      "next_step": "Keep the paper and proof scope aligned. Test Q043 separately.",
+      "next_step": "Keep the paper and proof scope aligned. C048 resolves Q043. Test Q014 where a single sort is both active and a product result.",
       "depends_on": [
         "C045"
       ],
@@ -3419,6 +3424,59 @@
       ],
       "reviews": [
         "reviews/editions.md"
+      ]
+    },
+    {
+      "id": "A069",
+      "title": "Comparing representatives at active sorts without product results",
+      "status": "completed",
+      "owner": "Codex TLCA-23 leaf",
+      "path": "research/approaches/A069.md",
+      "next_step": "Test Q014 where a single sort is both active and a product result.",
+      "depends_on": [
+        "Q043",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel/Leaf.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/LeafTest.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/leaf.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "An odd return must reach an active product result",
+      "status": "established",
+      "owner": "Codex TLCA-23 leaf",
+      "path": "research/claims/C048.md",
+      "next_step": "Test Q014 where a single sort is both active and a product result.",
+      "depends_on": [
+        "A069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel/Leaf.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/LeafTest.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/leaf.md"
       ]
     }
   ]

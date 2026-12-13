@@ -2,7 +2,7 @@
 
 **Historical EP remains open in general.** [Latest PDF](output/pdf/odd-walk.pdf) · [LaTeX](paper/odd-walk.tex) · [Review](reviews/odd-walk-paper.md)
 
-[C045](research/claims/C045.md) proves it when no odd closed walk reaches an active sort. [Q043](research/questions/Q043.md) asks if such an active sort needs to occur as a product result. The diagonal case remains outside both conditions.
+[C048](research/claims/C048.md) resolves [Q043](research/questions/Q043.md). Every finite table supporting a failure needs an odd return reaching an active product result. [C045](research/claims/C045.md) needed only activity for its obstruction. The [five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean) separates the two hypotheses. The diagonal case remains outside both.
 
 [One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
 
@@ -108,7 +108,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) has a [reported counterexample to the visit bound](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/68) awaiting integration review. [Issue 72](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/72) asks about fixed annotations in a smaller table. [E001](experiments/records/E001.md) is inconclusive.
 
-The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/05d4eb44784d489268a6fe305734ee756eb157eb) includes #61 and #62, C044 and C045. [Research checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646574) and [Lean checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646611) passed at that revision. [Issue 73](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/73) has the next comparison attempt on Q043.
+The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/05d4eb44784d489268a6fe305734ee756eb157eb) includes #61 and #62, C044 and C045. [Research checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646574) and [Lean checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646611) passed at that revision. [Issue 73](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/73) records the [proof of Q043](reviews/leaf.md).
 
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
@@ -181,5 +181,6 @@ The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion
 | A066 | TLCA-23 replay-once | [Coverage and clean check](reviews/replay-once.md) at 8cf6319. |
 | A067 | TLCA-23 odd-paper | [New paper and two readings](reviews/odd-walk-paper.md) on C045. |
 | A068 | TLCA-23 editions | [Twelve standalone articles](reviews/editions.md) at ad9a6a8. |
+| A069, C048 | TLCA-23 leaf | [Reduction of representatives](reviews/leaf.md) at 725799a. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
