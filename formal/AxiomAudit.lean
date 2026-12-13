@@ -1200,3 +1200,10 @@ import FrontierResearch
 #print axioms FrontierResearch.InertModel.postponementSafe
 #print axioms FrontierResearch.InertModel.Call.notSafe
 #print axioms FrontierResearch.InertModel.Model.atSafeRep
+#print axioms FrontierResearch.PairedSort.Failure.activeBelow
+#print axioms FrontierResearch.PairedSort.diagonal
+#print axioms FrontierResearch.PairedSort.repair
+#print axioms FrontierResearch.PairedSort.Test.excluded
+#print axioms FrontierResearch.PairedSort.Test.uniform
+#print axioms FrontierResearch.PairedSort.Test.included
+#print axioms FrontierResearch.PairedSort.Test.exampleBoth

@@ -9174,6 +9174,59 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.PairedSort.Failure.activeBelow",
+      "module": "FrontierResearch.PairedSort",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedSort.diagonal",
+      "module": "FrontierResearch.PairedSort",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedSort.repair",
+      "module": "FrontierResearch.PairedSort",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedSort.Test.excluded",
+      "module": "FrontierResearch.PairedSortTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedSort.Test.uniform",
+      "module": "FrontierResearch.PairedSortTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedSort.Test.included",
+      "module": "FrontierResearch.PairedSortTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedSort.Test.exampleBoth",
+      "module": "FrontierResearch.PairedSortTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
