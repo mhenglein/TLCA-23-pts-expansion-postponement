@@ -3800,6 +3800,27 @@
       ]
     },
     {
+      "id": "A082",
+      "title": "Present the closed identity test",
+      "status": "completed",
+      "owner": "Codex TLCA-23 identity paper",
+      "path": "research/approaches/A082.md",
+      "next_step": "Test the b sorting of the same subject and compare the two directions.",
+      "depends_on": [
+        "C064",
+        "C062",
+        "C047"
+      ],
+      "evidence": [
+        "paper/closed-identity.tex",
+        "output/pdf/closed-identity.pdf",
+        "paper/compile.py"
+      ],
+      "reviews": [
+        "reviews/identity-paper.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",

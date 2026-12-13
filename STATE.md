@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/one-declaration.pdf) · [LaTeX](paper/one-declaration.tex) · [Review](reviews/one-declaration.md)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/closed-identity.pdf) · [LaTeX](paper/closed-identity.tex) · [Review](reviews/identity-paper.md) · [Previous paper](output/pdf/one-declaration.pdf)
 
 [C064](research/claims/C064.md) reduces historical EP to the closed call **(λg:(X → Y). λx:X. λd:b. g x) (λy:X.y)** in a system adding one rule to P. If the call is R-typed then Y has a b-sorted reduct. Some reduct of the first contractum is R-typable exactly when X has one too. Does this always hold? [Lean](formal/FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Review](reviews/closed-identity.md)
 

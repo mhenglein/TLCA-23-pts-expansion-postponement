@@ -330,6 +330,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 closed-identity
   - Next: Check the two directions of the type change separately.
 
+- [A082: Present the closed identity test](../research/approaches/A082.md) (completed)
+  - Owner: Codex TLCA-23 identity paper
+  - Next: Test the b sorting of the same subject and compare the two directions.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

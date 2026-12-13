@@ -1,0 +1,153 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 closed-identity.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Testing expansion postponement with a closed identity | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\EP}{\mathrm{EP}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\emptyctx}{\varnothing}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\bx}[1]{\mathsf{B}(#1)}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f36723e17dbce8e5673aa558c91a07c27fbf00e6/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\id}[1]{\mathsf{id}_{#1}}
+\newcommand{\ok}[1]{\mathsf{B}_{b}(#1)}
+\title{Testing expansion postponement\\ with a closed identity}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a function which uses its argument just once. Give it the identity and contract the outer redex. We show that the existence of any reduction-only typing on any reduct of the resulting term, for this one scheme of closed applications, is equivalent to expansion postponement for all pure type systems. The two varying annotations may have unbounded size. Whether the test always succeeds remains open.
+\end{abstract}
+
+\section{The closed application}
+Let \(D\) be ordinary typing in a pure type system. Conversion replaces the assigned type by a \(\beta\)-convertible type that has a sort. In \(R\) one may only reduce the assigned type, with no sort premise. Both systems require the body typing and formation of the corresponding product for abstraction. Write \(\one\) for one compatible \(\beta\)-contraction and \(\red\) for zero or more, including under binders and inside annotations.
+
+Following Pollack and Poll \cite{pollack,poll}, write \(\EE\) for the historical assertion in \emph{every} pure type specification. Each \(\Gamma\D m\ty T\) holds in \(R\) or follows by one final step
+\[
+  \frac{\Gamma\R m\ty B\qquad\Gamma\R T\ty p\qquad T\red B}
+       {\Gamma\vdash m\ty T}.
+\]
+The printed rule \cite{adams} checks \(B\ty p\) and \(B\red T\). It duplicates reduction and fails to replace conversion \cite{prior}.
+
+Write \(X\to Y\) for a product with unused binder and \(\id X=\lambda y\ty X.y\). Put
+\[
+\begin{aligned}
+ S(X,Y)&=(\lambda g\ty (X\to Y).\lambda x\ty X.\lambda d\ty b.g\,x)\,\id X,\\
+ H(X)&=\lambda x\ty X.\lambda d\ty b.\id X\,x.
+\end{aligned}
+\]
+The root contraction gives \(S(X,Y)\one H(X)\). Only annotations vary.
+
+\begin{theorem}\label{main}
+The following statement in the fixed system \(Q\) below is equivalent to \(\EE\). For every \(X,Y,T\) satisfying \(\emptyctx\R S(X,Y)\ty T\), some reduct of \(H(X)\) has some \(R\) type in the empty context. On each such input, success already gives an \(R\) typing of \(H(X)\) itself.
+\end{theorem}
+
+The key is the unused \(d\). Before contraction it forces a sorting below \(Y\), the declared result of \(g\). Afterwards it imposes the same demand below \(X\), the result of the identity. A common reduct is enough to type the application. The question asks for a sorted reduct of \(X\), which may lie on a different path.
+\newpage
+
+\section{Two sorts and an unused binder}
+A rule \((i,j,k)\) forms a product of sort \(k\) from a domain of sort \(i\) and a body of sort \(j\) under the new declaration. Start with the countable system \(\Theta\) of \cite{prior}. For every pair \(t\) of finite lists of axioms and product rules on natural numbers use sorts \((t,n)\) for all natural numbers \(n\). Copy the listed entries with that tag on every index. Add \(e\ty e\) and \((i,e,e)\) for all tagged \(i\) and for \(i=e\). Add fresh \(q,r\), the axiom \(r\ty r\), and the rules \((e,e,q),(q,e,e),(r,q,e)\).
+
+Call these sorts old. For \(Q\) add fresh \(a,b\) with \(a\ty a\) and \(b\ty b\). Add \((i,a,a),(i,b,b)\) for every old \(i\), and exactly
+\[
+   (a,e,a),\quad(a,q,b),\quad(a,b,a),\quad(b,b,b),\quad (a,a,a).
+\]
+The last rule is the only addition to the system \(P\) in \cite{single}. It allows \(\id X\) at \(X\to X\) when \(X\) has sort \(a\).
+
+Write \(\ok X\) if \(X\red Z\) and \(\emptyctx\R Z\ty b\) for some \(Z\). Unless specified otherwise, judgments from here on use \(Q\).
+
+\begin{lemma}\label{input}
+If \(S(X,Y)\) has a closed \(R\) typing then \(X\) and \(Y\) are convertible, \(\ok Y\) holds and \(X\) has \(R\) sort \(a\) or \(b\).
+\end{lemma}
+\begin{proof}
+By inversion every assignment to \(\id X\) reduces from \(X\to X\). Indeed its body variable can receive only a reduct of \(X\). Application thus gives a common reduct of \(X\to X\) and \(X\to Y\). Compare the codomains.
+
+In the function body every assignment to \(g\,x\) reduces from \(Y\). Invert the product assigned to \(g\), whose codomain remains independent of its binder. The only axiom on \(b\) is \(b\ty b\), and the only product rule with first input \(b\) is \((b,b,b)\). Thus introduction at \(d\) sorts one such assignment at \(b\). It is a reduct of a weakening of \(Y\). Drop \(d,x,g\) in that order by strengthening \cite{thin} to get \(\ok Y\).
+
+The identity introduction sorts \(X\). Sorts of convertible expressions in the same context agree on being old. Apply joint comparison \cite{joint}, whose cases are identical sorts, two axiom outputs on a common input, and paired product rules on jointly possible inputs. The axiom case preserves membership. A product result is old exactly when both inputs are old. Compare \(X\) with the witness to \(\ok Y\).
+\end{proof}
+
+In particular \(X\red Y\) suffices for \(\ok X\). For \(X\) of sort \(a\), this direction of reduction is exactly what it would take to match the declaration of \(g\) before the substitution. In fact, if a reduct \(\id{X'}\) of the supplied identity receives \(X\to Y\), inversion gives \(X\red X'\red Y\). Conversely, given \(X\red Y\), reduce the codomain of the assigned \(X\to X\). The test itself needs no such match.
+\newpage
+
+\begin{lemma}\label{answer}
+If some reduct of \(H(X)\) has a closed \(R\) typing, then \(\ok X\). Conversely, if \(\emptyctx\R X\ty a\) or \(\emptyctx\R X\ty b\), then \(\ok X\) suffices to type \(H(X)\) itself in \(R\). Neither implication needs a typing of \(S(X,Y)\).
+\end{lemma}
+\begin{proof}
+In a reduct of \(H(X)\) the outer binder has annotation \(X'\) with \(X\red X'\). Under \(x\ty X',d\ty b\) the body is either \(x\) or \(\id{X''}\,x\) with \(X\red X''\), independently. In the first case every assignment reduces from \(X'\). In the second the assigned product reduces from \(X''\to X''\). Its codomain remains independent of the bound variable, so every result type reduces from \(X''\). In either case this assignment lies below the twice weakened \(X\). Invert introduction at \(d\) before any final reductions of its type. The product premise forces that same assignment to have sort \(b\). Drop \(d,x\) to obtain \(\ok X\). We never transport an \(R\) typing along a reduction of its subject.
+
+Conversely, either stated sort of \(X\) permits the identity at \(X\to X\). Type \(\id X\,x\) at \(X\) and reduce its assignment to the chosen \(Z\) of sort \(b\). Introduce \(d\) by \((b,b,b)\) and \(x\) by \((a,b,a)\) or \((b,b,b)\).
+\end{proof}
+
+\section{Why the closed test suffices}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume \(\EE\). Ordinary subject reduction gives \(H(X)\) the type \(T\) in \(D\). Read the \(R\) derivation before any final expansion. Lemmas~\ref{input} and \ref{answer} give the individual assertion.
+
+Conversely, assume the test. If \(\emptyctx\R X\ty a\), \(\emptyctx\R Y\ty b\) and \(X,Y\) are convertible, the function in \(S\) has type
+\[
+     (X\to Y)\to X\to b\to Y.
+\]
+The inner introductions use \((b,b,b)\) and \((a,b,a)\). The outer one uses \((a,a,a)\), since \(X\to Y\) and \(X\to b\to Y\) have sort \(a\). For any common reduct \(J\) of \(X,Y\), reduce the assigned domain of the function and the assigned type of \(\id X\) to agree at \(X\to J\). Application gives \(S\) type \(X\to b\to Y\). We need no sorting of \(J\). The test and Lemma~\ref{answer} give \(\ok X\).
+
+Use the earlier fixed fork theorem \cite{fork}. In \(\Theta\) write \(\bx M=\Pi w\ty e.M\) for fresh \(w\). It suffices for \(\EE\) to obtain a reduct of \(U\) of \(R\) sort \(q\) in the original \(\Gamma\) whenever
+\[
+\begin{gathered}
+ U=(\lambda z\ty A.\bx m)\,n,\qquad V=\bx I,\qquad I\one m[n/z],\\
+ \Gamma\R U\ty e,\qquad\Gamma\R V\ty q.
+\end{gathered}
+\]
+Both sides contract once to \(\bx{m[n/z]}\). The two premises ensure that \(\Gamma\) is \(R\)-valid. Let \(K(M)=\Pi\Gamma.\Pi w\ty a.M\), binding the actual declarations in order, oldest outermost. Put \(X=K(U),Y=K(V)\). The rules \((a,e,a),(a,q,b)\) distinguish the bodies. Each old domain preserves either sort, giving closed \(R\) sorts \(a,b\) respectively. Each product takes one step in its codomain to the same term, even for empty \(\Gamma\). This is the pair of \cite{single} in \(P\). The two typings lift to \(Q\), so \(\ok{K(U)}\) holds there.
+
+The earlier return argument \cite{single} concerns \(P\). We give the proof for \(Q\). First, an old subject in an old context has only old \(R\) assignments, derivable in \(\Theta\). Induct on typing. Old axioms and variable declarations suffice at the leaves. Weakening preserves and reflects old syntax. At a product the premises give old input sorts, excluding every added rule, including \((a,a,a)\). At a lambda the body premise first gives an old type, so the product premise now has an old subject. At application substitute an old argument in an old codomain. Finally a reduct of an old assignment remains old, and each contraction is still available in \(\Theta\).
+
+\newpage
+Induct on the length of the prefix still to reopen. Invert the first remaining product of the witness. Its domain \(D'\) reduces from the original old \(D\). In the already restored prefix its sort \(i\) is old by the preceding argument. Hence only \((i,b,b)\) applies. For the next step transport the body proof from \(x\ty D'\) to \(x\ty D\) by substitution. The original \(D\) is \(R\)-sorted there. Map \(x\) to itself at \(D'\) by \(D\red D'\), and each earlier variable to itself by weakening. This leaves the entire remaining product and its assignment unchanged, so the later declarations retain all their dependencies. When no old binders remain, \(a\) can only have sort \(a\). Only \((a,q,b)\) applies. We use strengthening \cite{thin} before returning to old syntax. In an \(R\)-valid \(\Gamma\), if \(\Gamma,w\ty a\R M\ty q\) and \(M\) reduces from the weakening of \(U\), we have \(\Gamma\R M\ty q\) after removing the unused \(w\). Indeed reduction introduces no free variables, and the assigned sort is closed. The remaining context and subject are old. The preceding induction therefore gives the same judgment in \(\Theta\). This is the required reduct of \(U\) at \(q\) in \(\Gamma\).
+\end{proof}
+
+\section{A successful mismatch}
+Take the empty old context and let
+\[
+ I=(\lambda z\ty e.e)\,e,\qquad U=(\lambda z\ty e.\bx e)\,e,\qquad V=\bx I .
+\]
+Here \(U\) has sort \(e\), and \(V\) sort \(q\) by \((e,e,q)\). Both contract to \(\bx e\), so \(K(\bx e)\) witnesses \(\ok X\). Yet \(X\) cannot reduce to \(Y\). To reach a product from \(U\) one must contract its root, leaving the normal \(\bx e\). No reduct \(\id{X'}\) of the argument can receive \(X\to Y\), since that would give \(X\red X'\red Y\). Nevertheless \(H(X)\) is typable.
+
+Taking \(X=a\) gives a typed identity. No choice of \(Y\) types the call. Lemma~\ref{input} would give a convertible representative of sort \(b\) reducing to \(a\), forcing \(a\ty b\) by ordinary subject reduction. The open question is whether an actual input can fail \(\ok X\).
+
+\section{Lean verification}
+Lean 4.33.1 checks the \Lean{ClosedIdentity}{12-L94}{call}, \Lean{ClosedIdentityInput}{17-L105}{input inversion}, \Lean{ClosedIdentityResidual}{15-L79}{reducts}, \Lean{ClosedIdentityProjection}{19-L92}{projection}, \Lean{ClosedIdentityTest}{37-L69}{equivalence} and \Lean{ClosedIdentityControl}{14-L69}{examples}. Run \texttt{python3.12 scripts/check\_formal.py} at the \GH{formal/README.md}{repository root}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{prior} TLCA 23 research notes. \Cite{001}, printed rule. \Cite{024} and \Cite{054}, fixed systems.
+\bibitem{single} TLCA 23 research notes. \GH{output/pdf/one-declaration.pdf}{One declaration suffices to test expansion postponement}.
+\bibitem{thin} TLCA 23 research notes. \Lean{Thin}{118-L131}{Strengthening after reduction}.
+\bibitem{joint} TLCA 23 research notes. \Lean{SortPaths}{10-L111}{Joint comparison of sorts}.
+\bibitem{fork} TLCA 23 research notes. \Cite{047}, \Lean{PairWitness/Calls}{57-L65}{fixed fork} and \Lean{PairWitness/Terminal}{132-L142}{inversion}.
+\end{thebibliography}\endgroup
+\end{document}

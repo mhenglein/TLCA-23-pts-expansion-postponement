@@ -4,6 +4,10 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[Testing expansion postponement with a closed identity (PDF)](output/pdf/closed-identity.pdf)** · [Editable LaTeX](paper/closed-identity.tex) · [Lean](formal/FrontierResearch/ClosedIdentityTest.lean#L62-L69) · [Review](reviews/identity-paper.md)
+
+[One closed application](research/claims/C064.md) tests the historical conjecture. Apply **λg:(X → Y). λx:X. λd:b. g x** to the identity at X. If the call has a reduction-only type, must some reduct after its first root step have one too? An answer on any such reduct already gives a typing at the first step itself. Only X and Y vary. Their sizes are unbounded.
+
 **[One declaration suffices to test expansion postponement (PDF)](output/pdf/one-declaration.pdf)** · [Editable LaTeX](paper/one-declaration.tex) · [Lean](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Review](reviews/one-declaration.md)
 
 In [a fixed extension by two sorts](research/claims/C062.md), assume X has reduction-only sort a in the empty context. If λd:b.x has an ordinary type under just x:X, must it have some reduction-only type there? This is equivalent to the full historical question. X has no size bound. [Example and checks](reviews/singleton.md)
@@ -24,6 +28,7 @@ In [the earlier fixed system](research/claims/C054.md), it suffices to ask wheth
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Testing expansion postponement with a closed identity](output/pdf/closed-identity.pdf) | [LaTeX](paper/closed-identity.tex) |
 | [One declaration suffices to test expansion postponement](output/pdf/one-declaration.pdf) | [LaTeX](paper/one-declaration.tex) |
 | [Expansion postponement in one fixed specification](output/pdf/normal-domains.pdf) | [LaTeX](paper/normal-domains.tex) |
 | [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
@@ -53,7 +58,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles all fourteen standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py active-results`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py closed-identity`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
