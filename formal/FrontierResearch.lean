@@ -2,7 +2,7 @@ import FrontierResearch.Growth
 import FrontierResearch.Layers
 import FrontierResearch.Probe
 import FrontierResearch.Erasure
-import FrontierResearch.Functions
+import FrontierResearch.Ranks
 namespace FrontierResearch
 open Tm
 
