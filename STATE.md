@@ -2,6 +2,8 @@
 
 **Historical EP remains open here.** The [four-page note](output/pdf/one-codomain.pdf) gives the abstraction criterion. A [second equivalence](research/claims/C004.md) isolates applications.
 
+The [parallel proof](research/claims/C006.md) reduces the question to a single development of an introduced lambda. Allow a reduction of the context as in C004. Can the developed annotation and body be reduced further so that the lambda has a reduction-only typing below the original product? This is [Q005](research/questions/Q005.md).
+
 The [direct-call equivalence](research/claims/C005.md) leaves [Q004](research/questions/Q004.md) in a fixed context. The open step is to handle later reductions after substitution, even when the argument was given only a reduct of the declared domain.
 
 An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed application at a sort. Reduce a suffix of its context with R-sorted declarations. Reduce the application arbitrarily. Can some further reduct be typed in R at the same sort? To refute EP, exhibit a case where no such reduct exists.
@@ -16,5 +18,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A007, C003 | TLCA-23 application | Sufficiency 42ccab8 |
 | A008, C004 | TLCA-23 subject | Necessity 0e6933d |
 | A009, C005 | TLCA-23 redex | Direct calls f9701a2 |
+| A010, C006 | TLCA-23 parallel | Parallel projection and lambda criterion aec581f |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

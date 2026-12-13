@@ -313,6 +313,58 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A010",
+      "title": "Does one parallel round suffice?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A010.md",
+      "next_step": "Coordinate the body and codomain developments.",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Parallel.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "One development of an abstraction suffices",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C006.md",
+      "next_step": "Coordinate the body and codomain developments.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Parallel.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel.md"
+      ]
+    },
+    {
+      "id": "Q005",
+      "title": "Can one complete development of a lambda always be retyped further?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q005.md",
+      "next_step": "Coordinate the body and codomain developments.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Parallel.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

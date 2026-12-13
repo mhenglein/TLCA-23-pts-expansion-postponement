@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test substitution using the given premise derivations.
 
+- [A010: Does one parallel round suffice?](../research/approaches/A010.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Coordinate the body and codomain developments.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -64,6 +68,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test substitution using the given premise derivations.
 
+- [C006: One development of an abstraction suffices](../research/claims/C006.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Coordinate the body and codomain developments.
+
 ## Experiments
 
 No records yet.
@@ -85,3 +93,7 @@ No records yet.
 - [Q004: Can every direct call follow every path after substitution?](../research/questions/Q004.md) (open)
   - Owner: Unassigned
   - Next: Test substitution using the given premise derivations.
+
+- [Q005: Can one complete development of a lambda always be retyped further?](../research/questions/Q005.md) (open)
+  - Owner: Unassigned
+  - Next: Coordinate the body and codomain developments.

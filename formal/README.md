@@ -23,3 +23,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Direct calls
 
 [Root](FrontierResearch/Root.lean) proves EP ↔ Calls. The context is fixed and the function is already a lambda. The proof uses the full hypothesis for paths after contraction. Both audited declarations depend exactly on propext and Quot.sound.
+
+## Parallel steps
+
+[Parallel](FrontierResearch/Parallel.lean) proves two equivalences. The first test asks for a further R typing after one parallel step. The second asks only about complete development of an introduced lambda, allowing context reduction. The latter remains open. The seven audited declarations in this module use precisely propext and Quot.sound.
