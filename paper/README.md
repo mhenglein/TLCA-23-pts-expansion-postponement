@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/active-results.pdf) · [Edit the LaTeX](active-results.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/active-results.md)
+[Read the latest paper](../output/pdf/normal-domains.pdf) · [Edit the LaTeX](normal-domains.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/normal-domains-paper.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Expansion postponement in one fixed specification
+
+[Four pages](../output/pdf/normal-domains.pdf) · [LaTeX](normal-domains.tex) · [Paper review](../reviews/normal-domains-paper.md) · [Full claim](../research/claims/C051.md) · [Lean](../formal/FrontierResearch/DomainTable.lean#L81-L123)
+
+A new domain can be normal while transferring each possible sort to the original domain. This suffices to prove four equivalent tests in a fixed specification with certain product rules. Build just this paper with `python3.12 paper/compile.py normal-domains`.
 
 ## Active sorts and product results
 
