@@ -14,11 +14,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 literal
   - Next: Check product formation for historical EP.
 
+- [A003: Raw β confluence and structural transport](../research/approaches/A003.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test cofinal formation of products.
+
+- [A004: Ordinary type correctness with bare sorts](../research/approaches/A004.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test cofinal formation of products.
+
+- [A005: Match the two premises of one abstraction](../research/approaches/A005.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test cofinal formation of products.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-23 literal
   - Next: Check product formation for historical EP.
+
+- [C002: A local characterization of historical EP](../research/claims/C002.md) (supported)
+  - Owner: Codex TLCA-23
+  - Next: Test cofinal formation of products.
 
 ## Experiments
 
@@ -29,3 +45,7 @@ No records yet.
 - [Q001: Does reduction preserve sort judgments without expansion?](../research/questions/Q001.md) (open)
   - Owner: Unassigned
   - Next: Recover the reduced product premise.
+
+- [Q002: Can one always choose the shared codomain?](../research/questions/Q002.md) (open)
+  - Owner: Unassigned
+  - Next: Test cofinal formation of products.

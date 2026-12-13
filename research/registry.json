@@ -62,6 +62,85 @@
       "reviews": [
         "reviews/literal.md"
       ]
+    },
+    {
+      "id": "A003",
+      "title": "Raw \u03b2 confluence and structural transport",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A003.md",
+      "next_step": "Test cofinal formation of products.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Beta.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A004",
+      "title": "Ordinary type correctness with bare sorts",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A004.md",
+      "next_step": "Test cofinal formation of products.",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Regular.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A005",
+      "title": "Match the two premises of one abstraction",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A005.md",
+      "next_step": "Test cofinal formation of products.",
+      "depends_on": [
+        "A003",
+        "A004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Repair.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "A local characterization of historical EP",
+      "status": "supported",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C002.md",
+      "next_step": "Test cofinal formation of products.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Repair.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Can one always choose the shared codomain?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q002.md",
+      "next_step": "Test cofinal formation of products.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Repair.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

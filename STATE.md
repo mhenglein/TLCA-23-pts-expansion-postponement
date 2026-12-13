@@ -1,11 +1,13 @@
 # Current state
 
-[Historical EP](research/problem.md) remains unresolved here. [C001](research/claims/C001.md) settles the literal replacement only. [Source check](reviews/source-check.md) · [Proof review](reviews/literal.md)
+[Historical EP](research/problem.md) remains unresolved here. The [literal counterexample](research/claims/C001.md) is separate. Lean proves an [exact local criterion](research/claims/C002.md). Its [existence condition](research/questions/Q002.md) is still open.
 
-| Record | Session | Base | Status | Next obligation |
-|---|---|---|---|---|
-| A001 | Codex TLCA-23 sources | 92f83a9 | Integrated e5a8e43 | Recheck recent work before any priority claim |
-| A002, C001 | Codex TLCA-23 literal | e5a8e43 | Proof b4ea24d reviewed | No further work on literal replacement |
-| Q001 | Unassigned | e5a8e43 | Open | Recover product formation for the reduced body type |
+| Record | Session | Base | Evidence |
+|---|---|---|---|
+| A001 | TLCA-23 sources | 92f83a9 | Source review e5a8e43 |
+| A002, C001 | TLCA-23 literal | e5a8e43 | Integrated 6a5c406 |
+| A003 | TLCA-23 beta | 6a5c406 | Confluence acbbfde |
+| A004 | TLCA-23 regular | 6a5c406 | Type correctness df8455f |
+| A005, C002 | TLCA-23 repair | 6a5c406 | Combined proof be88607 |
 
-[Plan](research/PLAN.md) · [Index](research/INDEX.md)
+[Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
