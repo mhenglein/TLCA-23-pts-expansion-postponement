@@ -14903,6 +14903,164 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.outer",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.factor",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.raw",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.close",
+      "module": "FrontierResearch",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.reopen",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.meet",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.three",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.extract",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.calls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.restrict",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.necessary",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.criterion",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.peakCriterion",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.strictCriterion",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.exactCriterion",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.Control.mismatch",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.Control.exampleDiamond",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.Control.inhabited",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.Control.incomparable",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TypedDiamond.Control.untyped",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     }
   ]
 }

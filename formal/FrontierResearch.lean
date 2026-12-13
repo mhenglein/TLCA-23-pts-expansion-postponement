@@ -56,6 +56,7 @@ import FrontierResearch.SingletonControl
 import FrontierResearch.OuterRulesControl
 import FrontierResearch.ClosedIdentityControl
 import FrontierResearch.SameSubjectControl
+import FrontierResearch.TypedDiamondControl
 namespace FrontierResearch
 open Tm
 
