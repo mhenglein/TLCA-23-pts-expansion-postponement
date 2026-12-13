@@ -9,3 +9,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Repair.sufficient
 #print axioms FrontierResearch.Application.cofinal
 #print axioms FrontierResearch.Application.sufficient
+#print axioms FrontierResearch.Subject.reduction
+#print axioms FrontierResearch.Subject.sound
+#print axioms FrontierResearch.Subject.criterion
+#print axioms FrontierResearch.Subject.failure

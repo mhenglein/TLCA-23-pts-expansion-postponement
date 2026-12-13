@@ -242,3 +242,13 @@ theorem Conv.join (h : Conv a b) : ∃ c, Red a c ∧ Red b c := by
 
 theorem Beta.join (h : Conv a b) : ∃ c, Red a c ∧ Red b c := h.join
 end FrontierResearch
+
+/-- Eliminate a raw path using stability under one parallel step. -/
+theorem FrontierResearch.Red.preserve {S : Type _} {a b : FrontierResearch.Tm S}
+    (r : FrontierResearch.Red a b) {Q : FrontierResearch.Tm S → Prop}
+    (step : ∀ {x y}, Q x → FrontierResearch.Par x y → Q y) (ha : Q a) : Q b := by
+  have p := FrontierResearch.path r
+  clear r
+  induction p with
+  | nil => exact ha
+  | cons h _ ih => exact ih (step ha h)
