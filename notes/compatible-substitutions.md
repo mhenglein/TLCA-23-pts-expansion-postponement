@@ -194,3 +194,124 @@ a sorting proof with just one abstraction whose body starts with x,
 where that call's inferred codomain must change. Can one re-form its
 product after that change or choose another exposed body? The word
 obstruction alone says nothing against historical EP or [C028](../research/claims/C028.md).
+
+## Follow-up route, 13 December 2026
+
+Use a fresh k to place the single abstraction in k (λd:e.x a).
+Change the declaration X of x by one step to U, and the assigned
+codomain T of x a by one step to V. Test the case where T fails.
+Recover a reduct of the lambda by inverting any sorted result.
+Use C032 to test the strength of this request. For the positive
+case replay the body of the redex inside the changed codomain.
+
+### Result for one abstraction headed by x
+
+Work in any specification with e:e and (p,e,e) for every p. In Γ let
+X, U = Πz:A.B and T each have R sort e. Let a be a term from Γ.
+Write V = B[a/z]. Assume
+
+    X ↠ U              T ↠ V
+    Γ,x:X ⊢R x a:T     Γ,x:U ⊢R x a:V.
+
+Add k:K before x. All names added here are fresh. Define
+
+    K = (Πd:e.T) → e
+    M = k (λd:e.x a)
+    W = Πx:X.M .
+
+Then Γ,k:K sorts W and U at e. The old result T sorts the product
+Πd:e.T and hence types the argument of k. Reducing the assigned domain
+of f:W from X to U already types f x in Γ,k:K,x:U,f:W.
+
+**Theorem.** These three conditions are equivalent.
+
+1. Some product reduct Πx:D.Y of W has U ↠ D and Γ,k:K,x:U ⊢R Y:s
+   for some s.
+2. Some V ↠ E has Γ ⊢R Πd:e.E : t for some t.
+3. Γ,k:K,x:U ⊢R M:e.
+
+Thus whenever any product works, **Πx:U.M works**. No reduction of a
+or of the lambda is needed. This is conditional. The hypotheses alone
+are not known to give (2).
+
+**1 implies 2.** The variable k stays at the head of Y. Invert its
+application to type a reduct of the lambda. Substitute λl:(Πd:e.T).e
+for k, lifting past x:U. The substitution undoes the extra weakening of
+the source lambda. Invert the resulting lambda typing. Its introduction
+sorts a product Πd:e.F, possibly with F depending on d. Substitute e
+for d in both the body assignment and the sorting of F. We have a
+reduct of x a typed at F[e/d] in Γ,x:U and that type is R-sorted.
+
+Every such assignment reduces from V weakened past x. Indeed the reduct
+is x a′ with a ↠ a′. Variable inversion forces the exposed product to
+reduce from U. Reduce the copies of a in B[a/z], then the codomain,
+then follow any trailing reductions. Drop x by Thin.drop on this path.
+The lowered path is V ↠ E. Drop x also from the sorting of e using its
+constant subject. Reuse the exact two input sorts and rule from the
+introduction product to form Πd:e.E in Γ. No uniqueness of sorts is used.
+
+**2 implies 3.** Reduce the assignment of the original x a from V to E.
+Weaken under d, then abstract using the sorted product from (2). Reduce
+the domain of k's assigned product using T ↠ V ↠ E. Apply to the
+unchanged lambda. **3 implies 1** by reducing just the domain of W.
+[Lean construction and extraction](../formal/FrontierResearch/CompatibleSubstitutions/OneHead.lean)
+and [fixed body](../formal/FrontierResearch/CompatibleSubstitutions/FixedBody.lean).
+
+### When a real change is compulsory
+
+Restrict to the countable Ω of [C024](../research/claims/C024.md), e
+its distinguished sort. Require one compatible step X → U and one step
+T → V (formally on the weakenings of T and V). Require also that
+Γ,x:U cannot derive x a:T by R. Even on these inputs, always obtaining
+(1), or equivalently (3), is equivalent to universal historical EP.
+
+Forward from EP, apply Pair.necessary to the call constructed above and
+exactPair to its sorted answer. Conversely use the direct-call test of
+[C029](../research/claims/C029.md). Invert its input to obtain
+
+    Γ,z:A ⊢R b:D     Γ ⊢R Πz:A.D : p     Γ ⊢R a:L     A ↠ L.
+
+Extend by h:Πz:A.Πy:D.e. In this extended prefix take F = λz:A.b and
+
+    X = Πz:A.h z (F z)      U = Πz:A.h z b
+    T = h a (F a)           V = h a b[a/z].
+
+These are the [C032](../research/claims/C032.md) declarations. Both
+steps contract one redex. The two declarations and T are R-sorted at e.
+Reduce the assigned domains of h, F and x independently to L to get
+the call premises. V is exactly the instantiated body of U. If x a:T
+still works, abstract immediately at Πd:e.T. Otherwise (1) and the
+first inversion above recover a typable reduct of λd:e.x a. In either
+case C032's decode gives a typable reduct of b[a/z] in the original Γ.
+Indeed the sorted assignment to a reduct of x a reduces from V, so
+inverting the two applications headed by h types a reduct of b[a/z].
+Strengthening removes x and h. This discharges C029. The Lean proof
+uses classical case distinction for the old assignment.
+
+This is one distinguished lambda dependent on x. The arbitrary argument
+a may contain lambdas from the prefix. Neither the equivalence nor the
+proof asserts hardness when a must be a variable. Replacing a by a fresh
+variable of type L is unjustified in general because L may lack an R sort.
+
+### A positive subcase with forced change
+
+For the displayed encoding, suppose the proof of b:D admits a Plan
+with only z unmarked. The substitution z ↦ a meets its image condition
+by A ↠ L. Replay gives b[a/z]:J with D[a/z] ↠ J. The function h a
+already has assigned type Πy:D[a/z].e. Reduce only its domain to J.
+Thus V:e in R, so (2) holds with E = V. This works without an R sort
+for L or D[a/z]. See plug and taggedRepair in FixedBody.
+
+[Strict example](../formal/FrontierResearch/CompatibleSubstitutions/OneHeadTest.lean).
+Take A = (λw:e.e)e, D = e, b = z and a = v with v:e. The inner plan
+is lookup followed by A ↠ e. In the changed context x v has only the
+normal result h v v, so h v (F v) is impossible. Nevertheless the
+product Πx:U.k (λd:e.x v) works. Here the body literally has just one
+lambda. Both k and h remain in the prefix, and the original x:U is used.
+
+**Next gap.** For the general encoded call, can one get a sortable
+Πd:e.E below V when the proof of b:D itself needs an abstraction
+headed by z? The outer repair reduces this to a question about the
+inner substitution. Iterating it needs an actual decreasing measure.
+The new proof can introduce larger annotations and no such descent
+has been established.

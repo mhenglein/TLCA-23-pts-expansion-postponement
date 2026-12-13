@@ -1,0 +1,19 @@
+import FrontierResearch.CompatibleSubstitutions.OneHeadTest
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.arrowSort
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.binder
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.keep
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.place
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.inputs
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.repair
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.read
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.necessary
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.calls
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.universal
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.principal
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.recoverArrow
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.fixed
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.equivalent
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.fixedCriterion
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.plug
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.taggedRepair
+#print axioms FrontierResearch.CompatibleSubstitutions.OneHead.strictExample
