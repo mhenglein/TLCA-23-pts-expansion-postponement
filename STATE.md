@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [C019](research/claims/C019.md) reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
+**Historical EP remains open in general.** [One application of two variables](output/pdf/two-variables.pdf) proves [C019](research/claims/C019.md), which reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
 
 [C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
 
@@ -80,5 +80,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A027 | TLCA-23 marks-note | Paper on the normalizing case 1397800 |
 | A028, C018 | TLCA-23 loop | Typed obstruction to selective descent 078c3b7 |
 | A029, C019 | TLCA-23 pair | Two-variable criterion af1236f |
+| A030 | TLCA-23 pair-note | Paper and appendices 8fed647 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

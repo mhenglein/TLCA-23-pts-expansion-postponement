@@ -1,6 +1,6 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[Read the paper and proof appendices](output/pdf/passing-a-lambda.pdf) · [Lean proof](formal/FrontierResearch/Functions.lean) · [Independent reviews](reviews/functions-paper.md) · [Prior work](sources/README.md)
+[Paper and proof appendices](output/pdf/two-variables.pdf) · [Lean theorem](formal/FrontierResearch/PairTest.lean) · [Independent proof review](reviews/pair.md) · [Paper review](reviews/pair-paper.md) · [Prior work](sources/README.md)
 
 **The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](sources/README.md) require the new type to be sorted and to reduce to the old one.
 
@@ -28,7 +28,7 @@ Run `python3.12 scripts/check_formal.py` with Lean 4.33.1 for the axiom audits a
 
 ## Other results
 
-[One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Printed rule proof](research/claims/C001.md)
+[Passing one lambda to another and proof appendices](output/pdf/passing-a-lambda.pdf) · [One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Printed rule proof](research/claims/C001.md)
 
 **[One identity call tests which reductions a proof can follow](research/claims/C011.md).** Under the closure laws in the paper, handling this call forces the chosen paths to reach a further reduct of every requested term. We still need those paths to preserve product formation. If Πx:A.B is sorted without expansion and B moves to C along a chosen path, can we also sort Πx:A.C without expansion? [The typed version](research/claims/C012.md) uses an extra argument that disappears.
 
