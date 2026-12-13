@@ -1,0 +1,28 @@
+{
+  "controls": {
+    "changed_sort": false,
+    "same_product": true,
+    "two_initial_steps": true,
+    "wrong_variable": false,
+    "zero_steps": "UNKNOWN"
+  },
+  "first": {
+    "failing_check": 9,
+    "normal_product_failing_bodies": 9,
+    "product_failing_check": 11,
+    "product_failing_shape": 9,
+    "product_failing_shape_by_7": "UNKNOWN",
+    "product_with_lambda": 7
+  },
+  "limit": 11,
+  "raw_trees": {
+    "1": 2,
+    "11": 653184,
+    "3": 12,
+    "5": 144,
+    "7": 2160,
+    "9": 36288
+  },
+  "sha256": "7d726fdbcc2ee57323a879b9a380fa80d06996e14ff47a0584b6d88948efa480",
+  "typed_counterexample": "UNKNOWN"
+}
