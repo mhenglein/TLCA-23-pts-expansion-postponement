@@ -88,3 +88,5 @@
 [A045](approaches/A045.md) proves [C033](claims/C033.md). Failure forces an odd closed walk of single additions to admissible arguments. A colouring proves EP even with cyclic, multivalued rules. [Q031](questions/Q031.md) tests removing the axiom restriction by excluding finite product trees from any arrow.
 
 [A046](approaches/A046.md) resolves [Q031](questions/Q031.md). [C034](claims/C034.md) proves EP when product rules alternate, with no condition on axioms. At a type reducing to a tree, the argument tests agree for every specification. [Q032](questions/Q032.md) asks about combining colours with ranks.
+
+[A047](approaches/A047.md) gives a [short paper](../output/pdf/alternating-products.pdf) on C034 with the full substitution argument. [Q032](questions/Q032.md) and the single contraction test in [C032](claims/C032.md) remain open.

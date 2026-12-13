@@ -82,6 +82,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C034](research/claims/C034.md) proves EP with arbitrary axioms if each product has the colour of its codomain and the opposite colour to its domain. The two argument tests agree on product trees in every system. [Q032](research/questions/Q032.md) proposes combining colours and ranks.
 
+[Alternating product rules](output/pdf/alternating-products.pdf) gives a direct proof of C034 from the two argument classes of C033. [The paper review](reviews/alternating-paper.md) covers both appendices. Historical EP for the diagonal rule and the general problem remain open.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -129,5 +131,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A044, C032 | TLCA-23 context-step | One contraction in a declaration f6bf67a |
 | A045, C033 | TLCA-23 alternating | Pivotal arguments and two colours e6bca40 |
 | A046, C034 | TLCA-23 tree-colour | Arbitrary axioms under alternating product rules 45a9809 |
+| A047 | TLCA-23 colour-paper | Alternating product rules 2cbd194 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

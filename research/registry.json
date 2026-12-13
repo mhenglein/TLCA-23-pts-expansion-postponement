@@ -2220,6 +2220,25 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A047",
+      "title": "A short proof of EP for alternating product rules",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A047.md",
+      "next_step": "Try to combine colours with ranks in Q032.",
+      "depends_on": [
+        "C033",
+        "C034"
+      ],
+      "evidence": [
+        "output/pdf/alternating-products.pdf",
+        "paper/alternating.py"
+      ],
+      "reviews": [
+        "reviews/alternating-paper.md"
+      ]
     }
   ]
 }

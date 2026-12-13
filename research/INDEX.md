@@ -190,6 +190,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to combine ranks with colours in Q032.
 
+- [A047: A short proof of EP for alternating product rules](../research/approaches/A047.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Try to combine colours with ranks in Q032.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

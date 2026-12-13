@@ -1,3 +1,9 @@
+# Alternating product rules
+
+[Four pages and two proof appendices](../output/pdf/alternating-products.pdf) · [Source](alternating.py) · [Paper review](../reviews/alternating-paper.md) · [Proof](../research/claims/C034.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L76)
+
+Historical expansion postponement holds with arbitrary axioms when each product has the colour of its codomain and the opposite colour to its domain. The worked example uses both colours on the same type. The diagonal rule is outside the theorem. Run `python3 paper/alternating.py` with the dependencies listed below. Proof links use 45a9809.
+
 # One unused binder
 
 [Four pages and three proof appendices](../output/pdf/one-unused-binder.pdf) · [Source](constant.py) · [Paper review](../reviews/constant-paper.md) · [Root test](../research/claims/C025.md) · [Fixed system](../research/claims/C024.md)
