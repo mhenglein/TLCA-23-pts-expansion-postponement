@@ -38,6 +38,10 @@ import FrontierResearch.PairWitness
 import FrontierResearch.PairedSortTest
 import FrontierResearch.PairedFit
 import FrontierResearch.DomainTest
+import FrontierResearch.CompatibleSubstitutions.Dependent
+import FrontierResearch.CompatibleSubstitutions.NestedTest
+import FrontierResearch.CompatibleSubstitutions.Tower
+import FrontierResearch.LocalFork
 import FrontierResearch.BlockedCalls.LossChain.Surface
 import FrontierResearch.CompatibleSubstitutions.Controls
 import FrontierResearch.CompatibleSubstitutions.OneHeadTest
