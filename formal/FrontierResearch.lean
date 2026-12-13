@@ -12,6 +12,7 @@ import FrontierResearch.DiagonalTest
 import FrontierResearch.SlotTest
 import FrontierResearch.FeedbackTest
 import FrontierResearch.UniversalTest
+import FrontierResearch.ConstantTest
 namespace FrontierResearch
 open Tm
 
