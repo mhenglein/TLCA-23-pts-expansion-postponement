@@ -2212,7 +2212,7 @@
       "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q032.md",
-      "next_step": "C036 proves the rank criterion. Try Q034 for some odd walks.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C014",
         "C034"
@@ -2312,7 +2312,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A049.md",
-      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "Q032",
         "C035",
@@ -2338,7 +2338,7 @@
       "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C036.md",
-      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "A049"
       ],
@@ -2358,10 +2358,10 @@
     {
       "id": "Q034",
       "title": "Must an odd closed walk be able to reach an active sort?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C036"
       ],
@@ -2374,11 +2374,15 @@
         "formal/FrontierResearch/SignedTest.lean",
         "formal/audit.json",
         "research/claims/C043.md",
-        "research/claims/C044.md"
+        "research/claims/C044.md",
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean"
       ],
       "reviews": [
         "reviews/result-family.md",
-        "reviews/wrap-gap.md"
+        "reviews/wrap-gap.md",
+        "reviews/inert-model.md"
       ]
     },
     {
@@ -2387,7 +2391,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A050.md",
-      "next_step": "Check the role of active sorts in Q034.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C033",
         "C035",
@@ -2717,7 +2721,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 publication",
       "path": "research/approaches/A056.md",
-      "next_step": "Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.",
+      "next_step": "Publish C045 as editable LaTeX and matching PDF.",
       "depends_on": [
         "A055",
         "C040",
@@ -2880,7 +2884,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q040.md",
-      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
+      "next_step": "Q042 is settled. Test arbitrary independent functional domains in the diagonal specification.",
       "depends_on": [
         "C042"
       ],
@@ -2990,7 +2994,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/approaches/A062.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "Q034",
         "Q040",
@@ -3018,7 +3022,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 wrap-gap",
       "path": "research/claims/C044.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "A062"
       ],
@@ -3037,16 +3041,108 @@
     {
       "id": "Q042",
       "title": "Does the test with a single function argument always pass after adding two sorts?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q042.md",
-      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "next_step": "C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.",
       "depends_on": [
         "C044"
       ],
       "evidence": [
         "formal/FrontierResearch/WrapSort.lean",
-        "formal/FrontierResearch/WrapTable.lean"
+        "formal/FrontierResearch/WrapTable.lean",
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "A063",
+      "title": "Interpreting type variables in two contexts",
+      "status": "completed",
+      "owner": "Codex TLCA-23 inert-model",
+      "path": "research/approaches/A063.md",
+      "next_step": "Test active sorts that are never product results in Q043.",
+      "depends_on": [
+        "Q034",
+        "C014",
+        "C035",
+        "C036",
+        "C041",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Binders.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Candidate.lean",
+        "formal/FrontierResearch/InertModel/Compare.lean",
+        "formal/FrontierResearch/InertModel/Env.lean",
+        "formal/FrontierResearch/InertModel/Eval.lean",
+        "formal/FrontierResearch/InertModel/Example.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Validity.lean",
+        "formal/FrontierResearch/InertModel/World.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Expansion postponement when odd walks cannot reach an active sort",
+      "status": "established",
+      "owner": "Codex TLCA-23 inert-model",
+      "path": "research/claims/C045.md",
+      "next_step": "Test active sorts that are never product results in Q043.",
+      "depends_on": [
+        "A063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertModel.lean",
+        "formal/FrontierResearch/InertModel/Apply.lean",
+        "formal/FrontierResearch/InertModel/Binders.lean",
+        "formal/FrontierResearch/InertModel/Bounds.lean",
+        "formal/FrontierResearch/InertModel/Candidate.lean",
+        "formal/FrontierResearch/InertModel/Compare.lean",
+        "formal/FrontierResearch/InertModel/Env.lean",
+        "formal/FrontierResearch/InertModel/Eval.lean",
+        "formal/FrontierResearch/InertModel/Example.lean",
+        "formal/FrontierResearch/InertModel/Fixed.lean",
+        "formal/FrontierResearch/InertModel/Fundamental.lean",
+        "formal/FrontierResearch/InertModel/Intro.lean",
+        "formal/FrontierResearch/InertModel/Quiet.lean",
+        "formal/FrontierResearch/InertModel/Relation.lean",
+        "formal/FrontierResearch/InertModel/Validity.lean",
+        "formal/FrontierResearch/InertModel/World.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/inert-model.md"
+      ]
+    },
+    {
+      "id": "Q043",
+      "title": "Can an active sort matter if it is never the result of a product rule?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q043.md",
+      "next_step": "Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "research/claims/C045.md",
+        "formal/FrontierResearch/InertModel/Apply.lean"
       ],
       "reviews": []
     }

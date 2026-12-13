@@ -200,11 +200,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A049: Signed walks in the product rules](../research/approaches/A049.md) (completed)
   - Owner: Codex TLCA-23
-  - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
 
 - [A050: A short proof using closed walks of product rules](../research/approaches/A050.md) (completed)
   - Owner: Codex TLCA-23
-  - Next: Check the role of active sorts in Q034.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
 
 - [A051: Lambda introductions on the walks and in the first argument](../research/approaches/A051.md) (completed)
   - Owner: Codex TLCA-23
@@ -228,7 +228,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A056: Consolidate the public research and preserve the paper links](../research/approaches/A056.md) (completed)
   - Owner: Codex TLCA-23 publication
-  - Next: Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.
+  - Next: Publish C045 as editable LaTeX and matching PDF.
 
 - [A057: Locate the obstruction inside one component of the rule graph](../research/approaches/A057.md) (completed)
   - Owner: Codex TLCA-23 active-walk
@@ -252,7 +252,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A062: Testing one functional argument at a returned variable](../research/approaches/A062.md) (completed)
   - Owner: Codex TLCA-23 wrap-gap
-  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+
+- [A063: Interpreting type variables in two contexts](../research/approaches/A063.md) (completed)
+  - Owner: Codex TLCA-23 inert-model
+  - Next: Test active sorts that are never product results in Q043.
 
 ## Claims
 
@@ -398,7 +402,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C036: Odd domain parity is necessary for failure](../research/claims/C036.md) (established)
   - Owner: Codex TLCA-23
-  - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
 
 - [C037: A failing test with two typed lambdas and only lower arguments after them](../research/claims/C037.md) (established)
   - Owner: Codex TLCA-23
@@ -430,7 +434,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: One function argument tests the case of an odd walk away from active sorts](../research/claims/C044.md) (established)
   - Owner: Codex TLCA-23 wrap-gap
-  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+
+- [C045: Expansion postponement when odd walks cannot reach an active sort](../research/claims/C045.md) (established)
+  - Owner: Codex TLCA-23 inert-model
+  - Next: Test active sorts that are never product results in Q043.
 
 ## Experiments
 
@@ -564,15 +572,15 @@ No records yet.
 
 - [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (resolved)
   - Owner: Unassigned
-  - Next: C036 proves the rank criterion. Try Q034 for some odd walks.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
 
 - [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (resolved)
   - Owner: Unassigned
   - Next: C037 proves the walk criterion. Try the empty tail in Q035.
 
-- [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
+- [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (resolved)
   - Owner: Unassigned
-  - Next: Test the single term of Q042 and the substitution law for a type variable.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -596,12 +604,16 @@ No records yet.
 
 - [Q040: Can one independent function argument matter at a returned type variable?](../research/questions/Q040.md) (open)
   - Owner: Unassigned
-  - Next: Test the single term of Q042 and the substitution law for a type variable.
+  - Next: Q042 is settled. Test arbitrary independent functional domains in the diagonal specification.
 
 - [Q041: Can the lambda-free test stop at nonproducts?](../research/questions/Q041.md) (open)
   - Owner: Unassigned
   - Next: Try a terminal variable application with a functional argument in Q041.
 
-- [Q042: Does the test with a single function argument always pass after adding two sorts?](../research/questions/Q042.md) (open)
+- [Q042: Does the test with a single function argument always pass after adding two sorts?](../research/questions/Q042.md) (resolved)
   - Owner: Unassigned
-  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.
+  - Next: C045 settles Q034 and Q042. Test active sorts that are never product results in Q043.
+
+- [Q043: Can an active sort matter if it is never the result of a product rule?](../research/questions/Q043.md) (open)
+  - Owner: Unassigned
+  - Next: Compare the predicates only at ordinarily typed subjects, starting at a sort with no product rules.

@@ -6,13 +6,9 @@
 
 **[Substitution at a reduced type (four-page PDF)](output/pdf/result-family.pdf)** · [Editable LaTeX](paper/result-family.tex) · [Lean theorem](formal/FrontierResearch/FamilySubst.lean#L78-L102) · [Proof review](reviews/result-family.md) · [Paper review](reviews/result-family-paper.md)
 
-**New result.** Suppose Γ,x:A ⊢R b:B, Γ ⊢R a:X and A is convertible to X. R allows only reductions of assigned types. We can type b[a/x] in R at a reduct of B[a/x] if, after any ordinary typed variable map, every finite list of ordinary arguments at A ends at a type with a lambda-free reduct. This includes the empty list. [Exact condition and proof](research/claims/C043.md) · [Limits](research/questions/Q041.md).
+**New result.** Draw two arrows from a product rule’s result sort to its two inputs. Count a step to the domain as one and a step to the codomain as zero. A sort p is active if p:q is an axiom and a rule has second input q. **Historical postponement holds when no odd closed walk reaches an active sort.** This allows several sorts for one type. [Proof](research/claims/C045.md) · [Lean](formal/FrontierResearch/InertModel/Quiet.lean#L12-L53) · [Example requiring the last expansion](formal/FrontierResearch/InertModel/Example.lean#L56-L105) · [Review](reviews/inert-model.md)
 
-**What remains.** Without that condition, does any reduct of b[a/x] have any R type? [This test in one countable system](research/claims/C029.md) is equivalent to the full historical problem. Only the test relaxes the required judgment.
-
-[One function argument](research/claims/C044.md) now tests a remaining case where odd walks cannot reach an active sort. The [Lean equivalence](formal/FrontierResearch/WrapTable.lean#L183-L199) leaves [that test](research/questions/Q042.md) open.
-
-**Systems covered.** Historical postponement holds if every closed walk in the product rules has an even number of domain steps. [Parity theorem](output/pdf/signed-rules.pdf) · [Sharper rule test](output/pdf/component.pdf) · [Lean](formal/FrontierResearch/Component.lean#L41-L75) · [Remaining cases](docs/results.md).
+**What remains.** In particular, the one-sort system with ★:★ and rule (★,★,★) has an active odd return. The [general substitution test](research/claims/C029.md) is still open. [Q043](research/questions/Q043.md) asks whether reaching an active sort can matter if it is never a product result.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 
