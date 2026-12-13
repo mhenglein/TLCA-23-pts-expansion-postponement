@@ -2520,6 +2520,65 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A053",
+      "title": "Can a type equality force the next visit before a product appears?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A053.md",
+      "next_step": "Test finite descent for direct calls in Q037.",
+      "depends_on": [
+        "Q036",
+        "C018",
+        "C020",
+        "C029",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/CastHead.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/cast-head.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "A repeated open expression cannot force the next binder in one head computation",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C039.md",
+      "next_step": "Test finite descent for direct calls in Q037.",
+      "depends_on": [
+        "A053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/CastHead.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/cast-head.md"
+      ]
+    },
+    {
+      "id": "Q037",
+      "title": "Can direct application demand infinitely many successive products?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q037.md",
+      "next_step": "Test finite descent for direct calls in Q037.",
+      "depends_on": [
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadFrame.lean",
+        "formal/FrontierResearch/CastHead.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

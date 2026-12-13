@@ -214,6 +214,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a head computation can force the application in Q036.
 
+- [A053: Can a type equality force the next visit before a product appears?](../research/approaches/A053.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test finite descent for direct calls in Q037.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -368,6 +372,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a head computation can force the application in Q036.
 
+- [C039: A repeated open expression cannot force the next binder in one head computation](../research/claims/C039.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test finite descent for direct calls in Q037.
+
 ## Experiments
 
 No records yet.
@@ -517,3 +525,7 @@ No records yet.
 - [Q036: Can head evaluation alone force the next application under a binder?](../research/questions/Q036.md) (open)
   - Owner: Unassigned
   - Next: Test whether a head computation can force the application in Q036.
+
+- [Q037: Can direct application demand infinitely many successive products?](../research/questions/Q037.md) (open)
+  - Owner: Unassigned
+  - Next: Test finite descent for direct calls in Q037.
