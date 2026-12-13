@@ -1,0 +1,272 @@
+% Self-contained source, including the bibliography. Run from this directory with
+% SOURCE_DATE_EPOCH=1797120000 tectonic --reruns 1 odd-walk.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Odd walks and expansion postponement | TLCA 23},pdfauthor={TLCA 23 research notes},
+  pdfsubject={Expansion postponement in pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/3734892844ecabf5d89436ffee7dbad6e2fcf193/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\arr}[2]{\Pi #1.\,#2}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\title{Odd walks and expansion postponement}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove historical expansion postponement for every pure type specification in which no odd closed walk through product rules reaches an active sort. A type variable stays abstract while its actual value carries an arbitrary predicate. This separates impredicative instantiation from a fixed point argument on the other types. The unrestricted problem remains open.
+\end{abstract}
+
+\section{The rule condition and a strict example}\label{part:1}
+
+When can we postpone every type expansion to the last step of a derivation?
+Here is a sufficient test on the rules alone. It also gives a necessary condition on every finite table supporting a counterexample.
+
+Take any set of sorts, axioms \(p\ty q\) and product rules \((s,t,u)\). The relations may have several outputs. Draw arrows from \(u\) to \(s\) and to \(t\). Count only the first kind, the steps to a domain. A sort \(p\) is \emph{active} if there are \(p\ty q\) and a rule \((r,q,v)\). Reachability includes zero steps.
+
+\begin{theorem}[Odd walks and active sorts]
+Suppose no closed walk with an odd count can reach an active sort. Then every ordinary judgment \(\Gamma\judg D m\ty T\) has the same judgment in \(R\), or has the following last step, with both premises proved entirely in \(R\).
+
+\[
+\displaystyle \frac{\Gamma\judg R m\ty B\qquad\Gamma\judg R T\ty p\qquad T\Rto B}
+{\Gamma\vdash m\ty T}
+\]
+\end{theorem}
+
+Use compatible \(\beta\) reduction \(\Rto\) in zero or more steps and conversion \(\equiv\). Ordinary typing \(D\) can change an assignment to a convertible type with a sort. In \(R\) one can only reduce the assignment, with no sort check. Both require the product itself to have a sort at abstraction. The context and subject stay fixed. No normalization hypothesis is needed.
+
+\paragraph{An application that needs the last step.}
+
+Take four sorts with axioms \(\st\ty\Box,\ a\ty o\) and precisely these rules.
+
+\[
+(\st,\st,\st)\qquad(\Box,\st,\st)\qquad(\Box,\st,a)\qquad(o,o,a)\qquad(\st,a,a)
+\]
+
+The odd loop at \(\st\) reaches only \(\st,\Box\). Neither is active. The active sort \(a\) can return only by a codomain loop. Put \(H=\arr{X\ty\st}{X}\). It has both sorts \(\st\) and \(a\).
+In \(y\ty a,h\ty H,g\ty\arr{w\ty H}{y}\), we have in \(R\)
+
+\[
+h\,H\ty H,\qquad g\,(h\,H)\ty y,\qquad T=(\lambda z\ty a.\,z)\,y\ty a.
+\]
+
+Since \(T\Rto y\), the last step gives \(g\,(h\,H)\ty T\). In \(R\), lookup gives \(g\) only its normal declared type. Application can therefore give only \(y\).
+
+This is Pollack's question in the historical direction. The TLCA display instead checks \(B\ty p\) and \(B\Rto T\), which duplicates reduction and fails here. The unrestricted historical problem remains open in this work. In particular \(\st\ty\st\) with rule \((\st,\st,\st)\) has an active odd loop.
+
+\section{Keep the variable until after the test}\label{part:2}
+
+In \(h\,H\), replacing \(X\) by \(H\) brings us back to the type we started with. Recursion on the size of the instantiated type fails. Use Girard's idea of assigning a predicate to \(X\). We need a predicate about recovering a typing after a reduction.
+
+\paragraph{1. What a predicate must guarantee.}
+
+In context \(\Delta\), say \(m\) \emph{handles} \(T\) when each \(m\Rto n\) has a response
+
+\[
+n\Rto v,\qquad T\Rto V,\qquad \Delta\judg R v\ty V.
+\]
+
+A neutral expression cannot reduce to a lambda. A candidate at expression \(a\) tests a subject \(m\) in any actual context \(\Delta\) and at any renaming \(\rho\) of \(a\). Membership implies handling \(a\rho\). It includes every neutral subject handling \(a\rho\), respects subject conversion, and persists under further renamings preserving both typings into \(R\)-valid contexts. Appendix A proves the closure facts.
+
+\paragraph{2. One variable, two contexts.}
+
+A world \(w\) has a \(D\)-valid abstract context \(\Gamma\), an \(R\)-valid actual context \(\Delta\), and an environment \(e\). For each variable it gives an actual expression and a candidate there. The expressions form a substitution \(\sigma\) with \(\Delta\judg D x\sigma\ty A\sigma\) for each lookup \(x\ty A\). A future renames the two contexts by \(\alpha,\rho\), preserving \(D\) on the first and both typings on the second. The value at \(x\alpha\) is the old value moved by \(\rho\). Images may coincide.
+
+Evaluate \(T\) structurally as its expression \(T\sigma\) with a candidate \(\sem T_e\). Use the supplied value at variables. At a sort, application or lambda use all subjects handling the expression. At a product \(\arr{x\ty A}{B}\) require handling and the following test, after any further actual renaming. Suppress these renamings in the formula.
+
+\[
+\Delta\judg D v\ty A\sigma,\quad v\in\sem A_e,\quad C\text{ any candidate at }v
+\quad\Longrightarrow\quad f\,v\in\sem B_{e[x\mapsto(v,C)]}.
+\]
+
+This tests \(f\) using \(B\) itself. To apply \(f\) to \(d\sigma\), choose the candidate \(\sem d_e\). By substitution the result belongs to \(\sem{B[d/x]}_e\).
+
+\paragraph{3. Where evaluation can be used.}
+
+A representative of \(T\) at \(p\) is an \(X\equiv T\) with \(\Gamma\judg D X\ty p\). Call \(p\) inert if it reaches no active sort. At an inert sort only variables, sorts and products can occur, even inside products. Such a representative is normal and unique by confluence, though its sort may vary. Use evaluation there. Elsewhere we need a different test.
+
+\section{Why the remaining tests have a solution}\label{part:3}
+
+\paragraph{4. Test an actual subject at an abstract type.}
+
+A node is \((w,m,T)\). Require that \(T\) has a representative or is convertible to a sort, including one with no axiom. Require \(m\) to handle \(T\sigma\). In every future, at every inert representative \(X\) of \(T\alpha\), require \(m\rho\in\sem X\) in the new environment. Call these the basic conditions.
+
+In any future \(w'\) where \(T\alpha\) has no inert representative, take any non-neutral \(n\equiv m\rho\), an ordinarily sorted \(\arr{x\ty A}{B}\equiv T\alpha\) and an abstract \(d\ty A\) in \(D\). This gives a call with argument and result nodes
+
+\[
+y=(w',d\sigma',A),\qquad z=(w',n\,(d\sigma'),B[d/x]).
+\]
+
+Let \(F(K,J)\) require the basic conditions and \(y\in K\Rightarrow z\in J\) for every call. We seek \(M=F(M,M)\). The first argument occurs negatively and the second positively.
+
+\paragraph{5. Leave disputed nodes undecided.}
+
+First assume the axiom and rule lists finite. Take \(L\subseteq U\) with \(L\subseteq F(U,L)\) and \(F(L,U)\subseteq U\). Choose such a pair maximal for growing \(L\) and shrinking \(U\). The empty lower and full upper classes work initially. Along a chain take the union below and intersection above. Comparability keeps them nested and the variances preserve both inclusions. Zorn's lemma applies.
+
+Set \(L'=F(U,L)\), \(U'=F(L,U)\). Then \(L\subseteq L'\subseteq U'\subseteq U\). By variance \(L'\subseteq F(U',L')\) and \(F(L',U')\subseteq U'\). So \(L=L'\), \(U=U'\).
+A gap in \(U\setminus L\) meets all basic conditions but has a call with \(y\in U,\ z\notin L\). One child is a gap, since \(y\in L\) would force \(z\in U\).
+
+\paragraph{6. Use the signs of the two children.}
+
+Mark each sort admitting a representative of a gap type. Every gap marks some sort, since a sort cannot convert to a product. No marked sort is inert, since its representative would persist and prevent the call. If there is a gap, choose a marked \(s\) to which every reachable marked sort can return. This is possible by finiteness of the rule list. No odd walk returns to \(s\).
+
+A call follows a domain arrow to its argument and a codomain arrow to its result. Appendix B proves that no gap can be reached from \(s\) with both parities, even with multivalued rules. Accept the even gaps and reject the odd ones. An even gap now passes every call. An odd gap still fails its witnessing call. This strictly refines the pair at \(s\), a contradiction. Thus \(L=U=M\).
+
+\section{Recover the original judgment}\label{part:4}
+
+\paragraph{7. Application and introduction in the model.}
+
+Write \(m\in M_w(T)\) for membership. Conversion of either component preserves it. Future maps preserve it by composition. At an inert representative \(X\) it means exactly \(m\in\sem X_e\). Indeed that representative persists, stays unique and excludes calls. A neutral subject handling the realized type qualifies whenever the abstract type meets the first basic condition.
+
+At an ordinarily sorted product \(\arr{x\ty A}{B}\), membership of \(f\) implies the following in every future, with renamings understood.
+
+\[
+\Gamma\judg D d\ty A,\qquad d\sigma\in M_w(A)\quad\Longrightarrow\quad
+f\,(d\sigma)\in M_w(B[d/x]).
+\]
+
+Use a call for a non-neutral head and the neutral application lemma otherwise. With an inert representative use evaluation and substitution. Conversely handling and this implication give membership. The key case is a test at an arbitrary actual argument \(v\) with a chosen candidate. Extend \(\Gamma\) alone by a fresh variable, giving it precisely \(v\) and that candidate. Apply the implication to this variable. Appendix C verifies the types.
+
+\paragraph{8. Return to reduction-only derivations.}
+
+\begin{proof}[Conclusion of the proof]
+The induction in Appendix C gives \(m\in M_w(T)\) for every \(R\) judgment in the identity world. Hence \(m\) handles \(T\). Invert \(\Gamma\judg R\arr{x\ty A}{B}\ty s\). This gives \(A\ty p\), \(B\ty q\) under \(x\ty A\), and a rule \((p,q,s)\). Given \(B\Rto C\), request this reduction from \(B\) in that same extended context. We obtain \(C\Rto E\) with \(E\ty q\) in \(R\), since \(q\) cannot reduce. Thus \(\arr{x\ty A}{E}\ty s\) in \(R\).
+
+Now induct on \(D\) to find an \(R\) assignment below the requested type. Premises at sorts come back exactly. This handles context extension and product formation. At abstraction the body returns \(C\) below \(B\) and the required product is sorted exactly. Repair as above, reduce the body assignment to \(E\), then abstract. At application join the two reducts of the domain and reduce both assignments to agree. The codomain reduction survives substitution. At conversion join the inferred type with the target. Axioms and variables are immediate. Weakening renames the reduction.
+
+If \(T\) is a sort we are done. Otherwise ordinary correctness gives \(T\ty p\) in \(D\). The same induction gives \(T\ty p\) exactly in \(R\), as required in Section~\ref{part:1}. Finally each proof uses finitely many axioms and rules. Any supporting subtable inherits the graph condition. Both \(R\) premises lift back unchanged. Equivalently, every finite support of a failure must violate the test.
+\end{proof}
+
+\appendix
+
+\section{Handling, renaming and substitution}\label{part:5}
+
+\paragraph{The common rules.}
+
+Work modulo bound names. Contexts extend by fresh declarations whose types have sorts in the same judgment. An axiom holds in the empty context. Use lookup and weakening. From \(A\ty s\) and \(B\ty t\) under \(x\ty A\), form \(\arr{x\ty A}{B}\ty u\) for the rule \((s,t,u)\). From \(b\ty B\) under this binder and the sorting of this product, give \(\lambda x\ty A.\,b\) that product. Application to \(d\ty A\) gives \(B[d/x]\). All substitutions avoid capture. We use ordinary subject reduction, generation and substitution only in \(D\). Confluence is for raw terms, including binder annotations.
+
+\paragraph{Handling is stable.}
+
+A response to any further request is also a response to the original request. Thus handling passes to reducts of the subject. It passes back by joining an arbitrary request with the given reduct. For convertible types, join the returned assignment with the new type and reduce the assignment. These facts give both conversion laws. A neutral head stays neutral under conversion by confluence.
+
+Renaming commutes with complete development, which recursively develops subterms and contracts each initially visible redex. The parallel reduction triangle says that any one parallel step continues to that development by another parallel step. Iteration puts the endpoint of any finite reduction above some iterated development. Thus a request from a renamed expression can continue to the renaming of an iterate of the original one. Respond to that iterate first and rename the response. A lambda at the end of a request stays a lambda on further reduction and a renaming cannot introduce that constructor. This also proves preservation of neutrality.
+
+If neutral \(f\) handles \(\arr{x\ty A}{B}\) and \(v\) handles \(A\), then \(f\,v\) is neutral and handles \(B[v/x]\). Its reductions split between its two parts. Obtain responses for both. Join the two reducts of \(A\), reduce both assignments and apply. The new codomain at the new argument is below \(B[v/x]\) by compatibility of substitution with reduction.
+
+\paragraph{Evaluation gives candidates.}
+
+Moving a value by an actual renaming precomposes its predicate on renamings and renames its expression. Such moves compose. The full predicate of handling is a candidate by the preceding arguments. For a product, neutral membership follows from the neutral application argument and the codomain candidate. Subject conversion passes to applications. Persistence follows by composing further renamings. The induction hypotheses at \(A\) and \(B\) apply to every candidate supplied for the fresh variable.
+
+Evaluation commutes with moving the whole environment and with precomposing it by an abstract renaming. For any substitution \(\theta\), evaluation of \(T\theta\) in \(e\) equals evaluation of \(T\) with \(x\) assigned the entire evaluated value of \(x\theta\) in \(e\). Prove the renaming equations first and then substitution, each by structural induction. For a variable this is the definition. At applications, sorts and lambdas use composition of raw substitutions. At a product the argument tests agree by induction on the domain. Below the binder the two environments assign the same supplied value to the newest variable. Each older image is weakened by the lift of \(\theta\). Precomposition cancels this weakening and movement commutes with its evaluation. Thus the induction on the codomain compares identical environments.
+
+No claim that this structural evaluation respects arbitrary conversion of types is needed. To see why it suffices at inert sorts, suppose an application has a sort \(p\) as type. Generation and correctness sort its function's product type. In that product's codomain judgment, substitute the argument. The resulting type converts to \(p\), hence reduces to \(p\). Ordinary subject reduction gives \(p\) the codomain sort \(q\). This supplies the activity witness. A lambda cannot have a sort as type, since products cannot convert to sorts. For a product at an inert sort, its two input sorts inherit inertness by the two arrows. Structural induction now proves normality.
+
+\section{Comparing several assignments}\label{part:6}
+
+\paragraph{Following a call.}
+
+Suppose the type of a calling node has a representative at \(p\). Rename that representative and join it with the product chosen by the call. Their common reduct is a product, still of sort \(p\) by ordinary subject reduction. Generation supplies a rule \((u,v,p)\). Its domain is a representative for the argument node at \(u\). Convert the argument to that domain. Substitute in the codomain judgment to get a representative for the result at \(v\). In particular a marked sort can be followed to a marked child. To choose \(s\) in Section 3, pass to a reachable marked sort that cannot return whenever possible. Each strict move reaches an input of the finite rule list and no component is revisited.
+
+\paragraph{Two paths to one type.}
+
+Call an expression \(E\) clear in its context if, after any \(D\)-typed substitution into the abstract context of any world, no type convertible to its image can be a gap type at any actual subject. This property survives substitution by composition, and conversion. Sorts are clear. A product with sorted domain and clear components in their respective contexts is clear. Otherwise the witnessing call after substitution gives a gap child. Its domain is convertible to the substituted domain by product injectivity for conversion. Convert the abstract argument to this sorted domain. Extending the substitution by that argument makes the original codomain convertible to the selected result. Neither child can be a gap.
+
+If \(p\) is reachable from \(s\) by both parities then no marked sort is reachable from \(p\). Otherwise append a path to that mark and a return to \(s\), producing an odd return. An expression of sort \(p\) is therefore clear. Any gap after substitution would itself mark \(p\).
+
+Compare two \(D\) assignments of one expression \(E\). We claim at least one of the following holds.
+
+\begin{enumerate}
+\item The assignments are convertible.
+\item They convert to sorts \(p,q\), and opposite parities from \(s\) to \(p,q\) imply that \(E\) is clear.
+\item \(E\Rto\lambda x\ty A.\,b\) with \(A\) ordinarily sorted. The assignments convert to products over \(A\), whose codomains satisfy the same comparison for \(b\) under \(x\ty A\).
+\end{enumerate}
+
+These finite comparisons survive typed substitution, lifting it under the sorted annotation in the third case. They survive prefixing a reduction of \(E\) and changing either assignment by conversion. At literal sorts reached with opposite parities they imply clarity. Indeed the first case gives one sort with both parities and the third is impossible.
+
+Prove the comparison by induction on \(E\) using generation. A variable has one declaration. A sort is clear. For a product compare its two formations. Opposite parities for the results remain opposite at the two domain sorts and also at the two codomain sorts. The preceding literal-sort observation and induction give clarity of both components. At a lambda use the third case. At application compare the two product assignments of the function. Convertible products have convertible codomains after instantiation. Two sorts are impossible. In the third case convert the argument to the common sorted annotation, substitute in the comparison for the body, then prefix the reduction of the function and the head contraction.
+
+If two representatives of a gap type had opposite parities, their common reduct would have both sorts. It would be clear by the comparison. The identity substitution in the gap's own world contradicts this.
+
+\paragraph{The strict refinement.}
+
+Add every even gap to \(L\) and remove every odd gap from \(U\), using reachability from \(s\) to any representing sort. The comparison keeps the new bounds nested. At a new acceptance every argument still in the upper bound was already lower, since any argument gap is odd. Its result was upper and is now lower, since any result gap is even. At a new rejection the witnessing argument is now lower and its result remains outside the new upper bound, by the reverse signs. Old decisions survive by variance. The empty walk at \(s\) ensures at least one new acceptance.
+
+\section{The two substitutions in the induction}\label{part:7}
+
+\paragraph{The product laws.}
+
+The fixed point respects actual subject conversion and abstract type conversion. The basic conditions do so by Appendix A, and calls already allow convertible choices. Futures compose, so every test in a later world was available earlier. An inert representative persists by ordinary renaming. Hence membership at such a type is equivalent to the representative's candidate, by the identity future in one direction and persistence and uniqueness in the other. This does not require absence of a representative to persist.
+
+For the forward implication in Section 4 work in any future. If the product has no inert representative, use a call or neutral application. In the neutral case the result is legal by ordinary substitution in the sorted product, and neutral handling implies membership. Otherwise the representative is \(\arr{x\ty X}{Y}\) with \(A\Rto X\) and \(B\Rto Y\), by confluence and normality. Its formation makes \(X\) and \(Y\) inert representatives of the respective components. Convert \(d\) to \(X\). Then \(Y[d/x]\) represents \(B[d/x]\) at the inert codomain sort. The structural product test using the evaluated value of \(d\) and the substitution identity give exactly the result.
+
+Conversely suppose handling and the application implication in every future. For any call use product injectivity for conversion. Convert the argument to the original renamed domain, apply the implication, and change the subject and type back by conversion. For a future inert product representative as above one must test all actual \(v\ty X\sigma\) in \(\sem X_e\), with every candidate \(C\) at \(v\). Perform any further actual renaming first. Extend the abstract context by \(x\ty X\) and assign it \((v,C)\), leaving the actual context unchanged. The variable \(x\) has the weakened type \(A\) by ordinary conversion since \(A\) was sorted. Its actual value belongs there because the weakened \(X\) represents it and \(v\in\sem X_e\). Apply the implication to \(x\). Instantiating the weakened codomain at the new variable restores \(B\) under \(x\ty X\), where \(Y\) represents it. This gives precisely the required membership of \(f\,v\). A product or lambda supplied as \(v\) needs no name in the original context.
+
+\paragraph{Induction on a reduction-only derivation.}
+
+Let \(\Sigma\judg R m\ty T\). Take a \(D\)-typed substitution \(\theta\) from \(\Sigma\) to the abstract context of any world, with \((x\theta)\sigma\in M_w(A\theta)\) for every lookup \(x\ty A\). We prove
+
+\[
+(m\theta)\sigma\in M_w(T\theta).
+\]
+
+For a product subject also retain this induction conclusion for its two formation premises, the rule and the ordinary sorting of the domain. Axioms follow from actual validity, since membership at a sort requires only handling. A lookup uses the hypothesis. For weakening restrict the substitution, lifting the inclusion below a binder for the retained premises. Reduction of an assigned type uses conversion in the model and retains the component conclusions.
+
+At a product, a requested reduction splits into reductions of domain and codomain. Respond to the domain request by induction, obtaining a further \(R\)-sorted domain \(X\) at the original sort. Extend the actual context by a variable of type \(X\) and the abstract context by a variable at the original abstract domain. Assign the former variable to the latter with the full candidate. Ordinary conversion types it at the realized domain since that domain reduces to \(X\). It is neutral and handles the domain by lookup. Extend \(\theta\) by this abstract variable. Older images qualify by persistence. Now respond to the codomain request by induction, and form the product at the original sort.
+
+At a lambda the product premise supplies the two retained hypotheses. Respond under the binder by the same domain extension. The body induction yields a reduct whose assignment is below the realized codomain. Request that very assignment as a reduct in the codomain induction. Reduce the body assignment to the sorted response, form the product and abstract. For the application implication in any future, extend \(\theta\) by the given abstract argument. Its image is admitted by hypothesis. Apply the body induction to the contractum, then use subject conversion.
+
+At application, ordinary correctness sorts the product after abstract substitution. Apply the forward product law to both inductions. Finally take both substitutions to be identities and give each variable the full candidate. Neutrality and lookup supply the required variable memberships. This proves the handling statement used in Section 4.
+
+\section*{Lean verification}
+
+The links below identify the Lean declarations at the proof revision \href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/3734892844ecabf5d89436ffee7dbad6e2fcf193/formal}{\texttt{3734892844}}. For the current audit and kernel replay run \texttt{python3.12 scripts/check\_formal.py} from the repository root.
+
+The formal result is conditional on the rule graph. The proof of the main theorem uses propositional extensionality, classical choice and quotient soundness. The diagonal example refutes only the graph condition.
+
+\noindent\textit{Section~\ref{part:1}.} \Proof{Rules}{69-L99}{Rules}, \Proof{InertModel/Quiet}{12-L53}{Theorem}, \Proof{InertModel/Example}{56-L105}{Both examples}.
+
+\noindent\textit{Section~\ref{part:2}.} \Proof{InertModel/World}{11-L55}{Worlds}, \Proof{InertModel/Eval}{42-L126}{Evaluation and substitution}, \Proof{SortPaths}{111-L128}{Activity}.
+
+\noindent\textit{Section~\ref{part:3}.} \Proof{InertModel/Relation}{32-L75}{Calls}, \Proof{InertModel/Bounds}{12-L109}{Maximal pair}, \Proof{InertModel/Compare}{74-L174}{Comparison}, \Proof{InertModel/Fixed}{11-L70}{Fixed point}.
+
+\noindent\textit{Section~\ref{part:4}.} \Proof{InertModel/Apply}{31-L92}{Application}, \Proof{InertModel/Intro}{11-L65}{Introduction}, \Proof{InertModel/Fundamental}{53-L97}{Induction}, \Proof{Repair}{32-L66}{Repair}, \Proof{FiniteTable}{47-L65}{Finite support}.
+
+\noindent\textit{Appendix~\ref{part:5}.} \Proof{InertModel/Candidate}{9-L43}{Handling}, \Proof{Spines}{98-L113}{Neutral application}, \Proof{InertModel/Validity}{18-L81}{Candidate laws}, \Proof{InertModel/World}{112-L131}{Unique representatives}.
+
+\noindent\textit{Appendix~\ref{part:6}.} \Proof{Barrier}{12-L23}{Call sorts}, \Proof{InertModel/Compare}{9-L72}{Clarity}, \Proof{InertModel/Compare}{74-L174}{Comparison}, \Proof{InertModel/Fixed}{15-L70}{Refinement}.
+
+\noindent\textit{Appendix~\ref{part:7}.} \Proof{InertModel/Relation}{105-L144}{Conversion and representatives}, \Proof{InertModel/Apply}{67-L92}{Realization}, \Proof{InertModel/Env}{13-L112}{Environments}, \Proof{InertModel/Binders}{9-L74}{Binders}, \Proof{InertModel/Fundamental}{53-L97}{Induction and repair}.
+
+\begin{thebibliography}{9}
+
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/opltlcasu30.html}{Problem 23}. In \emph{Open Problems in Typed Lambda Calculi}, 1992, revised 2014.
+
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. \emph{B{\aa}stad proceedings}, 1992, pp.~271--288, Table~6.
+
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{Journal of Functional Programming} 8 (1998), pp.~89--96.
+
+\bibitem{girard} Jean-Yves Girard. \emph{Proofs and Types}. Translated by Paul Taylor and Yves Lafont. Cambridge University Press, 1989, Chapter~14.
+
+\bibitem{links} Source locations and related results. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}, \Repo{sources/README.md\#which-way-does-the-arrow-go}{Source comparison}, \href{https://people.mpi-sws.org/~dreyer/tor/papers/girard.pdf\#page=122}{Girard, Proofs and Types, \S\S14.1--14.3}.
+
+\end{thebibliography}
+
+\end{document}
