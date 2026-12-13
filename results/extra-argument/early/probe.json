@@ -1,0 +1,84 @@
+{
+  "sha256": {
+    "probe": "3a8b300e566e7683682d23a2d854ddeb06e8473735a158fa6f664ae8a80f2930",
+    "machine": "c30c8e04cfff34278f9c21d11c159825cd56715fece32b92c68e96e53e37585d"
+  },
+  "count": 10,
+  "limit_per_phase": 64,
+  "columns": [
+    "status",
+    "outer_steps",
+    "body_steps",
+    "projection_steps"
+  ],
+  "rows": [
+    [
+      "PASS",
+      10,
+      17,
+      3
+    ],
+    [
+      "PASS",
+      14,
+      21,
+      3
+    ],
+    [
+      "PASS",
+      18,
+      25,
+      3
+    ],
+    [
+      "PASS",
+      22,
+      29,
+      3
+    ],
+    [
+      "PASS",
+      26,
+      33,
+      3
+    ],
+    [
+      "PASS",
+      30,
+      37,
+      3
+    ],
+    [
+      "PASS",
+      34,
+      41,
+      3
+    ],
+    [
+      "PASS",
+      38,
+      45,
+      3
+    ],
+    [
+      "PASS",
+      42,
+      49,
+      3
+    ],
+    [
+      "PASS",
+      46,
+      53,
+      3
+    ]
+  ],
+  "controls": {
+    "stale_product": false,
+    "missed_lift": false,
+    "e_annotation": false,
+    "wrong_variable": false,
+    "one_step": "UNKNOWN"
+  },
+  "scope": "Raw finite prefix with opaque parameters. No typing or infinity inference."
+}
