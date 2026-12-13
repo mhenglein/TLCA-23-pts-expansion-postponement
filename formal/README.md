@@ -165,3 +165,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Product comparisons
 
 [TwinStream](FrontierResearch/TwinStream.lean) projects weak-head reductions onto a common reduct. Its separation proof descends in that finite term. [TwinTest](FrontierResearch/TwinTest.lean) checks two typed families, agreement on a finite test at every depth, refusal or acceptance of an identity and two false extensions of the criterion. [Proof](../research/claims/C038.md) · [Review and 21 audits](../reviews/twin-stream.md)
+
+## Open head computations
+
+[HeadFrame](FrontierResearch/HeadFrame.lean) proves a descent criterion for a repeated expression. It needs only ordinary typing of the endpoint and restricts substitutions to variables i or applications Gᵢ i. [CastHead](FrontierResearch/CastHead.lean) tests equality transport, a terminating instance and two false extensions. [Proof](../research/claims/C039.md) · [Review and 15 audits](../reviews/cast-head.md)
