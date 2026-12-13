@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 private theorem piDom {V : Term} (e : Conv A X) : Conv (pi A V) (pi X V) := by
   obtain ⟨_,p,r⟩ := e.join
   exact (Conv.red (.pi p .refl)).trans (Conv.red (.pi r .refl)).symm
@@ -70,7 +69,6 @@ theorem specialize (d : D P Γ (app f (ident X)) U)
   exact .app (.app (.app .source v (atSort x)) p b)
     (.app (.lam q (j.ren _)) (.app j m (by intro Z e; cases e)) (by intro Z e; cases e))
     (by intro Z e; cases e)
-
 
 /-- The construction uses the ordinary typing of the application.
     No assumption that the function has a constant result type. -/

@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 def Target (m : Term) :=
   (∃ A B, m = pi A B) ∧ D P [] m s ∧ Red m base
 
@@ -69,4 +68,3 @@ theorem withLoss :
   exact ⟨_,_,d,v,b⟩
 
 end FrontierResearch.BlockedCalls.Product
-

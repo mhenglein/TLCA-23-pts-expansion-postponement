@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 /-- Outside an exact copy of gen, every application has a
     nonidentity argument. These are concrete terms, not constants. -/
 inductive Prepared : Term → Prop
@@ -96,4 +95,3 @@ theorem prepareType (d : D P Γ m T) : ∃ n, Prepared n ∧ D P Γ n T ∧ Red 
         ((Conv.red (.pi w .refl)).trans e),.lam w r⟩
 
 end FrontierResearch.BlockedCalls.Product
-

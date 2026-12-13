@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 def mask (m : Term) := app (lam s (m.ren Nat.succ)) s
 
 theorem unmask (m : Term) : Head (mask m) m := by
@@ -53,7 +52,6 @@ theorem expose (x t g : Term) : Head (run x t g) (app g (ident x)) := by
   refine .cons (.left (.left .root)) (.cons (.left .root) (.cons .root ?_))
   simp only [inst,sub,sub_ren_succ,single,lift,ident,dropUp]
   exact .nil
-
 
 theorem sortOf (d : D P Γ m T) : D P Γ T s := by
   rcases regular d with ⟨_,rfl⟩|⟨_,j⟩

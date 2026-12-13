@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 /-- The erased argument retains the old function and its last
     application at the same binder depth in the raw syntax. -/
 def showCall (g Y L : Term) :=
@@ -112,4 +111,3 @@ theorem Copy.head (t : Copy m f) (h : Head m n) : ∃ g, Head f g ∧ Copy n g :
     exact ⟨_,h.trans p,r⟩
 
 end FrontierResearch.BlockedCalls.Product
-

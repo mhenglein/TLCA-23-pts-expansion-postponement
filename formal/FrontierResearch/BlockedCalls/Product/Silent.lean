@@ -127,4 +127,3 @@ theorem SilentArgs.full (c : SilentArgs m) (d : D P Γ m T) : Acc (Move false) m
     exact ih _ ⟨fun _ a => c.inactive a,_,_,p,h⟩ (keepSelect (c.head p) h)
 
 end FrontierResearch.BlockedCalls.Product
-

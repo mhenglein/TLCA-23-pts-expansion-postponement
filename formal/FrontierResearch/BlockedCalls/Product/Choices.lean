@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 theorem Copy.direct (t : Copy m n) (h : Uses i m) : Uses i n := by
   induction t generalizing i with
   | var | sort => cases h
@@ -130,4 +129,3 @@ theorem Copy.full (t : Copy m n) (k : Acc (Move false) n) : Acc (Move false) m :
     exact ih _ ⟨_,_,j,q⟩ w
 
 end FrontierResearch.BlockedCalls.Product
-

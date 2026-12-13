@@ -10,7 +10,6 @@ open WrappedCalls.Checks (base)
 variable {m n f g a b L X Y A B T U V Z : Term} {Γ : List Term}
   {σ τ : Nat → Term} {i : Nat}
 
-
 /-- A single change of a closed subterm, anywhere, even under a binder.
     This has just one beta contraction inside the third lambda. -/
 inductive Switch : Term → Term → Prop
@@ -103,4 +102,3 @@ theorem delayAll (q : Prepared n) (d : D P Γ n T) :
         ((Conv.red (.pi w.red .refl)).trans e),both lam Switch.ann Switch.body w r⟩
 
 end FrontierResearch.BlockedCalls.Product
-
