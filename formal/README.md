@@ -227,3 +227,7 @@ For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel 
 ## One declaration and closed products
 
 [Singleton](FrontierResearch/Singleton.lean) adds exactly two sorts to Θ and proves reflection after reducing dependent declarations. [SingletonTest](FrontierResearch/SingletonTest.lean#L144-L162) proves four equivalences to historical EP over arbitrary specifications. The fixed normal subject is tested under x:X, with ∅ ⊢R X:a. The closed abstraction test binds x as well. The two product tests distinguish finding any suitable reduct from typing the given common reduct. [Controls](FrontierResearch/SingletonControl.lean) · [Hypotheses and audit](../reviews/singleton.md)
+
+## The outer product rules
+
+[Split](FrontierResearch/OuterRules.lean#L63-L78) compares the outer formations in any dependent context. [Products at q](FrontierResearch/OuterRulesProduct.lean#L88-L116) allow an arbitrary R typing of the reduct. [Necessary conditions](FrontierResearch/OuterRulesRoot.lean#L101-L127) concern a failure in the e against q case. [Controls](FrontierResearch/OuterRulesControl.lean) · [Review](../reviews/outer-rules.md)

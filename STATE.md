@@ -2,6 +2,8 @@
 
 **Historical EP remains open in general.** [Latest PDF](output/pdf/one-declaration.pdf) · [LaTeX](paper/one-declaration.tex) · [Review](reviews/one-declaration.md)
 
+[C063](research/claims/C063.md) gives three cases for the two closed products. In the e against q case, any failure requires a used argument which cannot receive the original annotation on any reduct. [A checked example](formal/FrontierResearch/OuterRulesControl.lean#L54-L77) meets both conditions and still succeeds. [Verification](reviews/outer-rules.md)
+
 [C062](research/claims/C062.md) reduces the historical question to one declaration in an extension of Θ by two sorts. Equivalently, two closed products of sorts a and b can have the same domain and reach the same term by contracting once in each body. Must some reduct of the first product have R sort b? [Proof and controls](reviews/singleton.md) · [Issue 87](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/87)
 
 [C054](research/claims/C054.md) reduces the universal question to one three-node subject in Θ. [C060](research/claims/C060.md) isolates one seven-node normal product over a prefix that already passes the external test. The inner sort must be distinguished from the external r. It remains to prove or refute the finite-table implication [Need](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L10-L17). This includes the dependencies in the given context. [Issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83)

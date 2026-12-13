@@ -322,6 +322,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 singleton-paper
   - Next: Decide the closed product test in C062.
 
+- [A080: Separate the outer product rules](../research/approaches/A080.md) (completed)
+  - Owner: Codex TLCA-23 outer-rules
+  - Next: Test the closed identity call.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -571,6 +575,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C062: One declaration for a three-node subject](../research/claims/C062.md) (established)
   - Owner: Codex TLCA-23 singleton
   - Next: Decide whether some reduct of the first closed product always has the second sort.
+
+- [C063: Which product formations can fail?](../research/claims/C063.md) (established)
+  - Owner: Codex TLCA-23 outer-rules
+  - Next: Recover a typing after the used, unmatched call or exclude every reduct.
 
 ## Experiments
 

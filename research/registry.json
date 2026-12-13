@@ -3754,6 +3754,27 @@
       ]
     },
     {
+      "id": "A080",
+      "title": "Separate the outer product rules",
+      "status": "completed",
+      "owner": "Codex TLCA-23 outer-rules",
+      "path": "research/approaches/A080.md",
+      "next_step": "Test the closed identity call.",
+      "depends_on": [
+        "C047",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OuterRules.lean",
+        "formal/FrontierResearch/OuterRulesProduct.lean",
+        "formal/FrontierResearch/OuterRulesRoot.lean",
+        "formal/FrontierResearch/OuterRulesControl.lean"
+      ],
+      "reviews": [
+        "reviews/outer-rules.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4028,6 +4049,29 @@
       ],
       "reviews": [
         "reviews/singleton.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "Which product formations can fail?",
+      "status": "established",
+      "owner": "Codex TLCA-23 outer-rules",
+      "path": "research/claims/C063.md",
+      "next_step": "Recover a typing after the used, unmatched call or exclude every reduct.",
+      "depends_on": [
+        "A080",
+        "C047",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OuterRules.lean",
+        "formal/FrontierResearch/OuterRulesProduct.lean",
+        "formal/FrontierResearch/OuterRulesRoot.lean",
+        "formal/FrontierResearch/OuterRulesControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/outer-rules.md"
       ]
     }
   ]
