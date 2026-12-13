@@ -39,7 +39,7 @@ Here and below the child is the **first** argument of each relation. `Acc R W` m
 
 See [Supply.lean](../formal/FrontierResearch/WrappedCalls/Supply.lean) and [Projection.lean](../formal/FrontierResearch/WrappedCalls/Projection.lean).
 
-**Full question.** In every infinite `Move false` chain W starting with an ordinary typing, for every n there exist j ≥ n and Y with `Active Y Wⱼ`. In particular, a chain with only finitely many stages that supply such an identity cannot be infinite.
+**Full question.** In every infinite `Move false` chain W starting with an ordinary typing, for every n there exist j ≥ n and Y with `Active Y Wⱼ`. By `Descent.arbitraryCase`, a chain with only finitely many stages that supply such an identity cannot be infinite.
 
 **Matching annotations.** In every infinite `Move true` chain with that starting judgment, for every n some j ≥ n satisfies ¬`Acc Blocked Wⱼ`. More explicitly, there are a context Δ and a sequence F starting at Wⱼ such that for every i
 
@@ -47,7 +47,7 @@ See [Supply.lean](../formal/FrontierResearch/WrappedCalls/Supply.lean) and [Proj
 * Δ D I(Fᵢ₊₁) : A for some A ≡ Fᵢ₊₁ → Fᵢ₊₁ and Δ D Fᵢ₊₁ : s for some sort s,
 * an infinite `Project` sequence starts at Fᵢ₊₁.
 
-Δ is a context for Wⱼ. It can include binders entered by earlier moves. A head step never enters a binder, so typing the identity argument and its domain keeps Δ fixed throughout F. The assigned types and sorts may vary. Classical choice extracts the sequences from failure of accessibility. These side sequences need not be the original chain. The supply at Wⱼ need not use its selected X. [Descent.obstruction, equalCase and arbitraryCase](../formal/FrontierResearch/WrappedCalls/Descent.lean) · [Chain.necessary](../formal/FrontierResearch/WrappedCalls/Chain.lean)
+Δ is a context for Wⱼ. It can include binders entered by earlier moves. A head step never enters a binder, so typing the identity argument and its domain keeps Δ fixed throughout F. The assigned types and sorts may vary. In this matching case `Chain.necessary` uses classical choice to extract the sequences from failure of accessibility. These side sequences need not be the original chain. The supply at Wⱼ need not use its selected X. [Descent.obstruction, equalCase and arbitraryCase](../formal/FrontierResearch/WrappedCalls/Descent.lean) · [Chain.necessary](../formal/FrontierResearch/WrappedCalls/Chain.lean)
 
 ## 3. Proof by conditional records
 
@@ -95,13 +95,13 @@ Allow any successive visits of the form
 
 where b contains a direct or wrapped call of h anywhere. A, Z, the argument and the call position may vary. No test relating X and Y is needed. Count one node per Π, λ and application, zero per variable or sort, recursively including annotations. Call the result mass.
 
-**Bound.** Suppose M has an ordinary typing, is ready and M →* N where every reduct of N equals N. In particular N may be a normal form. Let each image of σ be a variable, a sort or an application. These applications may be redexes. There is no typing or normalization assumption on σ. Every prefix of n consecutive visits from Mσ satisfies
+**Bound.** Suppose M has an ordinary typing, is ready and M →* N where every reduct of N equals N. In particular N may be a normal form. The root of each image of σ must be a variable, a sort or an application. Applications may be redexes and may contain arbitrary lambdas and products. There is no typing or normalization assumption on σ. Every prefix of n consecutive visits from Mσ satisfies
 
     4n ≤ mass(N).
 
 [Frames.bound and noSequence](../formal/FrontierResearch/WrappedCalls/Frames.lean) · [FrameTest.impossible](../formal/FrontierResearch/WrappedCalls/FrameTest.lean)
 
-**Proof.** Induct on n. Zero is immediate. By readiness M reaches a product before substitution. By commutation and determinism its instance is exactly the displayed product. The second Π and the lambda cannot come from images. Neither the application headed by k nor that k can come from an older image since k is fresh. Thus the open product already has the displayed shape. The call of h pulls back as well. A new wrapper would require a literal lambda image, ruled out here. Lifting twice preserves the restriction on images. The chosen X is therefore an instance of an open annotation x. Generation and the pulled-back call give ordinary sorting and readiness of x.
+**Proof.** Induct on n. Zero is immediate. By readiness M reaches a product before substitution. By commutation and determinism its instance is exactly the displayed product. The second Π cannot be the root of an image. Neither the application headed by k nor that k can come from an older image since k is fresh. Its argument is now at a subterm boundary, where a lambda cannot be the root of an image either. Thus the open product already has the displayed shape. The call of h pulls back as well. A new wrapper would require a literal lambda image, ruled out here. Lifting twice preserves the restriction on images. The chosen X is therefore an instance of an open annotation x. Generation and the pulled-back call give ordinary sorting and readiness of x.
 
 By confluence the first product of M reduces to N, since N has no distinct reduct. Both products, the application headed by k and the lambda persist throughout this reduction. In particular k cannot become a lambda. Thus x reduces to a subterm N′ at the same position. Every reduct of N′ equals N′, since a change there would change N by compatible reduction. The four surrounding nodes give mass(N′) + 4 ≤ mass(N). Apply induction to x with the twice-lifted substitution. This proves the bound. The measure uses only the open source. No comparison of a substituted term with its own reduct is needed.
 
@@ -109,14 +109,14 @@ It follows that **no stage** of an infinite Q036 family could admit such a prese
 
 ### More wrappers and other positions (ordinary proof only)
 
-The same argument gives **2n ≤ mass(N)** under the same hypotheses on M, N and σ for the following larger class. At each first product, choose a lambda by a path of any length that may
+The same argument gives **2n ≤ mass(N)** under the same hypotheses on M, N and σ for the following larger class. At each first product, choose a lambda by a finite path using only the following steps. The path may
 
 * enter either component of a product or lambda, or
 * enter any argument of k a₁ … aₘ when k is bound by a binder already traversed on the path and in scope there.
 
-In the chosen body require a subterm c a, where c starts as h and is surrounded by any finite number of literal identities. For example (I(Y₂) (I(Y₁) h)) a qualifies. The number can be zero. Each path, argument, number of identities and annotation may change at the next move. Always continue at X, without contracting any wrapper in the move.
+No step enters an arbitrary application image. In the chosen body require a subterm c a, where c starts as h and is surrounded by any finite number of literal identities. For example (I(Y₂) (I(Y₁) h)) a qualifies. The number can be zero. Each path, argument, number of identities and annotation may change at the next move. Always continue at X, without contracting any wrapper in the move.
 
-To pull the path back to the open product, products and lambdas cannot come from images. At a spine headed by a traversed binder k, each application on the left spine contains that k. No older image could contain it, and lifted maps fix the intervening bound variables. Thus all those applications and their head k were present before substitution. Apply the same freshness argument to c a and each application surrounding h. Every identity lambda is old by the image restriction, and its body had to be its bound variable already. The open call therefore has the same number of wrappers. Contract them inside the ordinary typing proof to get a direct use, hence readiness of the open X. Generation gives its sorting as before.
+Pull the path back by induction, starting at the open first product. At each step the current expression is an instance of an open subterm under the lifted substitution. A product or lambda at its root cannot be a variable image, so each component is again an instance. At a spine headed by a traversed binder k, each application on the left spine contains that k. No older image could contain it, and lifted maps fix the intervening bound variables. Thus all those applications and their head k were present before substitution. Each argument is again an instance of an open subterm. In the body, the path to c a cannot enter an older image because it leads to the fresh h. The same applies to each application surrounding h. Each identity lies at the root of the function subterm of one of those applications. Consequently its lambda is old by the root restriction, and its body had to be its bound variable already. The open call therefore has the same number of wrappers. Contract them inside the ordinary typing proof to get a direct use, hence readiness of the open X. Generation gives its sorting as before.
 
 All traversed products and lambdas persist on reduction to N. Each traversed application spine persists too because its head stays a variable. Therefore the open X again reduces to a stable subterm of N. At least the first product and the selected lambda lie outside that subterm. Induction now subtracts at least two nodes per visit. For the position of section 4 it still subtracts four, even with several wrappers. A path entering an argument of a β redex has no such guarantee. The Lean bound above uses the fixed position and zero or one wrapper.
 
