@@ -315,3 +315,189 @@ headed by z? The outer repair reduces this to a question about the
 inner substitution. Iterating it needs an actual decreasing measure.
 The new proof can introduce larger annotations and no such descent
 has been established.
+
+## Nested parameter head, 13 December 2026
+
+Route before implementation. Set the inner body to λy:e.z y.
+Use a rigid argument g c of assigned type Πy:e.B[c], where the
+declaration of g returns a product. Read a sorted reduct of the tag
+back through lambda inversion and instantiation. Try to prove an exact
+test over the shorter prefix and use the preceding one-head reduction.
+Test strict positive cases, including dependent codomains.
+
+Additional route. Test whether the same inner checker can be applied
+again without knowing the desired sorting. Track the number of declarations
+in the prefix in both directions and check strictness at each level.
+
+### A second lambda and an exact smaller obligation
+
+Here is the checked case. The inner abstraction is **λy:e.z y**. It
+fails the old head check when z is the substitution parameter. We can
+still take the requested reduct E to be V itself whenever any E works
+in the following family.
+
+Write Rₑ(C) for Πy:e.C with y fresh, and S(Γ,C) for
+
+    ∃ D s, C ↠ D and Γ ⊢R Rₑ(D):s.
+
+This notation abbreviates a product, not a typing relation. Use e:e
+and rules (p,e,e) for every p. A layer consists of
+
+    Γ ⊢R G:e,     G = Πu:A.Rₑ(B)       (B may depend on u)
+    Γ ⊢R T:e,     Γ ⊢R c:L,     A ↠ L
+    T → B[c/u] = C,              C does not reduce back to T.
+
+The one step is formally on the weakenings, as in the previous result.
+Let g:G be fresh. Put a = g c. Extend again by a fresh h:H where
+H = Rₑ(T) → Rₑ(T) → e. In Δ = Γ,g:G,h:H put
+
+    V = h a (λy:e.a y).
+
+**Theorem.** S(Δ,V), S(Γ,C) and Δ ⊢R V:e are equivalent. In particular
+the product sorting asked for is Δ ⊢R Πd:e.V:e whenever the smaller
+obligation holds. This drops exactly two declarations. No sorting
+premise for L, C or Rₑ(C) has been smuggled into the input.
+
+**Construction.** Reduce the assigned domain of g to L to obtain
+a:Rₑ(C). If C ↠ D and Rₑ(D):s in Γ, reduce the type of a to Rₑ(D).
+Apply a to a fresh y:e. Abstract using the sorting at s. Both a and
+λy:e.a y now have type Rₑ(D). Reduce both domains of h using T ↠ C ↠ D
+and apply twice. This sorts the original V at e and forms Πd:e.V.
+The rule for the product Rₑ(D) need not return e.
+
+**Extraction.** Start with any sorted Πd:e.E for V ↠ E. Invert
+formation and strengthen away d. Because h is a variable, E still has
+two arguments. They can have reduced independently. Invert the final
+application, then drop h by strengthening on the reduction from the
+weakened lambda. In Γ,g:G some reduct of λy:e.(g c) y is typable.
+Invert abstraction to get a body assignment F and its introduction
+product Πy:e.F with the actual rule and input sorts. Substitute e for y
+both in the body proof and in the sorting of F. The body is now a
+reduct of (g c) e.
+
+Every reduct of g c is g c′ and **every** assignment to it reduces
+from Rₑ(C). This follows by variable inversion on g, reduction of
+products by components, reduction of c in all copies inside B, and
+the trailing assignment reductions. Thus the assignment to the last
+application reduces from C. The substituted F is one such assignment.
+Form a nondependent product over e using that sorting and the original
+rule. Drop g using the reduction path from the weakened Rₑ(C).
+The result is S(Γ,C). The same inversion shows a cannot keep the old
+type Rₑ(T), since that would force C ↠ T.
+
+[Lean inversion and universal reduction](../formal/FrontierResearch/CompatibleSubstitutions/Nested.lean)
+and [layer equivalence](../formal/FrontierResearch/CompatibleSubstitutions/NestedDescent.lean).
+The general inversion lemma readEta explicitly requires the statement
+about **all** assignments to **all** reducts. topG proves it here.
+A single chosen typing of an arbitrary argument would not establish it.
+
+### Where descent ends
+
+There are three checked ways to close the smaller obligation.
+
+1. C reaches a lambda-free term, including in annotations. Ordinary
+   subject reduction from T:e sorts it. Bare.restore recovers that
+   sorting in R, so we can form the arrow.
+2. Reduce B to Y and c to v independently. For some X let Γ,u:X
+   admit a sorting plan Y:e with u unmarked and let Γ assign v a
+   reduct of X in R. Plugging into the plan sorts Y[v/u] exactly.
+3. For such reductions, an ordinary R proof of Y:e under u:X and
+   an exact R assignment v:X suffice by typed substitution. No plan
+   is needed.
+
+In 2 and 3 the reduction of C to Y[v/u] follows by reducing copies
+of c and substituting in the path from B. All reductions are compatible
+β, also under binders. The chosen X need not be A.
+
+If C reduces to a further instance h′ a′ (λy:e.a′ y) in a context
+ending in the matching declarations g′,h′, use that layer's shorter
+obligation. The measure is context length. Every such step subtracts
+two. For a nonempty leading reduction this is a sufficient step only.
+An R sorting of some other reduct need not survive the join. Exact
+layers without that leading reduction give equivalence both ways.
+
+Conversely, any layer can be extended to an arbitrarily long finite
+sequence of exact layers, even without a solution at the bottom.
+In the extended context Δ above take
+
+    A′ = Rₑ(T)                 c′ = a
+    B′ = h z (λy:e.z y)       under z:A′
+    T′ = h a ((λz:A′.λy:e.z y) a).
+
+The two domains of h accept z and its abstraction at A′, so B′:e.
+Consequently G′ = Πz:A′.Rₑ(B′) has sort e. At the old call use
+a:Rₑ(C) by reducing the assigned domains of h and the outer function.
+Thus T′:e. One contraction gives B′[a/z] = V. No reverse reduction
+exists because the last argument now has lambda head, whereas the
+old one is an application. This constructs the next strict input.
+By induction n extensions add 2n declarations and preserve the truth
+of the bottom obligation. This gives no infinite descent in one finite
+context. [Lean construction and invariant](../formal/FrontierResearch/CompatibleSubstitutions/Tower.lean)
+
+**Strict control.** In Ω start with v:e. Let A = (λw:e.e)e, B = u,
+c = v, T = (λw:e.w)v. Then C = v. In this example the inner call
+is between variables. Its old arrow is impossible, yet the lambda-free
+bottom closes the case. A second checked example builds on this first
+one by taking A′ = e, B′ constant at the first V, c′ = e and
+T′ = (λw:e.V)e. Both old assignments are impossible and both original
+tags are sorted. This second example tests descent separately from
+the general construction above. [Lean controls](../formal/FrontierResearch/CompatibleSubstitutions/NestedTest.lean)
+
+### What remains universal
+
+In Ω, S(Δ,V) for all these layers is equivalent to universal historical
+EP. If EP holds, use ordinary reduction T → C followed by EP at the
+sort to obtain C:e in R. Conversely take an input to OneHead.Test.
+Write its U as Πu:A.B and rename its argument c. Inverting U:e in Ω
+forces B:e under u:A. This gives G:e. Invert the new call and remove
+its fresh head variable to obtain c:L for A ↠ L. The old impossible
+assignment rules out B[c/u] ↠ T. The remaining step is already a
+premise. Extraction above therefore gives S(Γ,B[c/u]), which suffices
+by OneHead.keep. The earlier universal equivalence finishes the proof.
+This uses arbitrary c. It proves no hardness for variable c alone.
+
+The theorem lastCriterion reduces the universal question to layers
+where **none** of the three closures holds and no reduct of C fits a
+further layer with those last two declarations. Existence of a step is
+used classically. This is not a decision procedure or a proof that all
+layers close. The next question is whether a terminal layer like that
+can lack every sortable Rₑ(D) for C ↠ D. In particular, the measured
+descent does not apply to an arbitrary inner abstraction λy:D.z w.
+
+### Positive result for a dependent inner abstraction
+
+There is also a direct way to close a case with **λy:D.z w**, without
+requiring w = y or using the two-declaration descent. Here z has type
+A = Πt:M.N. Both D and w may use z, and w may use y. Write D′, w′
+and J′ for the results of substituting a for z, under y where necessary.
+Use the same rule assumptions on e as above. Assume the following.
+
+- Γ assigns a the product Πt:X.Y by R, where M ↠ X and N ↠ Y.
+- Under z:A there is a plan for D:p, marking Γ only. Under y:D
+  as well there is a plan for w:M, marking Γ and y only. Here M
+  is weakened past both z and y. The old R proof assigns z w:J.
+- In Γ,y:D′ choose Z convertible to X weakened past y. In Γ,y:D′,t:Z
+  there is a plan sorting Y at q, with t unmarked and the older
+  variables marked. The weakening of Y inserts y **below t**.
+  Some rule has inputs p,q.
+- Γ assigns h the type Πz:A.Πl:(Πy:D.J).e by R.
+
+Then **E = V** works for V = h a (λy:D′.a w′). More precisely,
+Γ ⊢R Πd:e.V:e. These are sufficient conditions only. In particular,
+the plan for w is at M itself, not merely a proper reduct of M.
+
+**Proof.** Replay D at p by sending z to a. Under y:D′, replay w at
+a reduct of M. Join that result with X, then join again with Z. The
+assignment of w′ reduces to this final domain. So does the domain of
+a's product. Apply a to obtain a w′:Y[w′/t]. Plug w′ into the plan
+for Y to sort Y[w′/t] at q. The rule on p,q introduces the lambda
+at Πy:D′.Y[w′/t]. No formation of the final joined domain is needed.
+
+Why can h accept this changed product? By inversion of z w:J, the
+type J reduces **from** N[w/t]. This remains true through the lifted
+substitution for z. Thus J′ and Y[w′/t] both reduce from N[w′/t].
+Join them. Reduce the lambda's **assignment** and the expected domain
+of h a to the same product over D′. Apply and form the requested
+arrow. Neither proof needs to sort the join. This last point avoids
+assuming that R preserves sorting when a subject reduces.
+[Lean inner, align and sorted](../formal/FrontierResearch/CompatibleSubstitutions/Dependent.lean)
