@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test accessibility restricted to entering the marked codomain of a lambda.
 
+- [A027: Can a reader check the marked argument for weak normalization?](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test selective descent as in Q015.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

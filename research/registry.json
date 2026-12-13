@@ -1063,6 +1063,24 @@
         "sources/README.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A027",
+      "title": "Can a reader check the marked argument for weak normalization?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A027.md",
+      "next_step": "Test selective descent as in Q015.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "output/pdf/stored-codomain.pdf",
+        "paper/marks.py"
+      ],
+      "reviews": [
+        "reviews/marks-paper.md"
+      ]
     }
   ]
 }

@@ -44,6 +44,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C017](research/claims/C017.md) gives historical EP from normalization of binary marks. The system-wide weak normalization corollary uses a separate external theorem. [Q015](research/questions/Q015.md) tests descent only where needed in a stored codomain.
 
+[Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) gives the four-page proof of C017. The review distinguishes the raw terms in the induction from the decorated endpoints.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -71,5 +73,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A024, C016 | TLCA-23 multivalued | Exact restoration fails 3fbba95 |
 | A025 | TLCA-23 sorts-note | Paper on sort restoration 58074d0 |
 | A026, C017 | TLCA-23 marks | Intrinsic marked induction f7f6de3 |
+| A027 | TLCA-23 marks-note | Paper on the normalizing case 1397800 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

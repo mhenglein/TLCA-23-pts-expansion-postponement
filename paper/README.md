@@ -1,3 +1,9 @@
+# Keeping the codomain under the binder
+
+[Four-page PDF](../output/pdf/stored-codomain.pdf) · [Source](marks.py) · [Review](../reviews/marks-paper.md) · [Full argument](../research/claims/C017.md)
+
+Start here for historical EP from strong normalization of the binary marked calculus. The corollary for ordinary weak normalization uses a cited external theorem. Run `python3 paper/marks.py` with the tools below. The Lean links use f7f6de3.
+
 # When one sort suffices
 
 [Four-page PDF](../output/pdf/one-sort.pdf) · [Source](sorts.py) · [Review](../reviews/sorts-paper.md)
