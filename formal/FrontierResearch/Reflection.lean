@@ -1,7 +1,7 @@
 import FrontierResearch.Uniqueness
 
-namespace FrontierResearch.Collapse
-open Tm Regular
+namespace FrontierResearch.Reflection
+open Tm Regular Collapse Uniqueness
 universe u
 variable {S : Type u} {P : Spec S} {Γ : List (Tm Unit)} {Δ : List (Tm S)}
   {m n T U A B : Tm S} {v w X Y : Tm Unit} {ρ : Nat → Nat} {s : S}
@@ -215,4 +215,4 @@ theorem allFunctional : EP Delay.P ↔ ∀ {S : Type} (P : Spec S), Functional P
 theorem allTotal : EP Delay.P ↔ ∀ {S : Type} (P : Spec S), Products P → EP P :=
   ⟨fun ep _ _ all => totalEP all ep, fun h => h _ oneSort.2⟩
 
-end FrontierResearch.Collapse
+end FrontierResearch.Reflection

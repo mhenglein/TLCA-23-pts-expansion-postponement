@@ -941,6 +941,201 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.renames",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.substitutes",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.instanceEq",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.reduces",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.converts",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.typing",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.pull",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Collapse.transfer",
+      "module": "FrontierResearch.Collapse",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.view",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.lookupEq",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.sortEq",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.piParts",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.piCod",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.unique",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.sameSort",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.functionalReforms",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Uniqueness.totalReforms",
+      "module": "FrontierResearch.Uniqueness",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.reflection",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.functional",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.total",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.oneSort",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Reflection.functionalEP",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.totalEP",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.allFunctional",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Reflection.allTotal",
+      "module": "FrontierResearch.Reflection",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

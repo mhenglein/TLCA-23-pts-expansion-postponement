@@ -1,7 +1,7 @@
 import FrontierResearch.Collapse
 
-namespace FrontierResearch.Collapse
-open Tm Regular
+namespace FrontierResearch.Uniqueness
+open Tm Regular Collapse
 universe u
 variable {S : Type u} {P : Spec S} {Γ : List (Tm S)}
   {m n T U A B X Y : Tm S} {s t : S}
@@ -141,4 +141,4 @@ theorem totalReforms (all : Products P) : Reforms P := by
     · obtain ⟨_, r⟩ := all x u
       exact ⟨_, .prod a h r⟩
 
-end FrontierResearch.Collapse
+end FrontierResearch.Uniqueness
