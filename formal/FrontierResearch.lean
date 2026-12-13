@@ -17,6 +17,7 @@ import FrontierResearch.SortPathTest
 import FrontierResearch.SortRepairTest
 import FrontierResearch.HeadTest
 import FrontierResearch.HeadCallTest
+import FrontierResearch.ChangeTest
 namespace FrontierResearch
 open Tm
 
