@@ -598,6 +598,107 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.original",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.force",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.padStep",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.paddedTyped",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.erasedTest",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.openTest",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.criterion",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.openCriterion",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.chain",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.Control.input",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Erasure.Control.noTwo",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.Control.boundary",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.Control.oneSort",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

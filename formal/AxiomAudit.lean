@@ -77,3 +77,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Probe.Control.premises
 #print axioms FrontierResearch.Probe.Control.input
 #print axioms FrontierResearch.Probe.Control.typedTest
+#print axioms FrontierResearch.Erasure.original
+#print axioms FrontierResearch.Erasure.force
+#print axioms FrontierResearch.Erasure.padStep
+#print axioms FrontierResearch.Erasure.paddedTyped
+#print axioms FrontierResearch.Erasure.erasedTest
+#print axioms FrontierResearch.Erasure.openTest
+#print axioms FrontierResearch.Erasure.criterion
+#print axioms FrontierResearch.Erasure.openCriterion
+#print axioms FrontierResearch.Erasure.chain
+#print axioms FrontierResearch.Erasure.Control.input
+#print axioms FrontierResearch.Erasure.Control.noTwo
+#print axioms FrontierResearch.Erasure.Control.boundary
+#print axioms FrontierResearch.Erasure.Control.oneSort
