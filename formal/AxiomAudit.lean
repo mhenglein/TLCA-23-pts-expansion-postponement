@@ -7,3 +7,5 @@ import FrontierResearch
 #print axioms FrontierResearch.Repair.criterion
 #print axioms FrontierResearch.Repair.obstruction_iff
 #print axioms FrontierResearch.Repair.sufficient
+#print axioms FrontierResearch.Application.cofinal
+#print axioms FrontierResearch.Application.sufficient
