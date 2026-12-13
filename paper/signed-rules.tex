@@ -215,6 +215,8 @@ Exactly one domain step occurs.}
 \Heading{Lists after substitution}
 
 \Para{Call \(T\) in \(\Gamma\) clear if after every \(D\)-typed substitution into any \(D\)-valid \(\Delta\), every \(U\) list at the substituted type is an \(L\) list at the same ending type.
+Clarity concerns admissible lists, with no subject or reduction test.
+For the empty list only convertibility of the two types matters.
 Each image has its substituted declaration type in \(D\).
 Compose substitutions to preserve clarity.
 For a convertible start reuse the first product or, on an empty list, compose conversions.}
@@ -233,7 +235,8 @@ For a convertible start reuse the first product or, on an empty list, compose co
 
 \Heading{How to recognize a clear type}
 
-\Para{Sorts are clear since they admit only empty lists.
+\Para{Sorts are clear.
+A sort cannot convert to a product and its empty lists are identical for \(L,U\).
 A type with a \(D\) sort from which no mark is reachable is clear.
 Indeed take any typed \(\sigma\) into any \(D\)-valid \(\Delta\).
 Ordinary substitution preserves the sorting with the same sort.
