@@ -298,6 +298,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 normal-domain
   - Next: Check the restricted C047 fork within a single extension and seek an actual failing pair.
 
+- [A074: Present the four equivalent tests in a fixed system](../research/approaches/A074.md) (completed)
+  - Owner: Codex TLCA-23 domain-paper
+  - Next: Direct any stronger fixed-table result to its own proof and review.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

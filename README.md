@@ -4,9 +4,13 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[Expansion postponement in one fixed specification (PDF)](output/pdf/normal-domains.pdf)** · [Standalone LaTeX](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
+
+**New result.** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open.
+
 **[Active sorts and product results (PDF)](output/pdf/active-results.pdf)** · [Standalone LaTeX](paper/active-results.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L53-L58) · [Paper review](reviews/active-results.md)
 
-**New result.** From each product rule’s result draw two arrows to its inputs. A walk is odd if it takes an odd number of domain arrows. Call p active if p:q is an axiom and some rule has second input q. **Historical postponement holds when no odd closed walk reaches a sort that is both active and a product result.** This strengthens the [earlier criterion](research/claims/C045.md). [Proof](research/claims/C048.md) · [Lean](formal/FrontierResearch/InertModel/Quiet.lean#L24-L58) · [Five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean#L24-L66) · [Review](reviews/leaf.md)
+**A sufficient condition.** From each product rule’s result draw two arrows to its inputs. A walk is odd if it takes an odd number of domain arrows. Call p active if p:q is an axiom and some rule has second input q. **Historical postponement holds when no odd closed walk reaches a sort that is both active and a product result.** This strengthens the [earlier criterion](research/claims/C045.md). [Proof](research/claims/C048.md) · [Lean](formal/FrontierResearch/InertModel/Quiet.lean#L24-L58) · [Five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean#L24-L66) · [Review](reviews/leaf.md)
 
 **What remains.** With ★:★ and (★,★,★), the same sort has all three properties. Both [that case](research/questions/Q014.md) and the [general substitution test](research/claims/C029.md) remain open.
 
@@ -16,6 +20,7 @@
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Expansion postponement in one fixed specification](output/pdf/normal-domains.pdf) | [LaTeX](paper/normal-domains.tex) |
 | [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
 | [Odd walks and expansion postponement](output/pdf/odd-walk.pdf) | [LaTeX](paper/odd-walk.tex) |
 | [Substitution at a reduced type](output/pdf/result-family.pdf) | [LaTeX](paper/result-family.tex) |

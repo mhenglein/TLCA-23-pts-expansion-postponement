@@ -3623,6 +3623,25 @@
       "reviews": [
         "reviews/normal-domain.md"
       ]
+    },
+    {
+      "id": "A074",
+      "title": "Present the four equivalent tests in a fixed system",
+      "status": "completed",
+      "owner": "Codex TLCA-23 domain-paper",
+      "path": "research/approaches/A074.md",
+      "next_step": "Direct any stronger fixed-table result to its own proof and review.",
+      "depends_on": [
+        "C051"
+      ],
+      "evidence": [
+        "paper/normal-domains.tex",
+        "output/pdf/normal-domains.pdf",
+        "paper/compile.py"
+      ],
+      "reviews": [
+        "reviews/normal-domains-paper.md"
+      ]
     }
   ]
 }

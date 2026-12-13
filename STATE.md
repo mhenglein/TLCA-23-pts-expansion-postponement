@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/active-results.pdf) · [LaTeX](paper/active-results.tex) · [Review](reviews/active-results.md)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/normal-domains.pdf) · [LaTeX](paper/normal-domains.tex) · [Review](reviews/normal-domains-paper.md)
 
 [C048](research/claims/C048.md) resolves [Q043](research/questions/Q043.md). Every finite table supporting a failure needs an odd return reaching an active product result. [C045](research/claims/C045.md) needed only activity for its obstruction. The [five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean) separates the two hypotheses. The diagonal case remains outside both.
 
@@ -190,5 +190,6 @@ The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion
 | A071, C049 | TLCA-23 finite-obstruction and paired-sort | [Paired comparison and controls](reviews/paired-sort.md). |
 | A072, C050 | TLCA-23 paired-fit | [Combination and strictness](reviews/paired-fit.md). |
 | A073, C051 | TLCA-23 normal-domain, with the proposal from finite-obstruction | [Normal domain, column and strictness](reviews/normal-domain.md). |
+| A074 | TLCA-23 domain-paper | [Four tests in a fixed specification](reviews/normal-domains-paper.md). |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

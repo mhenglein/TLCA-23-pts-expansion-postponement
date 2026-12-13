@@ -1,0 +1,174 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 normal-domains.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Expansion postponement in one fixed specification | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\EP}{\mathrm{EP}}
+\newcommand{\Pair}{\mathsf{Pair}}
+\newcommand{\Call}{\mathsf{Call}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/a9daaa6ce2aa062c7f44db8d067e3ed29b484de1/#1}{#2}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\title{Expansion postponement in one fixed specification}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a condition under which four tests for expansion postponement are equivalent in the original pure type system. To check an abstraction, we construct a normal expression whose possible sorts all transfer back to the original domain. This lets two independent variables test a dependent product. Whether every system passes the tests remains open.
+\end{abstract}
+
+\section{Four tests}
+Fix any set of sorts, axioms \(s\ty t\) and product rules \((p,q,t)\). Write \(D\) for ordinary typing with conversion to a sorted target. In \(R\) one may only reduce an assigned type, without a sort check. Both systems require the product to be sorted at abstraction. Write \(\red\) for zero or more compatible \(\beta\)-steps, including under binders and in annotations, and \(\equiv\) for conversion. A term is sorted if its type is a sort. Write \(A\to B\) for \(\Pi x\ty A.B\) when \(x\) is absent from \(B\).
+
+Following Pollack and Poll \cite{pollack,poll}, \(\EP\) says that every \(\Gamma\D m\ty T\) holds in \(R\) or follows by the single last step
+\[
+ \frac{\Gamma\R m\ty B\qquad \Gamma\R T\ty p\qquad T\red B}
+      {\Gamma\vdash m\ty T}.
+\]
+The printed rule \cite{adams} checks \(B\ty p\) and \(B\red T\). It duplicates reduction and fails to replace conversion \cite{printed}. In the tests quantify over all \(R\)-valid contexts, terms and assignments, using \(R\) throughout.
+
+\begin{description}
+\item[\(\Pair\).] Given sorted \(U,W\) in \(\Gamma\), work in \(\Gamma,x\ty U,f\ty W\). If \(f\,x\) has a type, it has some sorted type.
+\item[\(H\).] If a typable application reduces to a product, it reaches a product \(\Pi x\ty X.Y\) with \(Y\) typable under \(x\ty X\).
+\item[\(S\).] If a sorted application reduces to a product, it reaches a sorted product.
+\item[\(\Call\).] If \((\lambda x\ty A.b)\,a\) has a type, some reduct of \(b[a/x]\) has a type.
+\end{description}
+
+Draw arrows from each rule result to both inputs. Call \(p\) active if \(p\ty u\) and some \((r,u,v)\) exist. Call \(p\) inert if no active sort is reachable, allowing zero steps.
+
+\begin{theorem}\label{main}
+Suppose \(e\ty e\) and \((p,e,e)\) for each non-inert \(p\). Then in this same specification
+\[
+ \EP\ \Longleftrightarrow\ \Pair\ \Longleftrightarrow\ H\
+ \Longleftrightarrow\ S\ \Longleftrightarrow\ \Call .
+\]
+\end{theorem}
+
+
+\newpage
+\section{A normal domain for an auxiliary test}
+
+Simply reducing an annotation may add a sort. For instance, take distinct \(c,i,p,u,q\) with axioms \(c\ty i,c\ty p,p\ty u\) and rules
+\[
+ (p,p,p),\quad(p,u,p),\quad(i,i,q).
+\]
+In \(x\ty c\), put \(T=\Pi y\ty c.c\). Then \((\lambda z\ty c.T)\,x\) has sort \(p\) and reduces to \(T\), which has both sorts \(p,q\). The application cannot have sort \(q\). An application at a sort forces that sort to be active by ordinary generation and subject reduction \cite{trace}. Here \(q\) has no outgoing axiom.
+
+\begin{lemma}\label{normal}
+Given \(\Gamma\R A\ty s\) and any \(R\)-valid context \(\Delta\), extend \(\Delta\) by finitely many variables of literal sort types to a context \(\Xi\). One can choose a normal \(N\) there with
+\[
+ \Xi\R N\ty s,\qquad
+ \forall s',\quad \Xi\R N\ty s'\ \Longrightarrow\ \Gamma\R A\ty s'.
+\]
+No conversion between \(A\) and \(N\) is required.
+\end{lemma}
+
+\begin{proof}
+Use \cite{pair} in this form. For valid \(\Delta\), if \(\Delta,y\ty Y\R L\ty T\) and \(M\red L\) after weakening \(M\) from \(\Delta\), dropping the newest index gives \(\Delta\R L^-\ty T^-\) and \(M\red L^-\). The shifted starting term ignores \(y\), as do its reducts. No inhabitant of \(Y\) is needed.
+
+Induct on the \(R\)-derivation, carrying a path from its assignment to \(s\). Compose paths at a final reduction. For weakening, remove the shift from the raw path, apply induction to the earlier derivation and weaken its returned sorting of \(A\). A literal sort can be copied into \(\Delta\). All its sortings come from axioms.
+
+For a variable, its weakened declaration is ordinarily sorted and reduces to \(s\). Ordinary subject reduction and sort inversion supply \(s\ty t\). For an application, ordinary correctness sorts the function's product. Its instantiated body is thus sorted at the second input \(t\) of the rule and reduces to \(s\), by conversion to a normal sort. Subject reduction again gives \(s\ty t\). In either case append a fresh \(z\ty s\) to the destination. Take \(N=z\), whose only assignment is \(s\). A lambda cannot have a sort.
+
+For a product \(\Pi x\ty L.B\), the two premises have sorts \(a,b\) with a rule \((a,b,s)\). First obtain \(M\ty a\) in an extension of \(\Delta\). Starting there, apply induction to the original codomain premise in \(\Gamma,x\ty L\) to get \(F\ty b\) in a further extension. Take \(N=\Pi d\ty M.F\), weakening \(M\) through that extension and \(F\) through the unused \(d\).
+
+In any sorting of \(N\), strip reductions and weakenings to find product formation. Its output sort cannot reduce. Reapply the weakenings to the premises, also under the binder. Thin \(F\) past \(d\) and \(M\) past the second extension. The input sorts thus hold where each expression was constructed. The two induction hypotheses return these sorts for \(L\) in \(\Gamma\) and \(B\) in \(\Gamma,x\ty L\). The same formation rule now applies to the original product. All chosen expressions are built from variables, sorts and products.
+\end{proof}
+
+All new declarations are fresh and at literal sorts. Only the variable and application cases add them.
+
+
+\newpage
+\section{Recovering an abstraction}
+
+\begin{proof}[Proof of \(\Pair\Rightarrow\EP\) in Theorem~\ref{main}]
+Use the local abstraction criterion \Cite{002}. For the intended product \(\Pi x\ty A.V\), the induction has already sorted that product in \(R\) and typed \(b\) at a reduct of \(V\). By formation and the companion lemma of \Cite{019} under \(\Pair\), we have
+\[
+ \Gamma\R A\ty s,\quad
+ \Gamma,x\ty A\R V\ty q,\quad
+ \Gamma,x\ty A\R b\ty U,\quad
+ \Gamma,x\ty A\R U\ty p,\quad U\equiv V,\quad (s,q,t).
+\]
+We need a type of \(b\) convertible to \(V\) that forms a product over the \emph{same} \(A\). The \Lean{Repair}{16-L19}{criterion} needs \(V\equiv E\), which follows from \(V\equiv U\red E\). A common reduct need have no \(R\) sorting. If \(q\) is inert, \(V\) is lambda-free by the \Lean{FamilyRoute}{12-L33}{inert sort lemma}. Hence \(U\red V\) by confluence and the original rule works.
+
+Otherwise \(t\) reaches \(q\), so both are non-inert. The hypothesis gives
+\[
+ e\ty u,\qquad (t,u,v),\qquad (q,e,w)
+\]
+with \(u=v=w=e\). The argument works with any such witnesses. In an extension of \(\Gamma,x\ty A\) take \(N\) for \(A\) by Lemma~\ref{normal}. Declare \(k\) and form \(W\) as follows.
+\[
+ k\ty (\Pi d\ty N.V)\to e,\qquad W=\Pi y\ty V.k\,(\lambda d\ty N.y).
+\]
+Here \(d\) is fresh. Rule \((s,q,t)\) forms the inner product, \((t,u,v)\) sorts the type of \(k\), and \((q,e,w)\) sorts \(W\). Add independent \(z\ty U,f\ty W\). To type \(f\,z\), reduce the domain of \(f\)'s assigned product and the type of \(z\) to a common reduct of \(V,U\). The common reduct need have no \(R\) sort.
+
+By \(\Pair\) some assignment is sorted. Invert any application typing. Every product assigned to \(f\) reduces from \(W\). Hence its body reduces from \(k\,(\lambda d\ty N.y)\). Substitute \(z\) and compose trailing reductions. Every answer therefore reduces from \(k\,(\lambda d\ty N.z)\), normal since \(k,z\) are variables and \(N\) is normal. Thin away \(f\) from its sorting. Invert the application of \(k\), then the lambda introduction. We obtain
+\[
+ N\ty s',\qquad z\ty E',\qquad E'\ty r,\qquad (s',r,t')
+\]
+with the last two typings under \(d\ty N\). Variable inversion gives \(U\red E'\) up to weakening. Since \(U\) is independent of \(d,z,k\) and the new variables, thin them successively from the path and sorting. This yields \(U\red E\) and \(\Gamma,x\ty A\R E\ty r\). Thin \(z,k\) from the sorting of \(N\). Lemma~\ref{normal} returns \(\Gamma\R A\ty s'\). Use the recovered rule \((s',r,t')\) to form \(\Pi x\ty A.E\ty t'\) and reduce the assignment of \(b\) to \(E\).
+\end{proof}
+
+\begin{example}
+Take axioms \(p\ty p,p\ty i,i\ty i\) and rules \((p,i,p),(p,i,i),(i,i,i)\) on two distinct sorts. The column at \(i\) works. The product \(\Pi x\ty p.p\) has both sorts. The test in \Cite{050} fails. The common literal \(p\) and activity of \(p\) start the pair \((p,i)\), and the two product rules lead back to the active diagonal \((p,p)\). There is no rule \((p,p,c)\). Removing \((i,i,i)\) also destroys the new witnesses for \((p,i,p)\), since no rule then starts with \(i\).
+\end{example}
+
+
+\newpage
+\section{Changing the product binder}
+
+\begin{proof}[Remaining implications of Theorem~\ref{main}]
+For any fixed specification, necessity in \Cite{019}, \Cite{028}, \Cite{029} and the \Lean{HeadCall}{56-L62}{call lemma} give
+\[
+ \EP\Rightarrow\Pair,\qquad \EP\Rightarrow S\Rightarrow H,
+ \qquad \EP\Rightarrow\Call\Rightarrow H.
+\]
+In particular the last implication uses recovery through trailing arguments. It only gives \(H\). The reverse route to \(\EP\) below uses the column.
+
+Assume \(H\). First suppose \(\Gamma\R A\ty p\), \(\Gamma,x\ty A\R B\ty q\), and \(X\) is sorted in \(R\) in \(\Gamma\) with \(X\equiv A\). We seek an \(R\)-sorted reduct of \(B\) under \(x\ty X\).
+An ordinarily sorted term at an inert sort is lambda-free. Thus if \(p\) is inert, \(A\) is normal and \(X\red A\). The new variable has its old type by reduction, so the identity substitution transports the proof. If \(q\) is inert then \(B\) is lambda-free. Transport its ordinary sorting by conversion. The new context is \(R\)-valid since \(X\) is \(R\)-sorted, so apply lambda-free \Lean{BareResult}{75-L79}{restoration}.
+
+Otherwise use \((q,e,e)\) and \((p,e,e)\). In \(\Gamma,x\ty X\) we have
+\[
+ (\lambda z\ty A.\Pi d\ty B[z/x].e)\,x\ty e .
+\]
+For application again join the domains. Every product reached lies below the immediate contractum \(\Pi d\ty B.e\), since the outer redex must contract, \(x\) cannot change and prior body steps persist after substitution. Thus the reached domain reduces from \(B\). By \(H\) some such product has a typable body. Validity of its context sorts its domain, as required.
+
+Now a typing of \(f\,x\) in the pair test makes \(W\) reduce to a product whose domain is a reduct of \(U\). By the exposure lemma of \Cite{028}, \(H\) gives a product reduct \(\Pi x\ty A.B\) of \(W\) with domain and body separately sorted in \(R\). Confluence gives \(A\equiv U\). Move the binder as above with \(X=U\). Reduce the assigned codomain to the resulting reduct of \(B\), and join \(A,U\) in the domains. Applying to the variable \(x\) gives precisely that sorted reduct, weakened past \(f\). This proves \(\Pair\).
+\end{proof}
+
+In \Cite{047} we add \(e\ty e,(p,e,e)\) for all old \(p\), then fresh \(q,r\) with \(r\ty r,(e,e,q),(q,e,e),(r,q,e)\). All old sorts and \(q\) have the column. The remaining fresh \(r\) is inert. No product returns \(r\), and none accepts its sole axiom target \(r\) as second input. The theorem applies even to contexts using both new sorts.
+
+\section{Lean verification}
+See \Lean{NormalDomain}{53-L115}{Lemma~\ref{normal}}, \Lean{NormalDomain}{138-L224}{abstraction and a weaker rule condition}, \Lean{DomainTable}{10-L123}{Theorem~\ref{main}} and \Lean{DomainTest}{9-L97}{the examples}. Run \texttt{python3.12 scripts/check\_formal.py} at the \GH{formal/README.md}{repository root} with Lean 4.33.1.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad proceedings, 1992, pp.~271--288, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, revised 2014.
+\bibitem{printed} TLCA 23 research notes. \Cite{001}, the printed counterexample.
+\bibitem{trace} TLCA 23 research notes. \Cite{026}, activity and rule paths.
+\bibitem{pair} TLCA 23 research notes. \Lean{Thin}{118-L131}{Thinning} and \Lean{PairWitness/Principal}{46-L84}{variable calls}.
+\end{thebibliography}\endgroup
+\end{document}
