@@ -238,12 +238,15 @@
         "formal/FrontierResearch/Subject.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/application.md",
+        "reviews/subject.md"
+      ]
     },
     {
       "id": "C004",
       "title": "Historical EP is equivalent to the application test",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C004.md",
       "next_step": "Study paths contracting the outer application.",
@@ -254,7 +257,10 @@
         "formal/FrontierResearch/Subject.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/application.md",
+        "reviews/subject.md"
+      ]
     }
   ]
 }

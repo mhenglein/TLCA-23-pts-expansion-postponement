@@ -52,7 +52,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Study paths contracting the outer application.
 
-- [C004: Historical EP is equivalent to the application test](../research/claims/C004.md) (supported)
+- [C004: Historical EP is equivalent to the application test](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-23
   - Next: Study paths contracting the outer application.
 
