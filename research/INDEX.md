@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to obtain an R sorting of some exposed product in Q025.
 
+- [A040: Does any sorted product exposure suffice?](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Decide the existence of a typable product body in Q026.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -272,6 +276,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to obtain an R sorting of some exposed product in Q025.
 
+- [C028: One typable product body suffices for expansion postponement](../research/claims/C028.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Decide the existence of a typable product body in Q026.
+
 ## Experiments
 
 No records yet.
@@ -374,6 +382,10 @@ No records yet.
   - Owner: Unassigned
   - Next: C027 proves the sufficiency criterion. Can the two-variable test alone imply the change of sort in every individual system?
 
-- [Q025: Is it enough to see a single sorted product?](../research/questions/Q025.md) (open)
+- [Q025: Is it enough to see a single sorted product?](../research/questions/Q025.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: C028 proves sufficiency. Decide existence in Q026.
+
+- [Q026: Does some reachable product have a typable body?](../research/questions/Q026.md) (open)
   - Owner: Unassigned
-  - Next: Try to obtain an R sorting of some exposed product in Q025.
+  - Next: Decide the existence of a typable product body in Q026.

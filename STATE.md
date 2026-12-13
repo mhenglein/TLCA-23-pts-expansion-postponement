@@ -68,6 +68,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C027](research/claims/C027.md) proves two exact pointwise criteria. The two-variable test moves an R-sorted codomain to a convertible domain if a reduct at some sort is allowed. [Q025](research/questions/Q025.md) asks whether one sorted product suffices.
 
+[C028](research/claims/C028.md) proves that an R typing of one reachable product body suffices, even when tested just in Ω. [Q026](research/questions/Q026.md) asks whether such a body always exists.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -108,5 +110,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A037 | TLCA-23 constant-note | One unused binder b7e57ea |
 | A038, C026 | TLCA-23 sort-paths | Changing a sort eac2af7 |
 | A039, C027 | TLCA-23 sort-repair | Pointwise equivalences 8269456 |
+| A040, C028 | TLCA-23 product-head | Product exposure c267c8b |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

@@ -121,3 +121,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Moving a binder
 
 [Thin](FrontierResearch/Thin.lean) removes an unused declaration from an R sorting. [MoveBinder](FrontierResearch/MoveBinder.lean) derives a sorting in a changed context from the two-variable test. [SortRepair](FrontierResearch/SortRepair.lean) uses induction on the target to restrict the remaining test to pairs involving applications. [SortRepairTest](FrontierResearch/SortRepairTest.lean) checks two different contexts, a necessary reduction and a dependent codomain. [Pointwise statement](../research/claims/C027.md) · [Review and 14 audit entries](../reviews/sort-repair.md)
+
+## One typable product body
+
+[ProductHead](FrontierResearch/ProductHead.lean) defines both tests and recovers a sorting after changing a binder. [HeadPair](FrontierResearch/HeadPair.lean) proves the two-variable test and both universal equivalences. [HeadTable](FrontierResearch/HeadTable.lean) reduces the universal question to either test in Ω. [HeadTest](FrontierResearch/HeadTest.lean) characterizes a possible refutation and checks the three examples. [Proof](../research/claims/C028.md) · [Review and 27 new audits](../reviews/product-head.md)

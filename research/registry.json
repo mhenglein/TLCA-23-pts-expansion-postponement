@@ -1742,18 +1742,84 @@
     {
       "id": "Q025",
       "title": "Is it enough to see a single sorted product?",
-      "status": "open",
-      "owner": "Unassigned",
+      "status": "resolved",
+      "owner": "Codex TLCA-23",
       "path": "research/questions/Q025.md",
-      "next_step": "Try to obtain an R sorting of some exposed product in Q025.",
+      "next_step": "C028 proves sufficiency. Decide existence in Q026.",
       "depends_on": [
         "C027"
       ],
       "evidence": [
-        "formal/FrontierResearch/Thin.lean",
-        "formal/FrontierResearch/MoveBinder.lean",
-        "formal/FrontierResearch/SortRepair.lean",
-        "formal/FrontierResearch/SortRepairTest.lean",
+        "formal/FrontierResearch/ProductHead.lean",
+        "formal/FrontierResearch/HeadPair.lean",
+        "formal/FrontierResearch/HeadTable.lean",
+        "formal/FrontierResearch/HeadTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/product-head.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Does any sorted product exposure suffice?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A040.md",
+      "next_step": "Decide the existence of a typable product body in Q026.",
+      "depends_on": [
+        "C019",
+        "C024",
+        "C027",
+        "Q025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProductHead.lean",
+        "formal/FrontierResearch/HeadPair.lean",
+        "formal/FrontierResearch/HeadTable.lean",
+        "formal/FrontierResearch/HeadTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/product-head.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "One typable product body suffices for expansion postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C028.md",
+      "next_step": "Decide the existence of a typable product body in Q026.",
+      "depends_on": [
+        "A040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProductHead.lean",
+        "formal/FrontierResearch/HeadPair.lean",
+        "formal/FrontierResearch/HeadTable.lean",
+        "formal/FrontierResearch/HeadTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/product-head.md"
+      ]
+    },
+    {
+      "id": "Q026",
+      "title": "Does some reachable product have a typable body?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q026.md",
+      "next_step": "Decide the existence of a typable product body in Q026.",
+      "depends_on": [
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProductHead.lean",
+        "formal/FrontierResearch/HeadPair.lean",
+        "formal/FrontierResearch/HeadTable.lean",
+        "formal/FrontierResearch/HeadTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

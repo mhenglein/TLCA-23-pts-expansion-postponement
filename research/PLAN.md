@@ -74,3 +74,5 @@
 [A038](approaches/A038.md) derives a [signature test](claims/C026.md) for exact restoration and the pointwise two-variable equivalence. A failed change of sort leads to an application. [Q024](questions/Q024.md) allows the application to reduce and asks whether that suffices beyond the signature test.
 
 [A039](approaches/A039.md) proves the sufficiency proposed in [Q024](questions/Q024.md). [Two tests in one fixed system](claims/C027.md) use only R inputs. It remains open whether the second follows from the first. [Q025](questions/Q025.md) seeks one sorted product out of any possible exposures.
+
+[A040](approaches/A040.md) answers the sufficiency question in [Q025](questions/Q025.md). For each typable application reaching a product, [one typable body](claims/C028.md) suffices, even at an unspecified type. The fixed Ω suffices for all systems. [Q026](questions/Q026.md) asks for existence and suggests working on one head contraction without prescribing a later path.

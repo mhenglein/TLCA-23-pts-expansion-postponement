@@ -124,3 +124,11 @@ The shape argument is prior work. C026 proves the needed version locally, keepin
 ## Removing an unused variable
 
 Checked 13 December 2026 for [C027](../research/claims/C027.md). [Van Benthem Jutting, 1993](#when-a-sort-can-change) treats strengthening with ordinary conversion. That theorem alone would supply only an ordinary judgment after deleting the variable. The needed statement here concerns R. [Thin.drop](../formal/FrontierResearch/Thin.lean) proves it directly for a reduct of a weakened term in a valid prefix, using agreement of two renamings. No rule for general conversion is used in this proof. For the distinction from correctness of every R type see [Poll and the two-variable test](#two-variables-and-correctness-of-types).
+
+## Reaching a product
+
+Checked 13 December 2026 for [C028](../research/claims/C028.md). [Poll, Definition 14 and Theorem 15](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=8) gives Pollack's syntax-directed rules and soundness for ordinary typing. Application reduces the function's assigned type by weak-head reduction to reveal a product. The argument type need only be convertible to its domain.
+
+The [jiamo formalization, lines 42–58](https://github.com/jiamo/lambda-computability/blob/5474f4f3ff36b73d22cd96af8db49734374cc88d/Start/PTSSyntaxDirected.lean#L42-L58) includes these rules. [Lines 225–237](https://github.com/jiamo/lambda-computability/blob/5474f4f3ff36b73d22cd96af8db49734374cc88d/Start/PTSSyntaxDirected.lean#L225-L237) treat reaching a product by weak-head reduction in raw syntax. Checked the source at the same 30 October revision as the [one-step equivalence](#the-first-argument-of-a-constant-function). No external code was imported or replayed here.
+
+C028 asks about an application as the subject. Reaching a product is part of the input. The extra obligation is an R typing of the body of some product reachable from that subject. There is no specified reduction strategy. Further searches for product exposure, weak-head reduction, expansion postponement and recent pure type systems found no verified proof or refutation of the general implication. The coverage limits above still apply. No priority claim is intended.
