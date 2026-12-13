@@ -6,6 +6,10 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[Three nodes](../research/claims/C054.md) and [seven nodes](../research/claims/C060.md).** The former counts a fixed subject. The latter counts the unique product exposed in a restricted test for its declaration. Either universal test is equivalent to historical EP. The second test can still involve arbitrary finite tables, even with every earlier declaration successful.
+
+[Blocked supplies](../research/claims/C052.md) · [One supplier](../research/claims/C061.md) · [Infinite visits](../research/claims/C053.md) · [Substitution plans](../research/claims/C055.md) · [One lambda](../research/claims/C056.md) · [Nested lambdas](../research/claims/C058.md) · [Fork in the extension](../research/claims/C057.md) · [Inert inputs](../research/claims/C059.md) · [Evidence](../reviews/parallel-integration.md)
+
 **[Active sorts and product results](../research/claims/C048.md).** The active sort reached from an odd return must itself occur as a product result in each finite table supporting a failure. Two sorted representatives can differ, yet give the same membership test. [Lean](../formal/FrontierResearch/InertModel/Quiet.lean#L24-L58) · [Example](../formal/FrontierResearch/InertModel/LeafTest.lean#L24-L66) · [Checks](../reviews/leaf.md)
 
 **[Normal test domains](../research/claims/C051.md).** An auxiliary lambda-free domain can be chosen so that every R sort it has transfers to the original domain. With [two additional rules or a fallback](../formal/FrontierResearch/NormalDomain.lean#L182-L224) the two-variable test suffices in the same table. [Four equivalent tests under a partial column](../formal/FrontierResearch/DomainTable.lean#L81-L93) · [Controls](../formal/FrontierResearch/DomainTest.lean) · [Review](../reviews/normal-domain.md)

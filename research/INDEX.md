@@ -260,11 +260,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A064: Follow an identity supplied by substitution](../research/approaches/A064.md) (completed)
   - Owner: Codex TLCA-23 wrapped-calls
-  - Next: Study recursive supplies in issue 67.
+  - Next: Use C052 and C061. Distinguish a surviving identity report from actual selection in Q038.
 
 - [A065: Force one normal assignment at a two-variable call](../research/approaches/A065.md) (completed)
   - Owner: Codex TLCA-23 pair-witness
-  - Next: Test a preceding argument in issue 68.
+  - Next: C053 resolves Q045, but C054 supplies earlier answers. Test the remaining tagged obligation in C060.
 
 - [A066: One fresh replay for the library](../research/approaches/A066.md) (completed)
   - Owner: Codex TLCA-23 replay-once
@@ -301,6 +301,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A074: Present the four equivalent tests in a fixed system](../research/approaches/A074.md) (completed)
   - Owner: Codex TLCA-23 domain-paper
   - Next: Direct any stronger fixed-table result to its own proof and review.
+
+- [A075: Review and integrate the six supporting investigations](../research/approaches/A075.md) (completed)
+  - Owner: Codex TLCA-23 handoff-review
+  - Next: Use C060 to focus the next test on one internal finite table.
+
+- [A076: Test the fork in its own extension](../research/approaches/A076.md) (completed)
+  - Owner: Codex TLCA-23 local-fork
+  - Next: C059 removes the extra condition on second inputs.
+
+- [A077: Allow inert second inputs in the fork](../research/approaches/A077.md) (completed)
+  - Owner: Codex TLCA-23 inert-input
+  - Next: Look for a failed input in the fixed table of C060.
 
 ## Claims
 
@@ -486,11 +498,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Necessary conditions on infinite selections through identities](../research/claims/C046.md) (established)
   - Owner: Codex TLCA-23 wrapped-calls
-  - Next: Study recursive supplies in issue 67.
+  - Next: Use C052 and C061. Distinguish a surviving identity report from actual selection in Q038.
 
 - [C047: One normal assignment of five nodes suffices if postponement fails](../research/claims/C047.md) (established)
   - Owner: Codex TLCA-23 pair-witness
-  - Next: Test a preceding argument in issue 68.
+  - Next: C053 resolves Q045, but C054 supplies earlier answers. Test the remaining tagged obligation in C060.
 
 - [C048: An odd return must reach an active product result](../research/claims/C048.md) (established)
   - Owner: Codex TLCA-23 leaf
@@ -506,7 +518,47 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C051: Expansion postponement and four tests in one specification](../research/claims/C051.md) (established)
   - Owner: Codex TLCA-23 normal-domain
-  - Next: Check the restricted C047 fork within a single extension and seek an actual failing pair.
+  - Next: C057 and C059 handle the fork implication. Its premise is unresolved.
+
+- [C052: Blocked supplies and a closed product in the one-sort system](../research/claims/C052.md) (established)
+  - Owner: Codex TLCA-23 blocked-calls
+  - Next: Determine whether the closed product can fail Project accessibility. Check actual selections separately.
+
+- [C053: One preceding argument permits infinitely many product visits](../research/claims/C053.md) (established)
+  - Owner: Codex TLCA-23 extra-argument and literal-r
+  - Next: Distinguish unrestricted visits from the necessary failures of a sorted answer in C054.
+
+- [C054: Three nodes suffice for the universal typability test](../research/claims/C054.md) (established)
+  - Owner: Codex TLCA-23 early-result
+  - Next: Find or rule out a declaration without any q-sorted reduct in the required prefix of Θ.
+
+- [C055: A sorted result in the original argument context](../research/claims/C055.md) (established)
+  - Owner: Codex TLCA-23 compatible-substitutions
+  - Next: Test the actual exposed codomain under the original declaration.
+
+- [C056: A single abstraction with an applied variable in its body](../research/claims/C056.md) (established)
+  - Owner: Codex TLCA-23 compatible-substitutions
+  - Next: Handle an inner abstraction headed by the parameter, with independent changes of declaration.
+
+- [C057: Testing the fork in the full extension](../research/claims/C057.md) (established)
+  - Owner: Codex TLCA-23 local-fork
+  - Next: Test sufficiency if an inert sort may be a second input without a column entry.
+
+- [C058: Two fewer declarations at a nested abstraction](../research/claims/C058.md) (established)
+  - Owner: Codex TLCA-23 compatible-substitutions
+  - Next: Decide the Last test when neither replay nor another layer applies.
+
+- [C059: The fork with inert second inputs](../research/claims/C059.md) (established)
+  - Owner: Codex TLCA-23 inert-input
+  - Next: Decide the fork in Θ. The rule implication alone leaves this open.
+
+- [C060: Seven nodes at the first failed declaration](../research/claims/C060.md) (established)
+  - Owner: Codex TLCA-23 fixed-subject
+  - Next: Prove or refute Need uniformly for finite tables in issue 83.
+
+- [C061: A single contraction in the closed-product test](../research/claims/C061.md) (established)
+  - Owner: Codex TLCA-23 blocked-calls
+  - Next: Can the changed supplier keep creating surviving wrappers? Check actual selection separately.
 
 ## Experiments
 
@@ -569,8 +621,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: C015 proves restoration for two classes. C016 refutes it in general. Test weakening the image condition to reduction.
 
 - [Q014: Can the one-sort problem be solved directly?](../research/questions/Q014.md) (open)
-  - Owner: Unassigned
-  - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
+  - Owner: Codex TLCA-23 diagonal repair
+  - Next: Test the four abstractions of issue 74 in the diagonal system only.
 
 - [Q015: Is descent through stored codomains enough without strong normalization?](../research/questions/Q015.md) (resolved)
   - Owner: Codex TLCA-23
@@ -581,8 +633,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Test a type returned by exposing products only at application.
 
 - [Q017: Does each typable two-variable application have some sorted result?](../research/questions/Q017.md) (open)
-  - Owner: Unassigned
-  - Next: Use the finite witness of C047. Test repeated visits with one preceding argument in Q045.
+  - Owner: Codex TLCA-23 finite obstruction
+  - Next: C053 resolves Q045. Use C059 for the restricted fork and C060 for the remaining question.
 
 - [Q018: Can one closed input force all finite depths?](../research/questions/Q018.md) (open)
   - Owner: Unassigned
@@ -665,8 +717,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: No infinite direct sequence exists. Test the wrapper in Q038.
 
 - [Q038: Can the finite record follow an identity supplied by a typed substitution?](../research/questions/Q038.md) (open)
-  - Owner: Unassigned
-  - Next: Test the necessary condition in Q044 for matching annotations. Keep mere conversion separate.
+  - Owner: Codex TLCA-23 blocked-calls
+  - Next: Distinguish Project and actual selections at the fixed switch of C061.
 
 - [Q039: Can an exposed product add a failing test at a returned type variable?](../research/questions/Q039.md) (open)
   - Owner: Unassigned
@@ -677,8 +729,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Q042 is settled. Test arbitrary independent functional domains in the diagonal specification.
 
 - [Q041: Can the lambda-free test stop at nonproducts?](../research/questions/Q041.md) (open)
-  - Owner: Unassigned
-  - Next: Try a terminal variable application with a functional argument in Q041.
+  - Owner: Codex TLCA-23 terminal results
+  - Next: Check projection at a formal parameter of product type in issue 75.
 
 - [Q042: Does the test with a single function argument always pass after adding two sorts?](../research/questions/Q042.md) (resolved)
   - Owner: Unassigned
@@ -690,8 +742,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q044: Can an ordinary typing start an infinite sequence of blocked supplies?](../research/questions/Q044.md) (open)
   - Owner: Codex TLCA-23 blocked-calls
-  - Next: Study recursive supplies in issue 67.
+  - Next: Test the single closed supplier change of C061. Project and actual Q038 choices may differ.
 
-- [Q045: Can a preceding argument defeat the bound on product visits?](../research/questions/Q045.md) (open)
+- [Q045: Can a preceding argument defeat the bound on product visits?](../research/questions/Q045.md) (resolved)
   - Owner: Codex TLCA-23 extra-argument
-  - Next: Test a preceding argument in issue 68.
+  - Next: Yes by C053. The stream already passes the two-variable test by C054. Investigate the separate C060 test.

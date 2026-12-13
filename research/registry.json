@@ -922,9 +922,9 @@
       "id": "Q014",
       "title": "Can the one-sort problem be solved directly?",
       "status": "open",
-      "owner": "Unassigned",
+      "owner": "Codex TLCA-23 diagonal repair",
       "path": "research/questions/Q014.md",
-      "next_step": "Test reduction-only regularity and the exact matched call in the one-sort system.",
+      "next_step": "Test the four abstractions of issue 74 in the diagonal system only.",
       "depends_on": [
         "C015"
       ],
@@ -932,7 +932,8 @@
         "formal/FrontierResearch/Collapse.lean",
         "formal/FrontierResearch/Uniqueness.lean",
         "formal/FrontierResearch/Reflection.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "notes/parallel-readings.md"
       ],
       "reviews": []
     },
@@ -1200,9 +1201,9 @@
       "id": "Q017",
       "title": "Does each typable two-variable application have some sorted result?",
       "status": "open",
-      "owner": "Unassigned",
+      "owner": "Codex TLCA-23 finite obstruction",
       "path": "research/questions/Q017.md",
-      "next_step": "Use the finite witness of C047. Test repeated visits with one preceding argument in Q045.",
+      "next_step": "C053 resolves Q045. Use C059 for the restricted fork and C060 for the remaining question.",
       "depends_on": [
         "C019"
       ],
@@ -1213,7 +1214,9 @@
         "formal/FrontierResearch/GuardTest.lean",
         "formal/FrontierResearch/PairTest.lean",
         "formal/audit.json",
-        "sources/README.md"
+        "sources/README.md",
+        "research/claims/C059.md",
+        "research/claims/C060.md"
       ],
       "reviews": []
     },
@@ -2699,9 +2702,9 @@
       "id": "Q038",
       "title": "Can the finite record follow an identity supplied by a typed substitution?",
       "status": "open",
-      "owner": "Unassigned",
+      "owner": "Codex TLCA-23 blocked-calls",
       "path": "research/questions/Q038.md",
-      "next_step": "Test the necessary condition in Q044 for matching annotations. Keep mere conversion separate.",
+      "next_step": "Distinguish Project and actual selections at the fixed switch of C061.",
       "depends_on": [
         "C040",
         "Q036"
@@ -2711,7 +2714,8 @@
         "formal/FrontierResearch/Demand.lean",
         "formal/FrontierResearch/DirectDemand.lean",
         "formal/FrontierResearch/DemandTest.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "research/claims/C061.md"
       ],
       "reviews": []
     },
@@ -2954,15 +2958,16 @@
       "id": "Q041",
       "title": "Can the lambda-free test stop at nonproducts?",
       "status": "open",
-      "owner": "Unassigned",
+      "owner": "Codex TLCA-23 terminal results",
       "path": "research/questions/Q041.md",
-      "next_step": "Try a terminal variable application with a functional argument in Q041.",
+      "next_step": "Check projection at a formal parameter of product type in issue 75.",
       "depends_on": [
         "C043"
       ],
       "evidence": [
         "formal/FrontierResearch/BareResult.lean",
-        "formal/FrontierResearch/FamilyTest.lean"
+        "formal/FrontierResearch/FamilyTest.lean",
+        "notes/parallel-readings.md"
       ],
       "reviews": []
     },
@@ -3157,7 +3162,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 wrapped-calls",
       "path": "research/approaches/A064.md",
-      "next_step": "Study recursive supplies in issue 67.",
+      "next_step": "Use C052 and C061. Distinguish a surviving identity report from actual selection in Q038.",
       "depends_on": [
         "C040",
         "Q036",
@@ -3191,7 +3196,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 wrapped-calls",
       "path": "research/claims/C046.md",
-      "next_step": "Study recursive supplies in issue 67.",
+      "next_step": "Use C052 and C061. Distinguish a surviving identity report from actual selection in Q038.",
       "depends_on": [
         "A064"
       ],
@@ -3223,15 +3228,18 @@
       "status": "open",
       "owner": "Codex TLCA-23 blocked-calls",
       "path": "research/questions/Q044.md",
-      "next_step": "Study recursive supplies in issue 67.",
+      "next_step": "Test the single closed supplier change of C061. Project and actual Q038 choices may differ.",
       "depends_on": [
         "C046"
       ],
       "evidence": [
-        "notes/wrapped-calls.md"
+        "notes/wrapped-calls.md",
+        "research/claims/C052.md",
+        "research/claims/C061.md"
       ],
       "reviews": [
-        "reviews/wrapped-calls.md"
+        "reviews/wrapped-calls.md",
+        "reviews/parallel-integration.md"
       ]
     },
     {
@@ -3240,7 +3248,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 pair-witness",
       "path": "research/approaches/A065.md",
-      "next_step": "Test a preceding argument in issue 68.",
+      "next_step": "C053 resolves Q045, but C054 supplies earlier answers. Test the remaining tagged obligation in C060.",
       "depends_on": [
         "C019",
         "C029",
@@ -3279,7 +3287,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 pair-witness",
       "path": "research/claims/C047.md",
-      "next_step": "Test a preceding argument in issue 68.",
+      "next_step": "C053 resolves Q045, but C054 supplies earlier answers. Test the remaining tagged obligation in C060.",
       "depends_on": [
         "A065"
       ],
@@ -3311,18 +3319,21 @@
     {
       "id": "Q045",
       "title": "Can a preceding argument defeat the bound on product visits?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Codex TLCA-23 extra-argument",
       "path": "research/questions/Q045.md",
-      "next_step": "Test a preceding argument in issue 68.",
+      "next_step": "Yes by C053. The stream already passes the two-variable test by C054. Investigate the separate C060 test.",
       "depends_on": [
         "C047"
       ],
       "evidence": [
-        "notes/pair-witness.md"
+        "notes/pair-witness.md",
+        "research/claims/C053.md",
+        "research/claims/C054.md"
       ],
       "reviews": [
-        "reviews/pair-witness.md"
+        "reviews/pair-witness.md",
+        "reviews/parallel-integration.md"
       ]
     },
     {
@@ -3610,7 +3621,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 normal-domain",
       "path": "research/claims/C051.md",
-      "next_step": "Check the restricted C047 fork within a single extension and seek an actual failing pair.",
+      "next_step": "C057 and C059 handle the fork implication. Its premise is unresolved.",
       "depends_on": [
         "A073"
       ],
@@ -3641,6 +3652,318 @@
       ],
       "reviews": [
         "reviews/normal-domains-paper.md"
+      ]
+    },
+    {
+      "id": "A075",
+      "title": "Review and integrate the six supporting investigations",
+      "status": "completed",
+      "owner": "Codex TLCA-23 handoff-review",
+      "path": "research/approaches/A075.md",
+      "next_step": "Use C060 to focus the next test on one internal finite table.",
+      "depends_on": [
+        "C046",
+        "C047",
+        "C051"
+      ],
+      "evidence": [
+        "notes/parallel-readings.md",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "formal/FrontierResearch.lean"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "A076",
+      "title": "Test the fork in its own extension",
+      "status": "completed",
+      "owner": "Codex TLCA-23 local-fork",
+      "path": "research/approaches/A076.md",
+      "next_step": "C059 removes the extra condition on second inputs.",
+      "depends_on": [
+        "C051",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LocalFork.lean"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "A077",
+      "title": "Allow inert second inputs in the fork",
+      "status": "completed",
+      "owner": "Codex TLCA-23 inert-input",
+      "path": "research/approaches/A077.md",
+      "next_step": "Look for a failed input in the fixed table of C060.",
+      "depends_on": [
+        "C057",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertInput.lean"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "Blocked supplies and a closed product in the one-sort system",
+      "status": "established",
+      "owner": "Codex TLCA-23 blocked-calls",
+      "path": "research/claims/C052.md",
+      "next_step": "Determine whether the closed product can fail Project accessibility. Check actual selections separately.",
+      "depends_on": [
+        "A075",
+        "C046"
+      ],
+      "evidence": [
+        "notes/blocked-calls.md",
+        "results/blocked-calls/replay.json",
+        "results/blocked-calls/loss/replay.json",
+        "formal/FrontierResearch/BlockedCalls/Projection.lean",
+        "formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean",
+        "formal/FrontierResearch/BlockedCalls/LossChain/Closed.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "One preceding argument permits infinitely many product visits",
+      "status": "established",
+      "owner": "Codex TLCA-23 extra-argument and literal-r",
+      "path": "research/claims/C053.md",
+      "next_step": "Distinguish unrestricted visits from the necessary failures of a sorted answer in C054.",
+      "depends_on": [
+        "A075",
+        "C047"
+      ],
+      "evidence": [
+        "notes/extra-argument.md",
+        "formal/FrontierResearch/ExtraArgument/Bound.lean",
+        "formal/FrontierResearch/ExtraArgument/Persistence.lean",
+        "formal/FrontierResearch/ExtraArgument/Literal/README.md",
+        "formal/FrontierResearch/ExtraArgument/Literal/Chain.lean",
+        "results/extra-argument/probe.json",
+        "results/extra-argument/literal/probe.json",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "Three nodes suffice for the universal typability test",
+      "status": "established",
+      "owner": "Codex TLCA-23 early-result",
+      "path": "research/claims/C054.md",
+      "next_step": "Find or rule out a declaration without any q-sorted reduct in the required prefix of Θ.",
+      "depends_on": [
+        "A075",
+        "C053",
+        "C029",
+        "C024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ExtraArgument/Early/README.md",
+        "formal/FrontierResearch/ExtraArgument/Early/Short.lean",
+        "formal/FrontierResearch/ExtraArgument/Early/Demand.lean",
+        "formal/FrontierResearch/ExtraArgument/Early/Rigid.lean",
+        "results/extra-argument/early/probe.json",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "A sorted result in the original argument context",
+      "status": "established",
+      "owner": "Codex TLCA-23 compatible-substitutions",
+      "path": "research/claims/C055.md",
+      "next_step": "Test the actual exposed codomain under the original declaration.",
+      "depends_on": [
+        "A075",
+        "C019",
+        "C047",
+        "C050"
+      ],
+      "evidence": [
+        "notes/compatible-substitutions.md",
+        "formal/FrontierResearch/CompatibleSubstitutions/Exposure.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/Replay.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/Controls.lean",
+        "results/compatible-substitutions/Audit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/compatible-substitutions.md",
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "A single abstraction with an applied variable in its body",
+      "status": "established",
+      "owner": "Codex TLCA-23 compatible-substitutions",
+      "path": "research/claims/C056.md",
+      "next_step": "Handle an inner abstraction headed by the parameter, with independent changes of declaration.",
+      "depends_on": [
+        "A075",
+        "C055",
+        "C032",
+        "C029"
+      ],
+      "evidence": [
+        "notes/compatible-substitutions.md",
+        "formal/FrontierResearch/CompatibleSubstitutions/OneHead.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/FixedBody.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/OneHeadTest.lean",
+        "results/compatible-substitutions/OneHeadAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/compatible-substitutions.md",
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "Testing the fork in the full extension",
+      "status": "established",
+      "owner": "Codex TLCA-23 local-fork",
+      "path": "research/claims/C057.md",
+      "next_step": "Test sufficiency if an inert sort may be a second input without a column entry.",
+      "depends_on": [
+        "A076",
+        "C047",
+        "C051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LocalFork.lean",
+        "formal/FrontierResearch/PairWitness/Fork.lean",
+        "notes/parallel-readings.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Two fewer declarations at a nested abstraction",
+      "status": "established",
+      "owner": "Codex TLCA-23 compatible-substitutions",
+      "path": "research/claims/C058.md",
+      "next_step": "Decide the Last test when neither replay nor another layer applies.",
+      "depends_on": [
+        "A075",
+        "C056",
+        "C055"
+      ],
+      "evidence": [
+        "notes/compatible-substitutions.md",
+        "formal/FrontierResearch/CompatibleSubstitutions/Nested.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/NestedDescent.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/Tower.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/NestedTest.lean",
+        "formal/FrontierResearch/CompatibleSubstitutions/Dependent.lean",
+        "results/compatible-substitutions/NestedAudit.lean",
+        "results/compatible-substitutions/DependentAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/compatible-substitutions.md",
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "The fork with inert second inputs",
+      "status": "established",
+      "owner": "Codex TLCA-23 inert-input",
+      "path": "research/claims/C059.md",
+      "next_step": "Decide the fork in Θ. The rule implication alone leaves this open.",
+      "depends_on": [
+        "A077",
+        "C057",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InertInput.lean",
+        "formal/FrontierResearch/LocalFork.lean",
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "Seven nodes at the first failed declaration",
+      "status": "established",
+      "owner": "Codex TLCA-23 fixed-subject",
+      "path": "research/claims/C060.md",
+      "next_step": "Prove or refute Need uniformly for finite tables in issue 83.",
+      "depends_on": [
+        "A075",
+        "C054",
+        "C047",
+        "C024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ExtraArgument/Fixed/README.md",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Exposure.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Position.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Three.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Restore.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Bounds.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Tagged.lean",
+        "experiments/extra-argument/fixed/check.py",
+        "experiments/extra-argument/fixed/Audit.lean",
+        "results/extra-argument/fixed/probe.json",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "A single contraction in the closed-product test",
+      "status": "established",
+      "owner": "Codex TLCA-23 blocked-calls",
+      "path": "research/claims/C061.md",
+      "next_step": "Can the changed supplier keep creating surviving wrappers? Check actual selection separately.",
+      "depends_on": [
+        "A075",
+        "C052"
+      ],
+      "evidence": [
+        "notes/blocked-calls.md",
+        "formal/FrontierResearch/BlockedCalls/Product/Boundary.lean",
+        "formal/FrontierResearch/BlockedCalls/Product/Constraint.lean",
+        "formal/FrontierResearch/BlockedCalls/Product/Force.lean",
+        "formal/FrontierResearch/BlockedCalls/Product/Example.lean",
+        "formal/FrontierResearch/BlockedCalls/Product/Finite.lean",
+        "results/blocked-calls/product/replay.json",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/parallel-integration.md"
       ]
     }
   ]

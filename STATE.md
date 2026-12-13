@@ -2,6 +2,10 @@
 
 **Historical EP remains open in general.** [Latest PDF](output/pdf/normal-domains.pdf) · [LaTeX](paper/normal-domains.tex) · [Review](reviews/normal-domains-paper.md)
 
+[C054](research/claims/C054.md) reduces the universal question to one three-node subject in Θ. [C060](research/claims/C060.md) isolates one seven-node normal product over a prefix that already passes the external test. The inner sort must be distinguished from the external r. It remains to prove or refute the finite-table implication [Need](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L10-L17). This includes the dependencies in the given context. [Issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83)
+
+[C055](research/claims/C055.md) and [C056](research/claims/C056.md) keep the original declaration and recover an unchanged body conditionally. [C058](research/claims/C058.md) removes two declarations at matching nested abstractions. [C057](research/claims/C057.md) and [C059](research/claims/C059.md) prove the pointwise fork equivalence even with missing rules for inert inputs. See the [release inventory and verification](reviews/parallel-integration.md). The [proposals](notes/parallel-readings.md) on the diagonal and terminal cases remain separate.
+
 [C048](research/claims/C048.md) resolves [Q043](research/questions/Q043.md). Every finite table supporting a failure needs an odd return reaching an active product result. [C045](research/claims/C045.md) needed only activity for its obstruction. The [five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean) separates the two hypotheses. The diagonal case remains outside both.
 
 [C051](research/claims/C051.md) gives a weaker condition for the two-variable equivalence. A column at non-inert sorts makes product exposure and direct calls equivalent to EP in that same specification. The C047 extension satisfies this condition. [Checks and limits](reviews/normal-domain.md)
@@ -110,7 +114,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both are now proved by C045.
 
-[C046](research/claims/C046.md) forces repeated supplies in an infinite path. A typed loop rules out arguing by supply alone. [Q044](research/questions/Q044.md) is the second-round question in issue 67. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [Q045](research/questions/Q045.md) has a [reported counterexample to the visit bound](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/68) awaiting integration review. [Issue 72](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/72) reports a construction in the smaller table at [ca8d310](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/ca8d31073bad541e0ec501d0bcf5b256dc23fd38). It awaits integration review. [Issue 80](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/80) tests whether an earlier result already answers the call. [E001](experiments/records/E001.md) is inconclusive.
+[C046](research/claims/C046.md) forces repeated supplies on an infinite path. [C052](research/claims/C052.md) and [C061](research/claims/C061.md) reduce the existence problem to testing a fixed contraction in a closed product. [Q044](research/questions/Q044.md) and the actual selections in [Q038](research/questions/Q038.md) remain open. [C047](research/claims/C047.md) gives a conditional minimal assignment with five syntax nodes. [C053](research/claims/C053.md) answers [Q045](research/questions/Q045.md) positively. One preceding argument permits infinite visits, even with literal r. The resulting stream already supplies earlier sorted answers by C054. [E001](experiments/records/E001.md) is inconclusive.
 
 The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/05d4eb44784d489268a6fe305734ee756eb157eb) includes #61 and #62, C044 and C045. [Research checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646574) and [Lean checks](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/actions/runs/49147646611) passed at that revision. [Issue 73](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/73) records the [proof of Q043](reviews/leaf.md).
 
@@ -191,5 +195,8 @@ The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion
 | A072, C050 | TLCA-23 paired-fit | [Combination and strictness](reviews/paired-fit.md). |
 | A073, C051 | TLCA-23 normal-domain, with the proposal from finite-obstruction | [Normal domain, column and strictness](reviews/normal-domain.md). |
 | A074 | TLCA-23 domain-paper | [Four tests in a fixed specification](reviews/normal-domains-paper.md). |
+| A075, C052–C056, C058, C060–C061 | TLCA-23 lead and [individual investigators](reviews/parallel-integration.md) | [Six handoffs and later refinements](notes/parallel-readings.md). |
+| A076, C057 | TLCA-23 local-fork | [The full extension](formal/FrontierResearch/LocalFork.lean) including new sorts. |
+| A077, C059 | TLCA-23 inert-input | [The fork under a partial column](formal/FrontierResearch/InertInput.lean). |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

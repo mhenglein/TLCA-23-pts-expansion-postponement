@@ -127,7 +127,7 @@
 
 [A063](approaches/A063.md) resolves [Q034](questions/Q034.md) and [Q042](questions/Q042.md) by [C045](claims/C045.md). At an inert representative use arbitrary candidates for abstract variables. Elsewhere solve the signed equation. The next test is [Q043](questions/Q043.md). Compare two interpretations at typed subjects when active sorts have no product rules returning them. Publish the two-context proof in [LaTeX and PDF](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/70).
 
-[A064](approaches/A064.md) integrates the [necessary supply conditions](claims/C046.md). Follow [Q044](questions/Q044.md) in issue 67. [A065](approaches/A065.md) integrates the [finite test](claims/C047.md). Follow [Q045](questions/Q045.md) in issue 68. Neither first-round result decides the respective open question. [A066](approaches/A066.md) verifies the import closure and replays all compiled proofs in one fresh environment.
+[A064](approaches/A064.md) integrates the [necessary supply conditions](claims/C046.md). Follow [Q044](questions/Q044.md) in issue 67. [A065](approaches/A065.md) integrates the [finite test](claims/C047.md). The follow-up [C053](claims/C053.md) answers [Q045](questions/Q045.md), while [C054](claims/C054.md) rules out that stream as a failing example. [A066](approaches/A066.md) verifies the import closure and replays all compiled proofs in one fresh environment.
 
 [A067](approaches/A067.md) gives the [odd-walk paper](../output/pdf/odd-walk.pdf) and [standalone LaTeX](../paper/odd-walk.tex). [A068](approaches/A068.md) covers the other twelve standalone editions. The [paper guide](../paper/README.md) lists each build. Keep the graph condition distinct from the unrestricted historical question and the literal counterexample.
 
@@ -140,3 +140,9 @@
 [A073](approaches/A073.md) establishes [C051](claims/C051.md). Next test whether the restricted fork in C047 alone suffices in the same table, including terms using fresh sorts. Preserve the article and its editable LaTeX, independent readings and matching public PDF at each revision. [Issue 84](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/84) owns that publication.
 
 [A074](approaches/A074.md) publishes the [four-page paper](../output/pdf/normal-domains.pdf) and [standalone LaTeX](../paper/normal-domains.tex). Use [issue 85](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/85) to track the released partial proofs and distinguish the current proposals.
+
+## After the parallel investigations
+
+[A075](approaches/A075.md) records the [integrated results and owners](../reviews/parallel-integration.md). [A076](approaches/A076.md) and [A077](approaches/A077.md) complete the fixed-table implication from the fork. [C060](claims/C060.md) gives the next direct attack. In [issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83) the lead will test Need in a finite table with its actual context. Either produce a sorted reduct permitting the binder or exclude every possible formation. A change in the assignment alone cannot refute this. Keep [Q014](questions/Q014.md) separate. [C058](claims/C058.md) also gives the independent terminal case for nested repair.
+
+Keep [the articles and their editable LaTeX](../paper/README.md) synchronized on public main. New working results stay in the claims and evidence until a checked article incorporates them. The later labelled-path suggestion and the [diagonal and terminal arguments](../notes/parallel-readings.md) remain outside the Lean claims.

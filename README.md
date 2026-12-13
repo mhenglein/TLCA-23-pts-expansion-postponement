@@ -4,9 +4,11 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**A smaller open question.** In [one fixed system](research/claims/C054.md), it suffices to ask whether **λd:r.x** has any reduction-only type whenever it has an ordinary type in a reduction-only valid context. That term has three nodes. Even when every earlier declaration passes its own test, the full question reduces to typing [one seven-node product](research/claims/C060.md). Its inner sort comes from an arbitrary finite table. No failing instance is known here. [Lean proof](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L115-L135) · [Review and limits](reviews/parallel-integration.md)
+
 **[Expansion postponement in one fixed specification (PDF)](output/pdf/normal-domains.pdf)** · [Standalone LaTeX](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
 
-**New result.** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open.
+**In the paper.** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open.
 
 **[Active sorts and product results (PDF)](output/pdf/active-results.pdf)** · [Standalone LaTeX](paper/active-results.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L53-L58) · [Paper review](reviews/active-results.md)
 
@@ -54,13 +56,17 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 ## Further results
 
+* [A test with one contraction in each declaration](research/claims/C059.md) works inside a broader class of specifications. [Four-sort control](formal/FrontierResearch/InertInput.lean#L206-L222)
+* [Substitutions](research/claims/C055.md) give a test for [one abstraction](research/claims/C056.md) and a descent by [two declarations at a time](research/claims/C058.md) for matching nested cases.
+* [Blocked calls](research/claims/C052.md) reduce to [one change of a closed function](research/claims/C061.md). A real change of choices can still leave every path finite. [Unverified arguments and objections](notes/parallel-readings.md)
+
 * [Four tests in one specification](research/claims/C051.md) uses a normal domain in an auxiliary declaration. The two-variable equivalence holds under a weaker rule condition. A partial column gives three further equivalences. [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Examples](formal/FrontierResearch/DomainTest.lean) · [Review](reviews/normal-domain.md)
 
 * [A weaker condition for two variables](research/claims/C050.md) combines two necessary paths through the rules. When the condition holds, the two-variable test is equivalent to historical postponement in that same system. [Lean](formal/FrontierResearch/PairedFit.lean#L9-L31) · [Strict example](formal/FrontierResearch/PairedFit.lean#L34-L100) · [Review](reviews/paired-fit.md)
 * [Changing a sort after reduction](research/claims/C049.md) traces failure on every reduct to a pair of equal sorts with an actual failed sorting. [Lean](formal/FrontierResearch/PairedSort.lean#L161-L185) · [Review and resolved objection](reviews/paired-sort.md)
 
 * [Substitution at a reduced type](output/pdf/result-family.pdf) gives a sufficient test on result types for substitution and change of declaration. [Lean](formal/FrontierResearch/FamilySubst.lean#L78-L102) · [Proof review](reviews/result-family.md) · [Paper review](reviews/result-family-paper.md)
-* [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. No such failure is known here. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Next visit test](research/questions/Q045.md)
+* [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. No such failure is known here. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Infinite visits and why they still pass](research/claims/C053.md)
 * [Identity arguments](research/claims/C046.md). An infinite path would require repeated uses of supplied identities. [A typed loop](formal/FrontierResearch/WrappedCalls/Loop.lean) rules out the simpler argument that counts unused supplies too. [Remaining condition](research/questions/Q044.md)
 
 [Argument tests at a returned variable](research/claims/C042.md) · [One function argument](research/questions/Q040.md) · [Direct calls](research/claims/C040.md) · [Identity wrappers](research/questions/Q038.md)

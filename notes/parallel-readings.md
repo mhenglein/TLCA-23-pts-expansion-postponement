@@ -173,4 +173,48 @@ The [three-node question](../formal/FrontierResearch/ExtraArgument/Early/README.
 
 ## Boundaries of the evidence
 
-The next tests are independent. In issue 74 verify the entire identity reduction under arbitrary changing telescopes. In issue 75 prove the indexed substitution property where a product result depends on its argument. In issue 76 verify the fixed-table fork without assuming the missing column entry. A formal result from any one of these would need its own statement, checks and review.
+At the first handoff the next tests were independent. In issue 74 verify the entire identity reduction under arbitrary changing telescopes. In issue 75 prove the indexed substitution property where a product result depends on its argument. In issue 76 verify the fixed-table fork without assuming the missing column entry. The later results and their distinct evidence are recorded below.
+
+## Later refinements on 13 December
+
+The following proposals from the diagonal and terminal investigations are unverified. Their conclusions have narrower scope than [C054](../research/claims/C054.md).
+
+### Restoring a fixed argument in a proof
+
+In issue 74 take Γ ⊢R b:E and I_E = λx:E.x. Can one contract a designated I_E b in a sorted subject over Γ even under further binders? A first proposal requires every typable reduct c of b to retain b's assignment E. Then the residual I_L c for E ↠ L can be matched by c:L. Strengthen out any newer binders before using the assumption. Normal b suffices. Another suggested example is b = p T₀ with p:★ → E and the [non-normalizing T₀](../research/claims/C018.md). A surviving rigid application can always use the constant result E once the domain is matched.
+
+The earlier condition becomes restrictive in the five-node test. Set a = g ★ and b = (λf:★ → E.f ★) g with g:W, W →β (★ → J) and E →β J. Reducing the expected input type suffices for b:E. We have b →β a and a:J. Three corners I_E b, b and I_E a all have R assignment E. The only common reduct of b and I_E a is a. It is normal, and the unreduced heads require distinct last arguments g and g ★. Every assignment of a lies below J. Thus an earlier sort-preserving stage matching the residual at a would already have to produce a sorted reduct of J. For a concrete control use the P⁺ and P below as E and J and W = ★ → J. The two types are sorted but a has only assignment J. This challenges early matching in [C010](../research/claims/C010.md).
+
+The later proposal allows the intermediate assignment I_L c to be related **back to b** for E ↠ L and b ↠ c. Add identity and congruence. Terms so related are convertible. If the residual survives a reduction, keep b. If it contracts, choose the same reduct on the b side. Every assignment of I_L c is below L and can be given to b using b:E. For application join the domain and argument assignments, preserving the codomain. For abstraction replay the product premise once for the changed domain, then again for the codomain produced by body induction. The proof needs stability under lifted substitution and projection across reduction for all intervening contexts. It keeps E,b fixed in Γ. Do not require this intermediate relation to be forward reduction.
+
+### Four abstractions
+
+The stronger square from issue 74 tests a change in the **subject** as well. Use the fixed closed types
+
+    P⁺ = Πz:★.Πy:z.Πk:((★ → z) → ★). k (λd:★.I_z y) → ★
+    P  = Πz:★.Πy:z.Πk:((★ → z) → ★). k (λd:★.y) → ★.
+
+They have sort ★. Abstract over z,y,k and the last argument and return ★ to inhabit each. Take fresh k:(★ → E) → ★ and put
+
+    M⁺(t) = λf:P⁺.f E t k                 M(t) = λf:P.f E t k.
+
+The substitutions t = b,a and the two annotations form a square of single contractions. M⁺(b) and M(b) use b:E. In M⁺(a), reduce the domain accepting a to J and use I_E a:E in the result. At M(a) the proposed forced assignment for the **body** is N = k (λd:★.a) → ★. The normal declaration of f leaves no further choice once it has received t. A reduct can change the first argument E but it drops out of N. Inverting formation would give a typing of λd:★.g ★. Factoring W and dropping unused declarations would then yield a sorted reduct of J. Conversely such a reduct lets the body of this last lambda abstract at the reduced sort, and k can accept it by changing its assigned domain. A general implication from the three corners to the fourth would address Q014 via the earlier encoding. Restoring b in the requested subject would expand it. Check the asserted uniqueness for **every** reduct and the extraction under the actual prefix. There is no supplied failing instance.
+
+### Retaining the formal argument
+
+Issue 75 first proposed extending the T(f) = f ★ ★ case to Πf:Y.K[T(f)], with Y = ΠX:★.X → X and K[Z] ↠ Πw:Z.B Z w for fresh Z and B:ΠX:★.X → ★. Track surviving copies separately, recover their R sortings from the old assignment and remove intervening binders before joining domains. An expansion can first create the occurrence after contraction, as in (λr:★.f r ★) ★. The proposed proof must project through such creation. The reported 3,024 bounded cases do not prove this.
+
+In the later proposal put T(f,y) = f ★ y. For d = λX:★.λv:X.v we have T(d,y) ↠ y. Replacing y by ★ → ★ admits a lambda at the next input. This refutes reuse of the previous nonproduct argument. Instead retain three subjects and their assignments. O has an old R proof, G has an ordinary proof under fresh X:★,v:X, and N is reconstructed by R. For an ordinary typed map σ from the old local context into the new one, allow the following extra triples in addition to corresponding variables and constructor descent.
+
+| Old | Formal | New | Condition |
+|---|---|---|---|
+| L | ★ or X | ★ | Lσ ↠ ★ |
+| L | v | W | Lσ ≡ W and W:★ by R |
+
+For the last row, from L:M ordinary transport and uniqueness at a common subject reduct give Mσ ≡ ★. Thus Mσ ↠ ★ and the assignment triple is (M,X,★). Ordinary generation forbids v:X or X:★ in function position and forbids v as a sorted assignment. These exclusions are used in application inversion and projection. Different occurrences may take different W. To lift this to Πy:★.Πf:Y.Πw:T(f,y).B T(f,y) w, retain the generic assignments Y, X → X and X while specializing. For each surviving earlier argument recover its own R typing by inversion and thinning. In the open reduction ending at B D z track the terminal occurrence of z. A marked variable applied to an argument cannot become an isolated z by reducing that application. Check that the chosen occurrence really survives the **specialized** path, including contractions that erase or duplicate other copies. The argument breaks when the generic parameter itself has product type, for example v:X → X.
+
+The three-binder example can violate [Q041](../research/questions/Q041.md) already at the first argument c (λz:★.z), c:(★ → ★) → ★. The remaining product can have no lambda-free reduct. A proposed positive control uses fixed f:Y,h:★ → ★ and Πy:★.h ((λr:★.f ★ r) y). The initial product has a lambda-free reduct, and after one input its rigid head precludes another product. The investigator reports 105 combinations, 10,623 reducts, 73,206 edges, 525 dependent cases and 25 with a lambda input. These counts have no independent replay here.
+
+### Comparison with the releases
+
+[Issue 82](../research/claims/C058.md) proves the exact two-declaration descent for g c under its particular declaration and checker. Its dependent result requires plans for D,w,Y. Neither result licenses arbitrary restoration of an argument inside a requested subject, or the projection of a changed formal function occurrence. [Issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83) asks for a q-sorted reduct of the newest declaration in its **actual** prefix of Θ. Success for earlier declarations alone gives no such transport. Even the exact descent must preserve that prefix. The [issue 76 fork](../research/claims/C057.md) now has a pointwise proof including the fresh sorts, with the [second-input restriction removed](../research/claims/C059.md). The controls on minimum numbers of contractions remain proposals.

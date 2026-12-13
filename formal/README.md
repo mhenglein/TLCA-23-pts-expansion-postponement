@@ -217,3 +217,9 @@ For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel 
 ## A normal domain in an auxiliary declaration
 
 [NormalDomain](FrontierResearch/NormalDomain.lean#L53-L118) transfers every R sort of a new lambda-free domain to the original one. [Criterion](FrontierResearch/NormalDomain.lean#L182-L224) allows the C050 fallback or two supporting rules with an axiom. [DomainTable](FrontierResearch/DomainTable.lean#L81-L123) proves the four pointwise equivalences under a column condition and checks it in the C047 extensions. [Controls](FrontierResearch/DomainTest.lean) · [C051](../research/claims/C051.md) · [Review](../reviews/normal-domain.md)
+
+## Three nodes over a varying declaration
+
+[Early.termCriterion](FrontierResearch/ExtraArgument/Early/Short.lean#L91-L97) and [Fixed.sharpCriterion](FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L115-L135) give equivalent tests of universal historical EP. The normal subject uses r and a variable. The seven-node product uses a tagged sort. [Context positions](FrontierResearch/ExtraArgument/Fixed/Position.lean) preserve separate existence judgments. The [three-symbol restriction](FrontierResearch/ExtraArgument/Fixed/Three.lean#L118-L150) has a different lower bound. These results do not prove any failure.
+
+[LocalFork.extended](FrontierResearch/LocalFork.lean) handles the full C047 extension. [InertInput.criterion](FrontierResearch/InertInput.lean#L158-L164) drops the extra second-input condition by carrying unconsumed arguments under a binder. For the other investigations see [the integrated release and commands](../reviews/parallel-integration.md). The root imports every checked module and [AxiomAudit.lean](AxiomAudit.lean) checks the declarations against [the exact lists](audit.json).
