@@ -150,3 +150,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Reflection.allTotal
 #print axioms FrontierResearch.Collapse.intoSort
 #print axioms FrontierResearch.Collapse.contains
+#print axioms FrontierResearch.ManySorts.setup
+#print axioms FrontierResearch.ManySorts.image
+#print axioms FrontierResearch.ManySorts.ep
+#print axioms FrontierResearch.ManySorts.noImage
+#print axioms FrontierResearch.ManySorts.notReflects
+#print axioms FrontierResearch.ManySorts.result

@@ -1152,6 +1152,48 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.ManySorts.setup",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManySorts.image",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManySorts.ep",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ManySorts.noImage",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ManySorts.notReflects",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ManySorts.result",
+      "module": "FrontierResearch.ManySorts",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
