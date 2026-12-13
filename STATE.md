@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [One application of two variables](output/pdf/two-variables.pdf) proves [C019](research/claims/C019.md), which reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
+**Historical EP remains open in general.** [One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
+
+[One application of two variables](output/pdf/two-variables.pdf) proves [C019](research/claims/C019.md), which reduces the universal historical problem to [Q017](research/questions/Q017.md). The open condition asks whether any typable call f x with independent declarations has some type whose sorting also uses only reductions. The equivalence uses one extra sort to handle multiple possible sorts.
 
 [C015](research/claims/C015.md) reduces the functional case and, separately, the case with products for every pair to a single system. [Q014](research/questions/Q014.md) asks about ★:★ with rule (★,★,★).
 
@@ -99,5 +101,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A034, C023 | TLCA-23 type-equation | Cycle and fixed point 12d4163 |
 | A035, C024 | TLCA-23 universal-table | Fixed system, finite tables and one contraction 16351a0 |
 | A036, C025 | TLCA-23 constant-call | Root test and unused binder d305cef |
+| A037 | TLCA-23 constant-note | One unused binder b7e57ea |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

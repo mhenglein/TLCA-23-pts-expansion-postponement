@@ -150,6 +150,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Decide the root test when the first argument needs a genuine final expansion.
 
+- [A037: Can a fresh reader reconstruct the constant function criterion?](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Investigate the strict mismatch in Q023.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

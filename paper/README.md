@@ -1,3 +1,9 @@
+# One unused binder
+
+[Four pages and three proof appendices](../output/pdf/one-unused-binder.pdf) · [Source](constant.py) · [Paper review](../reviews/constant-paper.md) · [Root test](../research/claims/C025.md) · [Fixed system](../research/claims/C024.md)
+
+The first argument of K is enough to test historical EP. The example shows why the assigned type must be allowed to reduce. Page 4 gives a fixed system and the version testing a closed term. The preservation test remains open. Rebuild with `python3 paper/constant.py` and the fonts below. Proof links use 06149d4.
+
 # One application of two variables
 
 [Four pages and two proof appendices](../output/pdf/two-variables.pdf) · [Source](pair.py) · [Review](../reviews/pair-paper.md) · [Full argument](../research/claims/C019.md)

@@ -68,3 +68,5 @@
 [A035](approaches/A035.md) answers [Q021](questions/Q021.md). [One contraction inside a discarded argument](claims/C024.md) in a fixed countable specification tests the whole problem. Nonempty finite systems also suffice as a family. [Q022](questions/Q022.md) asks whether this step always preserves the required closed R typing.
 
 [A036](approaches/A036.md) limits the step of [Q022](questions/Q022.md) to [one call of the constant function](claims/C025.md). [Q023](questions/Q023.md) asks about moving a single final expansion past this unused binder. Exact R substitution handles matching arguments. An example rules out preserving the exact assigned type in general.
+
+[A037](approaches/A037.md) presents the proof and example in [One unused binder](../output/pdf/one-unused-binder.pdf). [Q023](questions/Q023.md) is the remaining step. The paper proves its equivalence with the historical question. Three appendices give the inversion, reflection and transfer proofs.
