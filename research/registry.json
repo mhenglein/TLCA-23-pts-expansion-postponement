@@ -2700,6 +2700,29 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A056",
+      "title": "Consolidate the public research and preserve the paper links",
+      "status": "completed",
+      "owner": "Codex TLCA-23 publication",
+      "path": "research/approaches/A056.md",
+      "next_step": "Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.",
+      "depends_on": [
+        "A055",
+        "C040",
+        "C036",
+        "C029"
+      ],
+      "evidence": [
+        "README.md",
+        "paper/README.md",
+        "output/pdf/two-variables.pdf",
+        "docs/results.md"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
     }
   ]
 }

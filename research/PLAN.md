@@ -108,3 +108,5 @@
 [A053](approaches/A053.md) excludes one form of a repeated open expression in [C039](claims/C039.md). The forced computation for closed inputs in [Q036](questions/Q036.md) remains open. Next test [Q037](questions/Q037.md) by induction on a finite record of direct calls. The unrestricted target remains [C029](claims/C029.md).
 
 [A054](approaches/A054.md) resolves [Q037](questions/Q037.md) by [C040](claims/C040.md). A direct call gives a finite record stable under head steps. [Q038](questions/Q038.md) needs a typed analysis of a new identity application after substitution. On the positive side [Q034](questions/Q034.md) asks which odd returns in the product rules can matter. [C029](claims/C029.md) remains the general test.
+
+[A056](approaches/A056.md) consolidates the [results guide](../docs/results.md) and [public papers](../README.md#working-papers). Keep the existing reading links including [two variables](../output/pdf/two-variables.pdf). Next investigate [Q034](questions/Q034.md) at a single component of the rule graph. The [general substitution test](claims/C029.md) remains open.

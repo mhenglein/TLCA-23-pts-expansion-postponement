@@ -1,0 +1,95 @@
+# Results, limits and open tests
+
+[Main paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
+
+[Paper review](../reviews/signed-paper.md) · [LaTeX verification](../reviews/latex.md) · [Shared style](../paper/tlca23.sty)
+
+The historical question remains open. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
+
+## Two directions for the last rule
+
+**The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](../sources/README.md) require the new type to be sorted and to reduce to the old one.
+
+Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](../formal/FrontierResearch/Functions.lean#L201-L229)
+
+## Systems where postponement holds
+
+**[A failure needs an odd closed walk](../research/claims/C036.md)** in every set of rules supporting the judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](../formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](../formal/FrontierResearch/SignedTest.lean)
+
+**[Alternating product rules suffice](../research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. This test misses the rule (★,★,★). [Paper](../output/pdf/alternating-products.pdf) · [Paper review](../reviews/alternating-paper.md) · [Proof review](../reviews/tree-colour.md) · [Lean theorem](../formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](../formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
+
+**[A rank condition](../research/claims/C014.md).** Assign a natural number to each sort. For every product rule (s,t,u), require rank(s) &lt; rank(u) and rank(t) ≤ rank(u). Then historical postponement holds. This covers functions that take functions as arguments. A single type can have several sorts. [Lean proof](../formal/FrontierResearch/Ranks.lean)
+
+**[A simple special case](../research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example above satisfies this condition.
+
+**[The weakly normalizing case](../output/pdf/stored-codomain.pdf).** If every legal expression has a β-normal form, historical EP follows by retaining the result type inside each lambda. [Our Lean proof](../formal/FrontierResearch/Intrinsic.lean) starts from strong normalization of terms with binary marks. [Villatoro's Theorem 5.3](https://hexagonmath.org/pdf/2612.00215v1#page=12) supplies that premise. This gives an alternative proof of part of Poll's stated result. [Full argument](../research/claims/C017.md) · [Proof review](../reviews/marks.md) · [Paper review](../reviews/marks-paper.md)
+
+## What a failure would require
+
+**[Two typed lambdas suffice to witness a failed test](../research/claims/C037.md)** if historical postponement fails. Both pass all tests using the lower class of arguments. Giving the second to the first at its exact annotation suffices to make a test fail, possibly after more lower arguments. Both the call and its immediate contractum have reduction-only proofs. The argument walks can use lambda introductions at every vertex. [Lean proof](../formal/FrontierResearch/FirstGap.lean#L71-L125) · [Walks](../formal/FrontierResearch/GapWalk.lean#L63-L90) · [Review](../reviews/lambda-gap.md)
+
+**[Every failure forces repeated forward walks](../research/claims/C035.md)** in the argument tests. Each triple in a sequence reaches the next by both an odd and an even number of forward steps. Both lengths are positive. This need not give a directed cycle. [Lean proof](../formal/FrontierResearch/Directed.lean#L94-L120) · [Examples](../formal/FrontierResearch/DirectedTest.lean)
+
+**[Any failure forces a finite odd walk](../research/claims/C033.md)** among tests on typed arguments. Each step records an argument whose admission changes a test. The walk may traverse an arrow in either direction. [Lean proof](../formal/FrontierResearch/OddWalk.lean#L72-L90)
+
+**[No fixed depth suffices](../research/claims/C020.md).** For every n, two declarations force the sorting of any result of f x to visit at least n lambda result types on a single branch. In each example n visits suffice. [The infinite case](../research/questions/Q018.md) would need one fixed input. [A longer call](../research/claims/C021.md) that also [accepts the identity](../research/claims/C022.md) at the matching position requires a type with no normal form.
+
+[Typing one particular cycle](../research/claims/C023.md) would give a fixed point operator for every type in ★:★. At the target ★, postponement for that cycle is equivalent to postponement for two smaller inputs. Whether the cycle can be typed is open.
+
+## Limits of proposed examples and inductions
+
+**[Direct calls cannot force an infinite chain](../research/claims/C040.md)** in an ordinarily typed term. Stop head evaluation at the first product. Choose any lambda there that applies its bound variable directly and continue at its annotation. These choices must end. Putting an identity around that variable leaves [an open case](../research/questions/Q038.md). [Lean proof](../formal/FrontierResearch/DirectDemand.lean#L90-L137) · [Controls](../formal/FrontierResearch/DemandTest.lean) · [Review](../reviews/direct-demand.md)
+
+**[One repeated open expression cannot force the next call](../research/claims/C039.md)** by replacing parameters p with G p and evaluating only at the head. Ordinary typing of the product reached suffices. Allowing even one reduction under a product breaks the argument. [Lean proof](../formal/FrontierResearch/HeadFrame.lean#L247-L262) · [Tests](../formal/FrontierResearch/CastHead.lean) · [Review](../reviews/cast-head.md)
+
+**[Two looping types can agree at every finite depth of a product test](../research/claims/C038.md)** and still fail conversion. In one family the required identity argument never types. A second family accepts it. This eliminates a proposed counterexample to postponement. [Lean tests](../formal/FrontierResearch/TwinTest.lean) · [Review](../reviews/twin-stream.md)
+
+**[Why the same induction can fail](../research/claims/C018.md).** A closed identity in ★:★ needs no expansion. Yet visiting all possible reductions of its stored result type permits infinite descent for every decoration. [Lean obstruction](../formal/FrontierResearch/LoopTest.lean)
+
+[Why the transfer needs care](../research/claims/C016.md). In a system with 0 : 0 and 0 : 1, erasing sort names permits an extra product type. Restoring its exact shape fails even though postponement holds.
+
+## Substitution and changes of context
+
+**[One substitution suffices](../research/claims/C029.md).** Suppose b is typable under x:A and a is typable at a type convertible to A, both by reductions alone. Does b[a/x] have any reduct typable at any type by reductions alone? [Lean proves the equivalence](../formal/FrontierResearch/RootSubst.lean#L34-L41) to universal postponement, even if we ask only in Ω. [Existence remains open](../research/questions/Q027.md).
+
+**[A case where substitution works](../research/claims/C030.md).** Suppose x has declared type A. Replace parts of A by products of sorts to which they reduce, leaving the rest unchanged. If the argument has this new type by reductions alone, the substituted body itself has a type by reductions alone. [Lean proof](../formal/FrontierResearch/ChangeSubst.lean#L119-L158) · [A limit of this test](../formal/FrontierResearch/ChangeTest.lean#L68-L83)
+
+**[Changing a declaration](../research/claims/C031.md).** Suppose two convertible declarations each have a sort by reductions alone. If the new declaration cannot reduce to a product, the body stays typable without changing it. [Lean also proves exact substitution](../formal/FrontierResearch/NeutralSubst.lean#L88-L108) in this case.
+
+**[One contraction in one declaration](../research/claims/C032.md)** suffices to test the full historical question. Change g's type from Πz:A.h z ((λx:A.b) z) to Πz:A.h z b[z/x]. If λd:e.g a had a type before, does any reduct have any type after the change? Both declarations have sort e by reductions alone. [Lean equivalence](../formal/FrontierResearch/ContextForce.lean#L120-L160) · [Why the old type can fail](../formal/FrontierResearch/ContextTest.lean#L56-L72)
+
+**[One typable product body suffices](../research/claims/C028.md).** Suppose f a has a type by reductions alone and can reduce to a product. Can it reach at least one product Πx:X.Y where Y has some type by reductions alone under x:X? [Lean proves](../formal/FrontierResearch/HeadTable.lean#L78-L85) this is equivalent to historical EP across all specifications, even if we ask the question in just one fixed system. [Finding such a body remains open](../research/questions/Q026.md).
+
+**[It suffices to check the first argument of a constant function](../research/claims/C025.md).** Suppose (λz:B.λd:s.z) b has type T by reductions alone. Can we give λd:s.b a type below T by reductions alone? [This is open](../research/questions/Q023.md). The [Lean equivalence](../formal/FrontierResearch/ConstantTable.lean) needs only one fixed system. An example shows why keeping T exactly can fail. [One unused binder](../output/pdf/one-unused-binder.pdf) · [Paper review](../reviews/constant-paper.md)
+
+**[A single contraction tests every specification](../research/claims/C024.md).** In one fixed system let e:e. The closed term (λz:e.e) K reduces to e in one step. If it has type e by reductions alone, must it keep that typing after one contraction inside K? [Lean proves](../formal/FrontierResearch/UniversalTest.lean) this is equivalent to historical EP across all specifications. [The internal step remains open](../research/questions/Q022.md). It also suffices to settle all finite systems.
+
+## Testing particular systems
+
+**[A test using only f x](../output/pdf/two-variables.pdf).** Declare x and f with types formed independently in the same context. If f x can be typed using only reductions, can it always be given some type that itself has a sort using only reductions? Across all specifications, [Lean proves](../formal/FrontierResearch/PairTest.lean) that this question is equivalent to historical postponement. [The existence question remains open](../research/questions/Q017.md).
+
+**[Two tests in one system](../research/claims/C027.md).** For every individual specification the f x test together with a test for changing sorts is equivalent to EP. The second test compares two applications or an application and a product. Its input terms have different sorts. Both tests use only reduction-only typing.
+
+**[Where a change of sort can fail](../research/claims/C026.md).** A failure to give a term the sort of a convertible term leads to an application. This gives a test on the rules. For systems passing it, the two-variable criterion works within that very system, and EP for ★:★ would suffice. The test includes some systems that have multiple sorts for one term and lack some product rules.
+
+**[When one sort suffices](../output/pdf/one-sort.pdf).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](../research/questions/Q014.md). [Lean proof](../formal/FrontierResearch/Reflection.lean) · [Full argument](../research/claims/C015.md) · [Paper review](../reviews/sorts-paper.md)
+
+## Earlier equivalent tests and their limits
+
+**[Giving a lambda its exact argument](../research/claims/C013.md).** Pass one lambda to another at the exact type written on the binder. Substitution works immediately. After any further reductions of the resulting body, can we reduce a little more and type it without expansion at a reduct of its original type? A positive answer for all such calls proves historical postponement. One counterexample refutes it.
+
+[Passing one lambda to another and proof appendices](../output/pdf/passing-a-lambda.pdf) · [One open call tests cofinality](../output/pdf/one-open-call.pdf) · [One test for expansion postponement](../output/pdf/parallel-development.pdf) · [One codomain for two premises](../output/pdf/one-codomain.pdf) · [Printed rule proof](../research/claims/C001.md)
+
+**[One identity call tests which reductions a proof can follow](../research/claims/C011.md).** Under the closure laws in the paper, handling this call forces the chosen paths to reach a further reduct of every requested term. We still need those paths to preserve product formation. If Πx:A.B is sorted without expansion and B moves to C along a chosen path, can we also sort Πx:A.C without expansion? [The typed version](../research/claims/C012.md) uses an extra argument that disappears.
+
+**[An exact type to test](../research/claims/C008.md).** A number k attached to a reduction-only proof determines a single judgment. Develop its term once and its assigned type 1+k times, leaving the context fixed. Historical postponement is equivalent to every such judgment being derivable without expansion. One failure would disprove it. The [remaining product step](../research/questions/Q007.md) is open.
+
+**[One complete development of a lambda suffices as a test](../research/claims/C006.md).** Start with a lambda typed without expansion. Reduce a suffix of the context, checking each new declaration. Contract the redexes already present in the annotation and body in parallel. Can any further reduct of this lambda be typed without expansion at a reduct of the original product? [This is open](../research/questions/Q005.md).
+
+A closed example needs two rounds on its type even though its term finishes in one round. [The exact delay can be any natural number](../research/claims/C007.md). Each example succeeds after finitely many rounds.
+
+**[Testing a lambda applied to one argument](../research/claims/C005.md).** Suppose (λx:A.b) a has type T without expansion. Substitute a for x and reduce as far as you like. Can you always reduce a little further, possibly zero steps, to a term typable without expansion at some reduct of T? The context stays fixed. [This is the remaining problem](../research/questions/Q004.md).
+
+[The application test](../research/claims/C004.md) is equivalent to historical EP. Take an application typed at a sort without expansion. Reduce it and optionally reduce a suffix of the context, checking each new declaration without expansion. Can some further reduct still be typed at the original sort without expansion? [This is open](../research/questions/Q003.md).
+
+[One codomain for both premises](../research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](../research/questions/Q002.md) is to find that type or rule out every choice in one example.

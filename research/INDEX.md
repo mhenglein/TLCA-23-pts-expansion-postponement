@@ -226,6 +226,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 latex
   - Next: Keep every paper update paired with its compiled PDF, verify public main and continue the general proof.
 
+- [A056: Consolidate the public research and preserve the paper links](../research/approaches/A056.md) (completed)
+  - Owner: Codex TLCA-23 publication
+  - Next: Check Q034 at a single component and keep publishing LaTeX with the matching PDFs.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

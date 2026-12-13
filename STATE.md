@@ -154,5 +154,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A053, C039 | TLCA-23 cast-head | Open head computation and controls 4f98dcc |
 | A054, C040 | TLCA-23 direct-demand | Finite descent through direct calls 36e06eb |
 | A055 | TLCA-23 latex | [Ten editable papers and matching PDFs](reviews/latex.md#public-verification) verified on public main at 0816011. |
+| A056 | TLCA-23 publication | [Merged work and public paper checks](reviews/publication.md) on 9b9839a. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

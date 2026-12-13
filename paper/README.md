@@ -1,5 +1,7 @@
 # Working papers on expansion postponement
 
+[Read the main PDF](../output/pdf/signed-rules.pdf) · [Edit the LaTeX](signed-rules.tex) · [All ten papers](../README.md#working-papers) · [Verification](../reviews/publication.md)
+
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews below refer to those arguments. For the current typesetting see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55).
 
 ## Build the papers
