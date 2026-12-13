@@ -1203,7 +1203,7 @@ import FrontierResearch
 #print axioms FrontierResearch.PairedSort.Failure.activeBelow
 #print axioms FrontierResearch.PairedSort.diagonal
 #print axioms FrontierResearch.PairedSort.repair
-#print axioms FrontierResearch.PairedSort.Test.excluded
-#print axioms FrontierResearch.PairedSort.Test.uniform
-#print axioms FrontierResearch.PairedSort.Test.included
-#print axioms FrontierResearch.PairedSort.Test.exampleBoth
+#print axioms FrontierResearch.PairedSortTest.excluded
+#print axioms FrontierResearch.PairedSortTest.uniform
+#print axioms FrontierResearch.PairedSortTest.included
+#print axioms FrontierResearch.PairedSortTest.exampleBoth

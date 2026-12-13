@@ -3478,6 +3478,28 @@
       "reviews": [
         "reviews/leaf.md"
       ]
+    },
+    {
+      "id": "A070",
+      "title": "A four-page proof for active sorts and product results",
+      "status": "completed",
+      "owner": "Codex TLCA-23 leaf-paper",
+      "path": "research/approaches/A070.md",
+      "next_step": "Check future changes against the two stated orientations and the cited parity argument.",
+      "depends_on": [
+        "C048",
+        "A067"
+      ],
+      "evidence": [
+        "paper/active-results.tex",
+        "output/pdf/active-results.pdf",
+        "paper/compile.py",
+        "research/claims/C048.md"
+      ],
+      "reviews": [
+        "reviews/active-results.md",
+        "reviews/leaf.md"
+      ]
     }
   ]
 }
