@@ -46,6 +46,24 @@ private theorem runInput (d : D P (L :: Γ) m T) (u : FreeOfId m = true)
     cases e
   | _ => cases k
 
+theorem engineInput (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
+    (u : FreeOfId (U 0) = true)
+    (next : ∀ i, Head (U i) (app (var 0) (U (i+1))))
+    (g : D P Γ (lam (sort s) b) L) (c : Clean b) (i : Nat) :
+    FreeOfId (U i) = true ∧ Typed P ((U i).inst (lam (sort s) b)) ∧
+      Input ((U i).inst (lam (sort s) b)) := by
+  have all : ∀ i, (∃ Z, D P (L :: Γ) (U i) Z) ∧ FreeOfId (U i) = true := by
+    intro j
+    induction j with
+    | zero => exact ⟨⟨_,d⟩,u⟩
+    | succ j ih =>
+      obtain ⟨⟨_,h⟩,r⟩ := ih
+      cases view (Subject.reduction h (next j).red) with
+      | app _ a _ => exact ⟨⟨_,a⟩, (Bool.and_eq_true _ _).mp (freeHead r (next j)) |>.2⟩
+  obtain ⟨⟨_,e⟩,w⟩ := all i
+  cases view g with
+  | abs x _ _ => exact ⟨w,runInput e w g (sortArgument x c)⟩
+
 /-- An arbitrary recursive program, open in the operator f. Every
     unfold must display f applied to the next program by head steps.
     It suffices to check the seed for typing and absence of identities.
@@ -58,22 +76,9 @@ theorem engine (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
   cases view g with
   | abs x _ _ =>
     let f := lam (sort s) b
-    have all : ∀ i, (∃ Z, D P (L :: Γ) (U i) Z) ∧ FreeOfId (U i) = true := by
-      intro i
-      induction i with
-      | zero => exact ⟨⟨_,d⟩,u⟩
-      | succ i ih =>
-        obtain ⟨⟨_,h⟩,j⟩ := ih
-        have q := Subject.reduction h (next i).red
-        cases view q with
-        | app _ a _ =>
-          have z := freeHead j (next i)
-          exact ⟨⟨_,a⟩, (Bool.and_eq_true _ _).mp z |>.2⟩
     refine handlers (P := P) (fun i => (U i).inst f) (fun _ => b)
       (fun _ => ⟨_,_,_,x⟩) (fun _ => v) ?_ ?_
-    · intro i
-      obtain ⟨⟨_,e⟩,w⟩ := all (i+1)
-      exact runInput e w g (sortArgument x c)
+    · exact fun i => (engineInput U d u next g c (i+1)).2
     intro i
     have k : Head ((U i).inst f) (app f ((U (i+1)).inst f)) := mapHead (next i) (single f)
     suffices ∀ {m n : Tm S}, Head m n → ∀ {z}, WeakHead.Step n z →
