@@ -63,3 +63,7 @@ The mathematical judgments append the newest declaration on the right. [Rules](F
 ## Application sequences and product ranks
 
 [Spines](FrontierResearch/Spines.lean) proves a criterion using finite lists of arguments. [Ranks](FrontierResearch/Ranks.lean) constructs a class of arguments satisfying it if a product has strictly higher rank than its domain and at least the rank of its codomain. The rank assignment is on sorts. All 22 public theorems in these files have exact audit entries. Spine.mono, Spine.change, Test.empty, Test.change, grow, lower and Control.higherOrder use no axioms. The other fifteen use propext and Quot.sound. See [the proof and its limits](../research/claims/C014.md).
+
+## Forgetting sort names
+
+[Collapse](FrontierResearch/Collapse.lean) maps all sorts to the one sort of Delay.P and proves that reductions lift back. [Uniqueness](FrontierResearch/Uniqueness.lean) isolates an ordinary product formation condition and proves it under either functionality or availability of products for every pair of sorts. [Reflection](FrontierResearch/Reflection.lean) restores the exact image of an assigned type using that condition. Its final two equivalences concern EP for classes of specifications. They leave EP in Delay.P undecided. [Full argument](../research/claims/C015.md). Of 27 new public theorems, Reflection.oneSort is axiom-free. Collapse.renames and Uniqueness.lookupEq use only propext. The remaining 24 use propext and Quot.sound.

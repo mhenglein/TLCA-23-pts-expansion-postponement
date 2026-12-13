@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
 
+- [A023: Can all functional systems be reduced to one sort?](../research/approaches/A023.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -152,6 +156,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
 
+- [C015: One sort suffices for two classes of specifications](../research/claims/C015.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
+
 ## Experiments
 
 No records yet.
@@ -209,3 +217,7 @@ No records yet.
 - [Q013: Can an R proof after forgetting all sort names be lifted back?](../research/questions/Q013.md) (open)
   - Owner: Unassigned
   - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
+
+- [Q014: Can the one-sort problem be solved directly?](../research/questions/Q014.md) (open)
+  - Owner: Unassigned
+  - Next: Test reduction-only regularity and the exact matched call in the one-sort system.

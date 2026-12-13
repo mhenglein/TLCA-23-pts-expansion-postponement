@@ -40,3 +40,5 @@
 [A021](approaches/A021.md) explains [C013](claims/C013.md) in four pages with the typing rules, a worked separation, the proof of the exact test and a class satisfying it. Four appendices give the reduction and typing arguments. The proof makes no claim that all systems satisfy that test.
 
 [A022](approaches/A022.md) gives [a criterion for finite sequences of arguments and a theorem for ranked systems](claims/C014.md). The weak inequality on the codomain is needed by the proof. Q012 stays open with only the domain comparison. [Q013](questions/Q013.md) asks how much the one-sort system controls other systems with cycles.
+
+[A023](approaches/A023.md) proves [exact restoration of assigned types](claims/C015.md) for two classes of systems. [Q014](questions/Q014.md) asks whether expansion postponement holds in their common one-sort test case. This is distinct from the test of the multivalued boundary in Q013.
