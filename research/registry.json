@@ -2361,7 +2361,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "After C043 handle later reductions of the unchanged substitution. Also test Q040.",
+      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
       "depends_on": [
         "C036"
       ],
@@ -2373,10 +2373,12 @@
         "formal/FrontierResearch/SignedRules.lean",
         "formal/FrontierResearch/SignedTest.lean",
         "formal/audit.json",
-        "research/claims/C043.md"
+        "research/claims/C043.md",
+        "research/claims/C044.md"
       ],
       "reviews": [
-        "reviews/result-family.md"
+        "reviews/result-family.md",
+        "reviews/wrap-gap.md"
       ]
     },
     {
@@ -2878,15 +2880,18 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q040.md",
-      "next_step": "Test one independent function argument before returning X in Q040.",
+      "next_step": "Test the single term of Q042 and the substitution law for a type variable.",
       "depends_on": [
         "C042"
       ],
       "evidence": [
         "formal/FrontierResearch/FreshDomain.lean",
-        "formal/FrontierResearch/FreshTest.lean"
+        "formal/FrontierResearch/FreshTest.lean",
+        "research/claims/C044.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/wrap-gap.md"
+      ]
     },
     {
       "id": "A060",
@@ -2978,6 +2983,72 @@
       "reviews": [
         "reviews/result-family-paper.md"
       ]
+    },
+    {
+      "id": "A062",
+      "title": "Testing one functional argument at a returned variable",
+      "status": "completed",
+      "owner": "Codex TLCA-23 wrap-gap",
+      "path": "research/approaches/A062.md",
+      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "depends_on": [
+        "Q034",
+        "Q040",
+        "C024",
+        "C035",
+        "C036",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WrapGap.lean",
+        "formal/FrontierResearch/WrapTransfer.lean",
+        "formal/FrontierResearch/WrapSort.lean",
+        "formal/FrontierResearch/WrapTable.lean",
+        "formal/FrontierResearch/WrapTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/wrap-gap.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "One function argument tests the case of an odd walk away from active sorts",
+      "status": "established",
+      "owner": "Codex TLCA-23 wrap-gap",
+      "path": "research/claims/C044.md",
+      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "depends_on": [
+        "A062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WrapGap.lean",
+        "formal/FrontierResearch/WrapTransfer.lean",
+        "formal/FrontierResearch/WrapSort.lean",
+        "formal/FrontierResearch/WrapTable.lean",
+        "formal/FrontierResearch/WrapTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/wrap-gap.md"
+      ]
+    },
+    {
+      "id": "Q042",
+      "title": "Does the test with a single function argument always pass after adding two sorts?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q042.md",
+      "next_step": "Interpret a type variable with its own class of arguments and test the substitution equation.",
+      "depends_on": [
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WrapSort.lean",
+        "formal/FrontierResearch/WrapTable.lean"
+      ],
+      "reviews": []
     }
   ]
 }

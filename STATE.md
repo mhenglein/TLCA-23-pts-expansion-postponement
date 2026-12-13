@@ -100,6 +100,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C043](research/claims/C043.md) gives exact substitution and change of a sorted declaration when every resulting type reduces to a lambda-free term, including the inert region of [Q034](research/questions/Q034.md). It leaves arbitrary further reductions open. [Q041](research/questions/Q041.md) asks about terminal applications.
 
+[C044](research/claims/C044.md) answers [Q040](research/questions/Q040.md) for A → A at a free variable A. For general T, [Q042](research/questions/Q042.md) tests just λY:o.λf:T.h Y (f a₁ … aₖ) after adding two sorts. This test is equivalent to [Q034](research/questions/Q034.md). Both remain open. [Issue 65](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/65) explores a separate interpretation of type arguments.
+
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
 | Work | Session | Evidence |
@@ -164,5 +166,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A059, C042 | TLCA-23 fresh-spine | [Domain before substitution](reviews/fresh-spine.md) at 8710415. |
 | A060, C043 | TLCA-23 result-family | [Substitution at a family of result types](reviews/result-family.md) at b6ec501. |
 | A061 | TLCA-23 family-paper | [Substitution at a reduced type](output/pdf/result-family.pdf) with [build and readings](reviews/result-family-paper.md). |
+| A062, C044 | TLCA-23 wrap-gap | [One function argument](reviews/wrap-gap.md) at 83bd34a. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
