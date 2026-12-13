@@ -3500,6 +3500,84 @@
         "reviews/active-results.md",
         "reviews/leaf.md"
       ]
+    },
+    {
+      "id": "A071",
+      "title": "Trace failure after allowing reductions",
+      "status": "completed",
+      "owner": "Codex TLCA-23 paired-sort",
+      "path": "research/approaches/A071.md",
+      "next_step": "Seek an inhabited unrepaired active diagonal in the finite test of C047.",
+      "depends_on": [
+        "C026",
+        "C043",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairedSort.lean",
+        "formal/FrontierResearch/PairedSortTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/paired-sort.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "A missing sort on every reduct forces a diagonal failure",
+      "status": "established",
+      "owner": "Codex TLCA-23 paired-sort",
+      "path": "research/claims/C049.md",
+      "next_step": "Seek an inhabited unrepaired active diagonal in the finite test of C047.",
+      "depends_on": [
+        "A071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairedSort.lean",
+        "formal/FrontierResearch/PairedSortTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/paired-sort.md"
+      ]
+    },
+    {
+      "id": "A072",
+      "title": "Require both routes before asking for another rule",
+      "status": "completed",
+      "owner": "Codex TLCA-23 paired-fit",
+      "path": "research/approaches/A072.md",
+      "next_step": "Test Q017 even when both the product exposure and the argument declaration require reduction.",
+      "depends_on": [
+        "C019",
+        "C026",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairedFit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/paired-fit.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "A weaker rule test for the two-variable equivalence",
+      "status": "established",
+      "owner": "Codex TLCA-23 paired-fit",
+      "path": "research/claims/C050.md",
+      "next_step": "Test Q017 even when both the product exposure and the argument declaration require reduction.",
+      "depends_on": [
+        "A072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairedFit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/paired-fit.md"
+      ]
     }
   ]
 }

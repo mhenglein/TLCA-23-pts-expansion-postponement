@@ -286,6 +286,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 leaf-paper
   - Next: Check future changes against the two stated orientations and the cited parity argument.
 
+- [A071: Trace failure after allowing reductions](../research/approaches/A071.md) (completed)
+  - Owner: Codex TLCA-23 paired-sort
+  - Next: Seek an inhabited unrepaired active diagonal in the finite test of C047.
+
+- [A072: Require both routes before asking for another rule](../research/approaches/A072.md) (completed)
+  - Owner: Codex TLCA-23 paired-fit
+  - Next: Test Q017 even when both the product exposure and the argument declaration require reduction.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -479,6 +487,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C048: An odd return must reach an active product result](../research/claims/C048.md) (established)
   - Owner: Codex TLCA-23 leaf
   - Next: Test Q014 where a single sort is both active and a product result.
+
+- [C049: A missing sort on every reduct forces a diagonal failure](../research/claims/C049.md) (established)
+  - Owner: Codex TLCA-23 paired-sort
+  - Next: Seek an inhabited unrepaired active diagonal in the finite test of C047.
+
+- [C050: A weaker rule test for the two-variable equivalence](../research/claims/C050.md) (established)
+  - Owner: Codex TLCA-23 paired-fit
+  - Next: Test Q017 even when both the product exposure and the argument declaration require reduction.
 
 ## Experiments
 

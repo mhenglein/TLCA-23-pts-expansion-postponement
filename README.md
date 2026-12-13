@@ -49,6 +49,9 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 ## Further results
 
+* [A weaker condition for two variables](research/claims/C050.md) combines two necessary paths through the rules. When the condition holds, the two-variable test is equivalent to historical postponement in that same system. [Lean](formal/FrontierResearch/PairedFit.lean#L9-L31) · [Strict example](formal/FrontierResearch/PairedFit.lean#L34-L100) · [Review](reviews/paired-fit.md)
+* [Changing a sort after reduction](research/claims/C049.md) traces failure on every reduct to a pair of equal sorts with an actual failed sorting. [Lean](formal/FrontierResearch/PairedSort.lean#L161-L185) · [Review and resolved objection](reviews/paired-sort.md)
+
 * [Substitution at a reduced type](output/pdf/result-family.pdf) gives a sufficient test on result types for substitution and change of declaration. [Lean](formal/FrontierResearch/FamilySubst.lean#L78-L102) · [Proof review](reviews/result-family.md) · [Paper review](reviews/result-family-paper.md)
 * [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. No such failure is known here. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Next visit test](research/questions/Q045.md)
 * [Identity arguments](research/claims/C046.md). An infinite path would require repeated uses of supplied identities. [A typed loop](formal/FrontierResearch/WrappedCalls/Loop.lean) rules out the simpler argument that counts unused supplies too. [Remaining condition](research/questions/Q044.md)

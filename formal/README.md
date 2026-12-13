@@ -207,3 +207,9 @@ Start with [values and candidates](FrontierResearch/InertModel/Candidate.lean), 
 [PairWitness](FrontierResearch/PairWitness.lean) imports the finite equivalence, conditional witness construction, size bound, iteration results and controls. [C047](../research/claims/C047.md) concerns one assigned type of five syntax nodes. [Review of 46 new declarations and six earlier controls](../reviews/pair-witness.md).
 
 For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel and inventory passed. A separate [diagnostic](../experiments/records/E001.md) now returns UNKNOWN. The reproduction receipt distinguishes the formal gate from this inconclusive search.
+
+## Failure at a sort on every reduct
+
+[PairedSort](FrontierResearch/PairedSort.lean#L161-L185) compares two ordinary representatives under D-typed substitutions into R-valid contexts. [PairedSortTest](FrontierResearch/PairedSortTest.lean#L34-L71) separates absence on the original syntax from absence on every reduct. [C049](../research/claims/C049.md) · [Review](../reviews/paired-sort.md)
+
+[PairedFit](FrontierResearch/PairedFit.lean#L9-L31) uses the result to give the two-variable equivalence in the same specification under a weaker condition. [Seven-sort example](FrontierResearch/PairedFit.lean#L34-L100) · [C050](../research/claims/C050.md) · [Audit and replay](../reviews/paired-fit.md#combined-check)
