@@ -21,6 +21,7 @@ import FrontierResearch.ChangeTest
 import FrontierResearch.NeutralTest
 import FrontierResearch.ContextTest
 import FrontierResearch.ColourTest
+import FrontierResearch.ColourConflictTest
 namespace FrontierResearch
 open Tm
 

@@ -5049,6 +5049,134 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.TreeGap.reach",
+      "module": "FrontierResearch.TreeGap",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TreeGap.restrict",
+      "module": "FrontierResearch.TreeGap",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TreeGap.lower",
+      "module": "FrontierResearch.TreeGap",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TreeGap.excluded",
+      "module": "FrontierResearch.TreeGap",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ColourConflict.tree",
+      "module": "FrontierResearch.ColourConflict",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RuleColour.value",
+      "module": "FrontierResearch.RuleColour",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RuleColour.advance",
+      "module": "FrontierResearch.RuleColour",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RuleColour.omitSame",
+      "module": "FrontierResearch.RuleColour",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RuleColour.colours",
+      "module": "FrontierResearch.RuleColour",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RuleColour.postponement",
+      "module": "FrontierResearch.RuleColour",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.productRules",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.ep",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.noOldColour",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.both",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.conflict",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.differentUses",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.diagonal",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ColourConflictTest.limit",
+      "module": "FrontierResearch.ColourConflictTest",
+      "allowed_axioms": []
     }
   ]
 }

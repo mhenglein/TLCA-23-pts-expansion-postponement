@@ -1,5 +1,5 @@
 import FrontierResearch.Pivotal
-import FrontierResearch.Uniqueness
+import FrontierResearch.SortPaths
 
 namespace FrontierResearch.SortColour
 open Tm Regular Spines Alternating Pivotal Uniqueness
@@ -14,82 +14,16 @@ structure Rules {S : Type u} (P : Spec S) (c : S → Bool) : Prop where
 variable {S : Type u} {P : Spec S} {c : S → Bool} {Γ : List (Tm S)}
   {A B T U X Y m n : Tm S} {s t : S}
 
-/-- Two possible ordinary assignments, compared through any leading products. -/
-private inductive Agree (c : S → Bool) : Tm S → Tm S → Prop where
-  | same {T U : Tm S} : Conv T U → Agree c T U
-  | last {T U : Tm S} {s t : S} : c s = c t →
-      Conv (sort s) T → Conv (sort t) U → Agree c T U
-  | more {A B C T U : Tm S} : Agree c B C →
-      Conv (pi A B) T → Conv (pi A C) U → Agree c T U
-
-private theorem Agree.move (g : Agree c T U) (l : Conv T X) (r : Conv U Y) :
-    Agree c X Y := by
-  cases g with
-  | same k => exact .same (l.symm.trans (k.trans r))
-  | last e a b => exact .last e (a.trans l) (b.trans r)
-  | more p a b => exact .more p (a.trans l) (b.trans r)
-
-private theorem Agree.sub (g : Agree c T U) (σ : Nat → Tm S) :
-    Agree c (T.sub σ) (U.sub σ) := by
-  induction g generalizing σ with
-  | same k => exact .same (convSub k _)
-  | last e a b => exact .last e (convSub a _) (convSub b _)
-  | @more A _ _ _ _ _ a b i =>
-    exact .more (A := A.sub σ) (i (lift σ)) (convSub a σ) (convSub b σ)
-
-private theorem apart (q : Conv (sort s) (pi A B)) : False := by
-  obtain ⟨_, a, b⟩ := q.join
-  obtain ⟨_, _, rfl, _⟩ := b.pi_inv
-  cases a.fromSort
-
-private theorem Agree.call (g : Agree c (pi A B) (pi X Y)) (a : Tm S) :
-    Agree c (B.inst a) (Y.inst a) := by
-  cases g with
-  | same k => exact .same (convSub (piParts k).2 (single a))
-  | last _ l _ => exact (apart l).elim
-  | more p l r => exact (p.move (piParts l).2 (piParts r).2).sub (single a)
-
-private theorem Agree.colour (g : Agree c (sort s) (sort t)) : c s = c t := by
-  cases g with
-  | same k => exact congrArg c (sortEq k)
-  | last e a b => cases sortEq a; cases sortEq b; exact e
-  | more _ a _ => exact (apart a.symm).elim
-
-private theorem agree (r : Rules P c) (g : D P Γ m T) (h : D P Γ m U) : Agree c T U := by
-  induction m generalizing Γ T U with
-  | var =>
-    cases view g with
-    | varAt a x =>
-      cases view h with
-      | varAt b y =>
-        cases lookupEq a b
-        exact .same (x.symm.trans y)
-  | sort =>
-    cases view g with
-    | ax a x =>
-      cases view h with
-      | ax b y => exact .last (r.ax a b) x y
-  | pi _ _ _ j =>
-    cases view g with
-    | prod _ b p x =>
-      cases view h with
-      | prod _ d q y =>
-        exact .last ((r.rule p).2.symm.trans ((j b d).colour.trans (r.rule q).2)) x y
-  | lam _ _ _ j =>
-    cases view g with
-    | abs b _ x =>
-      cases view h with
-      | abs d _ y => exact .more (j b d) x y
-  | app _ a i _ =>
-    cases view g with
-    | app b _ x =>
-      cases view h with
-      | app d _ y => exact ((i b d).call a).move x y
+/-- Every pair licensed by the signature has one colour. -/
+private theorem jointColour (r : Rules P c) (p : SortPaths.Joint P s t) : c s = c t := by
+  induction p with
+  | diag => rfl
+  | ax x y => exact r.ax x y
+  | prod p q _ _ _ ih => exact (r.rule p).2.symm.trans (ih.trans (r.rule q).2)
 
 theorem uniqueColour (r : Rules P c) (g : D P Γ m (sort s)) (h : D P Γ n (sort t))
-    (q : Conv m n) : c s = c t := by
-  obtain ⟨_, l, k⟩ := q.join
-  exact (agree r (Subject.reduction g l) (Subject.reduction h k)).colour
+    (q : Conv m n) : c s = c t :=
+  jointColour r (SortPaths.joint g h q)
 
 /-- Define a total colouring. Only the value on sorted types matters. -/
 noncomputable def paint (P : Spec S) (c : S → Bool) (x : Node S) : Bool := by
@@ -105,7 +39,7 @@ theorem value (r : Rules P c) {x : Node S} (k : D P x.ctx x.type (sort s)) :
   | false =>
     apply decide_eq_false
     rintro ⟨t, d, p⟩
-    exact Bool.false_ne_true (e.symm.trans ((agree r k d).colour.trans p))
+    exact Bool.false_ne_true (e.symm.trans ((uniqueColour r k d (.red .refl)).trans p))
 
 /-- Adding an argument of the starting colour cannot change any list.
     The codomain retains that colour after each actual substitution. -/
