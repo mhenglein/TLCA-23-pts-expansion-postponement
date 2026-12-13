@@ -26,13 +26,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test cofinal formation of products.
 
+- [A006: Can a reader recover the local proof?](../research/approaches/A006.md) (completed)
+  - Owner: Codex TLCA-23 paper
+  - Next: Keep the application criterion separate from this paper.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-23 literal
   - Next: Check product formation for historical EP.
 
-- [C002: A local characterization of historical EP](../research/claims/C002.md) (supported)
+- [C002: A local characterization of historical EP](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-23
   - Next: Test cofinal formation of products.
 

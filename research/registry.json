@@ -75,7 +75,10 @@
         "formal/FrontierResearch/Beta.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "A004",
@@ -91,7 +94,10 @@
         "formal/FrontierResearch/Regular.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "A005",
@@ -108,12 +114,15 @@
         "formal/FrontierResearch/Repair.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "C002",
       "title": "A local characterization of historical EP",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C002.md",
       "next_step": "Test cofinal formation of products.",
@@ -124,7 +133,10 @@
         "formal/FrontierResearch/Repair.lean",
         "formal/audit.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/criterion.md",
+        "reviews/paper.md"
+      ]
     },
     {
       "id": "Q002",
@@ -141,6 +153,25 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A006",
+      "title": "Can a reader recover the local proof?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 paper",
+      "path": "research/approaches/A006.md",
+      "next_step": "Keep the application criterion separate from this paper.",
+      "depends_on": [
+        "C001",
+        "C002"
+      ],
+      "evidence": [
+        "output/pdf/one-codomain.pdf",
+        "paper/build.py"
+      ],
+      "reviews": [
+        "reviews/paper.md"
+      ]
     }
   ]
 }

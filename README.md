@@ -1,5 +1,7 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
+[Four-page paper](output/pdf/one-codomain.pdf) · [First reading](reviews/paper.md) · [Definition review](reviews/criterion.md)
+
 **The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
 
 [Lean proves an equivalent local question](research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](research/questions/Q002.md) is to find that type or rule out every choice in one example.
