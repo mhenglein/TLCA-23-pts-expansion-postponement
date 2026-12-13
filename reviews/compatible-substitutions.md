@@ -167,3 +167,15 @@ lake build FrontierResearch.CompatibleSubstitutions.Dependent
 lake env lean ../results/compatible-substitutions/DependentAudit.lean
 lake env leanchecker --fresh FrontierResearch.CompatibleSubstitutions.Dependent
 ```
+
+Independent reading confirmed the indices in fn and arg, including
+the lift under y. The premises on D, w and Y are plans, while z w:J
+and the checker typing are separate R inputs. Arbitrary derivations
+cannot be substituted for the plans by this proof.
+
+At 13a985c46e8654c7aafeb770693e1092cd05ef2b clean infrastructure
+passed, E001 UNKNOWN, aggregate INCONCLUSIVE. Fresh kernel replay
+passed separately for Tower, NestedTest and Dependent. All three
+are needed for the shared import and audit handoff. The combined
+repository formal gate is pending integration. This final check
+record changes no proof input.
