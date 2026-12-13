@@ -44,3 +44,5 @@
 [A023](approaches/A023.md) proves [exact restoration of assigned types](claims/C015.md) for two classes of systems. [Q014](questions/Q014.md) asks whether expansion postponement holds in their common one-sort test case. This is distinct from the test of the multivalued boundary in Q013.
 
 [A024](approaches/A024.md) resolves [Q013](questions/Q013.md) negatively in general. [The counterexample](claims/C016.md) still admits postponement. It leaves open weakening the exact image equality to reduction.
+
+[A025](approaches/A025.md) presents the two class equivalences and their limit in [When one sort suffices](../output/pdf/one-sort.pdf). It clarifies the prefix argument after independent review.

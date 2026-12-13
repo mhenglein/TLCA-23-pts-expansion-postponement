@@ -972,6 +972,25 @@
       "reviews": [
         "reviews/many-sorts.md"
       ]
+    },
+    {
+      "id": "A025",
+      "title": "Can the one-sort equivalences and their limit be reconstructed from a short paper?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A025.md",
+      "next_step": "Investigate the remaining one-sort case in Q014.",
+      "depends_on": [
+        "C015",
+        "C016"
+      ],
+      "evidence": [
+        "output/pdf/one-sort.pdf",
+        "paper/sorts.py"
+      ],
+      "reviews": [
+        "reviews/sorts-paper.md"
+      ]
     }
   ]
 }
