@@ -93,15 +93,20 @@ Say \(m\) handles reductions at \(T\) in \(\Gamma\) when}
 \end{formulas}
 
 \Para{Given a class \(K\) of triples, \(F(K)\) consists of the legal triples passing the following test for every choice.
-Map the variables of \(\Gamma\) to variables in any \(R\)-valid \(\Delta\), preserving all \(D\) and \(R\) judgments.
-Here each declaration of \(\Delta\) has an \(R\)-sorted type in its preceding context.
-Rename \(m\) and \(T\) by this map.}
+Use every map \(\rho\) from variables of \(\Gamma\) to variables of an \(R\)-valid \(\Delta\) such that, for \(J=D,R\) and all \(v,V\),}
 
-\Para{Append any finite list of arguments, including none.
+\begin{formulas}
+  \(\Gamma\vdash_J v\ty V\) implies \(\Delta\vdash_J v\rho\ty V\rho\).\par
+\end{formulas}
+
+\Para{A \(J\)-valid context types every axiom and each variable at its declared type in \(J\).
+Start at \(m\rho,T\rho\).
+Append any finite list of arguments, including none.
 At each step choose a \(D\)-sorted product \(\Pi x\ty A.B\) convertible to the current type.
 Use \(\Delta \judg{D} d\ty A\) with \((\Delta,d,A)\) in \(K\).
 Apply the current term to \(d\) and continue at \(B[d/x]\).
-The result must handle reductions at each type convertible to the ending type.}
+Choose any ending type \(V\) convertible to the last type, even for the empty list.
+The applied term must handle reductions at \(V\).}
 
 \Para{A fixed point \(F(K) = K\) suffices for the theorem.
 Appendices \(B\) and \(C\) prove that every \(R\) judgment then handles reductions.
@@ -158,12 +163,13 @@ Then \(L \subseteq K \subseteq J \subseteq U\).}
 \Para{We have \(K \subseteq F(J)\).
 Members of \(L\) pass against \(U\).
 A red gap passes against \(L\).
-Failure against \(J\) would give an arrow to a blue gap in \(J\), impossible.
+Failure against \(J\) would give an arrow into \(J\) outside \(L\).
+Closure and the colour change force its target to be blue, excluded from \(J\).
 Also \(F(K) \subseteq J\).
 Anyone passing against \(K\) belongs to \(U\).
-A blue gap passes against \(K\) only if there is an arrow to a red gap outside \(K\), since it fails against \(U\).
-This too is impossible.
-Hence \(K,J\) strictly refines our maximal pair.}
+If a blue gap passed against \(K\), its failure against \(U\) would give an arrow into \(U\) outside \(K\).
+Closure and the colour change force a red target, already in \(K\).
+Thus the pair \(K,J\) strictly refines our maximal pair.}
 
 \Heading{Where to start in the rule table}
 
@@ -188,28 +194,30 @@ Since \(A \Rto D\), the argument \(d\ty A\) has type \(D\) by ordinary conversio
 So \(E[d/x]\ty q\).
 Thus \(D\) represents \(A\) at \(p\) and \(E[d/x]\) represents \(B[d/x]\) at \(q\).}
 
-\Para{Suppose a list derived with a larger class has no derivation with a smaller class at the same ending type.
-Take the first triple outside the smaller class.
-There is one, or the derivation works unchanged.
-Until then take only \(r \to q\).
-Use \(E[d/x]\ty q\) with the actual \(d\) to repeat the join at the next product, now with result sort \(q\).
-The separate edge \(r \to p\) leads to \(D\).
-Take it only at the missing triple.
-If the second triple is missing we get}
+\Para{Suppose the same arguments and ending type \(V\) have no derivation over a smaller class.
+Induct on the given list.
+An empty list uses only conversion, independent of the class.
+If the first triple is missing, take \(r \to p\) to the representative \(D\).
+Otherwise the tail at \(B[d/x]\) is missing, since prefixing the same choice would suffice.
+Take \(r \to q\) and repeat with \(E[d/x]\ty q\).
+For a missing second triple this gives}
 
 \begin{formulas}
   \((p,q,r)\) and \((p',q',q)\)\qquad walk \(r \to q \to p'\).\par
 \end{formulas}
 
-\Para{For \(x \to y\) a failing list over \(M\) with \(y\) added has no derivation over \(M\) at that end type.
-Thus \(y\) is missing.
-Renaming preserves the starting representative.
-From its sort we reach one for \(y\) with one domain step.}
+\Para{For \(x \to y\), rename a representative of the type of \(x\) by the map of a failed test over \(M\cup\{y\}\).
+Its sorting persists.
+Any \(M\) derivation with the same arguments and \(V\) would make the identical applied term handle reductions at \(V\), a contradiction.
+The missing triple must be \(y\).
+Exactly one domain step occurs.}
 
 \Heading{Lists after substitution}
 
 \Para{Call \(T\) in \(\Gamma\) clear if after every \(D\)-typed substitution into any \(D\)-valid \(\Delta\), every \(U\) list at the substituted type is an \(L\) list at the same ending type.
-This persists under typed substitution by composition, and under conversion by reusing the same first product or the ending conversion for an empty list.}
+Each image has its substituted declaration type in \(D\).
+Compose substitutions to preserve clarity.
+For a convertible start reuse the first product or, on an empty list, compose conversions.}
 
 \Sources{%
   \Proof{Directed}{41}{Refinement}\sep
@@ -227,8 +235,10 @@ This persists under typed substitution by composition, and under conversion by r
 
 \Para{Sorts are clear since they admit only empty lists.
 A type with a \(D\) sort from which no mark is reachable is clear.
-Its sorting persists after substitution.
-A missing list would give a reachable mark by page 3.
+Indeed take any typed \(\sigma\) into any \(D\)-valid \(\Delta\).
+Ordinary substitution preserves the sorting with the same sort.
+A \(U\) list missing from \(L\) there would reach a representative of a gap in \(\Delta\) by page 3.
+Marks include all contexts, contradicting the hypothesis.
 No gap type is clear.
 Each gap passes against \(L\) and clarity would let it pass against \(U\), since permitted renamings are typed substitutions by variable lookup.}
 
@@ -241,25 +251,31 @@ Empty lists work directly.}
 
 \Heading{Two D assignments T,V to one subject m}
 
-\Para{Use the inductive comparison with these three clauses, relative to \(s\) on page 3.}
+\Para{Use these inductive clauses for the chosen \(s\).}
 
 \Para{1. \(T \equiv V\).\\ 2. \(T \equiv p\) and \(V \equiv q\) for sorts \(p,q\).
 If \(s\) reaches them with opposite parities, \(m\) is clear.\\ 3. \(m \Rto \lambda x\ty A.b,T \equiv \Pi x\ty A.E\) and \(V \equiv \Pi x\ty A.H\).
 \(A\) has a \(D\) sort and the comparison holds for \(b\) at \(E,H\) under \(x\ty A\).}
 
 \Para{Conversion of \(T,V\) and prefixing steps to \(m\) preserve this comparison.
-So does typed substitution by induction, using stability of clarity in 2 and lifting under the sorted binder in 3.
+In 2 this uses clarity under conversion of \(m\).
+For typed substitution induct on the comparison.
+Use substitution in 1 and composition in 2.
+In 3 ordinary substitution sorts \(A\sigma\).
+Lift by fixing \(x\) and weakening older images into \(\Delta,x\ty A\sigma\), then use induction on \(b\).
 Suppose \(T,V\) are sorts reached with opposite parities and \(m\) has both types in \(D\).
-In 1 the sorts coincide by normality, so no mark is reachable from that sort.
-This makes \(m\) clear by its sorting.
+In 1 the sorts coincide by normality, so no mark is reachable and \(m\) is clear.
 In 2 normality identifies \(p,q\) with \(T,V\), giving clarity directly.
-In 3 a sort would convert to a product.}
+Clause 3 contradicts sort normality and product inversion.}
 
 \Para{Prove the comparison by induction on \(m\), using generation up to conversion.
 Variables use 1 by lookup.
 Sorts use 2.
-Products use 2 since taking both domain steps or both codomain steps preserves the parity difference.
-Thus both components are clear by induction, the latter in the same extended context.
+For products use 2.
+Extending opposite walks by both domain steps or both codomain steps keeps them opposite.
+Apply induction at these literal input sorts, then the preceding paragraph.
+Both components are clear, the second in the same extended context.
+Use the product property above.
 Lambdas use 3 on their bodies.}
 
 \Para{At \(g\,d\) compare the products assigned to \(g\).
@@ -445,8 +461,9 @@ Domain induction gives \(A' \Rto X\) with \(\Delta \judg{R} X\ty p\).}
 \Para{In \(\Delta,x\ty X\) the variable is safe at \(X\) by Appendix \(B\).
 It is safe at \(A_0\) by conversion.
 In \(D\) it has type \(A_0\) since \(A_0 \Rto X\) and ordinary substitution gives \(A_0\ty p\).
-The older images weaken by the permitted inclusion into \(\Delta,x\ty X\).
-This proves both requirements for the lifted substitution.
+The new context is \(R\)-valid by start and weakening with \(X\ty p\).
+The inclusion preserves all \(R,D\) judgments by weakening, hence transports safety and the typings of all older images.
+This proves both requirements for the lift.
 Codomain induction now gives \(B' \Rto Y\) with \(\Delta,x\ty X \judg{R} Y\ty q\).
 Form \(\Pi x\ty X.Y\) at \(r\).}
 
@@ -467,9 +484,12 @@ Use conversion for any other ending type.}
 
 \Para{With first argument \(d\ty J\), the chosen product \(\Pi x\ty J.E\) is convertible to \(\Pi x\ty A_0.B_0\).
 Product inversion gives \(J \equiv A_0\) and \(E \equiv B_0\).
-Convert \(d\) to \(A_0\) in \(D\) and use safety there from membership in \(K\).
-Extend \(\sigma\) by \(x\) mapped to \(d\).
-Body induction accepts the tail since \(E[d/x] \equiv B_0[d/x]\).
+Ordinary substitution sorts \(A_0\), so \(d\ty A_0\) in \(D\).
+Membership in \(K=F(K)\) gives safety at \(J\), hence at \(A_0\).
+Extend \(\sigma\) by \(x\) mapped to \(d\) in the unchanged \(\Delta\).
+Older images keep both properties since their types omit \(x\).
+Body induction gives Test at \(B_0[d/x]\), hence at \(E[d/x]\) by conversion.
+This covers the given tail and its exact ending type.
 The applied lambda contracts to this body with the same tail.
 Use the expansion property of \(H\) from Appendix \(B\).}
 
