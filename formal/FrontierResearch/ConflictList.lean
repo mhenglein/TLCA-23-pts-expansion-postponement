@@ -53,16 +53,16 @@ private theorem Shape.call (h : Shape I s Γ m (pi A E) (pi X Y)) (g : D P Γ a 
 /-- The equality case is essential. Two routes to the very same sort
     can disagree below the chosen component, even at a variable. -/
 private theorem Shape.stop (h : Shape I s Γ m (sort p) (sort q))
-    (ok : Signed P) (min : Bottom P (Live I) s) (g : D P Γ m (sort p))
+    (ok : ¬ Path P s s true) (min : Bottom P (Live I) s) (g : D P Γ m (sort p))
     (l : Path P s p d) (r : Path P s q (!d)) : Clear I Γ m := by
   cases h with
   | same e =>
     cases sortEq e
-    exact dead g (fun _ k => noLive ok min l r k)
+    exact dead g (fun _ k => noLiveAt ok min l r k)
   | last f x y => cases sortEq x; cases sortEq y; exact f l r
   | more _ _ _ a _ => exact (apart a.symm).elim
 
-private theorem compare (ok : Signed P) (min : Bottom P (Live I) s) (t : Tight I)
+private theorem compare (ok : ¬ Path P s s true) (min : Bottom P (Live I) s) (t : Tight I)
     (g : D P Γ m T) (h : D P Γ m U) : Shape I s Γ m T U := by
   induction m generalizing Γ T U with
   | var =>
@@ -100,7 +100,7 @@ private theorem compare (ok : Signed P) (min : Bottom P (Live I) s) (t : Tight I
 
 /-- The two ordinary representatives may be different terms.
     Only parities at a gap are required to agree. -/
-theorem conflict {x : Node S} (ok : Signed P) (min : Bottom P (Live I) s)
+theorem conflictAt {x : Node S} (ok : ¬ Path P s s true) (min : Bottom P (Live I) s)
     (t : Tight I) (z : Gap I x)
     (a : AtSort P x.ctx x.type p) (b : AtSort P x.ctx x.type q)
     (l : Path P s p d) (r : Path P s q (!d)) : False := by
@@ -110,5 +110,11 @@ theorem conflict {x : Node S} (ok : Signed P) (min : Bottom P (Live I) s)
   have g := Subject.reduction u j
   have h := compare ok min t g (Subject.reduction v k)
   exact z.2 (lower t z.1 ((h.stop ok min g l r).change (c.trans (.red j))))
+
+theorem conflict {x : Node S} (ok : Signed P) (min : Bottom P (Live I) s)
+    (t : Tight I) (z : Gap I x)
+    (a : AtSort P x.ctx x.type p) (b : AtSort P x.ctx x.type q)
+    (l : Path P s p d) (r : Path P s q (!d)) : False :=
+  conflictAt (ok s) min t z a b l r
 
 end FrontierResearch.ConflictList

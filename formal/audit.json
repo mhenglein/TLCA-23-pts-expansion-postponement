@@ -6277,6 +6277,175 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.RuleRoute.noLiveAt",
+      "module": "FrontierResearch.RuleRoute",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ConflictList.conflictAt",
+      "module": "FrontierResearch.ConflictList",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.LocalSign.excludeAt",
+      "module": "FrontierResearch.LocalSign",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SignedRules.enlarge",
+      "module": "FrontierResearch.SignedRules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RigidList.lowerAt",
+      "module": "FrontierResearch.RigidList",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RigidList.plugRigid",
+      "module": "FrontierResearch.RigidList",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RigidList.transfer",
+      "module": "FrontierResearch.RigidList",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.RigidList.opportunity",
+      "module": "FrontierResearch.RigidList",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Component.moveOdd",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Component.locate",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Component.finite",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Component.obstruction",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Component.enlarge",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Component.supported",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Component.postponement",
+      "module": "FrontierResearch.Component",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.oneWay",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.mixedPasses",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.mixedEP",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.inside",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.lastStep",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.simplePasses",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.polyBlocked",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.newProduct",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ComponentTest.diagonal",
+      "module": "FrontierResearch.ComponentTest",
+      "allowed_axioms": []
     }
   ]
 }

@@ -74,14 +74,18 @@ theorem choose (T : Table S) {live : S → Prop} (a : live s) :
   | @cod p q r b _ h => exact List.mem_flatMap.mpr ⟨(p,t,r), h, .tail _ (.head _)⟩
 
 /-- A return path would make one of the two closed walks odd. -/
-theorem noLive {live : S → Prop} (h : Signed P) (m : Bottom P live s)
+theorem noLiveAt {live : S → Prop} (h : ¬ Path P s s true) (m : Bottom P live s)
     (l : Path P s t b) (r : Path P s t (!b)) (p : Reach P t v) : ¬ live v := by
   intro a
   obtain ⟨d, w⟩ := p.trans (m ((show Reach P s t from ⟨_, l⟩).trans p) a)
   cases b <;> cases d
-  · exact h s (r.append w)
-  · exact h s (l.append w)
-  · exact h s (l.append w)
-  · exact h s (r.append w)
+  · exact h (r.append w)
+  · exact h (l.append w)
+  · exact h (l.append w)
+  · exact h (r.append w)
+
+theorem noLive {live : S → Prop} (h : Signed P) (m : Bottom P live s)
+    (l : Path P s t b) (r : Path P s t (!b)) (p : Reach P t v) : ¬ live v :=
+  noLiveAt (h s) m l r p
 
 end FrontierResearch.RuleRoute

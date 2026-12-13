@@ -6,7 +6,7 @@ universe u
 variable {S : Type u} {P : Spec S} {T : Table S} {Γ : List (Tm S)} {m A : Tm S}
   {r : S → Nat} {c : S → Bool} {s t : S} {b : Bool}
 
-private theorem enlarge (e : In T P) (h : R T.spec Γ m A) : R P Γ m A := by
+theorem enlarge (e : In T P) (h : R T.spec Γ m A) : R P Γ m A := by
   induction h with
   | ax a => exact .ax (e.1 a)
   | start _ i => exact .start i
