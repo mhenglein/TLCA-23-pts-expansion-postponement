@@ -9202,12 +9202,12 @@
       ]
     },
     {
-      "name": "FrontierResearch.PairedSort.Test.excluded",
+      "name": "FrontierResearch.PairedSortTest.excluded",
       "module": "FrontierResearch.PairedSortTest",
       "allowed_axioms": []
     },
     {
-      "name": "FrontierResearch.PairedSort.Test.uniform",
+      "name": "FrontierResearch.PairedSortTest.uniform",
       "module": "FrontierResearch.PairedSortTest",
       "allowed_axioms": [
         "propext",
@@ -9216,12 +9216,12 @@
       ]
     },
     {
-      "name": "FrontierResearch.PairedSort.Test.included",
+      "name": "FrontierResearch.PairedSortTest.included",
       "module": "FrontierResearch.PairedSortTest",
       "allowed_axioms": []
     },
     {
-      "name": "FrontierResearch.PairedSort.Test.exampleBoth",
+      "name": "FrontierResearch.PairedSortTest.exampleBoth",
       "module": "FrontierResearch.PairedSortTest",
       "allowed_axioms": [
         "propext",

@@ -1,7 +1,7 @@
 import FrontierResearch.PairedSort
 
-namespace FrontierResearch.PairedSort.Test
-open Tm Regular SortPaths
+namespace FrontierResearch.PairedSortTest
+open Tm Regular SortPaths PairedSort
 
 inductive Level
   | c | i | p | u | q
@@ -70,4 +70,4 @@ theorem exampleBoth (b : Bool) :
   obtain ⟨_,_,_,g,_⟩ := active h
   cases g
 
-end FrontierResearch.PairedSort.Test
+end FrontierResearch.PairedSortTest
