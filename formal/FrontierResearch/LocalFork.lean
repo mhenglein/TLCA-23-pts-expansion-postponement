@@ -9,7 +9,7 @@ variable {S : Type u} {P : Spec S} {Γ : List (Tm S)}
 
 /-- The fork is applied to terms in P, without changing the sort set.
     The checker only uses the entries at the two formation inputs. -/
-private theorem recover (g : Gate P e q r) (test : Test P e q r)
+theorem recover (g : Gate P e q r) (test : Test P e q r)
     (rule : P.rule p e e)
     (k : R P Γ (var 0) (checker e A B))
     (x : R P Γ A (sort p)) (d : R P (A :: Γ) b B)
