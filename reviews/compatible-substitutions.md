@@ -57,3 +57,49 @@ reader confirmed that exactPair keeps the sort and U context. They
 requested a separate citation for the stronger per-answer equality.
 The note now points to the public extract lemma. The reader also
 confirmed the confluence correction above.
+
+## Follow-up on the x-headed abstraction
+
+Base 62ad8ee4795a2345fdd0e75980b2e28e9e6ded3b.
+Proof snapshot fac1222653951fcea3cc0340b874e3adbe3896a4.
+
+- [OneHead](../formal/FrontierResearch/CompatibleSubstitutions/OneHead.lean)
+  constructs the inputs and discharges k with an actual typed constant
+  lifted past x. The explicit negative premise excludes every old
+  assignment at T. Without that premise the reduction handles the easy
+  case directly. The construction reuses C032's encode and decode.
+- [FixedBody](../formal/FrontierResearch/CompatibleSubstitutions/FixedBody.lean)
+  needs the raw instantiated body of U as V. An arbitrarily reduced
+  assignment would not justify the principal-result argument. The rule
+  forming the extracted arrow need not return e. Its exact input sorts
+  survive instantiation and strengthening. Only the final k application
+  returns e. The universal equivalence is for Ω, not pointwise in every P.
+- [Strict control](../formal/FrontierResearch/CompatibleSubstitutions/OneHeadTest.lean)
+  checks both the impossibility of the old codomain and an answer with
+  the unchanged body. The proof of taggedRepair uses a plan for b:D
+  with its parameter unmarked, not a plan for λd:e.x a. The latter
+  would fail the head check.
+
+At the proof snapshot, clean infrastructure PASS and E001 UNKNOWN
+(aggregate INCONCLUSIVE). Python 3.12.5 and Lean 4.33.1. Scoped build
+and fresh kernel replay PASS. Of 18 theorem reports, arrowSort and
+binder need no axioms. calls, universal and fixedCriterion use propext,
+Classical.choice and Quot.sound. The remaining 13 use propext and
+Quot.sound. No shared audit or import files changed. Add OneHeadTest
+as a further root on integration. Repository-wide formal gate pending.
+
+```sh
+python3 scripts/reproduce.py --output "$(mktemp -d -t c82one)/check"
+cd formal
+lake build FrontierResearch.CompatibleSubstitutions.OneHeadTest
+lake env lean ../results/compatible-substitutions/OneHeadAudit.lean
+lake env leanchecker --fresh FrontierResearch.CompatibleSubstitutions.OneHeadTest
+```
+
+Independent reading confirmed the equivalences and strict example.
+The reader highlighted that k belongs to the prefix of the constructed
+pair instance. Its body contains k, so the sorting context is exactly
+Γ,k:K,x:U. Only the extracted arrow is sorted in Γ alone. The negative
+premise belongs to Test and Unchanged, not fixed. The scope of a comes
+from typing x a with a weakened from the prefix. No separate closedness
+test or normality assumption is imposed on a.
