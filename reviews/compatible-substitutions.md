@@ -103,3 +103,67 @@ pair instance. Its body contains k, so the sorting context is exactly
 premise belongs to Test and Unchanged, not fixed. The scope of a comes
 from typing x a with a weakened from the prefix. No separate closedness
 test or normality assumption is imposed on a.
+
+## Nested parameter application
+
+Base 74d63984dff2ac8327dbc22ec434982f42e6e83f.
+Proof snapshot a369b74d59bcf143b0f4f60c917990ae7414d068. The main
+branch advanced to f2265cf during this work. Its new domain modules
+do not change these proof inputs. Integration remains serialized at #85.
+
+A separate reader checked both stages. In [Nested](../formal/FrontierResearch/CompatibleSubstitutions/Nested.lean),
+readEta requires a bound on every assignment to every reduct of a call.
+topG uses the actual product declaration to supply it. The two occurrences
+of the call may reduce differently. Only the second occurrence is used
+for extraction. The first is checked too when constructing the exact tag.
+Layer.strict is an assumption for general inputs. It follows from the
+forbidden old assignment in the universal reduction. The proofs do
+not require an R sort for the argument's assigned type.
+
+In [NestedDescent](../formal/FrontierResearch/CompatibleSubstitutions/NestedDescent.lean)
+and [Tower](../formal/FrontierResearch/CompatibleSubstitutions/Tower.lean),
+the reader confirmed the length and two-way invariant for exact stacks.
+For clarity, the additional path in Next points **from V to the tag**.
+Only the backward implication for solvability follows through this
+path. No bound on term size or normalization is used. create constructs
+a new strict layer without using a solution of the old one. Its last
+argument changes from an application to a lambda. Choosing the domain
+by fresh weakening is essential for the instance equation. The two
+examples in [NestedTest](../formal/FrontierResearch/CompatibleSubstitutions/NestedTest.lean)
+have distinct old assignments and both end with a sorted exact tag.
+
+At the proof snapshot clean infrastructure passed on Python 3.12.5.
+E001 reproduced UNKNOWN, leaving the diagnostic aggregate INCONCLUSIVE.
+Lean 4.33.1 built the scoped modules. Of 37 theorem reports, formG and
+smaller have no axioms. Check.lower uses propext only. criterion,
+descend, restricted and lastCriterion use propext, Classical.choice
+and Quot.sound. The other 30 use propext and Quot.sound.
+
+```sh
+python3 scripts/reproduce.py --output "$(mktemp -d -t c82nested)/check"
+cd formal
+lake build FrontierResearch.CompatibleSubstitutions.Tower FrontierResearch.CompatibleSubstitutions.NestedTest
+lake env lean ../results/compatible-substitutions/NestedAudit.lean
+lake env leanchecker --fresh FrontierResearch.CompatibleSubstitutions.Tower
+lake env leanchecker --fresh FrontierResearch.CompatibleSubstitutions.NestedTest
+```
+
+### Dependent extension
+
+At ec1200f1727e2f66f70eb69e0a70a61e05bdd7d1 the positive result
+[Dependent.sorted](../formal/FrontierResearch/CompatibleSubstitutions/Dependent.lean)
+builds the product at the original V. The assigned type of w in the
+source plan is the twice-weakened M. The plan for Y is in the new
+context and need not be the old formation proof. align uses variable
+inversion and de Bruijn substitution to derive conversion of the two
+codomains from the old assignment J. A separate proof of that
+conversion is not an input. The subject of the new lambda is unchanged
+after the specified substitution. All three reports for inner, align
+and sorted contain exactly propext and Quot.sound.
+
+```sh
+cd formal
+lake build FrontierResearch.CompatibleSubstitutions.Dependent
+lake env lean ../results/compatible-substitutions/DependentAudit.lean
+lake env leanchecker --fresh FrontierResearch.CompatibleSubstitutions.Dependent
+```
