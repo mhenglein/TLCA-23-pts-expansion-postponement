@@ -1,0 +1,41 @@
+{
+  "LEAN_NUM_THREADS": 1,
+  "entry": "FrontierResearch.BlockedCalls.LossChain.Surface",
+  "exact_axiom_sets": {
+    "none": 20,
+    "propext": 1,
+    "propext Classical.choice Quot.sound": 30,
+    "propext Quot.sound": 44
+  },
+  "kernel": "leanchecker --fresh",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "normalized_check_sha256": "67efbbe117ae8872fa0c7c790f1f1284bbcd55fff43ddce25ac42f2afffc49f6",
+  "public_theorems": 95,
+  "python": "3.12.5",
+  "revision": "2e636a5782344b4e782b49830be9c830b689a69f",
+  "scoped_modules": 19,
+  "sha256": {
+    "experiments/blocked-calls/check.py": "c9ef46e284c9dd45104f351b11d7ebfdeb7a5903e0c13389eb5ed16ac785aa8c",
+    "experiments/blocked-calls/loss/replay.py": "11d79100222c9b9e361e871f004ea684d244f87919f21466c090fe191ba0ff52",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Approximation.lean": "9b810118e74de34a6d15e95594b7fae7eb37044b7ebe3baeba3dc966b1238589",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Build.lean": "ac4a03e6ee966149f80119392d8cdfc9ec687b3f96f7782fc6ab477cf15ffd7e",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Closed.lean": "ced8c3d2e7d50779e08c7cde2fc1c5636e20ec52a5198ad617875fb0240379ba",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Collapse.lean": "dedc6f68248f82eddaee349603e2f5932999be9dd9ebd1abf603ec60b9c59e97",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Delay.lean": "ce5f3bf98f43669a2e70f08ec24795be912712017590b7b3837162e673adf16c",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Example.lean": "37137904bbcf264b6bdea5e95f7160c850cf7fae7d35238856d5fb8a56d5a790",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Fixed.lean": "2c85d88aae451392583fe373121a8ee4c741f22f2181efdb2e673558d48b8bed",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Frozen.lean": "4def8c8cb7dcc74076d69efc329d4602d6307c4a28d3e5b8ea8af1d742e23ca5",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Function.lean": "d67226cde5a05892e60f3cf565a1c6cd77cb20658c2998525a8d0fdddf9ffdb8",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean": "865a85f54b2997dba5f18281a7ae56bed644bf042b020761bcd555f63dc760e2",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Probe.lean": "c13e4b305c3e3e34e302a79eff490ddd39f0027bab09f1cb8408061d24d5921c",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Products.lean": "6a875f8db1f18071c06e92291b0a6dda6bb3f5520c6fb2ee9073187f7d1df730",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Programs.lean": "2f7e7d1958d275447b73d0eaac9bfae87ae46c9930655ce4f2ac151913c54d7e",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Recovery.lean": "a9bcc4aa28885b95946ce2839f2f65f17d1dfef69d9849913c42bfaa1a393a91",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Sequences.lean": "a62e4cf03e929fdb51f4fbee19d7703436377b26c08975e3d697d83a329462fc",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Shape.lean": "9d27d5b05a0b6f178ab313cf4c84ae5cdb80ce25064a3c2896e39524794ad3f9",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Surface.lean": "ea1dbeb74af4aabb4dc2bd16dc79decfc065baf696e9522a59297a6c588de7f7",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Transport.lean": "afa618822ad70459a6efce00fb86fdaf40f06386be1e7a3b65e2d602a24462fa",
+    "formal/FrontierResearch/BlockedCalls/LossChain/Truncation.lean": "b89ec699b54773438d7a42fbc5d4630f99016f43e040df7be26e79d4a1401f2b"
+  },
+  "status": "PASS"
+}

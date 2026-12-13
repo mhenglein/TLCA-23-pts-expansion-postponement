@@ -1,0 +1,41 @@
+{
+  "LEAN_NUM_THREADS": 1,
+  "entry": "FrontierResearch.BlockedCalls.Full",
+  "exact_axiom_sets": {
+    "none": 14,
+    "propext": 5,
+    "propext Classical.choice Quot.sound": 27,
+    "propext Quot.sound": 50
+  },
+  "kernel": "leanchecker --fresh",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "normalized_check_sha256": "63b9f63c1fed2893b985ead43a328adccff3d5249fc38ac0b0b7b36d62f6a3f7",
+  "public_theorems": 96,
+  "python": "3.12.5",
+  "revision": "f885458397c24ffe7b0ef656c67c6647fb4008f2",
+  "scoped_modules": 20,
+  "sha256": {
+    "experiments/blocked-calls/check.py": "c9ef46e284c9dd45104f351b11d7ebfdeb7a5903e0c13389eb5ed16ac785aa8c",
+    "formal/FrontierResearch/BlockedCalls/Book.lean": "21144f27958a95273f53c4e8aaeded9b9b31d3c5da8528f12ee8bf7c0a520da6",
+    "formal/FrontierResearch/BlockedCalls/Checks.lean": "9cdc6454356d30f1011ad568e5c1fd672057032b03903d36fe0a8d26b19b8381",
+    "formal/FrontierResearch/BlockedCalls/Consequence.lean": "d876460d06e051918f714c4d13455bac863e4389b2290a00de6105933708500f",
+    "formal/FrontierResearch/BlockedCalls/Contact.lean": "ff1d63a62a5032383a77d39ac9f85883b62179643389a781b2bc605359393fbe",
+    "formal/FrontierResearch/BlockedCalls/Control.lean": "9e37f3c92c941d1427012c6b48f2504b9d057eef55536620088b8625008b4ca4",
+    "formal/FrontierResearch/BlockedCalls/Engine.lean": "d0e1b7120d5c4145e8848636b1e1bd52a8f898aa72ecf5cbb292f1f55d3916d0",
+    "formal/FrontierResearch/BlockedCalls/Example.lean": "f9dbf692428890eebc1a526614ff90ec382cf3721997061db6bfa0535fab973d",
+    "formal/FrontierResearch/BlockedCalls/Full.lean": "b3fc0ddecdabbfb1709c29dad750496635bac40186b5aef3dc761fe3f34a580d",
+    "formal/FrontierResearch/BlockedCalls/Handler.lean": "550c8e5eb061bec6aaf451820d06d75eaa7ba6911a814ac8969e57a050fdc9a7",
+    "formal/FrontierResearch/BlockedCalls/Indexed.lean": "22c1bfe3fbd7656f0dec0de5a530602df7507512db07c5e5c7b388ad720e2f8e",
+    "formal/FrontierResearch/BlockedCalls/Locations.lean": "d9d4ba1319c5c693631003986141d2af5cbaa8a8881fd9b2b178a978652a809b",
+    "formal/FrontierResearch/BlockedCalls/Loss.lean": "a270d8e6d9e2adcd31db91fc58bf4b08a35ad1a75a86a61956cdca96155e9514",
+    "formal/FrontierResearch/BlockedCalls/Minimal.lean": "68ee9b5d5909511a488626d3dc381c68b26e092a0e694e81de3822569d6a011f",
+    "formal/FrontierResearch/BlockedCalls/Open.lean": "6d8ea1cb508844906f6b37b76527a6fe1519bc6f049ec82ac468fe17d0ec88ae",
+    "formal/FrontierResearch/BlockedCalls/Outgoing.lean": "770fba7414399a755d428eae198e513bfc5577b53ae2a771e605915ab4badb7b",
+    "formal/FrontierResearch/BlockedCalls/Projection.lean": "0e587a003250c358130b12145ccd8d6cd8168195a5bc426a04346b543ff0e107",
+    "formal/FrontierResearch/BlockedCalls/Pure.lean": "8c1017d89219042829a63d17429a23fd970ed15f23045d4bc58154e2f07104db",
+    "formal/FrontierResearch/BlockedCalls/Source.lean": "3183059f735d7e726dd35974e27100588c4e7304521bed187e5b9bacdec06416",
+    "formal/FrontierResearch/BlockedCalls/Trace.lean": "d3d841342de9ca9f39af76d0d6fce92d06a49a527157b06da6b38cd75e12abf8",
+    "formal/FrontierResearch/BlockedCalls/Transport.lean": "2ccb9c8091dd8fd1b62a2fb82762ccd1474b8da96948af893a16b3a1ba3b94ab"
+  },
+  "status": "PASS"
+}
