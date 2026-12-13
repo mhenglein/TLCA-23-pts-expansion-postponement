@@ -121,6 +121,62 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.project",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.follow",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.criterion",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.lambdaPath",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.contract",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.liftStep",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parallel.binderCriterion",
+      "module": "FrontierResearch.Parallel",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

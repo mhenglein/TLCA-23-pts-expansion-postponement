@@ -15,3 +15,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Subject.failure
 #print axioms FrontierResearch.Root.follow
 #print axioms FrontierResearch.Root.criterion
+#print axioms FrontierResearch.Parallel.project
+#print axioms FrontierResearch.Parallel.follow
+#print axioms FrontierResearch.Parallel.criterion
+#print axioms FrontierResearch.Parallel.lambdaPath
+#print axioms FrontierResearch.Parallel.contract
+#print axioms FrontierResearch.Parallel.liftStep
+#print axioms FrontierResearch.Parallel.binderCriterion

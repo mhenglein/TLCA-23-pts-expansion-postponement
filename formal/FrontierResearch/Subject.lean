@@ -5,7 +5,7 @@ open Tm Regular Application
 universe u
 variable {S : Type u} {P : Spec S} {Γ Δ : List (Tm S)} {m a b A B X Y T : Tm S} {s t : S}
 
-private theorem pull (m : Tm S) (ρ : Nat → Nat) (h : Par (m.ren ρ) b) :
+theorem pull (m : Tm S) (ρ : Nat → Nat) (h : Par (m.ren ρ) b) :
     ∃ u, Par m u ∧ b = u.ren ρ := by
   induction m generalizing ρ b with
   | var => cases h; exact ⟨_, .var, rfl⟩

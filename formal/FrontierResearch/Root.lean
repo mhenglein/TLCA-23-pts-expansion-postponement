@@ -16,11 +16,11 @@ theorem necessary (ep : EP P) : Calls P := by
   obtain ⟨W, q, hw⟩ := Repair.drop (ep _ _ _ d)
   exact ⟨U, W, .refl, q, hw⟩
 
-private theorem arg {c : Tm S} (b : Tm S) (r : Red a c) : Red (b.inst a) (b.inst c) :=
+theorem arg {c : Tm S} (b : Tm S) (r : Red a c) : Red (b.inst a) (b.inst c) :=
   r.preserve (Q := fun t => Red (b.inst a) (b.inst t))
     (fun h p => h.trans ((Par.id b).inst p).red) .refl
 
-private theorem fromLam (r : Red (lam A b) T) :
+theorem fromLam (r : Red (lam A b) T) :
     ∃ X d, T = lam X d ∧ Red A X ∧ Red b d := by
   generalize e : lam A b = m at r
   induction r generalizing A b with
