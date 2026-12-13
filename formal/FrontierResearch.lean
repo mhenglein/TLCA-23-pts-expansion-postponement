@@ -19,6 +19,7 @@ import FrontierResearch.HeadTest
 import FrontierResearch.HeadCallTest
 import FrontierResearch.ChangeTest
 import FrontierResearch.NeutralTest
+import FrontierResearch.ContextTest
 namespace FrontierResearch
 open Tm
 
