@@ -1634,6 +1634,66 @@
       "reviews": [
         "reviews/constant-paper.md"
       ]
+    },
+    {
+      "id": "A038",
+      "title": "Where can changing the sort of a type fail?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A038.md",
+      "next_step": "Try to repair changes of sort at applications by allowing a reduct in Q024.",
+      "depends_on": [
+        "C015",
+        "C016",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/SortTransfer.lean",
+        "formal/FrontierResearch/SortPathTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sort-paths.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "A failed change of sort leads to an application",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C026.md",
+      "next_step": "Try to repair changes of sort at applications by allowing a reduct in Q024.",
+      "depends_on": [
+        "A038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/SortTransfer.lean",
+        "formal/FrontierResearch/SortPathTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sort-paths.md"
+      ]
+    },
+    {
+      "id": "Q024",
+      "title": "Can a change of sort be repaired by reducing the application?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q024.md",
+      "next_step": "Try to repair changes of sort at applications by allowing a reduct in Q024.",
+      "depends_on": [
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortPaths.lean",
+        "formal/FrontierResearch/SortTransfer.lean",
+        "formal/FrontierResearch/SortPathTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

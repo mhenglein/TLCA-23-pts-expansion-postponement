@@ -154,6 +154,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Investigate the strict mismatch in Q023.
 
+- [A038: Where can changing the sort of a type fail?](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -256,6 +260,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Decide the root test when the first argument needs a genuine final expansion.
 
+- [C026: A failed change of sort leads to an application](../research/claims/C026.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.
+
 ## Experiments
 
 No records yet.
@@ -353,3 +361,7 @@ No records yet.
 - [Q023: Can the first argument of a constant function force more than one expansion?](../research/questions/Q023.md) (open)
   - Owner: Unassigned
   - Next: Decide the root test when the first argument needs a genuine final expansion.
+
+- [Q024: Can a change of sort be repaired by reducing the application?](../research/questions/Q024.md) (open)
+  - Owner: Unassigned
+  - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.

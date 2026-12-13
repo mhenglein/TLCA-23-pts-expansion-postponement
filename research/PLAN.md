@@ -70,3 +70,5 @@
 [A036](approaches/A036.md) limits the step of [Q022](questions/Q022.md) to [one call of the constant function](claims/C025.md). [Q023](questions/Q023.md) asks about moving a single final expansion past this unused binder. Exact R substitution handles matching arguments. An example rules out preserving the exact assigned type in general.
 
 [A037](approaches/A037.md) presents the proof and example in [One unused binder](../output/pdf/one-unused-binder.pdf). [Q023](questions/Q023.md) is the remaining step. The paper proves its equivalence with the historical question. Three appendices give the inversion, reflection and transfer proofs.
+
+[A038](approaches/A038.md) derives a [signature test](claims/C026.md) for exact restoration and the pointwise two-variable equivalence. A failed change of sort leads to an application. [Q024](questions/Q024.md) allows the application to reduce and asks whether that suffices beyond the signature test.

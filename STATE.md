@@ -64,6 +64,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C025](research/claims/C025.md) narrows C024 to one fixed contraction. Equivalently one can ask if Final survives an unused binder. [Q023](research/questions/Q023.md) isolates the strict mismatch.
 
+[C026](research/claims/C026.md) gives a rule test extending both C015 and the pointwise result of C019. [Q024](research/questions/Q024.md) asks whether allowing a reduct at the application removes the remaining obstruction.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -102,5 +104,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A035, C024 | TLCA-23 universal-table | Fixed system, finite tables and one contraction 16351a0 |
 | A036, C025 | TLCA-23 constant-call | Root test and unused binder d305cef |
 | A037 | TLCA-23 constant-note | One unused binder b7e57ea |
+| A038, C026 | TLCA-23 sort-paths | Changing a sort eac2af7 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

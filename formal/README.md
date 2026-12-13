@@ -113,3 +113,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## The first argument of a constant function
 
 [ConstantCall](FrontierResearch/ConstantCall.lean) contains the three criteria for arbitrary systems, with the root step, a surrounding sort-valued function, or an unused binder on a final judgment. [ConstantTable](FrontierResearch/ConstantTable.lean) restricts the root test and closed sample test to Ω. [ConstantTest](FrontierResearch/ConstantTest.lean) isolates a necessary strict mismatch and gives a typed case where the original assignment cannot be kept after contraction. [Proof](../research/claims/C025.md) · [Review and 42 new audit entries](../reviews/constant-call.md)
+
+## Changing the sort of a type
+
+[SortPaths](FrontierResearch/SortPaths.lean) bounds the pairs of sorts of convertible terms and excludes cycles with no starting pair. [SortTransfer](FrontierResearch/SortTransfer.lean) traces a failed change in D or R to an application and gives a sufficient condition on the signature. It extends the hypotheses of both reflection and the pointwise two-variable criterion. [SortPathTest](FrontierResearch/SortPathTest.lean) covers a nonfunctional partial system with a genuine failure at an application and a separate system satisfying EP but failing the condition. [Proof](../research/claims/C026.md) · [Review and 20 audit entries](../reviews/sort-paths.md)
