@@ -1207,3 +1207,11 @@ import FrontierResearch
 #print axioms FrontierResearch.PairedSortTest.uniform
 #print axioms FrontierResearch.PairedSortTest.included
 #print axioms FrontierResearch.PairedSortTest.exampleBoth
+#print axioms FrontierResearch.PairedFit.weaker
+#print axioms FrontierResearch.PairedFit.fit
+#print axioms FrontierResearch.PairedFit.criterion
+#print axioms FrontierResearch.PairedFit.Test.oldFails
+#print axioms FrontierResearch.PairedFit.Test.same
+#print axioms FrontierResearch.PairedFit.Test.passes
+#print axioms FrontierResearch.PairedFit.Test.inhabited
+#print axioms FrontierResearch.PairedFit.Test.strict

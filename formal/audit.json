@@ -9227,6 +9227,58 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.PairedFit.weaker",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedFit.fit",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedFit.criterion",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.PairedFit.Test.oldFails",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedFit.Test.same",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedFit.Test.passes",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedFit.Test.inhabited",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.PairedFit.Test.strict",
+      "module": "FrontierResearch.PairedFit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
