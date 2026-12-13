@@ -650,6 +650,22 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A017",
+      "title": "Earlier criteria and delayed abstraction",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A017.md",
+      "next_step": "Compare any recovered full texts and keep the product-normalization obligation explicit.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "sources/README.md",
+        "sources/sha256.txt"
+      ],
+      "reviews": []
     }
   ]
 }

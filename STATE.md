@@ -18,6 +18,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [C011](research/claims/C011.md) shows one identity call forces cofinality of raw paths under precise closure laws. The new test still needs product formation. [Q010](research/questions/Q010.md) asks about restricting substitutions.
 
+[Further source checks](sources/README.md) cover earlier criteria, Siles’s delayed premise and the jiamo level theorem. They also record an objection to the induction in Poll’s Lemma 10. No repository proof uses it.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -35,5 +37,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A014, C009 | TLCA-23 growth | Grade growth 32e9967 |
 | A015, C010 | TLCA-23 layers | Restricted preservation and its limit acabdf1 |
 | A016, C011 | TLCA-23 probe | A single open call a4c2a57 |
+| A017 | TLCA-23 bibliography | Source comparison and four additional digests |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

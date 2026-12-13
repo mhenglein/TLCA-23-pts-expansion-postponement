@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Examine the role of typed substitution in the two-annotation test.
 
+- [A017: Earlier criteria and delayed abstraction](../research/approaches/A017.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Compare any recovered full texts and keep the product-normalization obligation explicit.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

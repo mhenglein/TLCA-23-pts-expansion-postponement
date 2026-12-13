@@ -28,3 +28,5 @@
 [A015](approaches/A015.md) reuses the product induction after a selected round. [C010](claims/C010.md) proves the extension and a limit imposed by variable domains. [Q009](questions/Q009.md) tests permission based on the whole redex.
 
 [A016](approaches/A016.md) proves a single test for cofinality even with permissions on whole redexes. [C011](claims/C011.md) uses arbitrary raw substitutions. [Q010](questions/Q010.md) separates the case of typed substitutions.
+
+[A017](approaches/A017.md) records additional prior criteria, the delayed lambda rule, a qualification to Poll’s substitution argument and a non-normalizing example covered by existing work. Keep restrictions on the specification distinct from restrictions on the reduction paths.
