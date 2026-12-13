@@ -30,6 +30,7 @@ import FrontierResearch.CastHead
 import FrontierResearch.DemandTest
 import FrontierResearch.ComponentTest
 import FrontierResearch.FreshTest
+import FrontierResearch.FamilyTest
 namespace FrontierResearch
 open Tm
 
