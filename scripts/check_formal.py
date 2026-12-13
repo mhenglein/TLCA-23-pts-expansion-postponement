@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
+"""Build the Lean project, audit exact axiom sets and replay its compiled proofs.
 
 This is a proof-tool check, not a scientific completeness check. It fails when
 the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
+when any named declaration changes its axiom set or replay coverage fails.
 """
 from __future__ import annotations
 
@@ -98,8 +98,7 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    run(["lake", "build", *("+" + m for m in sorted(modules))], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
@@ -121,11 +120,24 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+    # --fresh replays one root and its imports. A common namespace alone
+    # does not guarantee an import. Check the actual compiled header first.
+    roots = sorted(m for m in modules if not any(m.startswith(p + ".") for p in modules))
+    expected = set(modules)
+    for root in roots:
+        directory = FORMAL.joinpath(*root.split("."))
+        expected.update(".".join(p.relative_to(FORMAL).with_suffix("").parts)
+                        for p in directory.rglob("*.lean"))
+    report = run(["lake", "env", "lean", "--run", "../scripts/ReplayImports.lean", *roots], cwd=FORMAL)
+    imported = {line.removeprefix("imported ") for line in report.splitlines()
+                if line.startswith("imported ")}
+    missing = expected - imported
+    if missing:
+        raise SystemExit(f"modules missing from fresh replay: {', '.join(sorted(missing))}")
+    for root in roots:
+        run(["lake", "env", "leanchecker", "--fresh", root], cwd=FORMAL)
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); "
+          f"fresh kernel replay of {len(expected)} local module(s) via {', '.join(roots)})")
     return 0
 
 
