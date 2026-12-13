@@ -245,3 +245,9 @@ Q adds just (a,a,a) to P. It checks a closed application to the identity, with n
 ## Three typed corners
 
 [Raw paths and reopening](FrontierResearch/TypedDiamond.lean) preserve the condition on all common reducts through dependent products. [Four tests](FrontierResearch/TypedDiamondTest.lean#L10-L34) and [equivalences](FrontierResearch/TypedDiamondTest.lean#L85-L108) use the fixed Ω of the direct-call theorem. [Controls](FrontierResearch/TypedDiamondControl.lean) · [Review](../reviews/typed-diamond.md)
+
+## Disjoint contractions
+
+[Square and exact variable typings](FrontierResearch/DisjointProduct.lean#L21-L65) · [Universal test](FrontierResearch/DisjointProductTest.lean#L49-L91) · [Extraction and reconstruction](FrontierResearch/DisjointProductPoint.lean#L31-L70) · [Only the two side typings](FrontierResearch/DisjointProductSides.lean#L49-L63) · [Inhabited example and mismatch](FrontierResearch/DisjointProductControl.lean) · [Review](../reviews/disjoint-products.md)
+
+The universal criterion uses the direct-call theorem. The local reconstruction uses only the particular form of the products and the sort rules of Ω. The proof gives no corresponding result for arbitrary squares.

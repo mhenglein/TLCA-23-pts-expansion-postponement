@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[Disjoint contractions](../research/claims/C067.md).** One step changes the domain, the other the body. For this family, an R typing anywhere below their common fourth product suffices to type that product itself at e. The two side typings are required. [Review and control](../reviews/disjoint-products.md)
+
 **[Three typed corners](../research/claims/C066.md).** The two one-step reducts have the same R sort as the original term. Finding any common reduct with an R typing tests historical postponement. A strict mismatch passes and an untyped diamond fails. [Proof and checks](../reviews/typed-diamond.md)
 
 **[Typable common reducts](../research/claims/C065.md).** The open question asks only for an R-typable common reduct of two convertible closed R-typable terms, with an arbitrary returned type. A proof in one fixed system suffices. The pending case can be restricted to two incomparable products. [Checked cases](../reviews/same-subject.md)

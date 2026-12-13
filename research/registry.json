@@ -3888,6 +3888,32 @@
       ]
     },
     {
+      "id": "A086",
+      "title": "Separate the two contractions",
+      "status": "completed",
+      "owner": "Codex TLCA-23 disjoint products",
+      "path": "research/approaches/A086.md",
+      "next_step": "Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.",
+      "depends_on": [
+        "C024",
+        "C026",
+        "C029",
+        "C032",
+        "C056",
+        "C066"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DisjointProduct.lean",
+        "formal/FrontierResearch/DisjointProductTest.lean",
+        "formal/FrontierResearch/DisjointProductPoint.lean",
+        "formal/FrontierResearch/DisjointProductSides.lean",
+        "formal/FrontierResearch/DisjointProductControl.lean"
+      ],
+      "reviews": [
+        "reviews/disjoint-products.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4260,6 +4286,33 @@
       ],
       "reviews": [
         "reviews/typed-diamond.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "Two disjoint contractions on bound variables",
+      "status": "established",
+      "owner": "Codex TLCA-23 disjoint products",
+      "path": "research/claims/C067.md",
+      "next_step": "Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.",
+      "depends_on": [
+        "A086",
+        "C024",
+        "C026",
+        "C029",
+        "C032",
+        "C066"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DisjointProduct.lean",
+        "formal/FrontierResearch/DisjointProductTest.lean",
+        "formal/FrontierResearch/DisjointProductPoint.lean",
+        "formal/FrontierResearch/DisjointProductSides.lean",
+        "formal/FrontierResearch/DisjointProductControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoint-products.md"
       ]
     }
   ]

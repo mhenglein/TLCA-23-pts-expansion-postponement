@@ -8,6 +8,8 @@
 
 **[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question.
 
+**[New since the paper](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
+
 **Remaining gap.** In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Both contract once more to W, which reduces to every common reduct. Does any reduct of W have a reduction-only type? [Proof and controls](reviews/typed-diamond.md) · [Reproduce](#reproduce-the-checks)
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).

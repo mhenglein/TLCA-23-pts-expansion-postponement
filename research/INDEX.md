@@ -346,6 +346,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 three corners
   - Next: Retain the strict diamond as the open universal test.
 
+- [A086: Separate the two contractions](../research/approaches/A086.md) (completed)
+  - Owner: Codex TLCA-23 disjoint products
+  - Next: Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -611,6 +615,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C066: Three typed corners of a closed diamond](../research/claims/C066.md) (established)
   - Owner: Codex TLCA-23 typed diamond
   - Next: Prove recovery below the fourth term of every such diamond or exclude all reducts of one instance.
+
+- [C067: Two disjoint contractions on bound variables](../research/claims/C067.md) (established)
+  - Owner: Codex TLCA-23 disjoint products
+  - Next: Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.
 
 ## Experiments
 
