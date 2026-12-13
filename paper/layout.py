@@ -32,7 +32,7 @@ def link(label, url):
     return f'<link href="{url}" color="{teal}"><u>{label}</u></link>'
 def proof(label, module, line):
     return link(label, lean + module + ".lean#L" + str(line))
-def page(num, topic):
+def page(num, topic, total=4):
     global y
     c.setFillColor(HexColor(teal))
     c.setFont("Head", 9)
@@ -44,7 +44,7 @@ def page(num, topic):
     c.line(60, 60, 535, 60)
     c.setFillColor(HexColor(gray))
     c.drawString(60, 40, "Expansion postponement in pure type systems")
-    c.drawRightString(535, 40, f"{num}    /    4")
+    c.drawRightString(535, 40, f"{num}    /    {total}")
     y = 758
 def text(s, font="Text", size=12.3, leading=16, color=navy, gap=9, inset=0):
     global y
