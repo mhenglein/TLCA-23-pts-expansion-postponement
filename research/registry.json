@@ -1045,24 +1045,21 @@
     {
       "id": "Q015",
       "title": "Is descent through stored codomains enough without strong normalization?",
-      "status": "open",
-      "owner": "Unassigned",
+      "status": "resolved",
+      "owner": "Codex TLCA-23",
       "path": "research/questions/Q015.md",
-      "next_step": "Test accessibility restricted to entering the marked codomain of a lambda.",
+      "next_step": "Use Q016 to study the actual result demanded at a lambda.",
       "depends_on": [
         "C017"
       ],
       "evidence": [
-        "formal/FrontierResearch/Marks.lean",
-        "formal/FrontierResearch/Decoration.lean",
-        "formal/FrontierResearch/MarkedEP.lean",
-        "formal/FrontierResearch/Binary.lean",
-        "formal/FrontierResearch/Intrinsic.lean",
-        "formal/FrontierResearch/MarkChecks.lean",
-        "formal/audit.json",
-        "sources/README.md"
+        "research/claims/C018.md",
+        "formal/FrontierResearch/Jump.lean",
+        "formal/FrontierResearch/LoopTest.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/loop.md"
+      ]
     },
     {
       "id": "A027",
@@ -1081,6 +1078,73 @@
       "reviews": [
         "reviews/marks-paper.md"
       ]
+    },
+    {
+      "id": "A028",
+      "title": "Does selective descent terminate on every decorated judgment?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A028.md",
+      "next_step": "Test a type returned by exposing products only at application.",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Jump.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Loop.lean",
+        "formal/FrontierResearch/Certify.lean",
+        "formal/FrontierResearch/LoopTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/loop.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "A closed R judgment admits no accessible decoration for selective descent",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C018.md",
+      "next_step": "Test a type returned by exposing products only at application.",
+      "depends_on": [
+        "A028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Jump.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Loop.lean",
+        "formal/FrontierResearch/Certify.lean",
+        "formal/FrontierResearch/LoopTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/loop.md"
+      ]
+    },
+    {
+      "id": "Q016",
+      "title": "Can the needed codomain be obtained from the head of the body?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q016.md",
+      "next_step": "Test a type returned by exposing products only at application.",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Jump.lean",
+        "formal/FrontierResearch/MarkedEP.lean",
+        "formal/FrontierResearch/Loop.lean",
+        "formal/FrontierResearch/Certify.lean",
+        "formal/FrontierResearch/LoopTest.lean",
+        "formal/audit.json",
+        "sources/README.md"
+      ],
+      "reviews": []
     }
   ]
 }

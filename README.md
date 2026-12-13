@@ -8,6 +8,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 **[The weakly normalizing case](output/pdf/stored-codomain.pdf).** If every legal expression has a β-normal form, historical EP follows by retaining the result type inside each lambda. [Our Lean proof](formal/FrontierResearch/Intrinsic.lean) starts from strong normalization of terms with binary marks. [Villatoro's Theorem 5.3](https://hexagonmath.org/pdf/2612.00215v1#page=12) supplies that premise. This gives an alternative proof of part of Poll's stated result. [Full argument](research/claims/C017.md) · [Proof review](reviews/marks.md) · [Paper review](reviews/marks-paper.md)
 
+**[Why the same induction can fail](research/claims/C018.md).** A closed identity in ★:★ needs no expansion. Yet visiting all possible reductions of its stored result type permits infinite descent for every decoration. [Lean obstruction](formal/FrontierResearch/LoopTest.lean)
+
 **[When one sort suffices](output/pdf/one-sort.pdf).** Proving historical postponement for ★:★ with the single rule (★,★,★) would settle it for every functional system. It would also settle every system allowing a product for each pair of sorts. The one-sort case [remains open](research/questions/Q014.md). [Lean proof](formal/FrontierResearch/Reflection.lean) · [Full argument](research/claims/C015.md) · [Paper review](reviews/sorts-paper.md)
 
 [Why the transfer needs care](research/claims/C016.md). In a system with 0 : 0 and 0 : 1, erasing sort names permits an extra product type. Restoring its exact shape fails even though postponement holds.

@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test selective descent as in Q015.
 
+- [A028: Does selective descent terminate on every decorated judgment?](../research/approaches/A028.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test a type returned by exposing products only at application.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -184,6 +188,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test accessibility restricted to entering the marked codomain of a lambda.
 
+- [C018: A closed R judgment admits no accessible decoration for selective descent](../research/claims/C018.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test a type returned by exposing products only at application.
+
 ## Experiments
 
 No records yet.
@@ -246,6 +254,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Test reduction-only regularity and the exact matched call in the one-sort system.
 
-- [Q015: Is descent through stored codomains enough without strong normalization?](../research/questions/Q015.md) (open)
+- [Q015: Is descent through stored codomains enough without strong normalization?](../research/questions/Q015.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: Use Q016 to study the actual result demanded at a lambda.
+
+- [Q016: Can the needed codomain be obtained from the head of the body?](../research/questions/Q016.md) (open)
   - Owner: Unassigned
-  - Next: Test accessibility restricted to entering the marked codomain of a lambda.
+  - Next: Test a type returned by exposing products only at application.

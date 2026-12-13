@@ -46,6 +46,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [Keeping the codomain under the binder](output/pdf/stored-codomain.pdf) gives the four-page proof of C017. The review distinguishes the raw terms in the induction from the decorated endpoints.
 
+[C018](research/claims/C018.md) refutes the selective descent hypothesis of [Q015](research/questions/Q015.md). Every decoration of one closed identity permits infinite descent. The identity itself has an R proof. [Q016](research/questions/Q016.md) asks what result type the body actually needs.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -74,5 +76,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A025 | TLCA-23 sorts-note | Paper on sort restoration 58074d0 |
 | A026, C017 | TLCA-23 marks | Intrinsic marked induction f7f6de3 |
 | A027 | TLCA-23 marks-note | Paper on the normalizing case 1397800 |
+| A028, C018 | TLCA-23 loop | Typed obstruction to selective descent 078c3b7 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

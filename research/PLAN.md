@@ -50,3 +50,5 @@
 [A026](approaches/A026.md) proves [the implication from binary marked normalization](claims/C017.md). This yields a proof for system-wide weak normalization using Villatoro's Theorem 5.3. [Q015](questions/Q015.md) asks whether a more selective descent can work without that assumption.
 
 [A027](approaches/A027.md) presents the marked proof and its external hypothesis in [Keeping the codomain under the binder](../output/pdf/stored-codomain.pdf). Only the recursive call on the codomain needs to follow a reduction before using induction.
+
+[A028](approaches/A028.md) refutes the premise of [Q015](questions/Q015.md) in the one-sort system by [a typed looping family](claims/C018.md). The identity has a direct proof despite the infinite possible descent. [Q016](questions/Q016.md) asks which result type the body actually needs.
