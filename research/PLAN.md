@@ -84,3 +84,5 @@
 [A043](approaches/A043.md) proves [C031](claims/C031.md). A declaration may be replaced by any convertible R-sorted type with no product reduct. A split into two tests isolates a potential failure where the argument and its assigned types can only reduce to applications. [Q029](questions/Q029.md) proposes to encode any substitution by changing a product declaration in just one step.
 
 [A044](approaches/A044.md) answers [Q029](questions/Q029.md). [C032](claims/C032.md) reduces the whole historical problem to one contraction in a sorted declaration. The old type can fail even when it stays sorted. [Q030](questions/Q030.md) returns to C014 and asks whether two alternating classes of arguments can justify the application step.
+
+[A045](approaches/A045.md) proves [C033](claims/C033.md). Failure forces an odd closed walk of single additions to admissible arguments. A colouring proves EP even with cyclic, multivalued rules. [Q031](questions/Q031.md) tests removing the axiom restriction by excluding finite product trees from any arrow.

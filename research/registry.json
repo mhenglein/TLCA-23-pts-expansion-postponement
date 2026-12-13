@@ -2073,13 +2073,85 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q030.md",
-      "next_step": "Test the two alternating argument classes proposed in Q030.",
+      "next_step": "C033 gives a sufficient colouring and an odd-walk criterion. Test arbitrary axioms in Q031.",
       "depends_on": [
         "C014",
         "C032"
       ],
       "evidence": [
-        "formal/FrontierResearch/Spines.lean"
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/Alternating.lean",
+        "formal/FrontierResearch/Pivotal.lean",
+        "formal/FrontierResearch/OddWalk.lean",
+        "formal/FrontierResearch/SortColour.lean",
+        "formal/FrontierResearch/ColourTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A045",
+      "title": "Alternating classes of arguments",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A045.md",
+      "next_step": "Test the colouring with unrestricted axioms in Q031.",
+      "depends_on": [
+        "C014",
+        "Q030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Alternating.lean",
+        "formal/FrontierResearch/Pivotal.lean",
+        "formal/FrontierResearch/OddWalk.lean",
+        "formal/FrontierResearch/SortColour.lean",
+        "formal/FrontierResearch/ColourTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/alternating.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "A failure of postponement forces an odd walk of argument dependencies",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C033.md",
+      "next_step": "Test the colouring with unrestricted axioms in Q031.",
+      "depends_on": [
+        "A045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Alternating.lean",
+        "formal/FrontierResearch/Pivotal.lean",
+        "formal/FrontierResearch/OddWalk.lean",
+        "formal/FrontierResearch/SortColour.lean",
+        "formal/FrontierResearch/ColourTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/alternating.md"
+      ]
+    },
+    {
+      "id": "Q031",
+      "title": "Can arbitrary axioms be allowed with alternating product rules?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q031.md",
+      "next_step": "Test the colouring with unrestricted axioms in Q031.",
+      "depends_on": [
+        "C030",
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Alternating.lean",
+        "formal/FrontierResearch/Pivotal.lean",
+        "formal/FrontierResearch/OddWalk.lean",
+        "formal/FrontierResearch/SortColour.lean",
+        "formal/FrontierResearch/ColourTest.lean",
+        "formal/audit.json"
       ],
       "reviews": []
     }

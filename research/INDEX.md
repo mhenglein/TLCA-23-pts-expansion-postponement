@@ -182,6 +182,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the two alternating argument classes proposed in Q030.
 
+- [A045: Alternating classes of arguments](../research/approaches/A045.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test the colouring with unrestricted axioms in Q031.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -312,6 +316,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the two alternating argument classes proposed in Q030.
 
+- [C033: A failure of postponement forces an odd walk of argument dependencies](../research/claims/C033.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test the colouring with unrestricted axioms in Q031.
+
 ## Experiments
 
 No records yet.
@@ -436,4 +444,8 @@ No records yet.
 
 - [Q030: Can alternating tests admit all the arguments needed for EP?](../research/questions/Q030.md) (open)
   - Owner: Unassigned
-  - Next: Test the two alternating argument classes proposed in Q030.
+  - Next: C033 gives a sufficient colouring and an odd-walk criterion. Test arbitrary axioms in Q031.
+
+- [Q031: Can arbitrary axioms be allowed with alternating product rules?](../research/questions/Q031.md) (open)
+  - Owner: Unassigned
+  - Next: Test the colouring with unrestricted axioms in Q031.

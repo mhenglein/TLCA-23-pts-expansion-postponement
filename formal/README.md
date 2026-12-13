@@ -141,3 +141,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## One contraction in a declaration
 
 [ContextStep](FrontierResearch/ContextStep.lean) defines the three context tests. [ContextInput](FrontierResearch/ContextInput.lean) constructs the two declarations and application typings. [ContextForce](FrontierResearch/ContextForce.lean) extracts the original substitution and proves the universal equivalences, including the test on the application alone. [ContextTest](FrontierResearch/ContextTest.lean) verifies the strict example and final expansion. [Proof](../research/claims/C032.md) · [Review and 45 audits](../reviews/context-step.md)
+
+## An odd walk of argument dependencies
+
+[Alternating](FrontierResearch/Alternating.lean) defines the two classes using Spines. [Pivotal](FrontierResearch/Pivotal.lean) isolates a single argument and [OddWalk](FrontierResearch/OddWalk.lean) proves the exact graph criterion. [SortColour](FrontierResearch/SortColour.lean) verifies a sufficient condition on the rules. [ColourTest](FrontierResearch/ColourTest.lean) checks the multivalued cyclic system and the limits. [Proof](../research/claims/C033.md) · [Review and 36 audits](../reviews/alternating.md)

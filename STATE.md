@@ -78,6 +78,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C032](research/claims/C032.md) reduces the universal problem to one contraction inside a sorted declaration. The old type may be impossible by reductions alone. Existence of any typing for any reduct remains open. [Q030](research/questions/Q030.md) proposes alternating tests for arguments.
 
+[C033](research/claims/C033.md) proves EP for some cyclic rules and gives an exact odd-walk obstruction on argument tests. The walks ignore direction and the arrows require unbounded evidence. [Q031](research/questions/Q031.md) asks about unrestricted axioms.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -123,5 +125,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A042, C030 | TLCA-23 binder-change | Changed declarations and substitution baf7ca9 |
 | A043, C031 | TLCA-23 neutral-type | Context change and substitution 63aaa39 |
 | A044, C032 | TLCA-23 context-step | One contraction in a declaration f6bf67a |
+| A045, C033 | TLCA-23 alternating | Pivotal arguments and two colours e6bca40 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
