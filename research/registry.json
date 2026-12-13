@@ -1,4 +1,31 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Compare the rule displays with the conjecture",
+      "status": "completed",
+      "owner": "Codex TLCA-23 sources",
+      "path": "research/approaches/A001.md",
+      "next_step": "Check the literal counterexample.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Does reduction preserve sort judgments without expansion?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q001.md",
+      "next_step": "Recover the reduced product premise.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    }
+  ]
 }

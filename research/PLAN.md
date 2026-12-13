@@ -1,30 +1,8 @@
-# Research plan
+# Proof route
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026 · Codex TLCA-23 · base 92f83a9 · exploratory
 
-## Priority order
-
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+1. [A001](approaches/A001.md) separates the displays. For the literal rule test a variable whose only starting type is a sort. Exhibit a sorted redex reducing to that sort. Check both derivability and impossibility by inversion.
+2. For [historical EP](problem.md), induct on ordinary typing to infer a reduct of the requested type. At variables and weakening, the declaration premise ends in an irreducible sort. Formation has two such premises. At conversion, join the inferred type and the new type by confluence. At application, invert reduction of the product, join both domain reducts, reduce the function type and argument type to match, then substitute the unchanged argument in the reduced codomain.
+3. At abstraction the body has some B′ with B →* B′. The other premise gives exactly Πx:A.B at a sort. It remains to type Πx:A.B′ at a sort using reduction alone. [Q001](questions/Q001.md) would suffice. A common reduct alone supplies no derivation of this new subject. Test transport under changes to the binder and substitution across a contracted head redex. Avoid assuming normalization or unique sorts.
+4. Recover the final sorted premise as in the problem statement. Review the ordinary proof and definitions independently. Replay audited Lean declarations from a clean checkout. Until step 3 is settled the general conclusion stays open.

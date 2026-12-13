@@ -1,37 +1,10 @@
-# Current research state
+# Current state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[Historical EP](research/problem.md) remains unresolved here. The first [source check](sources/README.md) found a discrepancy in the printed rule. No new mathematical claim has passed review.
 
-## Problem
+| Record | Session | Base | Status | Next obligation |
+|---|---|---|---|---|
+| A001 | Codex TLCA-23 sources | 92f83a9 | Display comparison complete | Check the literal counterexample |
+| Q001 | Unassigned | 92f83a9 | Open | Recover product formation for the reduced body type |
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+[Plan](research/PLAN.md) · [Index](research/INDEX.md)

@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Compare the rule displays with the conjecture](../research/approaches/A001.md) (completed)
+  - Owner: Codex TLCA-23 sources
+  - Next: Check the literal counterexample.
 
 ## Claims
 
@@ -18,4 +20,6 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Does reduction preserve sort judgments without expansion?](../research/questions/Q001.md) (open)
+  - Owner: Unassigned
+  - Next: Recover the reduced product premise.
