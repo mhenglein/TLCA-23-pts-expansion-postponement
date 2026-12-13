@@ -3578,6 +3578,51 @@
       "reviews": [
         "reviews/paired-fit.md"
       ]
+    },
+    {
+      "id": "A073",
+      "title": "Use a normal expression as a test domain",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal-domain",
+      "path": "research/approaches/A073.md",
+      "next_step": "Check the restricted C047 fork within a single extension and seek an actual failing pair.",
+      "depends_on": [
+        "C002",
+        "C019",
+        "C028",
+        "C029",
+        "C047",
+        "C050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalDomain.lean",
+        "formal/FrontierResearch/DomainTable.lean",
+        "formal/FrontierResearch/DomainTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/normal-domain.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "Expansion postponement and four tests in one specification",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal-domain",
+      "path": "research/claims/C051.md",
+      "next_step": "Check the restricted C047 fork within a single extension and seek an actual failing pair.",
+      "depends_on": [
+        "A073"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalDomain.lean",
+        "formal/FrontierResearch/DomainTable.lean",
+        "formal/FrontierResearch/DomainTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/normal-domain.md"
+      ]
     }
   ]
 }

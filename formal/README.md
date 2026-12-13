@@ -213,3 +213,7 @@ For the [combined run](../reviews/replay-once.md#end-to-end-result), the kernel 
 [PairedSort](FrontierResearch/PairedSort.lean#L161-L185) compares two ordinary representatives under D-typed substitutions into R-valid contexts. [PairedSortTest](FrontierResearch/PairedSortTest.lean#L34-L71) separates absence on the original syntax from absence on every reduct. [C049](../research/claims/C049.md) · [Review](../reviews/paired-sort.md)
 
 [PairedFit](FrontierResearch/PairedFit.lean#L9-L31) uses the result to give the two-variable equivalence in the same specification under a weaker condition. [Seven-sort example](FrontierResearch/PairedFit.lean#L34-L100) · [C050](../research/claims/C050.md) · [Audit and replay](../reviews/paired-fit.md#combined-check)
+
+## A normal domain in an auxiliary declaration
+
+[NormalDomain](FrontierResearch/NormalDomain.lean#L53-L118) transfers every R sort of a new lambda-free domain to the original one. [Criterion](FrontierResearch/NormalDomain.lean#L182-L224) allows the C050 fallback or two supporting rules with an axiom. [DomainTable](FrontierResearch/DomainTable.lean#L81-L123) proves the four pointwise equivalences under a column condition and checks it in the C047 extensions. [Controls](FrontierResearch/DomainTest.lean) · [C051](../research/claims/C051.md) · [Review](../reviews/normal-domain.md)

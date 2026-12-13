@@ -4,6 +4,8 @@
 
 [C048](research/claims/C048.md) resolves [Q043](research/questions/Q043.md). Every finite table supporting a failure needs an odd return reaching an active product result. [C045](research/claims/C045.md) needed only activity for its obstruction. The [five-sort example](formal/FrontierResearch/InertModel/LeafTest.lean) separates the two hypotheses. The diagonal case remains outside both.
 
+[C051](research/claims/C051.md) gives a weaker condition for the two-variable equivalence. A column at non-inert sorts makes product exposure and direct calls equivalent to EP in that same specification. The C047 extension satisfies this condition. [Checks and limits](reviews/normal-domain.md)
+
 [C049](research/claims/C049.md) distinguishes missing an exact sort from missing that sort on every reduct. [C050](research/claims/C050.md) weakens the rule test for the pointwise two-variable equivalence. [Seven sorts](formal/FrontierResearch/PairedFit.lean#L34-L100) separate the conditions. Neither result proves the two-variable test.
 
 [One unused binder](output/pdf/one-unused-binder.pdf) proves the reduction to [Q023](research/questions/Q023.md). Does the first argument of a constant function preserve R typing at some reduct of the original type? One fixed specification suffices.
@@ -187,5 +189,6 @@ The [first-round integration](https://github.com/mhenglein/TLCA-23-pts-expansion
 | A070 | TLCA-23 leaf-paper | [Four-page article and review](reviews/active-results.md) on C048. |
 | A071, C049 | TLCA-23 finite-obstruction and paired-sort | [Paired comparison and controls](reviews/paired-sort.md). |
 | A072, C050 | TLCA-23 paired-fit | [Combination and strictness](reviews/paired-fit.md). |
+| A073, C051 | TLCA-23 normal-domain, with the proposal from finite-obstruction | [Normal domain, column and strictness](reviews/normal-domain.md). |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

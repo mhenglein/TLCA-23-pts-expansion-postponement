@@ -294,6 +294,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 paired-fit
   - Next: Test Q017 even when both the product exposure and the argument declaration require reduction.
 
+- [A073: Use a normal expression as a test domain](../research/approaches/A073.md) (completed)
+  - Owner: Codex TLCA-23 normal-domain
+  - Next: Check the restricted C047 fork within a single extension and seek an actual failing pair.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -495,6 +499,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C050: A weaker rule test for the two-variable equivalence](../research/claims/C050.md) (established)
   - Owner: Codex TLCA-23 paired-fit
   - Next: Test Q017 even when both the product exposure and the argument declaration require reduction.
+
+- [C051: Expansion postponement and four tests in one specification](../research/claims/C051.md) (established)
+  - Owner: Codex TLCA-23 normal-domain
+  - Next: Check the restricted C047 fork within a single extension and seek an actual failing pair.
 
 ## Experiments
 

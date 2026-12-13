@@ -49,6 +49,8 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 ## Further results
 
+* [Four tests in one specification](research/claims/C051.md) uses a normal domain in an auxiliary declaration. The two-variable equivalence holds under a weaker rule condition. A partial column gives three further equivalences. [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Examples](formal/FrontierResearch/DomainTest.lean) · [Review](reviews/normal-domain.md)
+
 * [A weaker condition for two variables](research/claims/C050.md) combines two necessary paths through the rules. When the condition holds, the two-variable test is equivalent to historical postponement in that same system. [Lean](formal/FrontierResearch/PairedFit.lean#L9-L31) · [Strict example](formal/FrontierResearch/PairedFit.lean#L34-L100) · [Review](reviews/paired-fit.md)
 * [Changing a sort after reduction](research/claims/C049.md) traces failure on every reduct to a pair of equal sorts with an actual failed sorting. [Lean](formal/FrontierResearch/PairedSort.lean#L161-L185) · [Review and resolved objection](reviews/paired-sort.md)
 
