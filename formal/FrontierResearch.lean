@@ -41,7 +41,8 @@ import FrontierResearch.DomainTest
 import FrontierResearch.CompatibleSubstitutions.Dependent
 import FrontierResearch.CompatibleSubstitutions.NestedTest
 import FrontierResearch.CompatibleSubstitutions.Tower
-import FrontierResearch.LocalFork
+import FrontierResearch.ExtraArgument.Fixed.Position
+import FrontierResearch.InertInput
 import FrontierResearch.BlockedCalls.LossChain.Surface
 import FrontierResearch.CompatibleSubstitutions.Controls
 import FrontierResearch.CompatibleSubstitutions.OneHeadTest
