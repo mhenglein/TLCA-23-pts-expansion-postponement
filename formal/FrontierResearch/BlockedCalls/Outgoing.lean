@@ -170,6 +170,24 @@ private theorem strict (W : Nat → Tm S)
       cases (feedUnique d l).2
       exact ih e j q
 
+theorem handlerReady (W : Nat → Tm S) (x : D P (sort s :: Γ) b T)
+    (j : ∀ i, Head (W i) (app (lam (sort s) b) (W (i+1)))) (i : Nat)
+    (r : Ready (W i)) : Ready b := by
+  obtain ⟨_,_,q⟩ := r
+  have l : Ready (b.inst (W (i+1))) := ⟨_,_,suffix ((j i).trans (.cons .root .nil)) q⟩
+  rcases alternatives x l with h|h|⟨⟨_,_,p⟩,_⟩
+  · exact h
+  · apply False.elim
+    refine strict W ?_ i ⟨_,_,q⟩
+    intro n
+    have e : Head (b.inst (W (n+1))) (W (n+1)) := mapHead h (single _)
+    have p := j n
+    generalize a : W n = m at p ⊢
+    cases p with
+    | nil => exact ⟨_,.root,e⟩
+    | cons k p => exact ⟨_,k,p.trans (.cons .root e)⟩
+  cases p with | cons z _ => cases z
+
 /-- The handler also controls outgoing edges. Even if the run
     has an infinite Need chain, none can be Blocked. -/
 theorem outgoing (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
@@ -198,19 +216,6 @@ theorem outgoing (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
   apply inspectFeed Feed.root y.2
   cases view g with
   | abs x _ _ =>
-    obtain ⟨_,_,q⟩ := r
-    have l : Ready (b.inst (W (i+1))) := ⟨_,_,suffix ((j i).trans (.cons .root .nil)) q⟩
-    rcases alternatives x l with h|h|⟨⟨_,_,p⟩,_⟩
-    · exact ch.atSort x h t y (engine U d u next g c v _)
-    · apply False.elim
-      refine strict W ?_ i ⟨_,_,q⟩
-      intro n
-      have e : Head (b.inst (W (n+1))) (W (n+1)) := mapHead h (single _)
-      have p := j n
-      generalize a : W n = m at p ⊢
-      cases p with
-      | nil => exact ⟨_,.root,e⟩
-      | cons k p => exact ⟨_,k,p.trans (.cons .root e)⟩
-    cases p with | cons z _ => cases z
+    exact ch.atSort x (handlerReady W x j i r) t y (engine U d u next g c v _)
 
 end FrontierResearch.BlockedCalls

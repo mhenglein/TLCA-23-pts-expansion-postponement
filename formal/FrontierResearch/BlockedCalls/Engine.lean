@@ -46,21 +46,25 @@ private theorem runInput (d : D P (L :: Γ) m T) (u : FreeOfId m = true)
     cases e
   | _ => cases k
 
+theorem unfolded (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
+    (u : FreeOfId (U 0) = true)
+    (next : ∀ i, Head (U i) (app (var 0) (U (i+1)))) :
+    ∀ i, (∃ Z, D P (L :: Γ) (U i) Z) ∧ FreeOfId (U i) = true := by
+  intro j
+  induction j with
+  | zero => exact ⟨⟨_,d⟩,u⟩
+  | succ j ih =>
+    obtain ⟨⟨_,h⟩,r⟩ := ih
+    cases view (Subject.reduction h (next j).red) with
+    | app _ a _ => exact ⟨⟨_,a⟩, (Bool.and_eq_true _ _).mp (freeHead r (next j)) |>.2⟩
+
 theorem engineInput (U : Nat → Tm S) (d : D P (L :: Γ) (U 0) T)
     (u : FreeOfId (U 0) = true)
     (next : ∀ i, Head (U i) (app (var 0) (U (i+1))))
     (g : D P Γ (lam (sort s) b) L) (c : Clean b) (i : Nat) :
     FreeOfId (U i) = true ∧ Typed P ((U i).inst (lam (sort s) b)) ∧
       Input ((U i).inst (lam (sort s) b)) := by
-  have all : ∀ i, (∃ Z, D P (L :: Γ) (U i) Z) ∧ FreeOfId (U i) = true := by
-    intro j
-    induction j with
-    | zero => exact ⟨⟨_,d⟩,u⟩
-    | succ j ih =>
-      obtain ⟨⟨_,h⟩,r⟩ := ih
-      cases view (Subject.reduction h (next j).red) with
-      | app _ a _ => exact ⟨⟨_,a⟩, (Bool.and_eq_true _ _).mp (freeHead r (next j)) |>.2⟩
-  obtain ⟨⟨_,e⟩,w⟩ := all i
+  obtain ⟨⟨_,e⟩,w⟩ := unfolded U d u next i
   cases view g with
   | abs x _ _ => exact ⟨w,runInput e w g (sortArgument x c)⟩
 

@@ -182,6 +182,9 @@ private theorem Archive.child (h : Archive q δ m) (w : Node X b m) (v : q b) :
     · exact x w v
     exact y w v
 
+theorem Static.child (h : Static δ q m) (n : Node X b m) (k : q b) : Acc (Walk q) X :=
+  (archive h).child n k
+
 /-- Raw theorem. All the checks are on original lambda occurrences.
     The instances and intervening head reducts need no extra premise. -/
 theorem Static.walk (h : Static δ q m) : Acc (Walk q) m := by

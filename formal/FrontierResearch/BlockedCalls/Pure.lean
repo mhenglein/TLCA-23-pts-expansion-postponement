@@ -79,7 +79,7 @@ theorem freeHead (h : FreeOfId m = true) (p : Head m n) : FreeOfId n = true := b
   | nil => exact h
   | cons e _ ih => exact ih (freeStep h e)
 
-private theorem noWrap (h : FreeOfId m = true) (w : Wrap i m Y) : False := by
+theorem noWrap (h : FreeOfId m = true) (w : Wrap i m Y) : False := by
   induction w with
   | here => have k := (parts (parts (parts h).1).1).2; cases k
   | left _ ih | dom _ ih => exact ih (parts h).1

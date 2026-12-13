@@ -80,14 +80,25 @@ private theorem projectNode (w : Report X m) :
 /-- Allow arbitrary alternation of actual supplies and projections. -/
 def Mix (X m : Tm S) := Need X m ∨ Project X m
 
+private theorem checks (h : IdCheck m) (d : D P Γ m T) :
+    Static initial (fun b => Uses 0 b ∨ b = var 0) m := by
+  rintro μ X b p ⟨σ,r,y|e,v⟩
+  · obtain ⟨_,_,t⟩ := posTyped p d
+    cases view t with
+    | abs g _ _ => exact readyRen (DirectDemand.required g .zero (lifted y))
+  cases (fresh σ).fixed e
+  exact h _ _ p _ r v
+
+theorem IdCheck.clean (h : IdCheck m) (d : D P Γ m T) : Clean m := by
+  intro X w
+  obtain ⟨_,n,k⟩ := projectNode w
+  apply smaller _ ((checks h d).child n k)
+  rintro Y m ⟨_,_,p,q⟩
+  obtain ⟨_,u,v⟩ := projectNode q
+  exact ⟨⟨_,_,p⟩,_,_,p,u,v⟩
+
 theorem IdCheck.mix (h : IdCheck m) (d : D P Γ m T) : Acc Mix m := by
-  have c : Static initial (fun b => Uses 0 b ∨ b = var 0) m := by
-    rintro μ X b p ⟨σ,r,y|e,v⟩
-    · obtain ⟨_,_,t⟩ := posTyped p d
-      cases view t with
-      | abs g _ _ => exact readyRen (DirectDemand.required g .zero (lifted y))
-    cases (fresh σ).fixed e
-    exact h _ _ p _ r v
+  have c := checks h d
   apply smaller _ c.walk
   rintro X n (⟨_,_,_,p,g,_,_,q⟩|⟨_,_,k,w⟩)
   · exact ⟨⟨_,_,p.trans (.cons g.step q)⟩,_,_,p,nodeOnFeed g,.inr rfl⟩
@@ -123,9 +134,9 @@ theorem edgeSite (g : D P Γ m T) (w : Blocked Y m) :
     fun μ X p σ f r => Classical.byContradiction fun k => no ⟨μ,X,σ,p,f,k,r⟩
   exact (v.checked g).noBlocked _ w
 
-private def called (b : Tm S) := Uses 0 b ∨ ∃ Y, Wrap 0 b Y
+def Invoked (b : Tm S) := Uses 0 b ∨ ∃ Y, Wrap 0 b Y
 
-private theorem chosen (w : Select false X m) : ∃ b, Node X b m ∧ called b := by
+theorem chosen (w : Select false X m) : ∃ b, Node X b m ∧ Invoked b := by
   induction m with
   | var | sort => cases w
   | app _ _ u v | pi _ _ u v =>
@@ -148,7 +159,7 @@ theorem newSite (d : D P Γ m T) (h : ¬ Acc (Move false) m) :
   apply Classical.byContradiction
   intro no
   apply h
-  have c : Static initial called m := by
+  have c : Static initial Invoked m := by
     rintro μ X b p ⟨σ,f,z,r⟩
     have t := posTyped p d
     obtain ⟨_,_,a⟩ := t
