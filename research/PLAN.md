@@ -64,3 +64,5 @@
 [A033](approaches/A033.md) resolves [Q019](questions/Q019.md). Using both calls forces [the full repeated path](claims/C022.md) even when functions and products are passed. [Q020](questions/Q020.md) asks whether nonnormalizing types can satisfy both simultaneous requirements and force the needed visit.
 
 [A034](approaches/A034.md) shows that [typing one explicit cycle](claims/C023.md) would give a fixed point operator. Postponement at the cycle at ★ reduces to its two inputs. The equation is open. [Q021](questions/Q021.md) tries a different route by restricting every specification to one test of a closed erasing application.
+
+[A035](approaches/A035.md) answers [Q021](questions/Q021.md). [One contraction inside a discarded argument](claims/C024.md) in a fixed countable specification tests the whole problem. Nonempty finite systems also suffice as a family. [Q022](questions/Q022.md) asks whether this step always preserves the required closed R typing.

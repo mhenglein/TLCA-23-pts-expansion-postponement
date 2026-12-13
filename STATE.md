@@ -58,6 +58,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C023](research/claims/C023.md) characterizes a proposed recursive type by typing a single cycle. That cycle at ★ cannot be a first failure of EP. [Q021](research/questions/Q021.md) asks about one fixed erasing test for all specifications.
 
+[C024](research/claims/C024.md) answers Q021. A single contraction inside a discarded argument in one fixed specification tests historical EP across every specification. [Q022](research/questions/Q022.md) asks whether this preserves typing.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -93,5 +95,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A032, C021 | TLCA-23 spine-loop | Paths through products f60e8c0 |
 | A033, C022 | TLCA-23 disjoint | Two readings 5a6325e |
 | A034, C023 | TLCA-23 type-equation | Cycle and fixed point 12d4163 |
+| A035, C024 | TLCA-23 universal-table | Fixed system, finite tables and one contraction 16351a0 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

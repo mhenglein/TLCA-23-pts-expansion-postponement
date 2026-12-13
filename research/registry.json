@@ -1470,18 +1470,87 @@
     {
       "id": "Q021",
       "title": "Can one closed erasing application in a fixed specification test every system?",
-      "status": "open",
-      "owner": "Unassigned",
+      "status": "resolved",
+      "owner": "Codex TLCA-23",
       "path": "research/questions/Q021.md",
-      "next_step": "Test closed erasing applications in a fixed specification.",
+      "next_step": "C024 gives the equivalence. Determine whether the step in Q022 always preserves typing.",
       "depends_on": [
         "C023"
       ],
       "evidence": [
-        "formal/FrontierResearch/TypeEquation.lean",
-        "formal/FrontierResearch/Retraction.lean",
-        "formal/FrontierResearch/Feedback.lean",
-        "formal/FrontierResearch/FeedbackTest.lean",
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/FiniteTable.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Erasing.lean",
+        "formal/FrontierResearch/UniversalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/universal-table.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "Can one contraction in a discarded argument test every system?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A035.md",
+      "next_step": "Prove preservation for internal erasing contractions and test which non-erasing steps can be added.",
+      "depends_on": [
+        "Q021",
+        "C002",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/FiniteTable.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Erasing.lean",
+        "formal/FrontierResearch/UniversalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/universal-table.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "A single contraction inside a discarded argument tests every specification",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C024.md",
+      "next_step": "Prove preservation for internal erasing contractions and test which non-erasing steps can be added.",
+      "depends_on": [
+        "A035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/FiniteTable.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Erasing.lean",
+        "formal/FrontierResearch/UniversalTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/universal-table.md"
+      ]
+    },
+    {
+      "id": "Q022",
+      "title": "Can a contraction in the last domain destroy the closed typing?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q022.md",
+      "next_step": "Prove preservation for internal erasing contractions and test which non-erasing steps can be added.",
+      "depends_on": [
+        "C024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/FiniteTable.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Erasing.lean",
+        "formal/FrontierResearch/UniversalTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

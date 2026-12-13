@@ -142,6 +142,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test closed erasing applications in a fixed specification.
 
+- [A035: Can one contraction in a discarded argument test every system?](../research/approaches/A035.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -236,6 +240,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test closed erasing applications in a fixed specification.
 
+- [C024: A single contraction inside a discarded argument tests every specification](../research/claims/C024.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.
+
 ## Experiments
 
 No records yet.
@@ -322,6 +330,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Test the type equation for the two call premises and distinguish it from a looping family.
 
-- [Q021: Can one closed erasing application in a fixed specification test every system?](../research/questions/Q021.md) (open)
+- [Q021: Can one closed erasing application in a fixed specification test every system?](../research/questions/Q021.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: C024 gives the equivalence. Determine whether the step in Q022 always preserves typing.
+
+- [Q022: Can a contraction in the last domain destroy the closed typing?](../research/questions/Q022.md) (open)
   - Owner: Unassigned
-  - Next: Test closed erasing applications in a fixed specification.
+  - Next: Prove preservation for internal erasing contractions and test which non-erasing steps can be added.

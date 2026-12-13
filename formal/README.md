@@ -105,3 +105,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Typing a concrete cycle
 
 [TypeEquation](FrontierResearch/TypeEquation.lean) handles convertible domains in each mode. [Retraction](FrontierResearch/Retraction.lean) checks the open and concrete calls. [Feedback](FrontierResearch/Feedback.lean) proves equivalence with a uniform operator. [FeedbackTest](FrontierResearch/FeedbackTest.lean) inverts arbitrary typings, rejects all normalizable candidates and proves the exact postponement criterion for this cycle. Among 36 new audit entries, Feedback.polySorted and Feedback.atStar have no axioms and 34 use propext and Quot.sound. [Proof](../research/claims/C023.md) · [Review](../reviews/type-equation.md)
+
+## One fixed specification and one internal contraction
+
+[FiniteTable](FrontierResearch/FiniteTable.lean) extracts the rules of any individual proof and renames the needed sorts. [Universal](FrontierResearch/Universal.lean) contains Ω and its projection to one selected table. It reuses [Guard](FrontierResearch/Guard.lean) with more general permissions for mixed product rules. [Erasing](FrontierResearch/Erasing.lean) closes and reopens the context. [UniversalTest](FrontierResearch/UniversalTest.lean) proves the equivalences at every universe, states the classical contrapositive and checks the examples. The [audit breakdown](../reviews/universal-table.md#verification) covers 53 additional entries, including the dependence on classical equality for arbitrary sorts. [Proof](../research/claims/C024.md)
