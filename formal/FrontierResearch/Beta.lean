@@ -239,4 +239,6 @@ theorem Conv.join (h : Conv a b) : ∃ c, Red a c ∧ Red b c := by
     obtain ⟨_, q, r⟩ := j
     obtain ⟨d, u, v⟩ := diamond (path p) (path q)
     exact ⟨d, l.trans u, r.trans v⟩
+
+theorem Beta.join (h : Conv a b) : ∃ c, Red a c ∧ Red b c := h.join
 end FrontierResearch

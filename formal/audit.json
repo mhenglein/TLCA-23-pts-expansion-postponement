@@ -1,8 +1,61 @@
 {
   "version": 1,
   "declarations": [
-    {"name": "FrontierResearch.Rules.printed_iff", "module": "FrontierResearch.Rules", "allowed_axioms": []},
-    {"name": "FrontierResearch.singleton", "module": "FrontierResearch", "allowed_axioms": []},
-    {"name": "FrontierResearch.separation", "module": "FrontierResearch", "allowed_axioms": []}
+    {
+      "name": "FrontierResearch.Rules.printed_iff",
+      "module": "FrontierResearch.Rules",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.singleton",
+      "module": "FrontierResearch",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.separation",
+      "module": "FrontierResearch",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Beta.join",
+      "module": "FrontierResearch.Beta",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Regular.regular",
+      "module": "FrontierResearch.Regular",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Repair.criterion",
+      "module": "FrontierResearch.Repair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Repair.obstruction_iff",
+      "module": "FrontierResearch.Repair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Repair.sufficient",
+      "module": "FrontierResearch.Repair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
   ]
 }
