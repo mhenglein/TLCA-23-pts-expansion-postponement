@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a direct call can require an argument that is already a lambda.
 
+- [A020: Can every failure be witnessed by passing a lambda to another lambda?](../research/approaches/A020.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test ranks on domain and result sorts and track new calls after substitution.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -132,6 +136,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether a direct call can require an argument that is already a lambda.
 
+- [C013: It suffices to pass a lambda at the exact binder type](../research/claims/C013.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test ranks on domain and result sorts and track new calls after substitution.
+
 ## Experiments
 
 No records yet.
@@ -178,6 +186,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Examine the role of typed substitution in the two-annotation test.
 
-- [Q011: Can both sides of a direct application be restricted to lambdas?](../research/questions/Q011.md) (open)
+- [Q011: Can both sides of a direct application be restricted to lambdas?](../research/questions/Q011.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: C013 answers yes. Test ranks on the domain and result sorts in Q012.
+
+- [Q012: Does the result extend to a finite order on domain sorts?](../research/questions/Q012.md) (open)
   - Owner: Unassigned
-  - Next: Test whether a direct call can require an argument that is already a lambda.
+  - Next: Test ranks on domain and result sorts and track new calls after substitution.

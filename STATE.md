@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open here.** [One open call tests cofinality](output/pdf/one-open-call.pdf) shows why the choice of paths alone does not settle it. We must still show that the selected changes to the codomain of a sorted product preserve its formation without expansion.
+**Historical EP remains open in general.** [C013](research/claims/C013.md) proves it for every specification where the result sorts and domain sorts of product rules are disjoint. The general test now needs only an exact substitution of a lambda. The remaining issue is how to follow contractions after that substitution.
+
+[One open call tests cofinality](output/pdf/one-open-call.pdf) shows why the choice of paths alone does not settle it. We must still show that the selected changes to the codomain of a sorted product preserve its formation without expansion.
 
 The [second four-page note](output/pdf/parallel-development.pdf) proves the lambda test and the sharp delay bound. The [first note](output/pdf/one-codomain.pdf) treats a single codomain. A [second equivalence](research/claims/C004.md) isolates applications.
 
@@ -24,7 +26,9 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Two independent readings](reviews/probe-paper.md) checked the one-call argument and the distinction between the printed and historical rules.
 
-[C012](research/claims/C012.md) forces cofinality on ordinary typed terms via a fresh erased argument. A variable-headed test works with an additional product rule. [Q011](research/questions/Q011.md) asks if a possible failure must involve a lambda argument.
+[C012](research/claims/C012.md) forces cofinality on ordinary typed terms via a fresh erased argument. A variable-headed test works with an additional product rule. [Q011](research/questions/Q011.md) is resolved by C013. Any failure admits a witness with a lambda argument.
+
+[Q012](research/questions/Q012.md) asks how far the result for disjoint sorts can extend when a product may itself be a domain.
 
 | Work | Session | Evidence |
 |---|---|---|
@@ -46,5 +50,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A017 | TLCA-23 bibliography | Source comparison and four additional digests |
 | A018 | TLCA-23 probe-note | Reviewed paper 867d6b0 |
 | A019, C012 | TLCA-23 erasure | Typed paths and fresh argument 6312dcc |
+| A020, C013 | TLCA-23 functions | Exact substitution and disjoint rules ce97d0f |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

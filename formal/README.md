@@ -51,3 +51,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Paths with ordinary typed substitution
 
 [Erasure](FrontierResearch/Erasure.lean) checks cofinality on ordinary typed inputs via a fresh erased argument. The version with three open variables requires a hypothesis on product rules. The two-sort control shows that one cannot simply omit the hypothesis. Both EP criteria still require product formation. Control.input has no axioms. The other twelve audited declarations use propext and Quot.sound.
+
+## Passing a lambda at the exact domain
+
+[Root.ofCombine](FrontierResearch/Root.lean) exposes the fixed-context application case of the existing proof. [Functions.criterion](FrontierResearch/Functions.lean) reduces historical EP to requests after exact substitution of a lambda. Functions.disjoint proves EP whenever product result sorts and product domain sorts are disjoint. The flat example genuinely needs expansion. Control.exposed uses propext alone. The other ten new audit entries use propext and Quot.sound.

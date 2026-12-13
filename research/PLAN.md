@@ -34,3 +34,5 @@
 [A018](approaches/A018.md) gives the four-page argument for [C011](claims/C011.md). Distinguish closure under arbitrary substitution on raw terms from the typed test that forces cofinality. The next question concerns the use of the two distinct annotations under a typing constraint.
 
 [A019](approaches/A019.md) uses a fresh last argument to force cofinality with ordinary typed substitutions. [C012](claims/C012.md) gives a test for every specification and a variable-headed version under an extra rule condition. [Q011](questions/Q011.md) asks if a possible failure of EP must involve passing a lambda as an argument.
+
+[A020](approaches/A020.md) reduces historical EP to [passing a lambda at the exact binder type](claims/C013.md). This proves EP when no rule result sort is a domain sort. [Q012](questions/Q012.md) tests whether well-founded increases from domain sort to result sort could suffice.
