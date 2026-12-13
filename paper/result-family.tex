@@ -1,227 +1,278 @@
-% Build from the root with python3.12 paper/compile.py result-family
+% Self-contained source, including the bibliography. Run from this directory with
+% SOURCE_DATE_EPOCH=1797120000 tectonic --reruns 1 result-family.tex
 \documentclass[a4paper,11pt]{article}
-\usepackage{tlca23}
-\Paper{Substitution at a reduced type}{b6ec5012bf4d885df82b6017221f18e70668f49b}{4}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Substitution at a reduced type | TLCA 23},pdfauthor={TLCA 23 research notes},
+  pdfsubject={Expansion postponement in pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/b6ec5012bf4d885df82b6017221f18e70668f49b/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/#1.lean\#L#2}{#3}}
 \newcommand{\arr}[2]{\Pi #1.\,#2}
 \newcommand{\chg}{\mathrel{\Rightarrow}}
+\title{Substitution at a reduced type}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
 \begin{document}
-\PaperPage{The result}{Substitution at a reduced type}
+\maketitle
 
-\Para{Suppose a function expects \(A\), but its argument can only be given a reduct of \(A\).
+\begin{abstract}
+We prove a substitution theorem when the argument has only a convertible type in reduction-only typing. The hypothesis concerns the result types reached by finite lists of ordinary arguments. The proof also gives a change of a sorted declaration.
+\end{abstract}
+
+\section{The substitution theorem}\label{part:1}
+
+Suppose a function expects \(A\), but its argument can only be given a reduct of \(A\).
 Can we type the body with this argument in place of the variable?
-We give a condition on the declared type in its context. It allows dependent products, free variables and arbitrarily long argument lists.}
+We give a condition on the declared type in its context. It allows dependent products, free variables and arbitrarily long argument lists.
 
-\Heading{The theorem}
-
-\Para{Fix any pure type specification, with arbitrary relations for axioms and product rules.
+Fix any pure type specification, with arbitrary relations for axioms and product rules.
 Use \(\Rto\) for zero or more compatible \(\beta\) reductions, including under binders and in annotations.
 Write \(\equiv\) for conversion. Use the usual rules for axioms, fresh variables, weakening, products, abstraction and application.
 In particular \(\lambda x\ty A.\,b\) receives \(\arr{x\ty A}{B}\) from a typing of its body at \(B\) and a sorting of that very product.
-Typing \(R\) permits only reduction of an assigned type, with no sort check.}
+Typing \(R\) permits only reduction of an assigned type, with no sort check.
 
-\Para{Call a term \emph{bare} if it contains no lambda anywhere. A type is \emph{stable} if every result after a typed variable map and any finite list of ordinary arguments has a bare reduct.
-The empty list counts. Page 2 gives the exact test. Suppose}
-\begin{formulas}
-\(\Gamma,x\ty A\judg{R} b\ty B,\qquad A\equiv X,\qquad A\text{ stable in }\Gamma.\)
-\end{formulas}
-\Para{\textbf{Substitution.} If \(\Gamma\judg{R} a\ty X\), then for some \(B[a/x]\Rto U\) we have
+\begin{theorem}[Substitution and declaration change]
+Call a term \emph{bare} if it contains no lambda anywhere. A type is \emph{stable} if every result after a typed variable map and any finite list of ordinary arguments has a bare reduct.
+The empty list counts. Section~\ref{part:2} gives the exact test. Suppose
+
+\[
+\Gamma,x\ty A\judg{R} b\ty B,\qquad A\equiv X,\qquad A\text{ stable in }\Gamma.
+\]
+
+\textbf{Substitution.} If \(\Gamma\judg{R} a\ty X\), then for some \(B[a/x]\Rto U\) we have
 \(\Gamma\judg{R} b[a/x]\ty U\).
-We need no sorting premise on \(X\).}
+We need no sorting premise on \(X\).
 
-\Para{\textbf{Declaration change.} If \(\Gamma\judg{R} X\ty t\) for any sort \(t\), then
-\(\Gamma,x\ty X\judg{R} b\ty V\) for some \(B\Rto V\). The sorts of \(A\) and \(X\) may differ.}
+\textbf{Declaration change.} If \(\Gamma\judg{R} X\ty t\) for any sort \(t\), then
+\(\Gamma,x\ty X\judg{R} b\ty V\) for some \(B\Rto V\). The sorts of \(A\) and \(X\) may differ.
+\end{theorem}
 
-\Heading{Why the result type may have to change}
+\paragraph{Why the result type may have to change.}
 
-\Para{Take \(\st\ty\st\), rule \((\st,\st,\st)\), and \(Z\ty\st\).
+Take \(\st\ty\st\), rule \((\st,\st,\st)\), and \(Z\ty\st\).
 Put \(X=\arr{z\ty\st}{Z}\) and \(A=(\lambda u\ty\st.\,X)\,\st\).
 Then \(A\Rto X\). Up to conversion the empty list returns the renamed \(X\).
-One argument returns the renamed \(Z\) by product injectivity for conversion. A variable cannot take another argument.}
+One argument returns the renamed \(Z\) by product injectivity for conversion. A variable cannot take another argument.
 
-\Para{Under \(x\ty A\), the term \(\lambda d\ty\st.\,x\) has type \(\arr{d\ty\st}{A}\).
+Under \(x\ty A\), the term \(\lambda d\ty\st.\,x\) has type \(\arr{d\ty\st}{A}\).
 Substitute a fresh \(f\ty X\). We get \(\lambda d\ty\st.\,f\) at \(\arr{d\ty\st}{X}\).
-Its old type is impossible in \(R\). Lookup gives \(f\) only reducts of the normal \(X\), and reducing a product can only reduce its parts.}
+Its old type is impossible in \(R\). Lookup gives \(f\) only reducts of the normal \(X\), and reducing a product can only reduce its parts.
 
-\Heading{The open question}
+\paragraph{The open question.}
 
-\Para{Ordinary typing \(D\) instead permits a change to a convertible type with a sort.
+Ordinary typing \(D\) instead permits a change to a convertible type with a sort.
 For \(\Gamma\judg{D}m\ty T\), Pollack asks for the identical judgment in \(R\) or one final expansion.
-Compare the two possible last steps, writing \(\vdash\) for the output judgment.}
-\begin{formulas}
-\hspace{14bp}\(\begin{array}{c@{\qquad\qquad}c}
+Compare the two possible last steps, writing \(\vdash\) for the output judgment.
+
+\[
+\begin{array}{c@{\qquad\qquad}c}
 \textsf{Historical} & \textsf{TLCA display}\\[5bp]
 \dfrac{\Gamma\judg{R}m\ty L\quad\Gamma\judg{R}T\ty s\quad T\Rto L}{\Gamma\vdash m\ty T} &
 \dfrac{\Gamma\judg{R}m\ty L\quad\Gamma\judg{R}L\ty s\quad L\Rto T}{\Gamma\vdash m\ty T}
-\end{array}\)
-\end{formulas}
-\Para{In the example the old product has sort \(\st\) in \(R\) and reduces to the new one. The historical step recovers it. The printed step duplicates reduction. The general historical case remains open here.}
+\end{array}
+\]
 
-\Para{Poll studied reduction without a sort check assuming all assigned types have normal forms. Our notes discuss a proof issue in Lemma 10 and the reversed arrow in Corollary 13.
-Barthe's injective result uses a different abstraction premise. We use neither argument.}
+In the example the old product has sort \(\st\) in \(R\) and reduces to the new one. The historical step recovers it. The printed step duplicates reduction. The general historical case remains open here.
 
-\Sources{\href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}\sep
-\Repo{sources/README.md\#which-way-does-the-arrow-go}{Pollack, Poll and Barthe}\sep
-\Proof{Rules}{69-L99}{Rules}\sep \Proof{FamilySubst}{78-L102}{Lean theorem}\sep
-\Proof{FamilyTest}{39-L76}{Example}}
+Poll studied reduction without a sort check assuming all assigned types have normal forms. Our notes discuss a proof issue in Lemma 10 and the reversed arrow in Corollary 13.
+Barthe's injective result uses a different abstraction premise. We use neither argument.
 
-\PaperPage{The condition}{Which results count?}
+\section{Which results count?}\label{part:2}
 
-\Heading{1. Keep track of the newest variables}
+\paragraph{1. Keep track of the newest variables.}
 
-\Para{A typed map \(\sigma\) sends each variable of \(\Gamma\) to a term in a \(D\)-valid \(\Delta\).
+A typed map \(\sigma\) sends each variable of \(\Gamma\) to a term in a \(D\)-valid \(\Delta\).
 For each lookup \(x\ty A\) we require \(\Delta\judg{D}\sigma(x)\ty A\sigma\).
-Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). Only the newest \(n\) may map to arbitrary terms. The older images stay variables when we lift the map. Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.}
+Use capture-free substitution. Number variables from zero, newest first. A map from level \(n\) to \(k\) sends every \(i\ge n\) to a variable of index at least \(k\). Only the newest \(n\) may map to arbitrary terms. The older images stay variables when we lift the map. Images may coincide. A valid context is built from the empty one by adding declarations whose types have sorts in the preceding context, using the indicated judgment throughout.
 
-\Para{To test \(T\) at level \(n\), take any typed map from \(n\) to zero and start at \(T\sigma\).
-In the same target context repeat the following step any finite number of times.}
-\begin{formulas}
-\(\text{At }P,\quad P\equiv\arr{y\ty C}{E},\qquad \Delta\judg{D}d\ty C,\qquad
-\text{continue at }E[d/y].\)
-\end{formulas}
-\Para{There is no sorting premise on this choice of product. Stop at any convertible term.
-Stability at \(n\) requires a bare reduct of every stopping term. Page 1 uses \(n=0\).}
+To test \(T\) at level \(n\), take any typed map from \(n\) to zero and start at \(T\sigma\).
+In the same target context repeat the following step any finite number of times.
 
-\Para{Stability respects conversion. It passes along a typed map from \(n\) to \(k\) by composition.
+\[
+\text{At }P,\quad P\equiv\arr{y\ty C}{E},\qquad \Delta\judg{D}d\ty C,\qquad
+\text{continue at }E[d/y].
+\]
+
+There is no sorting premise on this choice of product. Stop at any convertible term.
+Stability at \(n\) requires a bare reduct of every stopping term. Section~\ref{part:1} uses \(n=0\).
+
+Stability respects conversion. It passes along a typed map from \(n\) to \(k\) by composition.
 For a stable product it passes to its codomain at any ordinary argument. Prefix each list by the substituted argument.
-In a valid context the identity and empty list give a bare reduct.}
+In a valid context the identity and empty list give a bare reduct.
 
-\Heading{2. A condition on sorts}
+\paragraph{2. A condition on sorts.}
 
-\Para{A rule \((p,q,r)\) forms products of sort \(r\) from domain sort \(p\) and codomain sort \(q\).
+A rule \((p,q,r)\) forms products of sort \(r\) from domain sort \(p\) and codomain sort \(q\).
 Draw edges \(r\to p\) and \(r\to q\). Call \(s\) active if there are an axiom \(s\ty t\) and a rule \((u,t,v)\).
 Suppose some representative of \(T\) has a \(D\) sort from which no active sort is reachable, even by an empty path.
-Then \(T\) is stable at every level.}
+Then \(T\) is stable at every level.
 
-\Para{Indeed a subject with such a sort is bare by induction. By inversion a lambda can only have a type convertible to a product.
+Indeed a subject with such a sort is bare by induction. By inversion a lambda can only have a type convertible to a product.
 An application assigned the literal sort \(s\) would require a product whose codomain instance is convertible to \(s\).
 That instance has the codomain sort \(t\) by ordinary substitution. It reduces to \(s\) by confluence.
-Ordinary subject reduction gives \(s\ty t\), forcing activity. Both children of a product inherit the hypothesis.}
+Ordinary subject reduction gives \(s\ty t\), forcing activity. Both children of a product inherit the hypothesis.
 
-\Para{Transport the sorted representative along the typed map.
+Transport the sorted representative along the typed map.
 At each step join it and the chosen product at a common product by confluence.
 Ordinary subject reduction and inversion give the formation rule there.
 Convert the argument to its sorted domain.
 Substitution gives a representative of the next result at a reachable sort.
-At the end the bare representative is normal, so the stopping term reduces to it.}
+At the end the bare representative is normal, so the stopping term reduces to it.
 
-\Heading{3. Why shifts of old results are insufficient}
+\paragraph{3. Why shifts of old results are insufficient.}
 
-\Para{In System F take \(\st\ty\Box\), rules \((\st,\st,\st),(\Box,\st,\st)\), and \(H=\arr{X\ty\st}{X}\).
+In System F take \(\st\ty\Box\), rules \((\st,\st,\st),(\Box,\st,\st)\), and \(H=\arr{X\ty\st}{X}\).
 No sort is active. Taking \(H\) as its own type argument returns \(H\), as often as desired.
 In a larger context a fresh \(x\ty\st\) returns \(x\). This result cannot come from shifting an old term past the binder.
-The level records exactly which variables may be supplied with arbitrary terms later.}
+The level records exactly which variables may be supplied with arbitrary terms later.
 
-\Sources{\Proof{BareResult}{78-L143}{Maps and lists}\sep
-\Proof{SortPaths}{111-L128}{Activity}\sep \Proof{FamilyRoute}{12-L41}{Sort condition}\sep
-\Proof{FamilyTest}{117-L140}{System F}}
+\section{Changing an assignment}\label{part:3}
 
-\PaperPage{The proof}{Changing an assignment}
+\paragraph{4. A bare subject keeps its sort.}
 
-\Heading{4. A bare subject keeps its sort}
-
-\Para{If \(m\) is bare and \(\Gamma\judg{D}m\ty T\) in an \(R\)-valid context, then
+If \(m\) is bare and \(\Gamma\judg{D}m\ty T\) in an \(R\)-valid context, then
 \(\Gamma\judg{R}m\ty U\) for some \(T\Rto U\).
 Induct on syntax, inverting ordinary typing up to conversion.
 Variables and sorts use validity. For products the two induction hypotheses recover the exact sorts because sorts are normal.
-This also justifies extending the context before treating the codomain.}
+This also justifies extending the context before treating the codomain.
 
-\Para{For an application, the function receives a reduct of its product type and the argument a reduct of its domain.
+For an application, the function receives a reduct of its product type and the argument a reduct of its domain.
 Join the two domain reducts. Reduce both assignments to match, then apply.
 The argument is unchanged, so the result type reduces as required.
 At each constructor join the inferred assignment with the requested convertible type and reduce the assignment again.
 There is no abstraction case.
-Normality alone would not exclude a lambda, for which the body might receive a smaller assignment whose sort still has to be proved.}
+Normality alone would not exclude a lambda, for which the body might receive a smaller assignment whose sort still has to be proved.
 
-\Heading{5. A change may lie under several binders}
+\paragraph{5. A change may lie under several binders.}
 
-\Para{Define \(T\chg U\) in \(\Gamma\) at level \(n\) by three clauses.}
-\begin{formulas}
-\Rule{Keep}{\(T=U\).}
-\Rule{Finish}{\(T\Rto U\), with \(U\) bare and stable at level \(n\).}
-\Rule{Descend}{\(T=\arr{y\ty C}{E},\quad U=\arr{y\ty C}{F},\quad\Gamma\judg{D}C\ty s\),}
-\Rule{}{\(E\chg F\) in \(\Gamma,y\ty C\) at level \(n+1\).}
-\end{formulas}
-\Para{Every change is a reduction. Descend keeps a sorting of the common domain because the proof will need to convert an argument back to it. Three facts follow by induction on the change.}
+Define \(T\chg U\) in \(\Gamma\) at level \(n\) by three clauses.
 
-\Para{\textbf{Formation.} If \(T\) has an \(R\) sort, \(U\) keeps it.
+\begin{description}
+\item[\textnormal{\textit{Keep}}] {\(T=U\).}
+\item[\textnormal{\textit{Finish}}] {\(T\Rto U\), with \(U\) bare and stable at level \(n\).}
+\item[\textnormal{\textit{Descend}}] {\(T=\arr{y\ty C}{E},\quad U=\arr{y\ty C}{F},\quad\Gamma\judg{D}C\ty s\),}
+\item[\textnormal{\textit{}}] {\(E\chg F\) in \(\Gamma,y\ty C\) at level \(n+1\).}
+\end{description}
+
+Every change is a reduction. Descend keeps a sorting of the common domain because the proof will need to convert an argument back to it. Three facts follow by induction on the change.
+
+\textbf{Formation.} If \(T\) has an \(R\) sort, \(U\) keeps it.
 At Finish use soundness of \(R\) in \(D\), ordinary subject reduction and step 4.
-At Descend invert product formation, apply induction to the codomain and reuse the same formation rule.}
+At Descend invert product formation, apply induction to the codomain and reuse the same formation rule.
 
-\Para{\textbf{Transport.} Along a typed map \(\sigma\) from level \(n\) to \(k\), we get
+\textbf{Transport.} Along a typed map \(\sigma\) from level \(n\) to \(k\), we get
 \(T\sigma\chg W\) at level \(k\) for some \(U\sigma\Rto W\).
 At Finish, \(U\sigma\) may now contain a lambda. Its stability supplies a bare reduct, still stable by conversion.
 At Descend lift the map through the sorted domain, keeping the newest variable and shifting the other images.
 The domain remains sorted by ordinary substitution. Both levels rise by one.
-This includes weakening from \(n\) to \(n+1\).}
+This includes weakening from \(n\) to \(n+1\).
 
-\Para{\textbf{Projection.} If \(T\Rto V\), we get \(V\chg W\) for some \(U\Rto W\).
+\textbf{Projection.} If \(T\Rto V\), we get \(V\chg W\) for some \(U\Rto W\).
 At Finish use confluence and normality.
 At Descend write \(V=\arr{y\ty C'}{E'}\). Apply induction along \(E\Rto E'\) in the old context.
 Transport that change into \(\Gamma,y\ty C'\) by the identity on variables.
 This map is typed. Ordinary subject reduction sorts \(C'\) and conversion gives \(y\) its old type \(C\).
-Use Descend again. Keep is immediate in each proof.}
+Use Descend again. Keep is immediate in each proof.
 
-\Sources{\Proof{BareResult}{12-L76}{Bare subjects}\sep \Proof{ResultFamily}{11-L32}{Formation}\sep
-\Proof{ResultFamily}{34-L46}{Transport}\sep \Proof{ResultFamily}{47-L85}{Projection and weakening}}
+\section{The application step}\label{part:4}
 
-\PaperPage{The proof}{The application step}
-
-\Para{Use any substitution \(\sigma\) into an \(R\)-valid context.
+Use any substitution \(\sigma\) into an \(R\)-valid context.
 For every declared \(x\ty A\) require an \(R\) assignment to \(\sigma(x)\) obtained by a change from \(A\sigma\), at a common level \(n\).
-We claim that each \(R\) judgment \(m\ty T\) gives \(m\sigma\ty U\) in \(R\) with \(T\sigma\chg U\).}
+We claim that each \(R\) judgment \(m\ty T\) gives \(m\sigma\ty U\) in \(R\) with \(T\sigma\chg U\).
 
-\Heading{6. Apply the substituted function}
+\paragraph{6. Apply the substituted function.}
 
-\Para{Induct on the derivation. In the application case suppress \(\sigma\).
+Induct on the derivation. In the application case suppress \(\sigma\).
 The hypotheses give \(f\ty U\) and \(d\ty V\) in \(R\), with
 \(\arr{y\ty C}{E}\chg U\) and \(C\chg V\).
-We need a change from \(E[d/y]\). Split on the function's change.}
+We need a change from \(E[d/y]\). Split on the function's change.
 
-\Para{\textbf{Keep.} Reduce the assigned domain to \(V\) and apply. The result is \(E[d/y]\).}
+\textbf{Keep.} Reduce the assigned domain to \(V\) and apply. The result is \(E[d/y]\).
 
-\Para{\textbf{Descend.} With new codomain \(F\), do the same to obtain \(F[d/y]\).
+\textbf{Descend.} With new codomain \(F\), do the same to obtain \(F[d/y]\).
 The stored sorting of \(C\) gives \(d\ty C\) in \(D\) by conversion.
 Plugging in \(d\) takes level \(n+1\) to \(n\).
-Transport \(E\chg F\) along this map and reduce the assigned \(F[d/y]\) to the supplied endpoint.}
+Transport \(E\chg F\) along this map and reduce the assigned \(F[d/y]\) to the supplied endpoint.
 
-\Para{\textbf{Finish.} Write \(U=\arr{y\ty L}{M}\).
+\textbf{Finish.} Write \(U=\arr{y\ty L}{M}\).
 Then \(C\Rto L\) and \(E\Rto M\).
 The bare \(L\) is normal, so \(V\Rto L\).
 Reduce the argument's assignment to \(L\) and apply.
 Stability passes to \(M[d/y]\).
 Choose a bare reduct \(Z\) of this instance.
-Reduce the result assignment to \(Z\) and use Finish from \(E[d/y]\). Indeed \(E[d/y]\Rto M[d/y]\Rto Z\) and stability survives the last reduction.}
+Reduce the result assignment to \(Z\) and use Finish from \(E[d/y]\). Indeed \(E[d/y]\Rto M[d/y]\Rto Z\) and stability survives the last reduction.
 
-\Heading{7. The other rules and the two conclusions}
+\paragraph{7. The other rules and the two conclusions.}
 
-\Para{Axioms use validity. Lookup uses the image assumption. Weakening drops an image.
+\begin{proof}[Completion of the substitution proof]
+Axioms use validity. Lookup uses the image assumption. Weakening drops an image.
 Under an \(R\)-sorted substituted domain, lift \(\sigma\), increasing \(n\) by one.
 Use Keep for the new variable. Weaken older images and reduce their assignments as required by transport.
-Product formation preserves both sorts exactly.}
+Product formation preserves both sorts exactly.
 
-\Para{For abstraction let \(\Delta\) be the target. After substitution the product premise gives
+For abstraction let \(\Delta\) be the target. After substitution the product premise gives
 \(\Delta\judg{R}\arr{x\ty C}{E}\ty r\).
 Inversion gives a rule \((p,q,r)\), \(\Delta\judg{R}C\ty p\) and
 \(\Delta,x\ty C\judg{R}E\ty q\).
 In that extended context the body receives \(F\) with \(E\chg F\).
 Formation in step 5 yields \(F\ty q\). Rebuild \(\arr{x\ty C}{F}\ty r\) and the abstraction.
-Use Descend for its assignment. A trailing reduction uses projection.}
+Use Descend for its assignment. A trailing reduction uses projection.
 
-\Para{In the theorem \(\Gamma\) is valid by inversion of the body derivation.
+In the theorem \(\Gamma\) is valid by inversion of the body derivation.
 Choose a bare reduct \(Y\) of \(A\). By normality \(X\Rto Y\).
 For substitution give \(a\) type \(Y\) by reduction and use Finish from \(A\).
 For declaration change weaken that change under \(x\ty X\) and use the identity on variables.
-Lookup and reduction give the new variable the required assignment. Older variables keep theirs.}
+Lookup and reduction give the new variable the required assignment. Older variables keep theirs.
+\end{proof}
 
-\Heading{The limit}
+\paragraph{The limit.}
 
-\Para{Now change the system to \(\st\ty\st\) with rule \((\st,\st,\st)\).
+Now change the system to \(\st\ty\st\) with rule \((\st,\st,\st)\).
 The same \(H\) is bare and sorted. Here \(\st\to\st\) has sort \(\st\).
 With \(g\ty(\st\to\st)\to\st\), supply \(g\,(\lambda z\ty\st.\,z)\) to \(H\).
 This normal result contains a lambda. Stability fails, yet here any assignment convertible to the normal \(H\) reduces to it and exact substitution works.
 Without stability, can we always find even one \(R\)-typable reduct of \(b[a/x]\), at any type?
-Our earlier equivalence shows that a uniform yes would settle the historical question.}
+Our earlier equivalence shows that a uniform yes would settle the historical question.
 
-\Sources{\Proof{ResultFamily}{87-L104}{Application}\sep \Proof{FamilySubst}{9-L76}{Induction}\sep
-\Proof{FamilyTest}{89-L115}{Failed condition}\sep \Repo{research/claims/C029.md}{The unrestricted test}}
+\newpage
+\section*{Lean verification}
+
+The links below identify the Lean declarations at the proof revision \href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/b6ec5012bf4d885df82b6017221f18e70668f49b/formal}{\texttt{b6ec5012bf}}. For the current audit and kernel replay run \texttt{python3.12 scripts/check\_formal.py} from the repository root.
+
+\noindent\textit{Section~\ref{part:1}.} \Proof{Rules}{69-L99}{Rules}, \Proof{FamilySubst}{78-L102}{Lean theorem}, \Proof{FamilyTest}{39-L76}{Example}.
+
+\noindent\textit{Section~\ref{part:2}.} \Proof{BareResult}{78-L143}{Maps and lists}, \Proof{SortPaths}{111-L128}{Activity}, \Proof{FamilyRoute}{12-L41}{Sort condition}, \Proof{FamilyTest}{117-L140}{System F}.
+
+\noindent\textit{Section~\ref{part:3}.} \Proof{BareResult}{12-L76}{Bare subjects}, \Proof{ResultFamily}{11-L32}{Formation}, \Proof{ResultFamily}{34-L46}{Transport}, \Proof{ResultFamily}{47-L85}{Projection and weakening}.
+
+\noindent\textit{Section~\ref{part:4}.} \Proof{ResultFamily}{87-L104}{Application}, \Proof{FamilySubst}{9-L76}{Induction}, \Proof{FamilyTest}{89-L115}{Failed condition}.
+
+\begin{thebibliography}{9}
+
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/opltlcasu30.html}{Problem 23}. In \emph{Open Problems in Typed Lambda Calculi}, 1992, revised 2014.
+
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. \emph{B{\aa}stad proceedings}, 1992, pp.~271--288, Table~6.
+
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{Journal of Functional Programming} 8 (1998), pp.~89--96.
+
+\bibitem{links} Source locations and related results. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA 23}, \Repo{sources/README.md\#which-way-does-the-arrow-go}{Pollack, Poll and Barthe}, \Repo{research/claims/C029.md}{The unrestricted test}.
+
+\end{thebibliography}
+
 \end{document}
