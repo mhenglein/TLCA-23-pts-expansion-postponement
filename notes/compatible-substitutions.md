@@ -16,7 +16,7 @@ For **each** s the following are equivalent.
 1. Some C has Δ ⊢R f x:C and Δ ⊢R C:s.
 2. W ↠ Πx:A.B, U ↠ A and Γ,x:U ⊢R B:s for some A,B.
 
-Moreover each C in (1) is literally the weakening of a B in (2), modulo
+By the public [extract lemma](../formal/FrontierResearch/CompatibleSubstitutions/Exposure.lean#L37-L57), each C in (1) is literally the weakening of a B in (2), modulo
 bound names. A need not be sorted by R. In particular the context in (2)
 uses U. Switching it silently to A loses the question.
 

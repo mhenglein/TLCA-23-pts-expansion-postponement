@@ -51,3 +51,9 @@ root import and audit inventory are outside this branch's scope. Before
 the combined formal gate, the integrator must import both roots, update
 the shared axiom audit and register any accepted claim. The existing
 fresh-replay check expects all files under FrontierResearch to be reached.
+
+A second reading covered Exposure and the ordinary equivalence. The
+reader confirmed that exactPair keeps the sort and U context. They
+requested a separate citation for the stronger per-answer equality.
+The note now points to the public extract lemma. The reader also
+confirmed the confluence correction above.
