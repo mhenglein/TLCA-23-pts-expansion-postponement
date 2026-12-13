@@ -55,3 +55,11 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Passing a lambda at the exact domain
 
 [Root.ofCombine](FrontierResearch/Root.lean) exposes the fixed-context application case of the existing proof. [Functions.criterion](FrontierResearch/Functions.lean) reduces historical EP to requests after exact substitution of a lambda. Functions.disjoint proves EP whenever product result sorts and product domain sorts are disjoint. The flat example genuinely needs expansion. Control.exposed uses propext alone. The other ten new audit entries use propext and Quot.sound.
+
+## Context order
+
+The mathematical judgments append the newest declaration on the right. [Rules](FrontierResearch/Rules.lean) stores the list in reverse order. Thus Γ,x:A is `A :: Γ`, and the new variable is `var 0`. Existing variables and their declarations are shifted when the context grows.
+
+## Application sequences and product ranks
+
+[Spines](FrontierResearch/Spines.lean) proves a criterion using finite lists of arguments. [Ranks](FrontierResearch/Ranks.lean) constructs a class of arguments satisfying it if a product has strictly higher rank than its domain and at least the rank of its codomain. The rank assignment is on sorts. All 22 public theorems in these files have exact audit entries. Spine.mono, Spine.change, Test.empty, Test.change, grow, lower and Control.higherOrder use no axioms. The other fifteen use propext and Quot.sound. See [the proof and its limits](../research/claims/C014.md).

@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Examine calls exposed by an exact substitution, including in dependent result types.
 
+- [A022: Do two rank inequalities suffice for all sequences of applications?](../research/approaches/A022.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -144,6 +148,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test ranks on domain and result sorts and track new calls after substitution.
 
+- [C014: Two rank inequalities suffice for historical postponement](../research/claims/C014.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test lifting R from the one-sort system while retaining the product at abstraction.
+
 ## Experiments
 
 No records yet.
@@ -197,3 +205,7 @@ No records yet.
 - [Q012: Does the result extend to a finite order on domain sorts?](../research/questions/Q012.md) (open)
   - Owner: Unassigned
   - Next: Test ranks on domain and result sorts and track new calls after substitution.
+
+- [Q013: Can an R proof after forgetting all sort names be lifted back?](../research/questions/Q013.md) (open)
+  - Owner: Unassigned
+  - Next: Test lifting R from the one-sort system while retaining the product at abstraction.

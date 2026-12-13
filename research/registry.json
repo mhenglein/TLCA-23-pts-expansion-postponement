@@ -819,6 +819,61 @@
       "reviews": [
         "reviews/functions-paper.md"
       ]
+    },
+    {
+      "id": "A022",
+      "title": "Do two rank inequalities suffice for all sequences of applications?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A022.md",
+      "next_step": "Test lifting R from the one-sort system while retaining the product at abstraction.",
+      "depends_on": [
+        "C013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/Ranks.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/ranks.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Two rank inequalities suffice for historical postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C014.md",
+      "next_step": "Test lifting R from the one-sort system while retaining the product at abstraction.",
+      "depends_on": [
+        "A022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/Ranks.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/ranks.md"
+      ]
+    },
+    {
+      "id": "Q013",
+      "title": "Can an R proof after forgetting all sort names be lifted back?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q013.md",
+      "next_step": "Test lifting R from the one-sort system while retaining the product at abstraction.",
+      "depends_on": [
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spines.lean",
+        "formal/FrontierResearch/Ranks.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

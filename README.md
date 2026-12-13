@@ -6,7 +6,9 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
-**[A positive case](research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example satisfies this condition.
+**[A broader positive case](research/claims/C014.md).** Assign a natural number to each sort. For every product rule (s,t,u), require rank(s) &lt; rank(u) and rank(t) ≤ rank(u). Then historical postponement holds. This covers functions that take functions as arguments. A single type can have several sorts. [Lean proof](formal/FrontierResearch/Ranks.lean)
+
+**[A simple special case](research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example satisfies this condition.
 
 **[The exact remaining test](research/claims/C013.md).** Pass one lambda to another at the exact type written on the binder. Substitution works immediately. After any further reductions of the resulting body, can we reduce a little more and type it without expansion at a reduct of its original type? A positive answer for all such calls proves historical postponement. One counterexample refutes it.
 

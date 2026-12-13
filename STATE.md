@@ -1,6 +1,8 @@
 # Current state
 
-**Historical EP remains open in general.** [C013](research/claims/C013.md) proves it for every specification where the result sorts and domain sorts of product rules are disjoint. The general test now needs only an exact substitution of a lambda. The remaining issue is how to follow contractions after that substitution.
+**Historical EP remains open in general.** [C014](research/claims/C014.md) proves it when every rule (s,t,u) has rank(s) &lt; rank(u) and rank(t) ≤ rank(u). The two inequalities control every later argument even if one type has several sorts.
+
+[C013](research/claims/C013.md) proves it for every specification where the result sorts and domain sorts of product rules are disjoint. The general test now needs only an exact substitution of a lambda. The remaining issue is how to follow contractions after that substitution.
 
 [One open call tests cofinality](output/pdf/one-open-call.pdf) shows why the choice of paths alone does not settle it. We must still show that the selected changes to the codomain of a sorted product preserve its formation without expansion.
 
@@ -32,6 +34,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Passing one lambda to another](output/pdf/passing-a-lambda.pdf) proves C013 and the printed counterexample in four pages, with four proof appendices.
 
+[Q013](research/questions/Q013.md) asks whether a proof in the one-sort system can be lifted to an ordinary judgment with its original sort names.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -54,5 +58,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A019, C012 | TLCA-23 erasure | Typed paths and fresh argument 6312dcc |
 | A020, C013 | TLCA-23 functions | Exact substitution and disjoint rules ce97d0f |
 | A021 | TLCA-23 functions-note | Paper and proof appendices 7e23cd7 |
+| A022, C014 | TLCA-23 ranks | Argument lists and product ranks 73198f0 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
