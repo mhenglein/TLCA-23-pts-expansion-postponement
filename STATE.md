@@ -8,6 +8,8 @@ The [direct-call equivalence](research/claims/C005.md) leaves [Q004](research/qu
 
 An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed application at a sort. Reduce a suffix of its context with R-sorted declarations. Reduce the application arbitrarily. Can some further reduct be typed in R at the same sort? To refute EP, exhibit a case where no such reduct exists.
 
+[C007](research/claims/C007.md) proves simultaneous development for aligned calls. A separate family needs exactly n rounds on the assigned product for each n. [Q006](research/questions/Q006.md) asks for a finite delay for each input.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -19,5 +21,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A008, C004 | TLCA-23 subject | Necessity 0e6933d |
 | A009, C005 | TLCA-23 redex | Direct calls f9701a2 |
 | A010, C006 | TLCA-23 parallel | Parallel projection and lambda criterion aec581f |
+| A011, C007 | TLCA-23 lockstep | Development and delay family 9f664df |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

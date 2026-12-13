@@ -16,3 +16,5 @@
 [A009](approaches/A009.md) splits paths at the first outer contraction and uses a separate domain and codomain invariant under variable renamings. [C005](claims/C005.md) removes changes of context from the remaining test at the cost of considering arbitrary result types. [Q004](questions/Q004.md) asks about direct calls and their residual paths.
 
 [A010](approaches/A010.md) counts parallel steps. The projection lemma retains the number of remaining rounds across arbitrary repair paths. [C006](claims/C006.md) restricts the test to one complete development of an introduced lambda under context reduction. [Q005](questions/Q005.md) asks for compatible derivations of the developed body and a suitable codomain.
+
+[A011](approaches/A011.md) tests developing the context, term and assigned type together. [C007](claims/C007.md) proves a fragment and rules out every constant bound on the type delay. For [Q006](questions/Q006.md), test whether each derivation has a finite delay based on the domain changes it uses.

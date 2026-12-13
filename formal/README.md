@@ -27,3 +27,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Parallel steps
 
 [Parallel](FrontierResearch/Parallel.lean) proves two equivalences. The first test asks for a further R typing after one parallel step. The second asks only about complete development of an introduced lambda, allowing context reduction. The latter remains open. The seven audited declarations in this module use precisely propext and Quot.sound.
+
+## Coordinating the two developments
+
+[Development](FrontierResearch/Development.lean) proves one complete development preserves R typing on a fragment with a domain check at visible redexes. [Delay](FrontierResearch/Delay.lean) proves a sharp lower bound for all parallel paths in a family outside that fragment. It includes the successful case of one proper domain reduction and the eventual typing for each example. The audits of forget and tick use propext alone. The eleven other new audits use propext and Quot.sound.

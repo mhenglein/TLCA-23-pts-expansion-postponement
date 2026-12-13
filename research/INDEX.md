@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Coordinate the body and codomain developments.
 
+- [A011: Can one develop both sides of a typing together?](../research/approaches/A011.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test a delay depending on the input derivation.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -72,6 +76,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Coordinate the body and codomain developments.
 
+- [C007: Simultaneous development and the exact delay of a family](../research/claims/C007.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test a delay depending on the input derivation.
+
 ## Experiments
 
 No records yet.
@@ -97,3 +105,7 @@ No records yet.
 - [Q005: Can one complete development of a lambda always be retyped further?](../research/questions/Q005.md) (open)
   - Owner: Unassigned
   - Next: Coordinate the body and codomain developments.
+
+- [Q006: Can the delay be finite for each individual input?](../research/questions/Q006.md) (open)
+  - Owner: Unassigned
+  - Next: Test a delay depending on the input derivation.

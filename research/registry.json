@@ -365,6 +365,61 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A011",
+      "title": "Can one develop both sides of a typing together?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A011.md",
+      "next_step": "Test a delay depending on the input derivation.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Development.lean",
+        "formal/FrontierResearch/Delay.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/development.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "Simultaneous development and the exact delay of a family",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C007.md",
+      "next_step": "Test a delay depending on the input derivation.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Development.lean",
+        "formal/FrontierResearch/Delay.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/development.md"
+      ]
+    },
+    {
+      "id": "Q006",
+      "title": "Can the delay be finite for each individual input?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q006.md",
+      "next_step": "Test a delay depending on the input derivation.",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Development.lean",
+        "formal/FrontierResearch/Delay.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }
