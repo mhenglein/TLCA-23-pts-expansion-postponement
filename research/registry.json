@@ -2356,7 +2356,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q034.md",
-      "next_step": "C041 leaves the type binder in the same component. Check the new lists in Q039.",
+      "next_step": "C042 excludes ΠX:t.X. Test an intervening function argument in Q040.",
       "depends_on": [
         "C036"
       ],
@@ -2730,7 +2730,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 active-walk",
       "path": "research/approaches/A057.md",
-      "next_step": "Test neutrality after a type argument in Q039.",
+      "next_step": "C042 excludes ΠX:t.X. Test an intervening function argument in Q040.",
       "depends_on": [
         "Q034",
         "C036",
@@ -2757,7 +2757,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 active-walk",
       "path": "research/claims/C041.md",
-      "next_step": "Test neutrality after a type argument in Q039.",
+      "next_step": "C042 excludes ΠX:t.X. Test an intervening function argument in Q040.",
       "depends_on": [
         "A057"
       ],
@@ -2781,16 +2781,19 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q039.md",
-      "next_step": "Test neutrality after a type argument in Q039.",
+      "next_step": "C042 excludes ΠX:t.X. Test an intervening function argument in Q040.",
       "depends_on": [
         "C041",
         "C037"
       ],
       "evidence": [
         "formal/FrontierResearch/ComponentTest.lean",
-        "formal/FrontierResearch/Spines.lean"
+        "formal/FrontierResearch/Spines.lean",
+        "research/claims/C042.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/fresh-spine.md"
+      ]
     },
     {
       "id": "A058",
@@ -2798,7 +2801,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23 component-paper",
       "path": "research/approaches/A058.md",
-      "next_step": "Check Q039 and publish subsequent changes as matching LaTeX and PDF.",
+      "next_step": "Publish later updates as matching LaTeX and PDF. C042 answers the first part of Q039.",
       "depends_on": [
         "C041",
         "A055",
@@ -2814,6 +2817,68 @@
       "reviews": [
         "reviews/component-paper.md"
       ]
+    },
+    {
+      "id": "A059",
+      "title": "What kind of domain can make an argument test fail?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 fresh-spine",
+      "path": "research/approaches/A059.md",
+      "next_step": "Test one independent function argument before returning X in Q040.",
+      "depends_on": [
+        "Q039",
+        "C007",
+        "C033",
+        "C036",
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NeutralImage.lean",
+        "formal/FrontierResearch/FreshSpine.lean",
+        "formal/FrontierResearch/FreshDomain.lean",
+        "formal/FrontierResearch/FreshTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/fresh-spine.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "A failing test must meet a product domain or a previous binder",
+      "status": "established",
+      "owner": "Codex TLCA-23 fresh-spine",
+      "path": "research/claims/C042.md",
+      "next_step": "Test one independent function argument before returning X in Q040.",
+      "depends_on": [
+        "A059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NeutralImage.lean",
+        "formal/FrontierResearch/FreshSpine.lean",
+        "formal/FrontierResearch/FreshDomain.lean",
+        "formal/FrontierResearch/FreshTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/fresh-spine.md"
+      ]
+    },
+    {
+      "id": "Q040",
+      "title": "Can one independent function argument matter at a returned type variable?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q040.md",
+      "next_step": "Test one independent function argument before returning X in Q040.",
+      "depends_on": [
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FreshDomain.lean",
+        "formal/FrontierResearch/FreshTest.lean"
+      ],
+      "reviews": []
     }
   ]
 }

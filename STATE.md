@@ -96,7 +96,7 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C039](research/claims/C039.md) rules out one open head computation in [Q036](research/questions/Q036.md). Closed families remain possible candidates. [C040](research/claims/C040.md) answers [Q037](research/questions/Q037.md). Direct calls cannot force an infinite sequence. [Q038](research/questions/Q038.md) allows an identity around a bound variable.
 
-[C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The residual case of [Q034](research/questions/Q034.md) involves the latter. [Q039](research/questions/Q039.md) tests a returned type variable.
+[C041](research/claims/C041.md) forces an odd return through an active sort or through a sort allowing a type argument in the same component. The residual case of [Q034](research/questions/Q034.md) involves the latter. [C042](research/claims/C042.md) answers [Q039](research/questions/Q039.md) at ΠX:t.X. More arguments are possible even in passing instances. [Q040](research/questions/Q040.md) allows a functional domain.
 
 [A055](research/approaches/A055.md) covers the first [ten working papers](README.md#working-papers). Future updates must publish the LaTeX and matching PDF together. See [the standing requirement](research/PLAN.md#paper-publication).
 
@@ -159,5 +159,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A056 | TLCA-23 publication | [Merged work and public paper checks](reviews/publication.md) on 9b9839a. |
 | A057, C041 | TLCA-23 active-walk | Odd returns through a specified sort fe440a7 |
 | A058 | TLCA-23 component-paper | [Four-page refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
+| A059, C042 | TLCA-23 fresh-spine | [Domain before substitution](reviews/fresh-spine.md) at 8710415. |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

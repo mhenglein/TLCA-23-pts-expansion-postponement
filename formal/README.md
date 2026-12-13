@@ -177,3 +177,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Odd walks at particular sorts
 
 [Component.obstruction](FrontierResearch/Component.lean#L41-L50) locates a necessary condition in every finite supporting table. [Component.postponement](FrontierResearch/Component.lean#L68-L75) proves historical EP for every specification avoiding it. [RigidList.transfer](FrontierResearch/RigidList.lean#L115-L146) compares the argument lists after ordinary typed substitutions that preserve specified variables. [ComponentTest](FrontierResearch/ComponentTest.lean) checks a strict last expansion and the limits at type arguments. [Statement and proof](../research/claims/C041.md).
+
+## Domains before substitution
+
+[NeutralImage](FrontierResearch/NeutralImage.lean) reflects a lambda and locates a product after simultaneous substitution. [FreshSpine](FrontierResearch/FreshSpine.lean#L119-L178) proves the restriction on both kinds of argument classes. [FreshDomain](FrontierResearch/FreshDomain.lean) proves conversion invariance and agreement at ΠX:t.X with optional independent nonproduct domains. [FreshTest](FrontierResearch/FreshTest.lean) exhibits a longer list, a new contraction, both kinds of obstruction and their limits. [Proof and scope](../research/claims/C042.md) · [Review and 27 audits](../reviews/fresh-spine.md)

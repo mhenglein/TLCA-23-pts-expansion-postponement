@@ -14,7 +14,9 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 ## Systems where postponement holds
 
-**[Where the odd return must go](../research/claims/C041.md).** Failure requires an odd return at a sort t with an axiom t:u. Either u occurs as a codomain sort or u is a domain sort in a rule whose result and codomain are mutually reachable with t. This decides an [example where a reachable application sort has no path back](../formal/FrontierResearch/ComponentTest.lean#L7-L65). The [type-variable case](../research/questions/Q039.md) remains open.
+**[Where the odd return must go](../research/claims/C041.md).** Failure requires an odd return at a sort t with an axiom t:u. Either u occurs as a codomain sort or u is a domain sort in a rule whose result and codomain are mutually reachable with t. This decides an [example where a reachable application sort has no path back](../formal/FrontierResearch/ComponentTest.lean#L7-L65). [A type variable may become a product](../research/questions/Q039.md).
+
+**[Tracing a failed argument test](../research/claims/C042.md).** At any gap, following product codomains before substitution reveals a domain reducing to a product or to one of the variables bound earlier. Upper and lower tests therefore agree at every representative of ΠX:t.X and also with [independent nonproduct domains](../formal/FrontierResearch/FreshDomain.lean#L99-L114). [One functional argument](../research/questions/Q040.md) remains a separate question.
 
 **[A failure needs an odd closed walk](../research/claims/C036.md)** in every finite subtable supporting the failing judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](../formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](../formal/FrontierResearch/SignedTest.lean)
 

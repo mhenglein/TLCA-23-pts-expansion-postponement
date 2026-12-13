@@ -232,11 +232,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A057: Locate the obstruction inside one component of the rule graph](../research/approaches/A057.md) (completed)
   - Owner: Codex TLCA-23 active-walk
-  - Next: Test neutrality after a type argument in Q039.
+  - Next: C042 excludes ΠX:t.X. Test an intervening function argument in Q040.
 
 - [A058: Publish the component criterion and its limits](../research/approaches/A058.md) (completed)
   - Owner: Codex TLCA-23 component-paper
-  - Next: Check Q039 and publish subsequent changes as matching LaTeX and PDF.
+  - Next: Publish later updates as matching LaTeX and PDF. C042 answers the first part of Q039.
+
+- [A059: What kind of domain can make an argument test fail?](../research/approaches/A059.md) (completed)
+  - Owner: Codex TLCA-23 fresh-spine
+  - Next: Test one independent function argument before returning X in Q040.
 
 ## Claims
 
@@ -402,7 +406,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C041: Where a failing judgment forces an odd return](../research/claims/C041.md) (established)
   - Owner: Codex TLCA-23 active-walk
-  - Next: Test neutrality after a type argument in Q039.
+  - Next: C042 excludes ΠX:t.X. Test an intervening function argument in Q040.
+
+- [C042: A failing test must meet a product domain or a previous binder](../research/claims/C042.md) (established)
+  - Owner: Codex TLCA-23 fresh-spine
+  - Next: Test one independent function argument before returning X in Q040.
 
 ## Experiments
 
@@ -544,7 +552,7 @@ No records yet.
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
   - Owner: Unassigned
-  - Next: C041 leaves the type binder in the same component. Check the new lists in Q039.
+  - Next: C042 excludes ΠX:t.X. Test an intervening function argument in Q040.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -564,4 +572,8 @@ No records yet.
 
 - [Q039: Can an exposed product add a failing test at a returned type variable?](../research/questions/Q039.md) (open)
   - Owner: Unassigned
-  - Next: Test neutrality after a type argument in Q039.
+  - Next: C042 excludes ΠX:t.X. Test an intervening function argument in Q040.
+
+- [Q040: Can one independent function argument matter at a returned type variable?](../research/questions/Q040.md) (open)
+  - Owner: Unassigned
+  - Next: Test one independent function argument before returning X in Q040.
