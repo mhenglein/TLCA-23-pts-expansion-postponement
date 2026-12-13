@@ -250,6 +250,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 family-paper
   - Next: Keep matching source and PDF. Test a single functional domain in Q040.
 
+- [A062: Testing one functional argument at a returned variable](../research/approaches/A062.md) (completed)
+  - Owner: Codex TLCA-23 wrap-gap
+  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -424,6 +428,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 result-family
   - Next: Try a terminal variable application with a functional argument in Q041.
 
+- [C044: One function argument tests the case of an odd walk away from active sorts](../research/claims/C044.md) (established)
+  - Owner: Codex TLCA-23 wrap-gap
+  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.
+
 ## Experiments
 
 No records yet.
@@ -564,7 +572,7 @@ No records yet.
 
 - [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
   - Owner: Unassigned
-  - Next: After C043 handle later reductions of the unchanged substitution. Also test Q040.
+  - Next: Test the single term of Q042 and the substitution law for a type variable.
 
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
@@ -588,8 +596,12 @@ No records yet.
 
 - [Q040: Can one independent function argument matter at a returned type variable?](../research/questions/Q040.md) (open)
   - Owner: Unassigned
-  - Next: Test one independent function argument before returning X in Q040.
+  - Next: Test the single term of Q042 and the substitution law for a type variable.
 
 - [Q041: Can the lambda-free test stop at nonproducts?](../research/questions/Q041.md) (open)
   - Owner: Unassigned
   - Next: Try a terminal variable application with a functional argument in Q041.
+
+- [Q042: Does the test with a single function argument always pass after adding two sorts?](../research/questions/Q042.md) (open)
+  - Owner: Unassigned
+  - Next: Interpret a type variable with its own class of arguments and test the substitution equation.

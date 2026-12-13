@@ -10,6 +10,8 @@
 
 **What remains.** Without that condition, does any reduct of b[a/x] have any R type? [This test in one countable system](research/claims/C029.md) is equivalent to the full historical problem. Only the test relaxes the required judgment.
 
+[One function argument](research/claims/C044.md) now tests a remaining case where odd walks cannot reach an active sort. The [Lean equivalence](formal/FrontierResearch/WrapTable.lean#L183-L199) leaves [that test](research/questions/Q042.md) open.
+
 **Systems covered.** Historical postponement holds if every closed walk in the product rules has an even number of domain steps. [Parity theorem](output/pdf/signed-rules.pdf) · [Sharper rule test](output/pdf/component.pdf) · [Lean](formal/FrontierResearch/Component.lean#L41-L75) · [Remaining cases](docs/results.md).
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
