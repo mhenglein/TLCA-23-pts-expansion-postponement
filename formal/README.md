@@ -192,9 +192,13 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 
 ## Odd walks and reachable applications
 
-[The exact theorem](FrontierResearch/InertModel/Quiet.lean#L12-L53) applies to all specifications in which no odd closed walk reaches an active sort. The [worked example](FrontierResearch/InertModel/Example.lean#L56-L105) has two sorts for one type and needs the final expansion. [The corollary](FrontierResearch/InertModel.lean#L6-L10) settles Q042.
+[The exact theorem](FrontierResearch/InertModel/Quiet.lean#L72-L77) applies to all specifications in which no odd closed walk reaches an active sort. The [worked example](FrontierResearch/InertModel/Example.lean#L56-L105) has two sorts for one type and needs the final expansion. [The corollary](FrontierResearch/InertModel.lean#L6-L10) settles Q042.
 
 Start with [values and candidates](FrontierResearch/InertModel/Candidate.lean), [substitution](FrontierResearch/InertModel/Eval.lean), [worlds](FrontierResearch/InertModel/World.lean) and the [two-argument test](FrontierResearch/InertModel/Relation.lean). The [comparison](FrontierResearch/InertModel/Compare.lean) and [parity proof](FrontierResearch/InertModel/Fixed.lean) give a fixed point. [Application](FrontierResearch/InertModel/Apply.lean) and [introduction](FrontierResearch/InertModel/Intro.lean) lead to the [induction and repair](FrontierResearch/InertModel/Fundamental.lean). [Ordinary proof](../research/claims/C045.md) · [Readings and 106 audits](../reviews/inert-model.md)
+
+### Active sorts without product results
+
+[Leaf](FrontierResearch/InertModel/Leaf.lean) compares tests before and after reduction for every actual subject. [Quiet](FrontierResearch/InertModel/Quiet.lean#L24-L58) proves the stronger rule criterion and its version on all finite supports. [LeafTest](FrontierResearch/InertModel/LeafTest.lean#L24-L66) separates it from the older one. [Proof](../research/claims/C048.md) · [Review and 28 more audits](../reviews/leaf.md)
 
 ## Two first-round handoffs
 

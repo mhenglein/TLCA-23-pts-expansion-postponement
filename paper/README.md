@@ -26,7 +26,7 @@ Edit the LaTeX and publish the matching PDF for every paper update. The older Re
 
 ## Odd walks and expansion postponement
 
-[Ten pages](../output/pdf/odd-walk.pdf) · [LaTeX](odd-walk.tex) · [Paper review](../reviews/odd-walk-paper.md) · [Proof](../research/claims/C045.md) · [Lean](../formal/FrontierResearch/InertModel/Quiet.lean#L48-L53)
+[Ten pages](../output/pdf/odd-walk.pdf) · [LaTeX](odd-walk.tex) · [Paper review](../reviews/odd-walk-paper.md) · [Proof](../research/claims/C045.md) · [Lean](../formal/FrontierResearch/InertModel/Quiet.lean#L72-L77)
 
 Read the first four sections for the graph condition, a worked example needing the final expansion and the central proof. Three appendices give the candidate, comparison and substitution arguments. The theorem allows several typings for one term. It leaves the one-sort diagonal open. Proof links use 3734892.
 
