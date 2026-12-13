@@ -161,3 +161,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Two lambdas and the later arguments
 
 [GapTerm](FrontierResearch/GapTerm.lean) reflects lambda exposure through variable maps. [GapWalk](FrontierResearch/GapWalk.lean) moves both endpoints of every dependency. [FirstGap](FrontierResearch/FirstGap.lean#L71-L125) gives the equivalence using one pair and [GapTest](FrontierResearch/GapTest.lean) covers a moving binder, repeated arguments, identification of variables and a successful call. [Proof](../research/claims/C037.md) · [Review and 29 audits](../reviews/lambda-gap.md)
+
+## Product comparisons
+
+[TwinStream](FrontierResearch/TwinStream.lean) projects weak-head reductions onto a common reduct. Its separation proof descends in that finite term. [TwinTest](FrontierResearch/TwinTest.lean) checks two typed families, agreement on a finite test at every depth, refusal or acceptance of an identity and two false extensions of the criterion. [Proof](../research/claims/C038.md) · [Review and 21 audits](../reviews/twin-stream.md)

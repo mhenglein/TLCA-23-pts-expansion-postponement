@@ -2460,6 +2460,66 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A052",
+      "title": "Can a stream of products supply its own identity arguments?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A052.md",
+      "next_step": "Test whether a head computation can force the application in Q036.",
+      "depends_on": [
+        "Q018",
+        "Q020",
+        "C018",
+        "C020",
+        "C022",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwinStream.lean",
+        "formal/FrontierResearch/TwinTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twin-stream.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "A descent test for conversion rules out an identity in a looping type",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C038.md",
+      "next_step": "Test whether a head computation can force the application in Q036.",
+      "depends_on": [
+        "A052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwinStream.lean",
+        "formal/FrontierResearch/TwinTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/twin-stream.md"
+      ]
+    },
+    {
+      "id": "Q036",
+      "title": "Can head evaluation alone force the next application under a binder?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q036.md",
+      "next_step": "Test whether a head computation can force the application in Q036.",
+      "depends_on": [
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TwinStream.lean",
+        "formal/FrontierResearch/TwinTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

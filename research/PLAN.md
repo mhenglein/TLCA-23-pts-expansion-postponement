@@ -98,3 +98,5 @@
 [A050](approaches/A050.md) presents [C036](claims/C036.md) in a [short paper with three appendices](../output/pdf/signed-rules.pdf). An odd return is necessary for failure. [Q033](questions/Q033.md) asks what terms have to occur on the dependency walks and [Q034](questions/Q034.md) asks which sorts those walks must reach.
 
 [A051](approaches/A051.md) answers [Q033](questions/Q033.md). The walks retain every type, and the separate first-argument criterion in [C037](claims/C037.md) admits only lower arguments after a single matched pair. [Q035](questions/Q035.md) asks whether these later arguments can be omitted. The unrestricted [one-substitution test](claims/C029.md) remains open.
+
+[A052](approaches/A052.md) tests the identity supplied at each step. In [C038](claims/C038.md) the intended identity fails even with conversion. Another family admits it, but leaves the next visit optional. Try [Q036](questions/Q036.md), a sufficient head computation for a negative answer. The unrestricted problem still has the [single substitution formulation](claims/C029.md).

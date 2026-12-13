@@ -210,6 +210,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether the lower tail can be empty in Q035.
 
+- [A052: Can a stream of products supply its own identity arguments?](../research/approaches/A052.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a head computation can force the application in Q036.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -360,6 +364,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test whether the lower tail can be empty in Q035.
 
+- [C038: A descent test for conversion rules out an identity in a looping type](../research/claims/C038.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether a head computation can force the application in Q036.
+
 ## Experiments
 
 No records yet.
@@ -505,3 +513,7 @@ No records yet.
 - [Q035: Can the two upper lambdas fail with no further arguments?](../research/questions/Q035.md) (open)
   - Owner: Unassigned
   - Next: Test whether the lower tail can be empty in Q035.
+
+- [Q036: Can head evaluation alone force the next application under a binder?](../research/questions/Q036.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether a head computation can force the application in Q036.
