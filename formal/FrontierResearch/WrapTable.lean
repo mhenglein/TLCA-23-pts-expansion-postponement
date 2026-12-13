@@ -180,7 +180,7 @@ theorem preserve (e : EP (add P)) : EP P := by
   exact ⟨(merge r).getD p, y⟩
 
 /-- Exact equivalent of Q034, with one fixed extra sort pair and just
-    one kind of term. The right side is still an open question. -/
+    one kind of term. See InertModel.argumentTest for the positive result. -/
 theorem criterion :
     (∀ (S : Type u) (P : Spec S), Quiet P → EP P) ↔
     (∀ (S : Type u) (A : Table S), Quiet A.spec →
