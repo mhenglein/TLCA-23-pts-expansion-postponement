@@ -282,6 +282,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 leaf
   - Next: Test Q014 where a single sort is both active and a product result.
 
+- [A070: A four-page proof for active sorts and product results](../research/approaches/A070.md) (completed)
+  - Owner: Codex TLCA-23 leaf-paper
+  - Next: Check future changes against the two stated orientations and the cited parity argument.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

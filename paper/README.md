@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/odd-walk.pdf) · [Edit the LaTeX](odd-walk.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/odd-walk-paper.md)
+[Read the latest paper](../output/pdf/active-results.pdf) · [Edit the LaTeX](active-results.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/active-results.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Active sorts and product results
+
+[Four pages](../output/pdf/active-results.pdf) · [LaTeX](active-results.tex) · [Paper review](../reviews/active-results.md) · [Proof](../research/claims/C048.md) · [Lean](../formal/FrontierResearch/InertModel/Quiet.lean#L24-L58)
+
+An odd closed walk must reach a sort that is both active and a product result for historical postponement to fail. The proof compares distinct representatives and uses the earlier article’s comparison induction. The five-sort example needs the final expansion.
 
 ## Odd walks and expansion postponement
 

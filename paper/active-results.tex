@@ -1,0 +1,152 @@
+% Self-contained source, including the bibliography. Run from this directory with
+% SOURCE_DATE_EPOCH=1797120000 tectonic --reruns 1 active-results.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Active sorts and product results | TLCA 23},pdfauthor={TLCA 23 research notes},
+  pdfsubject={Expansion postponement in pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/725799a2a4eca2aa3446e05a37743de1e1f8dda9/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/InertModel/#1.lean\#L#2}{#3}}
+\newcommand{\arr}[2]{\Pi #1.\,#2}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\title{Active sorts and product results}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We strengthen a sufficient condition for expansion postponement in pure type systems. An odd closed walk through the product rules must reach a sort that is both active and a product result for the historical conjecture to fail. The key step is to compare the predicates of two types even when the types have different syntax. The general problem remains open.
+\end{abstract}
+
+\section{The rule condition}
+Take any set of sorts with arbitrary axioms \(p\ty q\) and product rules \((s,t,u)\). Draw arrows from \(u\) to \(s\) and to \(t\). Count only steps to the domain \(s\), distinguishing parallel arrows. Call \(p\) \emph{active} if there are an axiom \(p\ty q\) and a rule \((r,q,v)\). It is a \emph{result} if some rule has third entry \(p\). A sort is \emph{safe} if no path from it, even of length zero, reaches a sort with both properties.
+
+\begin{theorem}\label{main}
+Suppose every sort on an odd closed walk is safe. Each ordinary judgment \(\Gamma\judg D m\ty T\) then holds in \(R\), or follows by one last step
+\[
+  \frac{\Gamma\judg R m\ty B\qquad \Gamma\judg R T\ty p\qquad T\Rto B}
+       {\Gamma\vdash m\ty T}.
+\]
+\end{theorem}
+
+Use compatible \(\beta\) reduction in zero or more steps and write \(\equiv\) for conversion. In \(D\) one may convert an assignment to any sorted target. In \(R\) one may only reduce the assignment. Both require the product premise at abstraction. This is the question of Pollack and Poll \cite{pollack,poll}. The printed rule \cite{adams} checks \(B\ty p\) and \(B\Rto T\), duplicating reduction.
+
+\begin{example}
+Use five distinct sorts and exactly
+\[
+  \st\ty\Box,\quad a\ty o,\qquad
+  (\st,\st,\st),\quad(\Box,\st,\st),\quad(a,\st,\st),\quad(o,o,b).
+\]
+The odd loop at \(\st\) reaches \(a\), so the hypothesis in \cite{odd} fails. Only \(a\) is active and no rule returns \(a\). In \(y\ty a\) the terms \(T=(\lambda z\ty a.\,z)\,y\) and \(y\) both have sort \(a\) in \(R\), by the last rule and lookup. In \(y\ty a,x\ty y\) we obtain \(x\ty T\) by the displayed last step. Lookup followed by reduction can assign \(x\) only \(y\).
+\end{example}
+Thus the printed replacement fails here. We use Poll's orientation throughout. The system \(\st\ty\st,(\st,\st,\st)\) remains open.
+
+\paragraph{The test.}
+We use the two contexts and candidate predicates of \cite[\S2, Appendix~A]{odd}, following Girard's method \cite{girard}. An actual term \(m\) \emph{handles} \(T\) in \(\Delta\) if
+\[
+  \forall n,\ m\Rto n \ \Longrightarrow\
+  \exists v,V,\ n\Rto v,\ T\Rto V,\ \Delta\judg R v\ty V.
+\]
+Handling respects conversion in both places by confluence and reduction of assignments. A term is \emph{neutral} if it has no lambda reduct.
+
+\newpage
+\section{Agreement without uniqueness}
+A world has \(D\)-valid source \(\Gamma\), \(R\)-valid target \(\Delta\), \(D\)-typed substitution \(\sigma\) between them and candidates at its images. At every renaming a candidate implies handling, admits all neutral handling terms, respects subject conversion and persists under actual maps preserving \(D,R\) into valid contexts. Futures also allow abstract maps preserving \(D\) and matching the moved values and predicates. Both maps rename variables.
+
+Interpret \(X\) before substitution. At a variable use its candidate. At other terms test handling of \(X\sigma\). At \(X=\arr{x\ty A}{B}\) require in addition, after every allowed actual renaming, for every \(d\) and every candidate at \(d\),
+\[
+  \Delta\judg D d\ty A\sigma,\quad d\in\sem A
+  \quad\Longrightarrow\quad m\,d\in\sem B_{x\mapsto d}.
+\]
+Here we have moved all actual data and assigned \(x\) that candidate. Each interpretation is a candidate. Evaluation commutes with substitution if we supply the evaluated value, including its predicate \cite[Appendix~A]{odd}.
+
+\begin{lemma}\label{neutral}
+If \(\Delta\judg D T\ty p\) and \(p\) is never a product result, every subject handling \(T\) is neutral.
+\end{lemma}
+\begin{proof}
+Request a lambda reduct. Any response types a further lambda in \(R\). Its assignment is a reduct of a product by inversion, hence a product. It is also a reduct of \(T\), so ordinary subject reduction and generation give a rule with result \(p\), a contradiction.
+\end{proof}
+
+\begin{lemma}\label{agree}
+If \(\Gamma\judg D X\ty p\), \(p\) is safe and \(X\Rto Y\), then \(m\in\sem X\) iff \(m\in\sem Y\), for every actual \(m\).
+\end{lemma}
+\begin{proof}
+Induct on \(X\), varying the world, sort, reduct and subject. Variables and sorts are fixed. No lambda has a literal sort. An application at \(p\) makes \(p\) active. Indeed, invert the function's product typing. Its codomain has a sort \(q\) by the forming rule. Substitution preserves this sorting and the instance is convertible to \(p\), hence reduces to it. Thus \(p\ty q\) is an axiom.
+
+Safety excludes \(p\) as a result. Both \(X\sigma\) and \(Y\sigma\) have sort \(p\) by ordinary substitution and subject reduction. By Lemma~\ref{neutral}, membership on either side means just handling, so conversion suffices.
+
+A product \(\arr{x\ty A}{B}\) reduces to \(\arr{x\ty A'}{B'}\) componentwise. Both input sorts are safe since the two arrows extend paths. Handling agrees. In each actual extension the two domain tests agree by induction on \(A\). Ordinary typing of \(d\) at either realized domain gives the other by conversion, since both are sorted. Extend the abstract context by \(x\ty A\) in \emph{both} tests with the same \(d\) and the same arbitrary candidate. Keep the actual context fixed. Apply induction to \(B\Rto B'\) under this original binder, at the subject \(m\,d\). No typing assumption on \(m\) was needed.
+\end{proof}
+
+A representative of \(T\) is an \(X\equiv T\) with \(\Gamma\judg D X\ty p\), safe if \(p\) is safe. Any two safe representatives agree by joining them and applying Lemma~\ref{agree} twice, possibly at different sorts.
+
+Define \(F(K,J)\) on raw triples (world, actual \(m\), abstract \(T\)) as in \cite[\S3]{odd}, replacing inert representatives with safe ones. Require a representative or convertibility to a sort, handling of \(T\sigma\), and membership at all safe representatives in all futures. In any future lacking such a representative, for every non-neutral \(n\equiv m\), sorted \(\arr{x\ty A}{B}\equiv T\) and \(\Gamma\judg D d\ty A\), require the call
+\[
+       (d\sigma,A)\in K\quad\Longrightarrow\quad(n\,(d\sigma), B[d/x])\in J .
+\]
+We use the moved data. No initial condition is imposed on either child.
+
+\section{Using the weaker condition}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First take a finite table. As in \cite[\S3]{odd}, maximize \(L\) and minimize \(U\) jointly with \(L\subseteq U,\ L\subseteq F(U,L),\ F(L,U)\subseteq U\). Start with the empty and full sets. Since \(F\) decreases on the left and increases on the right, union below and intersection above bound chains. Apply Zorn's lemma. Tightening to \(F(U,L),F(L,U)\) is admissible by variance. Hence \(L=F(U,L)\) and \(U=F(L,U)\). Each gap in \(U\setminus L\) meets the initial tests but has a call with argument in \(U\) and result outside \(L\). An argument in \(L\) forces its result into \(U\), so a child is a gap.
+
+Mark every sort of a representative of a gap type. Each gap has a representative since a type convertible to a sort admits no call. No marked sort is safe since a safe representative would persist and exclude the call. If there are gaps, start at any mark. Move to a reachable mark unable to return whenever possible. Each move ends at one of finitely many rule inputs and cannot revisit a component. Thus we stop at some mark \(s\). Every reachable mark can return to \(s\). Since \(s\) is unsafe it has no odd return.
+
+\smallskip\noindent\emph{Parity.}
+A call at a type represented at \(p\) gives a rule \((i,j,p)\) with the argument represented at \(i\) and result at \(j\). Join the moved representative to the chosen product, use ordinary generation, convert the argument to the common domain and substitute into the codomain.
+
+Call a type clear if no ordinary typed substitution into the source of any world makes it convertible to a gap type there. This property persists by composition. Sorts are clear. A product with sorted domain and clear components is clear, since the preceding call calculation would give a gap child at an instance of one of those components. A type of sort \(t\) reached from \(s\) with both parities is clear too. A gap at an instance would mark \(t\), and a path back would give an odd return.
+
+These are the only facts about gaps used by the comparison induction of \cite[Appendix~B]{odd}. The induction on syntax and on finite comparison trees there gives clarity for a term sorted in two ways at opposite parities. Joining two representatives would give just such a term. Hence no gap is reached with both parities. The strict refinement lemma there now applies. A call reverses parity on its argument and preserves it on its result. Adding even gaps to \(L\) and removing odd ones from \(U\) therefore preserves the two inclusions. The empty walk at \(s\) makes the first change strict. This contradicts maximality, so \(L=U=M\).
+
+At a safe representative \(X\), membership in \(M\) is exactly membership in \(\sem X\). Use the identity future in one direction. Conversely the predicate persists and gives handling. Agreement gives all other future tests and no call is possible. At a literal sort, handling suffices since any safe representative reduces to the sort. The conversion, renaming and neutral closure proofs of \cite[\S\S2--3]{odd} use only the form of the tests.
+
+\smallskip\noindent\emph{Product tests.}
+For a sorted product \(\arr{x\ty A}{B}\) with a safe representative take their common reduct \(\arr{x\ty X}{Y}\). It too is safe, with \(X,Y\) safely sorted by generation. For elimination convert an abstract argument \(d\ty A\) to \(X\). Its admitted image belongs at \(\sem X\). Apply the product predicate with the evaluated value of \(d\). Substitution gives membership at \(Y[d/x]\), a safe representative of \(B[d/x]\).
+
+For introduction suppose we have handling and the application property for admitted abstract arguments in every future. In any safe test as above, move the actual context as requested. Name the supplied actual value by a fresh abstract \(x\ty X\) carrying its given candidate. The variable also has type \(A\) by conversion. Its image is admitted at \(A\) by agreement, so the application property gives membership at \(B\), hence at \(\sem Y\). This proves the test for the common reduct. Agreement transfers from the common reduct to every safe representative.
+
+Without a safe representative, elimination uses a call for a non-neutral head and neutral application \cite[Appendix~A]{odd} otherwise. For introduction the application property covers each call. By product injectivity convert its argument to the original domain, apply, then convert the subject and instantiated codomain.
+
+\smallskip\noindent\emph{Recovering both premises.}
+Now the induction of \cite[\S4, Appendix~C]{odd} gives membership for \(R\)-judgments under substitutions taking variables to admitted values. At the identity, lookup admits each variable, giving handling. Hence
+\[
+ \Gamma\judg R\arr{x\ty A}{B}\ty s,\quad B\Rto C
+ \quad\Longrightarrow\quad
+ \exists E,\ C\Rto E,\ \Gamma\judg R\arr{x\ty A}{E}\ty s.
+\]
+Indeed, request that reduction from the codomain sorting under the original binder. Its sort cannot reduce. Form the product again with the same rule.
+
+Induct on \(D\) to find an \(R\)-assignment below \(T\). Premises ending in a sort come back exactly, including those for context extension. At abstraction use the displayed implication for the body's new assignment \(C\). Reduce it to \(E\) and abstract. At application join the two domain reducts, then substitute. At conversion join the inferred assignment and the target. The remaining rules are immediate. If \(T\) is a sort it is unchanged. Otherwise apply the same result to its ordinary sorting to obtain \(\Gamma\judg R T\ty p\). Finally each finite derivation uses a finite table. A forbidden walk and its witnesses there would persist in the full specification. Lift the resulting \(R\)-proof or both premises by inclusion.
+\end{proof}
+
+\section*{Lean verification}
+In Lean 4.33.1 see \Proof{Leaf}{22-L89}{neutrality and agreement}, \Proof{Relation}{35-L53}{the operator}, \Proof{Apply}{31-L89}{application}, \Proof{Intro}{11-L76}{introduction}, \Proof{Quiet}{24-L58}{the theorem} and \Proof{LeafTest}{24-L66}{the examples}. Run \texttt{python3.12 scripts/check\_formal.py} at the \Repo{formal/README.md}{root}. See also \Proof{Compare}{132-L174}{comparison} and \Proof{Fixed}{63-L70}{existence}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{odd} TLCA 23 research notes. \Repo{output/pdf/odd-walk.pdf}{Odd walks and expansion postponement}. Working paper, 13 December 2026.
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad proceedings, 1992, pp.~271--288, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, revised 2014.
+\bibitem{girard} Jean-Yves Girard. \emph{Proofs and Types}. Cambridge University Press, 1989, Chapter~14. Translated by Paul Taylor and Yves Lafont.
+\end{thebibliography}\endgroup
+\end{document}
