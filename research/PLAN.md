@@ -7,6 +7,10 @@
 3. At abstraction the body has some B′ with B →* B′. The other premise gives exactly Πx:A.B at a sort. It remains to type Πx:A.B′ at a sort using reduction alone. [Q001](questions/Q001.md) would suffice. A common reduct alone supplies no derivation of this new subject. Test transport under changes to the binder and substitution across a contracted head redex. Avoid assuming normalization or unique sorts.
 4. Recover the final sorted premise as in the problem statement. Review the ordinary proof and definitions independently. Replay audited Lean declarations from a clean checkout. Until step 3 is settled the general conclusion stays open.
 
+## Paper publication
+
+[Issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) applies now and to **every subsequent paper update**. Maintain editable, compilable LaTeX and all local dependencies. Build each matching PDF from clean source, inspect the pages, preserve accurate attribution and label open problems. Link every source and PDF directly from the root README. Publish together on public main. Check the public bytes, links, commit and workflow results before recording completion. Follow the [paper guide](../paper/README.md) and [verification record](../reviews/latex.md). The proof goal stays open.
+
 ## 13 December 2026
 
 [A003](approaches/A003.md) and [A004](approaches/A004.md) discharge confluence, weakening and ordinary type correctness. [A005](approaches/A005.md) weakens step 3. A common codomain at any sort suffices. [C002](claims/C002.md) proves this is exact. Next attack [Q002](questions/Q002.md) by following a proposed reduction of the codomain past head contractions. Check the contracted argument at a reduct of the declared domain. Ordinary substitution requires equality there.

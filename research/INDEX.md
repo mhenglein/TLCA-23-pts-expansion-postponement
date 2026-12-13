@@ -218,6 +218,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test finite descent for direct calls in Q037.
 
+- [A055: Publish every research note in editable LaTeX](../research/approaches/A055.md) (active)
+  - Owner: Codex TLCA-23 latex
+  - Next: Verify the published files, links and checks at the public default branch.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

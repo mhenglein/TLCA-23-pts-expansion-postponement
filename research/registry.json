@@ -2579,6 +2579,56 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A055",
+      "title": "Publish every research note in editable LaTeX",
+      "status": "active",
+      "owner": "Codex TLCA-23 latex",
+      "path": "research/approaches/A055.md",
+      "next_step": "Verify the published files, links and checks at the public default branch.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C006",
+        "C007",
+        "C011",
+        "C013",
+        "C015",
+        "C017",
+        "C019",
+        "C025",
+        "C034",
+        "C036"
+      ],
+      "evidence": [
+        "paper/README.md",
+        "paper/compile.py",
+        "paper/tlca23.sty",
+        "paper/signed-rules.tex",
+        "paper/alternating-products.tex",
+        "paper/one-unused-binder.tex",
+        "paper/two-variables.tex",
+        "paper/stored-codomain.tex",
+        "paper/one-sort.tex",
+        "paper/passing-a-lambda.tex",
+        "paper/one-open-call.tex",
+        "paper/parallel-development.tex",
+        "paper/one-codomain.tex",
+        "output/pdf/signed-rules.pdf",
+        "output/pdf/alternating-products.pdf",
+        "output/pdf/one-unused-binder.pdf",
+        "output/pdf/two-variables.pdf",
+        "output/pdf/stored-codomain.pdf",
+        "output/pdf/one-sort.pdf",
+        "output/pdf/passing-a-lambda.pdf",
+        "output/pdf/one-open-call.pdf",
+        "output/pdf/parallel-development.pdf",
+        "output/pdf/one-codomain.pdf"
+      ],
+      "reviews": [
+        "reviews/latex.md"
+      ]
     }
   ]
 }

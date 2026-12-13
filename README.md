@@ -1,6 +1,6 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[Closed walks in the product rules](output/pdf/signed-rules.pdf) · [Lean theorem](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Proof review](reviews/signed-rules.md) · [Paper review](reviews/signed-paper.md) · [Prior work](sources/README.md)
+[Closed walks in the product rules](output/pdf/signed-rules.pdf) · [LaTeX](paper/signed-rules.tex) · [All ten papers](#working-papers) · [Lean theorem](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Proof review](reviews/signed-rules.md) · [Paper review](reviews/signed-paper.md) · [Prior work](sources/README.md)
 
 **The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](sources/README.md) require the new type to be sorted and to reduce to the old one.
 
@@ -62,7 +62,24 @@ Run `python3.12 scripts/check_formal.py` with Lean 4.33.1 for the axiom audits a
 
 [Exact judgments](research/problem.md) · [Current state](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Paper sources](paper/README.md)
 
-## Other results
+## Working papers
+
+| Working paper | Source | PDF |
+| --- | --- | --- |
+| Closed walks in the product rules | [LaTeX](paper/signed-rules.tex) | [PDF](output/pdf/signed-rules.pdf) |
+| Alternating product rules | [LaTeX](paper/alternating-products.tex) | [PDF](output/pdf/alternating-products.pdf) |
+| One unused binder | [LaTeX](paper/one-unused-binder.tex) | [PDF](output/pdf/one-unused-binder.pdf) |
+| One application of two variables | [LaTeX](paper/two-variables.tex) | [PDF](output/pdf/two-variables.pdf) |
+| Keeping the codomain under the binder | [LaTeX](paper/stored-codomain.tex) | [PDF](output/pdf/stored-codomain.pdf) |
+| When one sort suffices | [LaTeX](paper/one-sort.tex) | [PDF](output/pdf/one-sort.pdf) |
+| Passing one lambda to another | [LaTeX](paper/passing-a-lambda.tex) | [PDF](output/pdf/passing-a-lambda.pdf) |
+| One open call tests cofinality | [LaTeX](paper/one-open-call.tex) | [PDF](output/pdf/one-open-call.pdf) |
+| One test for expansion postponement | [LaTeX](paper/parallel-development.tex) | [PDF](output/pdf/parallel-development.pdf) |
+| One codomain for two premises | [LaTeX](paper/one-codomain.tex) | [PDF](output/pdf/one-codomain.pdf) |
+
+Run `python3.12 paper/compile.py` with Tectonic 0.17.0 from the repository root. All ten LaTeX sources use [one local style](paper/tlca23.sty). Each paper links to the Lean revision used in its proof. The weak normalization corollary also needs an external theorem. See the [build and reading guide](paper/README.md) and the [publication checks](reviews/latex.md).
+
+## Further results
 
 [Passing one lambda to another and proof appendices](output/pdf/passing-a-lambda.pdf) · [One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Printed rule proof](research/claims/C001.md)
 
