@@ -52,6 +52,7 @@ import FrontierResearch.ExtraArgument.Early.Rigid
 import FrontierResearch.ExtraArgument.Early.Short
 import FrontierResearch.ExtraArgument.Persistence
 import FrontierResearch.ExtraArgument.Runs
+import FrontierResearch.SingletonControl
 namespace FrontierResearch
 open Tm
 
