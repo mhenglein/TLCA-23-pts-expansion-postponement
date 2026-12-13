@@ -1342,18 +1342,85 @@
     {
       "id": "Q019",
       "title": "Can a live argument help when the same slot must accept the identity?",
-      "status": "open",
-      "owner": "Unassigned",
+      "status": "resolved",
+      "owner": "Codex TLCA-23",
       "path": "research/questions/Q019.md",
-      "next_step": "Compare stops at a free variable with stops at a bound variable in the same type.",
+      "next_step": "C022 proves the full path condition even for function and product arguments. Investigate Q020.",
       "depends_on": [
         "C021"
       ],
       "evidence": [
         "formal/FrontierResearch/Saturation.lean",
         "formal/FrontierResearch/SpineDepth.lean",
-        "formal/FrontierResearch/Diagonal.lean",
-        "formal/FrontierResearch/DiagonalTest.lean",
+        "formal/FrontierResearch/Disjoint.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/SlotTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoint.md"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "Can an actual identity close the escape in a repeated call?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A033.md",
+      "next_step": "Test the type equation for the two call premises and distinguish it from a looping family.",
+      "depends_on": [
+        "Q019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Disjoint.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/SlotTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoint.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Accepting the identity forces the full path through the open type",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C022.md",
+      "next_step": "Test the type equation for the two call premises and distinguish it from a looping family.",
+      "depends_on": [
+        "A033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Disjoint.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/SlotTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoint.md"
+      ]
+    },
+    {
+      "id": "Q020",
+      "title": "Can a nonnormalizing declaration meet both call conditions and force a visit?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q020.md",
+      "next_step": "Test the type equation for the two call premises and distinguish it from a looping family.",
+      "depends_on": [
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Saturation.lean",
+        "formal/FrontierResearch/SpineDepth.lean",
+        "formal/FrontierResearch/Disjoint.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/SlotTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

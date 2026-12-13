@@ -134,6 +134,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Compare stops at a free variable with stops at a bound variable in the same type.
 
+- [A033: Can an actual identity close the escape in a repeated call?](../research/approaches/A033.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test the type equation for the two call premises and distinguish it from a looping family.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -220,6 +224,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Compare stops at a free variable with stops at a bound variable in the same type.
 
+- [C022: Accepting the identity forces the full path through the open type](../research/claims/C022.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test the type equation for the two call premises and distinguish it from a looping family.
+
 ## Experiments
 
 No records yet.
@@ -298,6 +306,10 @@ No records yet.
   - Owner: Unassigned
   - Next: Test whether any fixed finite initial declaration can force the descent indefinitely.
 
-- [Q019: Can a live argument help when the same slot must accept the identity?](../research/questions/Q019.md) (open)
+- [Q019: Can a live argument help when the same slot must accept the identity?](../research/questions/Q019.md) (resolved)
+  - Owner: Codex TLCA-23
+  - Next: C022 proves the full path condition even for function and product arguments. Investigate Q020.
+
+- [Q020: Can a nonnormalizing declaration meet both call conditions and force a visit?](../research/questions/Q020.md) (open)
   - Owner: Unassigned
-  - Next: Compare stops at a free variable with stops at a bound variable in the same type.
+  - Next: Test the type equation for the two call premises and distinguish it from a looping family.

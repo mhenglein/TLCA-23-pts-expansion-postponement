@@ -52,7 +52,9 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C020](research/claims/C020.md) attains arbitrarily large finite costs in the two-variable test. The depth counts moves into a lambda result type along a specified branch. [Q018](research/questions/Q018.md) asks for a single input forcing all depths. No such input is established.
 
-[C021](research/claims/C021.md) excludes direct forwarding through variables for normalizable declarations. [Q019](research/questions/Q019.md) asks whether a function argument can help when the same slot accepts a concrete identity.
+[C021](research/claims/C021.md) excludes direct forwarding through variables for normalizable declarations. [Q019](research/questions/Q019.md) tests a function argument when the same slot accepts a concrete identity.
+
+[C022](research/claims/C022.md) answers Q019. The identity and the full open call require unbounded paths through products. [Q020](research/questions/Q020.md) separates existence of such types from forcing a sorting obligation.
 
 | Work | Session | Evidence |
 |---|---|---|
@@ -87,5 +89,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A030 | TLCA-23 pair-note | Paper and appendices 8fed647 |
 | A031, C020 | TLCA-23 descent | Sharp finite depths 1206f9c |
 | A032, C021 | TLCA-23 spine-loop | Paths through products f60e8c0 |
+| A033, C022 | TLCA-23 disjoint | Two readings 5a6325e |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
