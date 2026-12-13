@@ -4,7 +4,9 @@
 
 **The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
 
-**[The application test](research/claims/C004.md)** is equivalent to historical EP. Take an application typed at a sort without expansion. Reduce it and optionally reduce a suffix of the context, checking each new declaration without expansion. Can some further reduct still be typed at the original sort without expansion? [This is open](research/questions/Q003.md).
+**[It is enough to handle direct calls](research/claims/C005.md).** Suppose (λx:A.b) a has type T without expansion. Substitute a for x and reduce as far as you like. Can you always reduce a little further, possibly zero steps, to a term typable without expansion at some reduct of T? The context stays fixed. [This is the remaining problem](research/questions/Q004.md).
+
+[The application test](research/claims/C004.md) is equivalent to historical EP. Take an application typed at a sort without expansion. Reduce it and optionally reduce a suffix of the context, checking each new declaration without expansion. Can some further reduct still be typed at the original sort without expansion? [This is open](research/questions/Q003.md).
 
 [The paper proves another equivalent condition](research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](research/questions/Q002.md) is to find that type or rule out every choice in one example.
 

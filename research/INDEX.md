@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Study paths contracting the outer application.
 
+- [A009: Can the obstruction start with a direct beta step?](../research/approaches/A009.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test substitution using the given premise derivations.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -56,6 +60,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Study paths contracting the outer application.
 
+- [C005: It is enough to handle direct calls in the same context](../research/claims/C005.md) (supported)
+  - Owner: Codex TLCA-23
+  - Next: Test substitution using the given premise derivations.
+
 ## Experiments
 
 No records yet.
@@ -73,3 +81,7 @@ No records yet.
 - [Q003: Does a sort-typed application always have a further sortable reduct?](../research/questions/Q003.md) (open)
   - Owner: Unassigned
   - Next: Study paths contracting the outer application.
+
+- [Q004: Can every direct call follow every path after substitution?](../research/questions/Q004.md) (open)
+  - Owner: Unassigned
+  - Next: Test substitution using the given premise derivations.

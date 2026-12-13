@@ -19,3 +19,7 @@ The audit for confluence, ordinary regularity, the criterion and the sufficient 
 ## Application criterion
 
 [Application](FrontierResearch/Application.lean) proves sufficiency of Apps. [Subject](FrontierResearch/Subject.lean) proves ordinary subject reduction and soundness of R, then derives EP ↔ Apps and the classical failure criterion. The audit requires propext and Quot.sound for these results, plus Classical.choice for the failure criterion.
+
+## Direct calls
+
+[Root](FrontierResearch/Root.lean) proves EP ↔ Calls. The context is fixed and the function is already a lambda. The proof uses the full hypothesis for paths after contraction. Both audited declarations depend exactly on propext and Quot.sound.

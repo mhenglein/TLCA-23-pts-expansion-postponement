@@ -2,7 +2,9 @@
 
 **Historical EP remains open here.** The [four-page note](output/pdf/one-codomain.pdf) gives the abstraction criterion. A [second equivalence](research/claims/C004.md) isolates applications.
 
-The exact gap is [Q003](research/questions/Q003.md). Take an R-typed application at a sort. Reduce a suffix of its context with R-sorted declarations. Reduce the application arbitrarily. Can some further reduct be typed in R at the same sort? To refute EP, exhibit a case where no such reduct exists.
+The [direct-call equivalence](research/claims/C005.md) leaves [Q004](research/questions/Q004.md) in a fixed context. The open step is to handle later reductions after substitution, even when the argument was given only a reduct of the declared domain.
+
+An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed application at a sort. Reduce a suffix of its context with R-sorted declarations. Reduce the application arbitrarily. Can some further reduct be typed in R at the same sort? To refute EP, exhibit a case where no such reduct exists.
 
 | Work | Session | Evidence |
 |---|---|---|
@@ -13,5 +15,6 @@ The exact gap is [Q003](research/questions/Q003.md). Take an R-typed application
 | A006 | TLCA-23 paper | Four pages b8d9fc0, reviews 2d09155 |
 | A007, C003 | TLCA-23 application | Sufficiency 42ccab8 |
 | A008, C004 | TLCA-23 subject | Necessity 0e6933d |
+| A009, C005 | TLCA-23 redex | Direct calls f9701a2 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)
