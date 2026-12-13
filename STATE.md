@@ -30,6 +30,8 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 
 [Q012](research/questions/Q012.md) asks how far the result for disjoint sorts can extend when a product may itself be a domain.
 
+[Passing one lambda to another](output/pdf/passing-a-lambda.pdf) proves C013 and the printed counterexample in four pages, with four proof appendices.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -51,5 +53,6 @@ An equivalent gap is [Q003](research/questions/Q003.md). Take an R-typed applica
 | A018 | TLCA-23 probe-note | Reviewed paper 867d6b0 |
 | A019, C012 | TLCA-23 erasure | Typed paths and fresh argument 6312dcc |
 | A020, C013 | TLCA-23 functions | Exact substitution and disjoint rules ce97d0f |
+| A021 | TLCA-23 functions-note | Paper and proof appendices 7e23cd7 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

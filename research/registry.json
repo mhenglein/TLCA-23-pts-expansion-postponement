@@ -797,6 +797,28 @@
         "formal/audit.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A021",
+      "title": "Can a reader recover the matched substitution theorem and its positive case?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A021.md",
+      "next_step": "Examine calls exposed by an exact substitution, including in dependent result types.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C005",
+        "C007",
+        "C013"
+      ],
+      "evidence": [
+        "paper/functions.py",
+        "output/pdf/passing-a-lambda.pdf"
+      ],
+      "reviews": [
+        "reviews/functions-paper.md"
+      ]
     }
   ]
 }

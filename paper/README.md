@@ -1,3 +1,11 @@
+# Passing one lambda to another
+
+[Four pages and four proof appendices](../output/pdf/passing-a-lambda.pdf) · [Source](functions.py) · [Review](../reviews/functions-paper.md) · [Full statement](../research/claims/C013.md)
+
+Start here for the exact test after substitution and the case of disjoint domain and result sorts. The example on page 1 separates the printed rule from the historical question. Page 4 shows why the application proof can ask twice for a reduct of the same function.
+
+Run `python3 paper/functions.py` using the fonts and tools listed below. The Lean links are pinned to ce97d0f.
+
 # One open call tests cofinality
 
 [Four-page PDF](../output/pdf/one-open-call.pdf) · [Source](probe.py) · [Review](../reviews/probe-paper.md)
@@ -12,7 +20,7 @@ Run `python3 paper/probe.py` using the tools listed below. The PDF links to revi
 
 Theorem 1 gives an exact test for historical EP using one complete development of an abstraction. Theorem 2 shows that a type can require arbitrarily many rounds even when the term only needs one. The unrestricted test remains open.
 
-Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All three notes share [layout.py](layout.py).
+Run `python3 paper/parallel.py` with the same tools as the first note below. This paper links to revision 609de5b. All four notes share [layout.py](layout.py).
 
 # One codomain for two premises
 

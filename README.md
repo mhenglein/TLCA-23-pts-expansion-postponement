@@ -1,10 +1,22 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Reviews](reviews)
+[Read the paper and proof appendices](output/pdf/passing-a-lambda.pdf) · [Lean proof](formal/FrontierResearch/Functions.lean) · [Independent reviews](reviews/functions-paper.md) · [Prior work](sources/README.md)
 
-**The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
+**The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](sources/README.md) require the new type to be sorted and to reduce to the old one.
 
-**[A positive case and a smaller remaining test](research/claims/C013.md).** Postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. For every specification it suffices to pass a lambda to another lambda at the exact type of its parameter. Substitution works immediately. The open step is to follow later reductions of the substituted body, possibly by reducing both the subject and its type further.
+Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
+
+**[A positive case](research/claims/C013.md).** Historical postponement holds if no result sort of a product rule occurs as a domain sort of any product rule. The two-sort example satisfies this condition.
+
+**[The exact remaining test](research/claims/C013.md).** Pass one lambda to another at the exact type written on the binder. Substitution works immediately. After any further reductions of the resulting body, can we reduce a little more and type it without expansion at a reduct of its original type? A positive answer for all such calls proves historical postponement. One counterexample refutes it.
+
+Run `python3.12 scripts/check_formal.py` with Lean 4.33.1 for the axiom audits and kernel replay. Run `python3.12 scripts/check.py` for the repository checks.
+
+[Exact judgments](research/problem.md) · [Current state](STATE.md) · [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Paper sources](paper/README.md)
+
+## Other results
+
+[One open call tests cofinality](output/pdf/one-open-call.pdf) · [One test for expansion postponement](output/pdf/parallel-development.pdf) · [One codomain for two premises](output/pdf/one-codomain.pdf) · [Printed rule proof](research/claims/C001.md)
 
 **[One identity call tests which reductions a proof can follow](research/claims/C011.md).** Under the closure laws in the paper, handling this call forces the chosen paths to reach a further reduct of every requested term. We still need those paths to preserve product formation. If Πx:A.B is sorted without expansion and B moves to C along a chosen path, can we also sort Πx:A.C without expansion? [The typed version](research/claims/C012.md) uses an extra argument that disappears.
 
@@ -19,11 +31,3 @@ A closed example needs two rounds on its type even though its term finishes in o
 [The application test](research/claims/C004.md) is equivalent to historical EP. Take an application typed at a sort without expansion. Reduce it and optionally reduce a suffix of the context, checking each new declaration without expansion. Can some further reduct still be typed at the original sort without expansion? [This is open](research/questions/Q003.md).
 
 [The first note proves another equivalent condition](research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](research/questions/Q002.md) is to find that type or rule out every choice in one example.
-
-The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) reduces the old type. [Pollack and Poll](sources/README.md) expand it and check the new type. This changes which judgments survive.
-
-Take one sort ★ with ★ : ★ and all products allowed. Declare x : ★. The type (λy:★. y) ★ reduces to ★. Ordinary conversion and one historical expansion can each give x that type. The printed rules can only leave x at ★.
-
-[Proof of this distinction](research/claims/C001.md) · [Lean declarations](formal/FrontierResearch.lean) · [Exact judgments](research/problem.md) · [Current state](STATE.md) · [Proof route](research/PLAN.md) · [Index](research/INDEX.md)
-
-With Python 3.12 and Lean 4.33.1, run `python3.12 scripts/check_formal.py` for the axiom audit and kernel replay. Run `python3.12 scripts/check.py` for repository checks.

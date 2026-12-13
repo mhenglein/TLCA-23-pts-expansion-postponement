@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test ranks on domain and result sorts and track new calls after substitution.
 
+- [A021: Can a reader recover the matched substitution theorem and its positive case?](../research/approaches/A021.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Examine calls exposed by an exact substitution, including in dependent result types.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
