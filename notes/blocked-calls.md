@@ -231,7 +231,7 @@ Generalize the earlier sort-parameter program to a closed recursive term of any 
 2. In ★:★ with (★,★,★), there is an infinite **Blocked** sequence of closed types, all D-sorted at ★.
 3. In that same one-sort system, there is a closed product P with ∅ D P : ★, P →* (★ → ★), and ¬`Acc Project P`.
 
-Here 3 uses **weak** normalization to one prescribed type. The reduction may erase a subterm. It need not bound the reductions of the subterms inspected by Project. Statement 3 is [`simpleTarget`](../formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean) together with the [sort reduction](../formal/FrontierResearch/BlockedCalls/LossChain/Collapse.lean). The scope matters. In the first statement the context stays fixed throughout the sequence, but we do not prescribe it. We can translate a given sequence into a Blocked one in the same one-sort context before closing it. The reverse route can start in another context. Neither direction gives an infinite Q038 chain.
+Here 3 uses **weak** normalization to one prescribed type. The reduction may erase a subterm. It need not bound the reductions of the subterms inspected by Project. Statement 3 is [`simpleTarget`](../formal/FrontierResearch/BlockedCalls/LossChain/Normal.lean) together with the [sort reduction](../formal/FrontierResearch/BlockedCalls/LossChain/Collapse.lean). The forward construction also gives failure of Project-accessibility at the initial closed type. For any sequence as in 2 this condition holds after dropping its first term, by the Blocked edges. In the first statement the context stays fixed throughout the sequence, but we do not prescribe it. We can translate a given sequence into a Blocked one in the same one-sort context before closing it. The reverse route can start in another context. Neither direction gives an infinite Q038 chain.
 
 ### One local defect suffices
 
@@ -353,9 +353,43 @@ M is the function of the annotation from section 5. A single unfolding ends at z
 
 **Limits and next question.** Semantically, replacing the recursive tail by an opaque variable can break typing. For example, the evident try of giving the fixed receiver an identity at a fresh X:★ already fails. Generation requires X ≡ B. A variable and the displayed product have no common reduct. The theorem on finite unfoldings imposes the actual open typing and makes no inference when it is missing. No general typed sequence, accessibility proof, or conclusion on historical postponement follows. Next, in a typed recursive program where all the finite trials have coverage whenever ready, can the use of the concrete tail in conversion invalidate the open typing at every sufficiently large depth? A positive example would isolate where the finite trial argument needs a different abstraction.
 
+### Follow-up to the finite trial question
+
+The unrestricted question just posed permits a fixed second copy of a program. Test that boundary by asking the receiver to keep the concrete type while only its identity argument uses the variable slot. Try an operator returning its input through a nonidentity expression. Each finite trial should reduce to the fresh tail at the type comparison. Check the actual head path, coverage and ordinary typing independently.
+
+**Yes, every trial can fail ordinary typing.** [Frozen.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Frozen.lean) specializes the first-order C018 program of section 5 at
+
+    echo = λx:★. (λy:★. x) ★
+    Vᵢ   = program i [echo/f]
+    S(X) = ★ → X
+    R(X) = λu:S(X) → S(X). (λt:S(X) → X. B) (λh:S(X). (u h) ★)
+    C[w] = R(V₀) I(S(w)).
+
+Here B = ★ → ★ as before. The notation R(X) in the display denotes the receiver. Only w varies. In particular, the occurrences of V₀ on the left stay fixed. Each Vᵢ has a Book, is closed, and unfolds in at least one head step to echo Vᵢ₊₁. This follows from the C018 computation, generation and the absence of literal identities. The initial term C[V₀] has an R typing at ★. Type the version with one common variable first, then instantiate it by V₀.
+
+Every C[w] takes two head steps to B, whose Book is immediate. The first supplies I(S(w)) to an active open receiver. The second discards a lambda whose body is an application, so that argument cannot be a literal identity. For the real program the only possible child S(V₀) has a Book by identity-freedom and is a literal product, hence covered. This rules out both Loss and Blocked. No Q038 choice is possible in B.
+
+For the k-th cut, w reduces to the free z by two contractions per echo. Any D typing would force S(V₀) ≡ S(w) by generation at the receiver and product compatibility. Taking codomains and undoing weakening gives V₀ ≡ z. By confluence V₀ would reduce to the free variable z. Subject reduction from its closed typing would type that variable in the empty context. This proves absence of a D typing at **every** depth in **every** context and at **every** type in this system. It uses only the single varying slot of C. Replacing both copies together is a different test.
+
+### Can the finite test ignore the discarded part?
+
+After the frozen test, try to type just the first product of a covered trial. Better, try separate typings at the first lambdas reached by structural descent through its non-lambda syntax. Allow the trial to have no typing at any type. Keep the real program typed. Use substitution only at those lambdas. Recover typing on the instantiated side by reduction from the real program. Check the new condition on the frozen example.
+
+To distinguish the lambda test from requiring a typed first product, also retain C[w] itself as the domain of a product. Check every depth. In this variant the two lambdas must pass separately even though their application is ill-typed.
+
+**Yes.** Assume now Γ D M : T. Call the finite trial usable if it reaches a product with a Book and satisfies the following test on that product. Descend through both children of applications and products. Stop at variables and sorts. At each first lambda reached, including its annotation and body, require *some* ordinary typing for that lambda. The context, result type and even the rule table on the given sort set can differ at each lambda. A typing of the whole product implies this test by generation. There is no requirement to type the finite trial itself or to assign the fresh slot the type of Wₖ.
+
+One usable trial suffices for coverage of M. In fact, close the slot by Wₖ exactly as before. At every depth the images are variables or the same closed Wₖ. At each first lambda, use just its own typing in the substitution lemma. There are no identity images since Wₖ takes a head step. Elsewhere transport the Book structurally. This gives coverage of Nₖ[Wₖ/z] by mapping the trial head path. Every Later pair is related by compatible reduction, by induction and the head prefix in the extra case. Thus ordinary subject reduction from **M** types Nₖ[Wₖ/z]. This supplies the exposed-side typing required by Later.covered. [Surface.lean](../formal/FrontierResearch/BlockedCalls/LossChain/Surface.lean)
+
+In particular the frozen example passes the new test for **every** k, even zero, since B contains no lambda. This separates the stronger theorem from one requiring a typing of the whole trial. Conversely, for any typed failure M as above, **every covered trial**, at any depth, has a first lambda that admits no such typing. Every sufficiently deep trial reaches a product. This is `Tower.barrier`. It does not say all these products have Books.
+
+There is a stronger control in `surviving`. Take Πr:C[w]. ★ instead. Its k-th trial is itself a product, with the ill-typed application still present. Any typing of this product would type the application. Yet each first lambda passes separately. R(V₀) is closed and typed by generation. I(S(w)) is typed under z:★ since all finite iterates of echo at z have type ★. For the Book, the receiver is identity-free. The argument is an identity with no requests and a recorded annotation, built from ★ and that same finite iterate. The instantiated product has an ordinary closed typing. The new test therefore succeeds even with an untypable first product and nonempty lambda checks.
+
+**Remaining gap.** Neither an infinite Loss sequence nor a proof of its impossibility is known here. The trial theorem assumes a presentation by the indicated closed programs. It does not give such a presentation or a usable trial for an arbitrary typed failure. The next question for this method is whether a typed failure in this class forces some ready finite trial to lack coverage even without any typing conditions on that trial. The obstruction is that an untyped lambda can request a product only after the concrete tail is put back.
+
 ### Follow-up reproduction
 
-The [scoped checker](../experiments/blocked-calls/loss/replay.py) reuses the previous checker in a separate module instance. Source and checker revision `5d8288768967ce1c036e225a22d43f663d7349fd` follows the handoff at `0c5d6471c5d5c8712a6d865b91f289658600fb97`. Main at continuation was `0a65950090c1bc82af386dcdef580ebc0370f063`. The earlier work and original base remain as recorded above.
+The [scoped checker](../experiments/blocked-calls/loss/replay.py) reuses the previous checker in a separate module instance. Source and checker revision `2e636a5782344b4e782b49830be9c830b689a69f` follows the handoff at `0c5d6471c5d5c8712a6d865b91f289658600fb97`. Main at continuation was `0a65950090c1bc82af386dcdef580ebc0370f063`. The earlier work and original base remain as recorded above.
 
 From a clean checkout run
 
@@ -363,4 +397,4 @@ From a clean checkout run
     python3.12 -B experiments/blocked-calls/loss/replay.py
     python3.12 scripts/reproduce.py --output /tmp/tlca23-loss-infrastructure
 
-Choose a fresh external output directory. The first command after export checks all 79 public theorems in the 17 new modules and replays `FrontierResearch.BlockedCalls.LossChain.Normal` with its imports. The [receipt](../results/blocked-calls/loss/replay.json) pins the source files, exact normalized statement digest and axiom counts. Separate checks on the returned text rejected a removed name, a dropped negation, an injected `sorryAx` in place of `Quot.sound`, and an omitted audit line. No seed or search bound is used. The finite certificate checks above only support the positive typings by soundness. No negative claim uses a fuel cutoff. The second command checks repository infrastructure independently. The shared import list, registry and audits remain with the lead.
+Choose a fresh external output directory. The first command after export checks all 95 public theorems in the 19 new modules and replays `FrontierResearch.BlockedCalls.LossChain.Surface` with its imports. The [receipt](../results/blocked-calls/loss/replay.json) pins the source files, exact normalized statement digest and axiom counts. Separate checks on the returned text rejected a removed name, a dropped negation, an injected `sorryAx` in place of `Quot.sound`, and an omitted audit line. No seed or search bound is used. The finite certificate checks above only support the positive typings by soundness. No negative claim uses a fuel cutoff. The second command checks repository infrastructure independently. The shared import list, registry and audits remain with the lead.
