@@ -1876,7 +1876,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q027.md",
-      "next_step": "Recover a typing after a strict mismatch in Q027.",
+      "next_step": "C030 handles changes to trees. Test arbitrary sorted target declarations in Q028.",
       "depends_on": [
         "C029"
       ],
@@ -1886,6 +1886,70 @@
         "formal/FrontierResearch/HeadCall.lean",
         "formal/FrontierResearch/RootSubst.lean",
         "formal/FrontierResearch/HeadCallTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A042",
+      "title": "How far can a binder type change in an exact substitution?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A042.md",
+      "next_step": "Test arbitrary changes of declaration with a sorted target in Q028.",
+      "depends_on": [
+        "C010",
+        "C011",
+        "C029",
+        "Q027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeChange.lean",
+        "formal/FrontierResearch/ChangeSubst.lean",
+        "formal/FrontierResearch/ChangeDomain.lean",
+        "formal/FrontierResearch/ChangeTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/binder-change.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Exact substitution when parts of the declaration reduce to products of sorts",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C030.md",
+      "next_step": "Test arbitrary changes of declaration with a sorted target in Q028.",
+      "depends_on": [
+        "A042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeChange.lean",
+        "formal/FrontierResearch/ChangeSubst.lean",
+        "formal/FrontierResearch/ChangeDomain.lean",
+        "formal/FrontierResearch/ChangeTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/binder-change.md"
+      ]
+    },
+    {
+      "id": "Q028",
+      "title": "What if both declarations have R sorts?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q028.md",
+      "next_step": "Test arbitrary changes of declaration with a sorted target in Q028.",
+      "depends_on": [
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TypeChange.lean",
+        "formal/FrontierResearch/ChangeSubst.lean",
+        "formal/FrontierResearch/ChangeDomain.lean",
+        "formal/FrontierResearch/ChangeTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

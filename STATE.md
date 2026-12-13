@@ -72,6 +72,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C029](research/claims/C029.md) reduces the universal problem to one substitution in Ω. Any typing of any reduct suffices. [Q027](research/questions/Q027.md) asks whether this is always possible.
 
+[C030](research/claims/C030.md) proves immediate substitution when parts of a declaration reduce to products of sorts. [Q028](research/questions/Q028.md) asks about arbitrary reductions to a declaration with a sort.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -114,5 +116,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A039, C027 | TLCA-23 sort-repair | Pointwise equivalences 8269456 |
 | A040, C028 | TLCA-23 product-head | Product exposure c267c8b |
 | A041, C029 | TLCA-23 head-call | Weak-head projection and substitution 39c6888 |
+| A042, C030 | TLCA-23 binder-change | Changed declarations and substitution baf7ca9 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

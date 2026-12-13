@@ -129,3 +129,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Typability after one substitution
 
 [WeakHead](FrontierResearch/WeakHead.lean) standardizes to a product and projects a head step across extra reductions. [SortPaths.commonDomain](FrontierResearch/SortPaths.lean#L86-L100) and [HeadCall](FrontierResearch/HeadCall.lean) keep further arguments typable even at unrelated result types. [RootSubst](FrontierResearch/RootSubst.lean) gives a substitution criterion and the exact quantifiers of failure. [HeadCallTest](FrontierResearch/HeadCallTest.lean) contains the controls. [Proof](../research/claims/C029.md) · [Review and 27 audits](../reviews/head-call.md)
+
+## Substitution with partially reduced types
+
+[TypeChange](FrontierResearch/TypeChange.lean) proves closure and projection for replacements by trees of products and sorts. [ChangeSubst](FrontierResearch/ChangeSubst.lean) preserves exact sortings and proves simultaneous substitution. [ChangeDomain](FrontierResearch/ChangeDomain.lean) applies this to actual calls and states the remaining test in Ω. [ChangeTest](FrontierResearch/ChangeTest.lean) checks two dependent calls and the obstruction from C011. [Proof](../research/claims/C030.md) · [Review and 36 audits](../reviews/binder-change.md)

@@ -78,3 +78,5 @@
 [A040](approaches/A040.md) answers the sufficiency question in [Q025](questions/Q025.md). For each typable application reaching a product, [one typable body](claims/C028.md) suffices, even at an unspecified type. The fixed Ω suffices for all systems. [Q026](questions/Q026.md) asks for existence and suggests working on one head contraction without prescribing a later path.
 
 [A041](approaches/A041.md) proves that recovering any typing of any reduct after one substitution suffices. [C029](claims/C029.md) handles arbitrary additional reductions and nonconvertible function types. [Q027](questions/Q027.md) asks for an actual recovery and proposes a relation on the mismatched types.
+
+[A042](approaches/A042.md) answers part of [Q027](questions/Q027.md). [C030](claims/C030.md) permits a change of any disjoint subterms to products of sorts. It gives immediate substitution even when a function appears twice. [Q028](questions/Q028.md) asks about arbitrary reductions to a declaration with an R sort.

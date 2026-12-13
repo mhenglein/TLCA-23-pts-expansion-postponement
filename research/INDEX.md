@@ -170,6 +170,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Recover a typing after a strict mismatch in Q027.
 
+- [A042: How far can a binder type change in an exact substitution?](../research/approaches/A042.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test arbitrary changes of declaration with a sorted target in Q028.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -288,6 +292,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Recover a typing after a strict mismatch in Q027.
 
+- [C030: Exact substitution when parts of the declaration reduce to products of sorts](../research/claims/C030.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test arbitrary changes of declaration with a sorted target in Q028.
+
 ## Experiments
 
 No records yet.
@@ -400,4 +408,8 @@ No records yet.
 
 - [Q027: Must a mismatched substitution have a typable reduct?](../research/questions/Q027.md) (open)
   - Owner: Unassigned
-  - Next: Recover a typing after a strict mismatch in Q027.
+  - Next: C030 handles changes to trees. Test arbitrary sorted target declarations in Q028.
+
+- [Q028: What if both declarations have R sorts?](../research/questions/Q028.md) (open)
+  - Owner: Unassigned
+  - Next: Test arbitrary changes of declaration with a sorted target in Q028.
