@@ -158,6 +158,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.
 
+- [A039: Can a change of sort be confined to applications?](../research/approaches/A039.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Try to obtain an R sorting of some exposed product in Q025.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -264,6 +268,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.
 
+- [C027: Two tests characterize postponement in each specification](../research/claims/C027.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Try to obtain an R sorting of some exposed product in Q025.
+
 ## Experiments
 
 No records yet.
@@ -364,4 +372,8 @@ No records yet.
 
 - [Q024: Can a change of sort be repaired by reducing the application?](../research/questions/Q024.md) (open)
   - Owner: Unassigned
-  - Next: Try to repair changes of sort at applications by allowing a reduct in Q024.
+  - Next: C027 proves the sufficiency criterion. Can the two-variable test alone imply the change of sort in every individual system?
+
+- [Q025: Is it enough to see a single sorted product?](../research/questions/Q025.md) (open)
+  - Owner: Unassigned
+  - Next: Try to obtain an R sorting of some exposed product in Q025.

@@ -12,6 +12,8 @@ Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o
 
 **[A test using only f x](output/pdf/two-variables.pdf).** Declare x and f with types formed independently in the same context. If f x can be typed using only reductions, can it always be given some type that itself has a sort using only reductions? Across all specifications, [Lean proves](formal/FrontierResearch/PairTest.lean) that this question is equivalent to historical postponement. [The existence question remains open](research/questions/Q017.md).
 
+**[Two tests in one system](research/claims/C027.md).** For every individual specification the f x test together with a test for changing sorts is equivalent to EP. The second test compares two applications or an application and a product. Its input terms have different sorts. Both tests use only reduction-only typing.
+
 **[Where a change of sort can fail](research/claims/C026.md).** A failure to give a term the sort of a convertible term leads to an application. This gives a test on the rules. For systems passing it, the two-variable criterion works within that very system, and EP for ★:★ would suffice. The test includes some systems that have multiple sorts for one term and lack some product rules.
 
 **[No fixed depth suffices](research/claims/C020.md).** For every n, two declarations force the sorting of any result of f x to visit at least n lambda result types on a single branch. In each example n visits suffice. [The infinite case](research/questions/Q018.md) would need one fixed input. [A longer call](research/claims/C021.md) that also [accepts the identity](research/claims/C022.md) at the matching position requires a type with no normal form.

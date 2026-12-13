@@ -117,3 +117,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Changing the sort of a type
 
 [SortPaths](FrontierResearch/SortPaths.lean) bounds the pairs of sorts of convertible terms and excludes cycles with no starting pair. [SortTransfer](FrontierResearch/SortTransfer.lean) traces a failed change in D or R to an application and gives a sufficient condition on the signature. It extends the hypotheses of both reflection and the pointwise two-variable criterion. [SortPathTest](FrontierResearch/SortPathTest.lean) covers a nonfunctional partial system with a genuine failure at an application and a separate system satisfying EP but failing the condition. [Proof](../research/claims/C026.md) · [Review and 20 audit entries](../reviews/sort-paths.md)
+
+## Moving a binder
+
+[Thin](FrontierResearch/Thin.lean) removes an unused declaration from an R sorting. [MoveBinder](FrontierResearch/MoveBinder.lean) derives a sorting in a changed context from the two-variable test. [SortRepair](FrontierResearch/SortRepair.lean) uses induction on the target to restrict the remaining test to pairs involving applications. [SortRepairTest](FrontierResearch/SortRepairTest.lean) checks two different contexts, a necessary reduction and a dependent codomain. [Pointwise statement](../research/claims/C027.md) · [Review and 14 audit entries](../reviews/sort-repair.md)

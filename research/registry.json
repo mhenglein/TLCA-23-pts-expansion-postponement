@@ -1683,7 +1683,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q024.md",
-      "next_step": "Try to repair changes of sort at applications by allowing a reduct in Q024.",
+      "next_step": "C027 proves the sufficiency criterion. Can the two-variable test alone imply the change of sort in every individual system?",
       "depends_on": [
         "C026"
       ],
@@ -1691,6 +1691,69 @@
         "formal/FrontierResearch/SortPaths.lean",
         "formal/FrontierResearch/SortTransfer.lean",
         "formal/FrontierResearch/SortPathTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A039",
+      "title": "Can a change of sort be confined to applications?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A039.md",
+      "next_step": "Try to obtain an R sorting of some exposed product in Q025.",
+      "depends_on": [
+        "C019",
+        "C026",
+        "Q024"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Thin.lean",
+        "formal/FrontierResearch/MoveBinder.lean",
+        "formal/FrontierResearch/SortRepair.lean",
+        "formal/FrontierResearch/SortRepairTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sort-repair.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Two tests characterize postponement in each specification",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C027.md",
+      "next_step": "Try to obtain an R sorting of some exposed product in Q025.",
+      "depends_on": [
+        "A039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Thin.lean",
+        "formal/FrontierResearch/MoveBinder.lean",
+        "formal/FrontierResearch/SortRepair.lean",
+        "formal/FrontierResearch/SortRepairTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sort-repair.md"
+      ]
+    },
+    {
+      "id": "Q025",
+      "title": "Is it enough to see a single sorted product?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q025.md",
+      "next_step": "Try to obtain an R sorting of some exposed product in Q025.",
+      "depends_on": [
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Thin.lean",
+        "formal/FrontierResearch/MoveBinder.lean",
+        "formal/FrontierResearch/SortRepair.lean",
+        "formal/FrontierResearch/SortRepairTest.lean",
         "formal/audit.json"
       ],
       "reviews": []
