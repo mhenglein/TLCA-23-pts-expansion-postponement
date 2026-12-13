@@ -51,7 +51,7 @@ Suppose no closed walk with an odd count can reach an active sort. Then every or
 \]
 \end{theorem}
 
-The last step sorts the \emph{requested} type, reversing the arrow and changing the sorted premise in the printed expansion rule. Use compatible \(\beta\) reduction \(\Rto\) in zero or more steps and conversion \(\equiv\). Ordinary typing \(D\) can change an assignment to a convertible type with a sort. In \(R\) one can only reduce the assignment, with no sort check. Both require the product itself to have a sort at abstraction. The context and subject stay fixed. No normalization hypothesis is needed.
+Here \(\Gamma\) is well formed by the given ordinary derivation and \(p\) is a sort. The last step sorts the \emph{requested} type, reversing the arrow and changing the sorted premise in the printed expansion rule. It needs no sorting of \(B\). Use compatible \(\beta\) reduction \(\Rto\) in zero or more steps and conversion \(\equiv\). Ordinary typing \(D\) can change an assignment to a convertible type with a sort. In \(R\) one can only reduce the assignment, with no sort check. Both require the product itself to have a sort at abstraction. The context and subject stay fixed. No normalization hypothesis is needed.
 
 \paragraph{An application that needs the last step.}
 
@@ -62,6 +62,7 @@ Take four sorts with axioms \(\st\ty\Box,\ a\ty o\) and precisely these rules.
 \]
 
 The odd loop at \(\st\) reaches only \(\st,\Box\). Neither is active. The active sort \(a\) can return only by a codomain loop. Put \(H=\arr{X\ty\st}{X}\). It has both sorts \(\st\) and \(a\).
+
 In \(y\ty a,h\ty H,g\ty\arr{w\ty H}{y}\), we have in \(R\)
 
 \[
@@ -84,11 +85,11 @@ In context \(\Delta\), say \(m\) \emph{handles} \(T\) when each \(m\Rto n\) has 
 n\Rto v,\qquad T\Rto V,\qquad \Delta\judg R v\ty V.
 \]
 
-Call a raw expression \emph{neutral} if no reduct of it is a lambda. A candidate at expression \(a\) tests a subject \(m\) in any actual context \(\Delta\) and at any renaming \(\rho\) of \(a\). Membership implies handling \(a\rho\). It includes every neutral subject handling \(a\rho\), respects subject conversion, and persists under further renamings preserving both typings into \(R\)-valid contexts. Appendix A proves the closure facts.
+Call a raw expression \emph{neutral} if no reduct of it is a lambda. A candidate at a raw expression \(a\) is a predicate \(C(\rho,\Delta,m)\) on all variable maps, finite contexts and raw subjects. Membership implies handling \(a\rho\). It includes every neutral subject handling \(a\rho\), respects subject conversion, and persists under further renamings preserving both typings into \(R\)-valid contexts. Appendix A proves the closure facts.
 
 \paragraph{2. One variable, two contexts.}
 
-A world \(w\) has a \(D\)-valid abstract context \(\Gamma\), an \(R\)-valid actual context \(\Delta\), and an environment \(e\). For each variable it gives an actual expression and a candidate there. The expressions form a substitution \(\sigma\) with \(\Delta\judg D x\sigma\ty A\sigma\) for each lookup \(x\ty A\). A future renames the two contexts by \(\alpha,\rho\), preserving \(D\) on the first and both typings on the second. The value at \(x\alpha\) is the old value moved by \(\rho\). Images may coincide.
+Quantify over all worlds and futures satisfying the following conditions. A world \(w\) has a \(D\)-valid abstract context \(\Gamma\), an \(R\)-valid actual context \(\Delta\), and an environment \(e\). For each variable it gives an actual expression and a candidate there. The expressions form a substitution \(\sigma\) with \(\Delta\judg D x\sigma\ty A\sigma\) for each lookup \(x\ty A\). A future renames the two contexts by \(\alpha,\rho\), preserving \(D\) on the first and both typings on the second. The value at \(x\alpha\) is the old value moved by \(\rho\). Images may coincide.
 
 Evaluate \(T\) structurally as its expression \(T\sigma\) with a candidate \(\sem T_e\). Use the supplied value at variables. At a sort, application or lambda use all subjects handling the expression. At a product \(\arr{x\ty A}{B}\) require handling and the following test, after any further actual renaming. Suppress these renamings in the formula.
 
@@ -107,7 +108,7 @@ A representative of \(T\) at \(p\) is an \(X\equiv T\) with \(\Gamma\judg D X\ty
 
 \paragraph{4. Test an actual subject at an abstract type.}
 
-A node is \((w,m,T)\) for arbitrary raw \(m,T\). There is no typing premise on \(m\). Require that \(T\) has a representative or is convertible to a sort, including one with no axiom. Require \(m\) to handle \(T\sigma\). In every future, at every inert representative \(X\) of \(T\alpha\), require \(m\rho\in\sem X\) in the new environment. Call these the basic conditions.
+The set of nodes is the full set of triples \((w,m,T)\) with \(w\) a world and \(m,T\) arbitrary raw terms. Define a separate predicate \(\mathrm{Basic}\) on this set as follows. Require that \(T\) has a representative or is convertible to a sort, including one with no axiom. Require \(m\) to handle \(T\sigma\). In every future, at every inert representative \(X\) of \(T\alpha\), require \(m\rho\in\sem X\) in the new environment. Call these the basic conditions.
 
 In any future \(w'\) where \(T\alpha\) has no inert representative, take any non-neutral \(n\equiv m\rho\), an ordinarily sorted \(\arr{x\ty A}{B}\equiv T\alpha\) and an abstract \(d\ty A\) in \(D\). This gives a call with argument and result nodes
 
@@ -119,7 +120,7 @@ For arbitrary sets of nodes \(K,J\), define
 \[
  F(K,J)=\{x\mid x\text{ meets the basic conditions and }
  \forall y,z\;(\mathrm{Call}(x,y,z)\land y\in K\Rightarrow z\in J)\}.
-\] We seek \(M=F(M,M)\). The first argument occurs negatively and the second positively.
+\] A call is defined whether or not either child is basic. In particular we do \emph{not} infer handling of a non-neutral application from handling of its two parts. We seek \(M=F(M,M)\). At this fixed point it is \emph{membership} of the parent and argument that forces membership, hence handling, of the result. This is why a non-basic result can witness failure of a test. The first argument occurs negatively and the second positively.
 
 \paragraph{5. Leave disputed nodes undecided.}
 
@@ -130,7 +131,7 @@ A gap in \(U\setminus L\) meets all basic conditions but has a call with \(y\in 
 
 \paragraph{6. Use the signs of the two children.}
 
-Mark each sort admitting a representative of a gap type. Every gap marks some sort, since a sort cannot convert to a product. No marked sort is inert, since its representative would persist and prevent the call. If there is a gap, choose a marked \(s\) to which every reachable marked sort can return. This is possible by finiteness of the rule list. No odd walk returns to \(s\).
+Mark each sort admitting a representative of a gap type. Every gap has a witnessing call. A type convertible to a sort stays so after renaming, and a sort cannot convert to a product. Thus a gap must meet the first basic condition by a representative, even when some sorts have no axiom. No marked sort is inert, since its representative would persist and prevent the call. If there is a gap, choose a marked \(s\) to which every reachable marked sort can return. This is possible by finiteness of the rule list. No odd walk returns to \(s\).
 
 A call follows a domain arrow to its argument and a codomain arrow to its result. Appendix B proves that no gap can be reached from \(s\) with both parities, even with multivalued rules. Accept the even gaps and reject the odd ones. An even gap now passes every call. An odd gap still fails its witnessing call. This strictly refines the pair at \(s\), a contradiction. Thus \(L=U=M\).
 
@@ -229,14 +230,14 @@ Define \(S_\Gamma(E;T,U_0)\) by finite trees with the following three clauses fo
 \item \(E\Rto\lambda x\ty A.\,b\) with \(A\) ordinarily sorted. The assignments convert to products over \(A\), whose codomains satisfy the same comparison for \(b\) under \(x\ty A\).
 \end{enumerate}
 
-These finite comparisons survive typed substitution, lifting it under the sorted annotation in the third case. They survive prefixing a reduction of \(E\) and changing either assignment by conversion. At literal sorts reached with opposite parities they imply clarity. Indeed the first case gives one sort with both parities and the third is impossible.
+Induct on the height of a given comparison tree to substitute a typed substitution. The first clause uses preservation of conversion. The second uses stability of clarity and the same paths. In the third, substitute in the reduction and the sorting of the annotation, lift the substitution under that annotation and apply induction to the strict subtree. Prefixing a reduction of \(E\) or changing either assignment by conversion preserves the comparison by inspection of its outermost clause, using stability of clarity again. At literal sorts reached with opposite parities they imply clarity. Indeed the first case gives one sort with both parities and the third is impossible.
 
 For every context \(\Gamma\), expression \(E\), and assignments \(T,U_0\), we now prove
 \[
  \Gamma\judg D E\ty T,\qquad\Gamma\judg D E\ty U_0
  \quad\Longrightarrow\quad S_\Gamma(E;T,U_0).
 \]
-Induct on \(E\) using generation. A variable has one declaration. A sort is clear. For a product compare its two formations. Opposite parities for the results remain opposite at the two domain sorts and also at the two codomain sorts. The preceding literal-sort observation and induction give clarity of both components. At a lambda use the third case. At application compare the two product assignments of the function. Convertible products have convertible codomains after instantiation. Two sorts are impossible. In the third case let the function be \(f\), the argument \(d\) and the two product types \(\arr{x\ty A_i}{B_i}\). We have \(f\Rto\lambda x\ty A.\,b\), with \(A\) sorted, and products \(\arr{x\ty A}{C_i}\) convertible to those two types. Product injectivity gives \(A_i\equiv A\) and \(B_i\equiv C_i\). Convert \(d\ty A_1\) to \(d\ty A\). Substitute \(d\) into the subtree comparing \(b\) at \(C_1,C_2\). Prefix \(f\,d\Rto b[d/x]\) and change both assignments to \(B_i[d/x]\), then to the assignments given in the conclusion.
+Induct on \(E\) using generation. A variable has one declaration. A sort is clear. For a product compare its two formations. Opposite parities for the results remain opposite at the two domain sorts and also at the two codomain sorts. The preceding literal-sort observation and induction give clarity of both components. At a lambda use the third case. At application compare the two product assignments of the function. Convertible products have convertible codomains after instantiation. Two sorts are impossible. In the third case let the function be \(f\), the argument \(d\) and the two product types \(\arr{x\ty A_i}{B_i}\). We have \(f\Rto\lambda x\ty A.\,b\), with \(A\) sorted, and products \(\arr{x\ty A}{C_i}\) convertible to those two types. Product injectivity gives \(A_i\equiv A\) and \(B_i\equiv C_i\). Convert \(d\ty A_1\) to \(d\ty A\). The induction on syntax has already produced the tree for the proper subterm \(f\). Apply the substitution property to its subtree comparing \(b\) at \(C_1,C_2\), with \(d\) for \(x\). We never invoke the syntax induction on a reduct. Prefix \(f\,d\Rto b[d/x]\) and change both assignments to \(B_i[d/x]\), then to the assignments given in the conclusion.
 
 If two representatives of a gap type had opposite parities, their common reduct would have both sorts. It would be clear by the comparison. The identity substitution in the gap's own world contradicts this.
 
@@ -313,6 +314,7 @@ The formal result is conditional on the rule graph. The proof of the main theore
 
 \noindent\textit{Appendix~\ref{part:7}.} \Proof{InertModel/Relation}{105-L144}{Conversion and representatives}, \Proof{InertModel/Apply}{67-L92}{Realization}, \Proof{InertModel/Env}{13-L112}{Environments}, \Proof{InertModel/Binders}{9-L74}{Binders}, \Proof{InertModel/Fundamental}{53-L97}{Induction and repair}.
 
+\newpage
 \begin{thebibliography}{9}
 
 \bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/opltlcasu30.html}{Problem 23}. In \emph{Open Problems in Typed Lambda Calculi}, 1992, revised 2014.
