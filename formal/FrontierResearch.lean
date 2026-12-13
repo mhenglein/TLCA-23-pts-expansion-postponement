@@ -37,6 +37,7 @@ import FrontierResearch.WrappedCalls
 import FrontierResearch.PairWitness
 import FrontierResearch.PairedSortTest
 import FrontierResearch.PairedFit
+import FrontierResearch.DomainTest
 namespace FrontierResearch
 open Tm
 

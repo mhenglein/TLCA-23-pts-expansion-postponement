@@ -9279,6 +9279,179 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.Extra.trans",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.Extra.push",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.Extra.pull",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.representative",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.testRule",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.ofGuard",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.ofRules",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.rebuild",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.NormalDomain.criterion",
+      "module": "FrontierResearch.NormalDomain",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.condition",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTable.move",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.pair",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.body",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.sorted",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.call",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTable.extended",
+      "module": "FrontierResearch.DomainTable",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTest.inhabited",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTest.oldFails",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTest.column",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTest.strict",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTest.diagonalCase",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DomainTest.negative",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTest.terminal",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DomainTest.newSort",
+      "module": "FrontierResearch.DomainTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
