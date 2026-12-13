@@ -8,6 +8,7 @@ import FrontierResearch.Intrinsic
 import FrontierResearch.LoopTest
 import FrontierResearch.PairTest
 import FrontierResearch.DescentTest
+import FrontierResearch.DiagonalTest
 namespace FrontierResearch
 open Tm
 
