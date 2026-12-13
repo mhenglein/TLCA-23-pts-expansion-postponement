@@ -1,6 +1,6 @@
 # Results, limits and open tests
 
-[Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
+[Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
 
 [Paper review](../reviews/signed-paper.md) · [LaTeX verification](../reviews/latex.md) · [Shared style](../paper/tlca23.sty)
 

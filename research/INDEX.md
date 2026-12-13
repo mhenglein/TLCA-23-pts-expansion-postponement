@@ -246,6 +246,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 result-family
   - Next: Try a terminal variable application with a functional argument in Q041.
 
+- [A061: Publish the result-type condition for substitution](../research/approaches/A061.md) (completed)
+  - Owner: Codex TLCA-23 family-paper
+  - Next: Keep matching source and PDF. Test a single functional domain in Q040.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

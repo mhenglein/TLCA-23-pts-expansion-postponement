@@ -2932,10 +2932,13 @@
         "formal/FrontierResearch/FamilySubst.lean",
         "formal/FrontierResearch/FamilyRoute.lean",
         "formal/FrontierResearch/FamilyTest.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "paper/result-family.tex",
+        "output/pdf/result-family.pdf"
       ],
       "reviews": [
-        "reviews/result-family.md"
+        "reviews/result-family.md",
+        "reviews/result-family-paper.md"
       ]
     },
     {
@@ -2953,6 +2956,28 @@
         "formal/FrontierResearch/FamilyTest.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "A061",
+      "title": "Publish the result-type condition for substitution",
+      "status": "completed",
+      "owner": "Codex TLCA-23 family-paper",
+      "path": "research/approaches/A061.md",
+      "next_step": "Keep matching source and PDF. Test a single functional domain in Q040.",
+      "depends_on": [
+        "C043",
+        "A058"
+      ],
+      "evidence": [
+        "paper/result-family.tex",
+        "paper/tlca23.sty",
+        "paper/compile.py",
+        "output/pdf/result-family.pdf",
+        "README.md"
+      ],
+      "reviews": [
+        "reviews/result-family-paper.md"
+      ]
     }
   ]
 }

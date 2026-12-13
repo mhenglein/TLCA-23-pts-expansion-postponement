@@ -163,5 +163,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A058 | TLCA-23 component-paper | [Four-page refinement](output/pdf/component.pdf) of the parity test, with [checks](reviews/component-paper.md). |
 | A059, C042 | TLCA-23 fresh-spine | [Domain before substitution](reviews/fresh-spine.md) at 8710415. |
 | A060, C043 | TLCA-23 result-family | [Substitution at a family of result types](reviews/result-family.md) at b6ec501. |
+| A061 | TLCA-23 family-paper | [Substitution at a reduced type](output/pdf/result-family.pdf) with [build and readings](reviews/result-family-paper.md). |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

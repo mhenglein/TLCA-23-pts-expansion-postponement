@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/component.pdf) · [Edit the LaTeX](component.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/component-paper.md)
+[Read the latest paper](../output/pdf/result-family.pdf) · [Edit the LaTeX](result-family.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/result-family-paper.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews below refer to those arguments. For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -17,6 +17,12 @@ Add a stem such as `signed-rules` to rebuild one paper. The [build script](compi
 Each article needs only its linked TeX source and the shared [tlca23.sty](tlca23.sty) from this project. The references are inline. There are no external figures. The first four pages of each paper give the main argument. Some have proof appendices. The formal check is separate. See [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Substitution at a reduced type
+
+[Four pages](../output/pdf/result-family.pdf) · [LaTeX](result-family.tex) · [Paper review](../reviews/result-family-paper.md) · [Proof](../research/claims/C043.md) · [Lean](../formal/FrontierResearch/FamilySubst.lean#L78-L102)
+
+This note treats exact substitution and a change of declaration at a type whose results after ordinary arguments all have lambda-free reducts. The supplied argument needs no independent sorting of its assigned type. The proof keeps track of the variable added by each binder. Compare the same dependent product in System F and a one-sort system. Links to the proof use b6ec501.
 
 ## Where an odd return must go
 
