@@ -68,3 +68,12 @@ import FrontierResearch
 #print axioms FrontierResearch.Layers.Control.witness
 #print axioms FrontierResearch.Layers.Control.barrier
 #print axioms FrontierResearch.Layers.Control.noFinite
+#print axioms FrontierResearch.Probe.head
+#print axioms FrontierResearch.Probe.force
+#print axioms FrontierResearch.Probe.exactTest
+#print axioms FrontierResearch.Probe.sufficient
+#print axioms FrontierResearch.Probe.criterion
+#print axioms FrontierResearch.Probe.negative
+#print axioms FrontierResearch.Probe.Control.premises
+#print axioms FrontierResearch.Probe.Control.input
+#print axioms FrontierResearch.Probe.Control.typedTest

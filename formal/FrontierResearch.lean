@@ -1,5 +1,6 @@
 import FrontierResearch.Growth
 import FrontierResearch.Layers
+import FrontierResearch.Probe
 namespace FrontierResearch
 open Tm
 

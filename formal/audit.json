@@ -529,6 +529,75 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Probe.head",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.force",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.exactTest",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.sufficient",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.criterion",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.negative",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.Control.premises",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Probe.Control.input",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Probe.Control.typedTest",
+      "module": "FrontierResearch.Probe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
