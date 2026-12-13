@@ -1,4 +1,4 @@
-import FrontierResearch.Parallel
+import FrontierResearch.Delay
 namespace FrontierResearch
 open Tm
 

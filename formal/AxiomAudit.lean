@@ -22,3 +22,16 @@ import FrontierResearch
 #print axioms FrontierResearch.Parallel.contract
 #print axioms FrontierResearch.Parallel.liftStep
 #print axioms FrontierResearch.Parallel.binderCriterion
+#print axioms FrontierResearch.Development.mono
+#print axioms FrontierResearch.Development.substitutes
+#print axioms FrontierResearch.Development.instantiates
+#print axioms FrontierResearch.Development.forget
+#print axioms FrontierResearch.Development.develop
+#print axioms FrontierResearch.Delay.bound
+#print axioms FrontierResearch.Delay.tick
+#print axioms FrontierResearch.Delay.input
+#print axioms FrontierResearch.Delay.lower
+#print axioms FrontierResearch.Delay.upper
+#print axioms FrontierResearch.Delay.alignedOne
+#print axioms FrontierResearch.Delay.unaligned
+#print axioms FrontierResearch.Delay.noBudget
