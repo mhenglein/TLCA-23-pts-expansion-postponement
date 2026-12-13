@@ -463,3 +463,41 @@ used classically. This is not a decision procedure or a proof that all
 layers close. The next question is whether a terminal layer like that
 can lack every sortable Rₑ(D) for C ↠ D. In particular, the measured
 descent does not apply to an arbitrary inner abstraction λy:D.z w.
+
+### Positive result for a dependent inner abstraction
+
+There is also a direct way to close a case with **λy:D.z w**, without
+requiring w = y or using the two-declaration descent. Here z has type
+A = Πt:M.N. Both D and w may use z, and w may use y. Write D′, w′
+and J′ for the results of substituting a for z, under y where necessary.
+Use the same rule assumptions on e as above. Assume the following.
+
+- Γ assigns a the product Πt:X.Y by R, where M ↠ X and N ↠ Y.
+- Under z:A there is a plan for D:p, marking Γ only. Under y:D
+  as well there is a plan for w:M, marking Γ and y only. Here M
+  is weakened past both z and y. The old R proof assigns z w:J.
+- In Γ,y:D′ choose Z convertible to X weakened past y. In Γ,y:D′,t:Z
+  there is a plan sorting Y at q, with t unmarked and the older
+  variables marked. The weakening of Y inserts y **below t**.
+  Some rule has inputs p,q.
+- Γ assigns h the type Πz:A.Πl:(Πy:D.J).e by R.
+
+Then **E = V** works for V = h a (λy:D′.a w′). More precisely,
+Γ ⊢R Πd:e.V:e. These are sufficient conditions only. In particular,
+the plan for w is at M itself, not merely a proper reduct of M.
+
+**Proof.** Replay D at p by sending z to a. Under y:D′, replay w at
+a reduct of M. Join that result with X, then join again with Z. The
+assignment of w′ reduces to this final domain. So does the domain of
+a's product. Apply a to obtain a w′:Y[w′/t]. Plug w′ into the plan
+for Y to sort Y[w′/t] at q. The rule on p,q introduces the lambda
+at Πy:D′.Y[w′/t]. No formation of the final joined domain is needed.
+
+Why can h accept this changed product? By inversion of z w:J, the
+type J reduces **from** N[w/t]. This remains true through the lifted
+substitution for z. Thus J′ and Y[w′/t] both reduce from N[w′/t].
+Join them. Reduce the lambda's **assignment** and the expected domain
+of h a to the same product over D′. Apply and form the requested
+arrow. Neither proof needs to sort the join. This last point avoids
+assuming that R preserves sorting when a subject reduces.
+[Lean inner, align and sorted](../formal/FrontierResearch/CompatibleSubstitutions/Dependent.lean)

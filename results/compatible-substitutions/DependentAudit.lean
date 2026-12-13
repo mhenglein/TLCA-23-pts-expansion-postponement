@@ -1,0 +1,4 @@
+import FrontierResearch.CompatibleSubstitutions.Dependent
+#print axioms FrontierResearch.CompatibleSubstitutions.Dependent.inner
+#print axioms FrontierResearch.CompatibleSubstitutions.Dependent.align
+#print axioms FrontierResearch.CompatibleSubstitutions.Dependent.sorted
