@@ -10,3 +10,5 @@
 ## 13 December 2026
 
 [A003](approaches/A003.md) and [A004](approaches/A004.md) discharge confluence, weakening and ordinary type correctness. [A005](approaches/A005.md) weakens step 3. A common codomain at any sort suffices. [C002](claims/C002.md) proves this is exact. Next attack [Q002](questions/Q002.md) by following a proposed reduction of the codomain past head contractions. Check the contracted argument at a reduct of the declared domain. Ordinary substitution requires equality there.
+
+[A007](approaches/A007.md) reduces the positive test to applications under a possibly reduced context. [A008](approaches/A008.md) proves necessity. For [Q003](questions/Q003.md) split paths according to whether the outer application is ever contracted. For a contraction, test if the application can first be retyped with a common argument type and binder annotation. The context and resulting body must still support the requested sort after later substitutions. Do not treat an untyped join as a typing proof.

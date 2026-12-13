@@ -4,7 +4,9 @@
 
 **The historical question remains open here.** Can every ordinary typing derivation use reductions alone, with at most one expansion at the root?
 
-[Lean proves an equivalent local question](research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](research/questions/Q002.md) is to find that type or rule out every choice in one example.
+**[The application test](research/claims/C004.md)** is equivalent to historical EP. Take an application typed at a sort without expansion. Reduce it and optionally reduce a suffix of the context, checking each new declaration without expansion. Can some further reduct still be typed at the original sort without expansion? [This is open](research/questions/Q003.md).
+
+[The paper proves another equivalent condition](research/claims/C002.md). Suppose a function body has type B, but removing expansions gives it a reduced type C. Can we choose a type convertible to B that works for both the body and its dependent function type, without any expansion? [The remaining gap](research/questions/Q002.md) is to find that type or rule out every choice in one example.
 
 The [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) reduces the old type. [Pollack and Poll](sources/README.md) expand it and check the new type. This changes which judgments survive.
 

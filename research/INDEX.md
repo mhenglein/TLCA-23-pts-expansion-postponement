@@ -32,7 +32,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Isolate sort-typed applications under context reduction](../research/approaches/A007.md) (completed)
   - Owner: Codex TLCA-23
-  - Next: Test the converse and isolate the application redex.
+  - Next: Study paths contracting the outer application.
+
+- [A008: Does EP imply the application test?](../research/approaches/A008.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Study paths contracting the outer application.
 
 ## Claims
 
@@ -46,7 +50,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C003: It suffices to test applications typed by a sort](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-23
-  - Next: Test the converse and isolate the application redex.
+  - Next: Study paths contracting the outer application.
+
+- [C004: Historical EP is equivalent to the application test](../research/claims/C004.md) (supported)
+  - Owner: Codex TLCA-23
+  - Next: Study paths contracting the outer application.
 
 ## Experiments
 
@@ -64,4 +72,4 @@ No records yet.
 
 - [Q003: Does a sort-typed application always have a further sortable reduct?](../research/questions/Q003.md) (open)
   - Owner: Unassigned
-  - Next: Test the converse and isolate the application redex.
+  - Next: Study paths contracting the outer application.

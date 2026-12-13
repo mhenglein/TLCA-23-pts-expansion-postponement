@@ -179,7 +179,7 @@
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A007.md",
-      "next_step": "Test the converse and isolate the application redex.",
+      "next_step": "Study paths contracting the outer application.",
       "depends_on": [
         "C002"
       ],
@@ -196,7 +196,7 @@
       "status": "established",
       "owner": "Codex TLCA-23",
       "path": "research/claims/C003.md",
-      "next_step": "Test the converse and isolate the application redex.",
+      "next_step": "Study paths contracting the outer application.",
       "depends_on": [
         "A007"
       ],
@@ -213,7 +213,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q003.md",
-      "next_step": "Test the converse and isolate the application redex.",
+      "next_step": "Study paths contracting the outer application.",
       "depends_on": [
         "C003"
       ],
@@ -223,6 +223,38 @@
       "reviews": [
         "reviews/application.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Does EP imply the application test?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A008.md",
+      "next_step": "Study paths contracting the outer application.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Subject.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "Historical EP is equivalent to the application test",
+      "status": "supported",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C004.md",
+      "next_step": "Study paths contracting the outer application.",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Subject.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

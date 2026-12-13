@@ -15,3 +15,7 @@ The checker compares the actual axiom sets to [the inventory](audit.json) and ru
 [Beta](FrontierResearch/Beta.lean) proves the raw confluence and substitution facts. [Regular](FrontierResearch/Regular.lean) proves ordinary type correctness. [Repair](FrontierResearch/Repair.lean) proves EP equivalent to Match for each specification. Match itself remains open. The positive direction supplies the sort derivation for the unique allowed final expansion.
 
 The audit for confluence, ordinary regularity, the criterion and the sufficient condition reports exactly propext and Quot.sound. Extracting a counterexample from failure also uses Classical.choice. No nonstandard axioms are allowed.
+
+## Application criterion
+
+[Application](FrontierResearch/Application.lean) proves sufficiency of Apps. [Subject](FrontierResearch/Subject.lean) proves ordinary subject reduction and soundness of R, then derives EP ↔ Apps and the classical failure criterion. The audit requires propext and Quot.sound for these results, plus Classical.choice for the failure criterion.
