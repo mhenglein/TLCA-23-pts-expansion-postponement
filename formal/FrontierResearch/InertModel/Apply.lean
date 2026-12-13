@@ -31,20 +31,20 @@ theorem appLegal (h : D P w.src (pi A B) (sort s)) (d : D P w.src a A) :
 theorem Model.apply (k : Model K) (p : D P w.src (pi A B) (sort s))
     (d : D P w.src a A) (g : K ⟨w,f,pi A B⟩) (u : K ⟨w,a.sub (raw w.env),A⟩) :
     K ⟨w,app f (a.sub (raw w.env)),B.inst a⟩ := by
-  by_cases h : ∃ T, Cold P w.src (pi A B) T
+  by_cases h : ∃ T, SafeRep P w.src (pi A B) T
   · obtain ⟨T,b⟩ := h
-    obtain ⟨X,Y,rfl,x,y⟩ := b.parts
+    obtain ⟨X,Y,pair,x,y⟩ := b.parts
     obtain ⟨_,v,_⟩ := x.2
     have a1 := Has.conv rfl d v x.1
-    refine (k.atCold (y.inst a1)).mpr ?_
-    exact Member.apply w.ok w.sound ((k.atCold b).mp g)
-      (transport a1 w.typed) ((k.atCold x).mp u)
+    refine (k.atSafeRep (y.inst a1)).mpr ?_
+    exact Member.apply w.ok w.sound ((k.atSafeRep pair).mp g)
+      (transport a1 w.typed) ((k.atSafeRep x).mp u)
   by_cases l : Stuck f
   · obtain ⟨n,y⟩ := neutralStep l (k.handles g) (k.handles u)
     refine k.neutral (appLegal p d) n ?_
     rw [sub_inst]
     exact @y
-  have e : ∀ T, ¬ Cold P w.src ((pi A B).ren id) T := by
+  have e : ∀ T, ¬ SafeRep P w.src ((pi A B).ren id) T := by
     rw [renId]; exact fun T v => h ⟨T,v⟩
   exact (k.mp g).2 (.mk (Later.refl w) e (.red (by rw [renId]; exact .refl)) l
     (.red (by rw [renId]; exact .refl)) p d) u
@@ -72,8 +72,8 @@ theorem fresh (B : Tm S) : (B.ren (under Nat.succ)).inst (var 0) = B := by
 
 /-- The supplied term need not be the image of any old abstract term.
     Extend the source, leaving the target unchanged. -/
-theorem realize (k : Model K) (p : D P w.src A (sort s)) (g : Applies K w f A B)
-    (x : Cold P w.src A X) (y : Cold P (X :: w.src) B Y)
+theorem realizeSafe (k : Model K) (p : D P w.src A (sort s)) (g : Applies K w f A B)
+    (x : SafeRep P w.src A X) (y : SafeRep P (X :: w.src) B Y)
     (v : Value S) (c : Candidate P v) (d : D P w.tgt v.tm (X.sub (raw w.env)))
     (m : Member P w.env w.tgt v.tm X) :
     Member P (add w.env v) w.tgt (app f v.tm) Y := by
@@ -83,12 +83,19 @@ theorem realize (k : Model K) (p : D P w.src A (sort s)) (g : Applies K w f A B)
   have i : D P r.src (var 0) (A.ren Nat.succ) :=
     .conv rfl (.start a) (.wk p a) (convRen x.1.symm _)
   have t : K ⟨r,v.tm,A.ren Nat.succ⟩ := by
-    refine (k.atCold (x.move l)).mpr ?_
+    refine (k.atSafeRep (x.move l)).mpr ?_
     rw [Member, l.evalEq, Value.once]
     exact m
   have j := g l i t
   rw [renId, fresh] at j
-  have u : Cold P r.src B Y := y
-  exact (k.atCold u).mp j
+  have u : SafeRep P r.src B Y := y
+  exact (k.atSafeRep u).mp j
+
+theorem realize (k : Model K) (p : D P w.src A (sort s)) (g : Applies K w f A B)
+    (x : Cold P w.src A X) (y : Cold P (X :: w.src) B Y)
+    (v : Value S) (c : Candidate P v) (d : D P w.tgt v.tm (X.sub (raw w.env)))
+    (m : Member P w.env w.tgt v.tm X) :
+    Member P (add w.env v) w.tgt (app f v.tm) Y :=
+  realizeSafe k p g x.safe y.safe v c d m
 
 end FrontierResearch.InertModel

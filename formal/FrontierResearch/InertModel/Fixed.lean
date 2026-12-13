@@ -61,12 +61,16 @@ theorem odd (k : Tight I) (v : Live I s) (t : Bottom P (Live I) s) : Path P s s 
   obtain ⟨x,g,r⟩ := v
   exact g.2 (a (x := x) (.inr ⟨g.1,s,r,.nil⟩))
 
-theorem fixed {A : Table S} (h : ∀ ⦃s⦄, Path A.spec s s true → Inert A.spec s) :
+theorem fixedSafe {A : Table S} (h : ∀ ⦃s⦄, Path A.spec s s true → Safe A.spec s) :
     ∃ K : Class A.spec, Model K := by
   obtain ⟨I,k⟩ := tight A.spec
   refine ⟨I.lo, complete k ?_⟩
   intro s y
   obtain ⟨_,v,m⟩ := choose A (live := Live I) y
-  exact liveActive k v (h (odd k v m))
+  exact liveUnsafe k v (h (odd k v m))
+
+theorem fixed {A : Table S} (h : ∀ ⦃s⦄, Path A.spec s s true → Inert A.spec s) :
+    ∃ K : Class A.spec, Model K :=
+  fixedSafe (fun _ g => safeOfInert (h g))
 
 end FrontierResearch.InertModel

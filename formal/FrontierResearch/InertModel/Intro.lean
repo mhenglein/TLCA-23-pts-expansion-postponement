@@ -6,17 +6,18 @@ universe u
 variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {s : S} {K : Class P}
   {T A B X Y f a : Tm S} {w r : World P}
 
-/-- A future inert representative requires all actual arguments at its
+/-- A future safe representative requires all actual arguments at its
     domain, with any admissible meaning assigned to the new name. -/
-theorem atProduct (k : Model K) (p : D P w.src A (sort s))
+theorem atSafeProduct (k : Model K) (p : D P w.src A (sort s))
     (h : Handles P w.tgt f ((pi A B).sub (raw w.env)))
-    (g : Applies K w f A B) (b : Cold P w.src (pi A B) T) :
+    (g : Applies K w f A B) (b : SafeRep P w.src (pi A B) T) :
     Member P w.env w.tgt f T := by
-  obtain ⟨X,Y,rfl,x,y⟩ := b.parts
+  obtain ⟨X,Y,pair,x,y⟩ := b.parts
+  apply (pair.agree (w := w) b).mp
   rw [Member,eval]
   refine ⟨?_,?_⟩
   · rw [renId]
-    exact changeH h (convSub b.1 _)
+    exact changeH h (convSub pair.1 _)
   intro Δ τ z v c d m
   let l : Later w (shift w z) id τ := shiftLater z
   have u := g.move l
@@ -26,9 +27,15 @@ theorem atProduct (k : Model K) (p : D P w.src A (sort s))
     rw [ren_sub] at d; exact d
   have a : Member P (moved w.env τ) Δ v.tm X := by
     rw [Member,after]; exact m
-  exact realize k (w := shift w z) p u i y v c t a
+  exact realizeSafe k (w := shift w z) p u i y v c t a
 
-/-- Closure at a product, even if there is a second, inert sorting.
+theorem atProduct (k : Model K) (p : D P w.src A (sort s))
+    (h : Handles P w.tgt f ((pi A B).sub (raw w.env)))
+    (g : Applies K w f A B) (b : Cold P w.src (pi A B) T) :
+    Member P w.env w.tgt f T :=
+  atSafeProduct k p h g b.safe
+
+/-- Closure at a product, even if there is a second, safe sorting.
     The argument premise refers only to ordinary abstract applications. -/
 theorem Model.product (k : Model K) (p : D P w.src (pi A B) (sort s))
     (h : Handles P w.tgt f ((pi A B).sub (raw w.env)))
@@ -36,7 +43,7 @@ theorem Model.product (k : Model K) (p : D P w.src (pi A B) (sort s))
   obtain ⟨_,a⟩ := domain p
   refine k.mpr ⟨⟨.inl ⟨_,_,.red .refl,p⟩,h,?_⟩,?_⟩
   · intro r ρ τ l T b
-    refine atProduct k (l.abs a) ?_ (g.move l) b
+    refine atSafeProduct k (l.abs a) ?_ (g.move l) b
     change Handles P _ _ (((pi A B).ren ρ).sub (raw r.env))
     rw [l.rawEq]
     exact moveH h l.act
@@ -54,8 +61,10 @@ theorem Model.sort (k : Model K) (m : Tm S) (s : S)
     (h : Handles P w.tgt m (Tm.sort s)) : K ⟨w,m,Tm.sort s⟩ := by
   refine k.mpr ⟨⟨.inr ⟨s,.red .refl⟩,h,?_⟩,?_⟩
   · intro r ρ τ l X b
-    have e : Red (Tm.sort s) X := b.down
+    obtain ⟨c,_,d,i⟩ := b
+    obtain ⟨_,e,u⟩ := c.join
     cases e.fromSort
+    apply (compareReduct (w := r) d i u).mpr
     intro _ u
     exact moveH h l.act u
   · intro y z call

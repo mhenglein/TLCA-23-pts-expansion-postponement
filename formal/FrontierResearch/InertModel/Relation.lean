@@ -1,4 +1,4 @@
-import FrontierResearch.InertModel.World
+import FrontierResearch.InertModel.Leaf
 
 namespace FrontierResearch.InertModel
 open Tm Regular Root Spines RuleColour FamilyRoute
@@ -31,18 +31,18 @@ theorem Legal.move (h : Legal w T) (l : Later w r ρ τ) : Legal r (T.ren ρ) :=
   · exact .inr ⟨s,convRen e ρ⟩
 
 /-- Both a top sort and a sort with no axiom are harmless at this test.
-    Every inert representative is interpreted in every extension. -/
+    Every safe representative is interpreted in every extension. -/
 def Basic (x : Node P) :=
   Legal x.world x.type ∧
   Handles P x.world.tgt x.term (x.type.sub (raw x.world.env)) ∧
-  ∀ ⦃r ρ τ⦄, Later x.world r ρ τ → ∀ ⦃X⦄, Cold P r.src (x.type.ren ρ) X →
+  ∀ ⦃r ρ τ⦄, Later x.world r ρ τ → ∀ ⦃X⦄, SafeRep P r.src (x.type.ren ρ) X →
     Member P r.env r.tgt (x.term.ren τ) X
 
 /-- At other products the argument node occurs negatively, the result
     node positively. An application with a neutral head is handled directly. -/
 inductive Call : Node P → Node P → Node P → Prop
   | mk {w r : World P} {ρ τ : Nat → Nat} {m n T A B d : Tm S} {s : S} :
-    Later w r ρ τ → (∀ X, ¬ Cold P r.src (T.ren ρ) X) →
+    Later w r ρ τ → (∀ X, ¬ SafeRep P r.src (T.ren ρ) X) →
     Conv (m.ren τ) n → ¬ Stuck n → Conv (T.ren ρ) (pi A B) →
     D P r.src (pi A B) (sort s) → D P r.src d A →
     Call ⟨w,m,T⟩ ⟨r,d.sub (raw r.env),A⟩ ⟨r,app n (d.sub (raw r.env)),B.inst d⟩
@@ -68,11 +68,14 @@ theorem Call.sorted (h : Call x y z) (g : Basic x) : ∃ p, Mark x p := by
     obtain ⟨_,_,rfl,_⟩ := d.pi_inv
     cases l.fromSort
 
-theorem Call.notInert (h : Call x y z) (g : Mark x s) : ¬ Inert P s := by
+theorem Call.notSafe (h : Call x y z) (g : Mark x s) : ¬ Safe P s := by
   intro i
   obtain ⟨_, c, d⟩ := g
   cases h with
-  | mk l cold _ _ _ _ _ => exact cold _ ((show Cold _ _ _ _ from ⟨c,s,d,i⟩).move l)
+  | mk l cold _ _ _ _ _ => exact cold _ ((show SafeRep _ _ _ _ from ⟨c,s,d,i⟩).move l)
+
+theorem Call.notInert (h : Call x y z) (g : Mark x s) : ¬ Inert P s :=
+  fun i => h.notSafe g (safeOfInert i)
 
 theorem F.change (g : F K J ⟨w,m,T⟩) (c : Conv m n) (u : Conv T U) :
     F K J ⟨w,n,U⟩ := by
@@ -125,7 +128,7 @@ theorem Model.neutral (b : Model K) (d : Legal w T) (k : Stuck m)
     cases h with
     | mk _ _ c a _ _ _ => exact (a (changeN (moveN k _) c)).elim
 
-theorem Model.atCold (b : Model K) (h : Cold P w.src T X) :
+theorem Model.atSafeRep (b : Model K) (h : SafeRep P w.src T X) :
     K ⟨w,m,T⟩ ↔ Member P w.env w.tgt m X := by
   constructor
   · intro g
@@ -137,10 +140,13 @@ theorem Model.atCold (b : Model K) (h : Cold P w.src T X) :
     obtain ⟨s,d,i⟩ := h.2
     refine ⟨⟨.inl ⟨s,X,h.1,d⟩,changeH (g.handle w.sound) (convSub h.1.symm _),?_⟩,?_⟩
     · intro r ρ τ l Y k
-      cases (h.move l).unique k
-      exact l.member g
+      exact ((h.move l).agree (w := r) k).mp (l.member g)
     · intro y z u
       cases u with
       | mk l no _ _ _ _ _ => exact (no _ (h.move l)).elim
+
+theorem Model.atCold (b : Model K) (h : Cold P w.src T X) :
+    K ⟨w,m,T⟩ ↔ Member P w.env w.tgt m X :=
+  b.atSafeRep h.safe
 
 end FrontierResearch.InertModel

@@ -1,4 +1,4 @@
-import FrontierResearch.InertModel.Example
+import FrontierResearch.InertModel.LeafTest
 import FrontierResearch.WrapTable
 
 namespace FrontierResearch.InertModel

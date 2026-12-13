@@ -93,10 +93,13 @@ theorem marked (k : Tight I) (g : Gap I x) : ∃ s, Live I s := by
   obtain ⟨s,a⟩ := c.sorted (k.exact.2 g.1).1
   exact ⟨s,x,g,a⟩
 
-theorem liveActive (k : Tight I) (g : Live I s) : ¬ Inert P s := by
+theorem liveUnsafe (k : Tight I) (g : Live I s) : ¬ Safe P s := by
   obtain ⟨_,h,u⟩ := g
   obtain ⟨_,_,c,_⟩ := witness k h
-  exact c.notInert u
+  exact c.notSafe u
+
+theorem liveActive (k : Tight I) (g : Live I s) : ¬ Inert P s :=
+  fun i => liveUnsafe k g (safeOfInert i)
 
 theorem complete (k : Tight I) (n : ∀ s, ¬ Live I s) : Model I.lo := by
   have sup : Sub I.hi I.lo := by
