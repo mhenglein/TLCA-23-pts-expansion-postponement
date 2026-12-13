@@ -84,6 +84,22 @@ private theorem shape (g : D P Γ m T) (h : D P Γ m U) : Shape P T U := by
       cases view h with
       | app e _ y => exact ((i d e).cod.sub (single a)).change x y
 
+/-- Two typings need not give convertible codomains. If one is a
+    function typing, every other assigned type exposes the same
+    domain up to conversion. No rule functionality is assumed. -/
+theorem commonDomain (g : D P Γ m (pi A B)) (h : D P Γ m U) :
+    ∃ X Y, Red U (pi X Y) ∧ Red A X := by
+  suffices ∃ X Y, Conv X A ∧ Conv (pi X Y) U by
+    obtain ⟨_, _, c, u⟩ := this
+    obtain ⟨_, r, t⟩ := u.join
+    obtain ⟨_, _, rfl, d, _⟩ := r.pi_inv
+    obtain ⟨_, l, k⟩ := (c.symm.trans (.red d)).join
+    exact ⟨_, _, t.trans (.pi k .refl), l⟩
+  cases shape g h with
+  | equal e => exact ⟨_, _, .red .refl, e⟩
+  | last _ a _ => exact False.elim (separate a.symm)
+  | more _ c a b => exact ⟨_, _, c.symm.trans (piParts a).1, b⟩
+
 theorem joint (g : D P Γ m (sort p)) (h : D P Γ n (sort q)) (c : Conv m n) :
     Joint P p q := by
   obtain ⟨_, r, t⟩ := c.join
