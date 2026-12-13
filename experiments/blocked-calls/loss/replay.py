@@ -11,12 +11,12 @@ scoped = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scoped)
 scoped.FOLDER /= "LossChain"
 scoped.PREFIX += "LossChain."
-scoped.ENTRY = scoped.PREFIX + "Frozen"
-scoped.SIGNATURES = "01c3efecaa837200e09c47e0eaefcff322a579665fff9d05c0fe53aee8900d8c"
+scoped.ENTRY = scoped.PREFIX + "Surface"
+scoped.SIGNATURES = "67efbbe117ae8872fa0c7c790f1f1284bbcd55fff43ddce25ac42f2afffc49f6"
 scoped.GROUPS = {
     "": """
         Approx.refl Approx.lower Shape.book Shape.fails Later.refl immediate activated eraseMark Coat.erase
-        Shape.flip painted Shape.head Shape.uses Shape.wrap Shape.hit Coat.identity
+        Shape.flip painted Shape.head Shape.uses Shape.wrap Shape.hit Later.red Coat.identity
         Coat.direct Coat.wrap Tower.approx
     """,
     "propext": "without",
@@ -24,13 +24,15 @@ scoped.GROUPS = {
         Approx.sub Approx.inst budget inhabit close eraseLoss eraseRun Shut.renames Later.sub
         Later.inst Later.head Shut.noUse Shut.noWrap Shut.noHit Shut.notVarArg Later.uses
         Later.wrap early SplitChild child spinTy real fnNext checkFn checked markerControl quietSub Coat.ren
-        Coat.sub Later.hit Later.book Later.covered trials coverage blocked Coat.inst Coat.head
+        Coat.sub Later.hit Later.book Later.covered trials coverage blocked
+        localOfTyped recoverTrial Tower.localTrial Coat.inst Coat.head
         Coat.ready Coat.supply finiteFailure Tower.expansion
     """,
     "propext Classical.choice Quot.sound": """
         construct closedTarget oneEdge universal twoUnfoldings unique behavior fixed singleRedex
         echoTower atProgram noConversion everyCut boundaries controlTower normalized simpleTarget freeRecord inputRecord finiteRuns follow translate
-        tail sameContext somewhere Tower.one Tower.obstruction
+        tail sameContext somewhere
+        Tower.barrier frozenTransfer surviving Tower.one Tower.obstruction
     """,
 }
 
