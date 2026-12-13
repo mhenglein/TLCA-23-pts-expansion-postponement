@@ -1,19 +1,48 @@
-% Working paper. Compile from paper/ with tectonic two-variables.tex
+% Self-contained source, including the bibliography. Run from this directory with
+% SOURCE_DATE_EPOCH=1797120000 tectonic --reruns 1 two-variables.tex
 \documentclass[a4paper,11pt]{article}
-\usepackage{tlca23}
-\Paper{One application of two variables}{af1236fb74d423248c18b26c4fcb44b7b1288f3d}{6}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={One application of two variables | TLCA 23},pdfauthor={TLCA 23 research notes},
+  pdfsubject={Expansion postponement in pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/af1236fb74d423248c18b26c4fcb44b7b1288f3d/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+
+\title{One application of two variables}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
 \begin{document}
+\maketitle
 
-% Page 1
-\PaperPage{The theorem}{One application of two variables}
+\begin{abstract}
+Expansion postponement for all pure type specifications is equivalent to the existence of a sortable assignment at each typable application of two independently declared variables. We give a reconstruction argument and an extension by one fresh sort.
+\end{abstract}
 
-\Para{Suppose \(f\,x\) can be typed by reducing types only.
+\section{The application test}\label{part:1}
+
+Suppose \(f\,x\) can be typed by reducing types only.
 Can we choose some type for this call and show, still by reductions only, that the chosen type has a sort?
-If the declarations of \(f\) and \(x\) are independent, this one question already captures expansion postponement across all pure type systems.}
+If the declarations of \(f\) and \(x\) are independent, this one question already captures expansion postponement across all pure type systems.
 
-\Heading{An example with two answers}
+\paragraph{An example with two answers.}
 
-\Para{Use sorts \(0,1,2,3\), axioms \(0\ty0,0\ty1,1\ty2\) and product rules \((0,0,3)\) and \((2,1,3)\).
+Use sorts \(0,1,2,3\), axioms \(0\ty0,0\ty1,1\ty2\) and product rules \((0,0,3)\) and \((2,1,3)\).
 Let \(Y = (\lambda z\ty0.0) 0\).
 Then \(Y \ty 0\) and \(Y \Rto 0\).
 Declare \(x\ty0\) and \(f\ty\Pi y\ty0.Y\).
@@ -21,93 +50,85 @@ The product has sort 3, which itself has no axiom.
 Application gives \(f\,x \ty Y\).
 Reducing the assigned type also gives \(f\,x \ty 0\).
 Either answer has a sort.
-We never have to type 3.}
+We never have to type 3.
 
-\Para{The choice matters inside a larger term.
+The choice matters inside a larger term.
 Add \(b\ty Y\) and try \(\lambda a\ty1.b\).
 The domain 1 has sort 2.
 The product rule then requires the body type to have sort 1.
 The derivation \(Y\ty0\) does not supply this.
 Reduce the type of \(b\) from \(Y\) to 0 and use \(0\ty1\).
-The product \(\Pi a\ty1.0\) has sort 3, exactly what the abstraction rule needs.}
+The product \(\Pi a\ty1.0\) has sort 3, exactly what the abstraction rule needs.
 
-\Heading{The exact test}
+\paragraph{The exact test.}
 
-\Para{Write \(D\) for ordinary typing and \(R\) for typing with only reduction of assigned types.
+Write \(D\) for ordinary typing and \(R\) for typing with only reduction of assigned types.
 Write \(\Gamma \mathrel{\mathrm{R}} m \ty T\) for a judgment.
 Suppose \(W\) and \(U\) each have an \(R\) sort in \(\Gamma\).
 Extend by fresh \(x\ty U\) and \(f\ty W\) to form \(\Delta\).
-In particular \(W\) cannot depend on \(x\).}
+In particular \(W\) cannot depend on \(x\).
 
-\begin{formulas}
-  If \(\Delta \mathrel{\mathrm{R}} f\,x \ty T\), then for some \(C\) and \(s,\Delta \mathrel{\mathrm{R}} f\,x \ty C\) and \(\Delta \mathrel{\mathrm{R}} C \ty s\).\par
-\end{formulas}
+\begin{quote}
+If \(\Delta \mathrel{\mathrm{R}} f\,x \ty T\), then for some \(C\) and \(s,\Delta \mathrel{\mathrm{R}} f\,x \ty C\) and \(\Delta \mathrel{\mathrm{R}} C \ty s\).\par
+\end{quote}
 
-\Para{Quantify over all such data in specification \(P\).
+Quantify over all such data in specification \(P\).
 Impose no relation between \(T\) and \(C\).
-There is no ordinary typing among the premises.}
+There is no ordinary typing among the premises.
 
-\Heading{Theorem for all specifications}
+\begin{theorem}[All specifications]
+\[
+(\forall P\,\mathrm{EP}(P)) \leftrightarrow (\forall P\,\operatorname{Test}(P))
+\]
 
-\begin{formulas}
-  \((\forall P\,\mathrm{EP}(P)) \leftrightarrow (\forall P\,\operatorname{Test}(P))\)\par
-\end{formulas}
-
-\Para{EP denotes historical expansion postponement.
+EP denotes historical expansion postponement.
 For fixed \(P\), EP implies \(\operatorname{Test}(P)\).
-Conversely, assume \(\operatorname{Test}(P)\) and also \(\operatorname{Test}(P\text{ extended by }\bullet\text{ for }q)\) for each sort \(q\) of \(P\), as defined on page 4.
-Then \(\mathrm{EP}(P)\) holds. \(\operatorname{Test}(P)\) alone suffices if \(P\) is functional or admits products for every input pair.}
+Conversely, assume \(\operatorname{Test}(P)\) and also \(\operatorname{Test}(P\text{ extended by }\bullet\text{ for }q)\) for each sort \(q\) of \(P\), as defined in Section~\ref{part:4}.
+Then \(\mathrm{EP}(P)\) holds. \(\operatorname{Test}(P)\) alone suffices if \(P\) is functional or admits products for every input pair.
+\end{theorem}
 
-\Para{The proof replaces a function and its argument by independent variables.
+The proof replaces a function and its argument by independent variables.
 All answers for that call agree up to conversion, even with several sorts.
-A fresh sort lets us force a particular choice of sort when rebuilding an abstraction.}
+A fresh sort lets us force a particular choice of sort when rebuilding an abstraction.
 
-\Para{This equivalence leaves the universal test open.
-Poll’s Problem 6 asks for correctness of the actual type of every \(R\) judgment, allowing bare sorts.
+This equivalence leaves the universal test open.
+Poll's Problem 6 asks for correctness of the actual type of every \(R\) judgment, allowing bare sorts.
 He states equivalence with EP in functional systems.
-Our test asks for some result of one form of call.}
+Our test asks for some result of one form of call.
 
-\Sources{%
-  \Proof{Pair}{11}{Test}\sep
-  \Proof{PairTest}{18}{Theorem}\sep
-  \Proof{PairTest}{38}{Example}\sep
-  \href{https://kar.kent.ac.uk/21695/1/expansion\_postponement\_for\_normalising\_poll.pdf\#page=5}{Poll, Problem 6}}
+\section{Why any answer works}\label{part:2}
 
-% Page 2
-\PaperPage{Rules and application}{Why any answer works}
+\paragraph{Rules and direction.}
 
-\Heading{Rules and direction}
-
-\Para{Take arbitrary sorts, axioms \(s\ty t\) and rules \((s,t,u)\).
+Take arbitrary sorts, axioms \(s\ty t\) and rules \((s,t,u)\).
 Both judgments use the same six rules.
 Start with an axiom in the empty context.
 A term \(A\) of sort \(s\) allows extension by \(x\ty A\), typing \(x\) at \(A\) and weakening earlier judgments.
 From \(A\ty s\) and \(B\ty t\) under \(x\ty A\) form \(\Pi x\ty A.B\) at \(u\) by a rule \((s,t,u)\).
 Given \(b\ty B\) under \(x\ty A\) and this sorted product, abstract at that product.
-Apply a term of this product type to \(a\ty A\) to get \(B[a/x]\).}
+Apply a term of this product type to \(a\ty A\) to get \(B[a/x]\).
 
-\Para{Write \(\Rto\) for zero or more \(\beta\) contractions anywhere and \(\equiv\) for conversion.
+Write \(\Rto\) for zero or more \(\beta\) contractions anywhere and \(\equiv\) for conversion.
 Use capture-free substitution. \(D\) may change \(B\) to \(A\) if \(B \equiv A\) and \(A\) has a \(D\) sort. \(R\) may change \(B\) to \(A\) if \(B \Rto A\), with no sort check.
-For each \(\Gamma \mathrel{\mathrm{D}} m \ty A\), EP requires \(\Gamma \mathrel{\mathrm{R}} m \ty A\) or}
+For each \(\Gamma \mathrel{\mathrm{D}} m \ty A\), EP requires \(\Gamma \mathrel{\mathrm{R}} m \ty A\) or
 
-\begin{formulas}
-  \(\Gamma \mathrel{\mathrm{R}} m \ty B\)\qquad \(\Gamma \mathrel{\mathrm{R}} A \ty s\)\qquad \(A \Rto B\).\par
-\end{formulas}
+\[
+\Gamma \mathrel{\mathrm{R}} m \ty B\qquad \Gamma \mathrel{\mathrm{R}} A \ty s\qquad A \Rto B.
+\]
 
-\Para{Only this last step may expand.
-We follow Poll’s rule.
+Only this last step may expand.
+We follow Poll's rule.
 The printed TLCA sheet instead sorts \(B\) and has \(B \Rto A\).
 That step is redundant.
-In the example on page 1, ordinary conversion gives \(x\ty Y\) but \(x\) declared at 0 can only have type 0 by reduction.
-This is why the direction matters.}
+In the example in Section~\ref{part:1}, ordinary conversion gives \(x\ty Y\) but \(x\) declared at 0 can only have type 0 by reduction.
+This is why the direction matters.
 
-\Para{We use confluence and product inversion.
+We use confluence and product inversion.
 Convertible terms have a common reduct.
-A product reduces only to another product by reducing its two parts, so two convertible products have convertible domains and convertible codomains under a common binder.}
+A product reduces only to another product by reducing its two parts, so two convertible products have convertible domains and convertible codomains under a common binder.
 
-\Heading{Necessity}
-
-\Para{Use the standard ordinary results of type correctness and subject reduction, and \(\beta\) confluence. \(R\) implies \(D\) by induction.
+\begin{proof}[Proof of necessity]
+Use the standard ordinary results of type correctness and subject reduction, and \(\beta\) confluence. \(R\) implies \(D\) by induction.
 At reduction the old type is a rigid sort or it has a sort, which its reduct retains.
 Invert any \(R\) typing of an application.
 Before trailing reductions its type is \(B[a/y]\), with function type \(\Pi y\ty A.B\) and argument type \(A\).
@@ -116,11 +137,12 @@ The product has a \(D\) sort by type correctness.
 Invert formation and substitute \(a\).
 Ordinary subject reduction sorts the final \(T\) in \(D\).
 EP gives the \(R\) sorting since a sort cannot reduce.
-Take \(C = T\).}
+Take \(C = T\).
+\end{proof}
 
-\Heading{Sufficiency starts with a more general call}
+\paragraph{Sufficiency starts with a more general call.}
 
-\Para{Assume \(\operatorname{Test}(P)\).
+Assume \(\operatorname{Test}(P)\).
 In \(\Gamma\) suppose \(g\ty W,W\ty p,a\ty U\) and \(U\ty q\) in \(R\), with \(W \equiv \Pi y\ty A.B\) and \(U \equiv A\).
 Join \(W\) with the product.
 Its reduct is a product.
@@ -128,43 +150,36 @@ Join its domain with \(U\) and reduce just that domain further.
 Now \(f\,x\) is typable in \(\Delta\).
 Any two assigned types are convertible.
 Indeed the product types of \(f\) reduce from \(W\), so their codomains have a common reduct.
-Substitute \(x\) and include any trailing reductions.}
+Substitute \(x\) and include any trailing reductions.
 
-\Para{Apply the test.
+Apply the test.
 Weaken \(g\) under \(x\ty U\).
 Substitute it for \(f\), then substitute \(a\) for \(x\) in both answer proofs.
 These substitutions are legal because \(W\) and \(U\) were formed in \(\Gamma\).
 This gives \(g\,a \ty C\) and \(C \ty s\) in \(R\) with \(C \equiv B[a/y]\).
-Page 5 proves the substitution, generation and agreement facts used here.}
+Appendix~\ref{part:5} proves the substitution, generation and agreement facts used here.
 
-\Sources{%
-  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA sheet}\sep
-  \href{https://kar.kent.ac.uk/21695/1/expansion\_postponement\_for\_normalising\_poll.pdf\#page=4}{Poll, Theorem 2 and Problem 5}\sep
-  \Proof{Pair}{89}{Necessity}\sep
-  \Proof{Pair}{136}{Application}}
+\section{The sort needed at a lambda}\label{part:3}
 
-% Page 3
-\PaperPage{Reconstruction}{The sort needed at a lambda}
+\paragraph{A second type for the same term.}
 
-\Heading{A second type for the same term}
-
-\Para{Still assume \(\operatorname{Test}(P)\).
+Still assume \(\operatorname{Test}(P)\).
 By induction on \(\Gamma \mathrel{\mathrm{R}} m \ty T\) there is a second assignment \(\Gamma \mathrel{\mathrm{R}} m \ty U\) with \(T \equiv U\) and either \(U\) a sort or \(\Gamma \mathrel{\mathrm{R}} U \ty p\).
 At an axiom or product keep the assigned sort, at a variable use its declaration and at a lambda use its introduction product.
-Weakening shifts the witnesses and a last type reduction preserves compatibility.}
+Weakening shifts the witnesses and a last type reduction preserves compatibility.
 
-\Para{Whenever \(T\) is convertible to an ordinarily sorted \(V\), the bare-sort case also gives a sorting.
+Whenever \(T\) is convertible to an ordinarily sorted \(V\), the bare-sort case also gives a sorting.
 Indeed if \(U\) is a sort, \(V \equiv U\) implies \(V \Rto U\) by confluence.
-Ordinary subject reduction and generation at \(U\) give an axiom, available in \(R\) by weakening.}
+Ordinary subject reduction and generation at \(U\) give an axiom, available in \(R\) by weakening.
 
-\Para{This settles the remaining induction case.
-At application the function’s product and hence its domain have ordinary sorts.
+This settles the remaining induction case.
+At application the function's product and hence its domain have ordinary sorts.
 Apply the two induction hypotheses and the preceding observation.
-The application argument on page 2 gives a sorted assignment for the call, convertible to the old result.}
+The application argument in Section~\ref{part:2} gives a sorted assignment for the call, convertible to the old result.
 
-\Heading{From ordinary typing to reduction alone}
+\paragraph{From ordinary typing to reduction alone.}
 
-\Para{For \(\Gamma \mathrel{\mathrm{D}} m \ty T\) we seek \(\Gamma \mathrel{\mathrm{R}} m \ty C\) with \(T \Rto C\).
+For \(\Gamma \mathrel{\mathrm{D}} m \ty T\) we seek \(\Gamma \mathrel{\mathrm{R}} m \ty C\) with \(T \Rto C\).
 Induct on the ordinary proof.
 Keep axioms.
 A requested sort cannot reduce, so extension, weakening and product formation carry over, shifting the path at weakening.
@@ -173,96 +188,92 @@ At application the inferred product has a reduced domain and codomain.
 Join the domain with the inferred argument type.
 Reduce both types to match.
 Apply to the unchanged argument.
-Substitution preserves the codomain path.}
+Substitution preserves the codomain path.
 
-\Para{At \(\lambda x\ty A.b\) write \(V\) for the original codomain and \(C\) for the inferred type of \(b\).
-The first line follows by induction, the second by product inversion.}
+At \(\lambda x\ty A.b\) write \(V\) for the original codomain and \(C\) for the inferred type of \(b\).
+The first line follows by induction, the second by product inversion.
 
-\begin{formulas}
-  \(\Gamma,x\ty A \mathrel{\mathrm{R}} b \ty C\)\qquad \(V \Rto C\)\qquad \(\Gamma \mathrel{\mathrm{R}} \Pi x\ty A.V \ty t\)\par
+\begin{quote}
+\(\Gamma,x\ty A \mathrel{\mathrm{R}} b \ty C\)\qquad \(V \Rto C\)\qquad \(\Gamma \mathrel{\mathrm{R}} \Pi x\ty A.V \ty t\)\par
   \(\Gamma \mathrel{\mathrm{R}} A \ty s\)\qquad \(\Gamma,x\ty A \mathrel{\mathrm{R}} V \ty q\)\qquad \((s,q,t)\) a rule\par
-\end{formulas}
+\end{quote}
 
-\Para{In \(\Gamma,x\ty A\) take a second typing \(b\ty U\) with \(U\ty p\) as above, since \(U \equiv C \equiv V\).
+In \(\Gamma,x\ty A\) take a second typing \(b\ty U\) with \(U\ty p\) as above, since \(U \equiv C \equiv V\).
 It suffices to find \(U \Rto E\) with \(E\ty r\) in \(R\) and a rule \((s,r,u)\).
 Reduce to \(E\), form the product and abstract.
-Finally join \(E\) with \(V\) and reduce the assigned product’s codomain to that join.}
+Finally join \(E\) with \(V\) and reduce the assigned product's codomain to that join.
 
-\Para{If every input pair is admitted, take \(E = U\).
+If every input pair is admitted, take \(E = U\).
 The same choice works for functional systems, where each axiom input and each rule input pair has at most one output.
 Ordinary uniqueness of types at a common reduct of \(U\) and \(V\) implies \(p = q\).
-Page 4 handles all other systems.}
+Section~\ref{part:4} handles all other systems.
 
-\Para{After page 4 the induction gives a uniform lemma for every \(D\) proof.
+After Section~\ref{part:4} the induction gives a uniform lemma for every \(D\) proof.
 Now take any \(\Gamma \mathrel{\mathrm{D}} m \ty T\).
 If \(T\) is a sort, \(C = T\).
 Otherwise apply that lemma separately to \(\Gamma \mathrel{\mathrm{D}} T \ty s\) from ordinary correctness.
 Thus \(\Gamma \mathrel{\mathrm{R}} T \ty s\).
-No size comparison is needed (page 6).}
+No size comparison is needed (Appendix~\ref{part:6}).
 
-\Sources{%
-  \Proof{Companion}{28}{Second type}\sep
-  \Proof{Repair}{37}{Induction}\sep
-  \Proof{Companion}{68}{Functional}\sep
-  \Proof{Companion}{74}{All pairs}}
+\section{Forcing a sort with one new symbol}\label{part:4}
 
-% Page 4
-\PaperPage{Arbitrary specifications}{Forcing a sort with one new symbol}
-
-\Para{Write \(\Gamma\) for the current context, including the binder.
+Write \(\Gamma\) for the current context, including the binder.
 We have \(b\ty U,U\ty p\) and \(V\ty q\) in \(R\) and \(V \equiv U\).
 We want a reduct \(E\) of \(U\) with \(E\ty q\) in \(R\).
-Adjoin a fresh sort \(\bullet\) with \(\bullet\ty\bullet\) and exactly three extra rules.}
+Adjoin a fresh sort \(\bullet\) with \(\bullet\ty\bullet\) and exactly three extra rules.
 
-\begin{formulas}
-  \((\bullet,\bullet,\bullet)\)\qquad \((\bullet,q,\bullet)\)\qquad \((q,\bullet,\bullet)\)\par
-\end{formulas}
+\[
+(\bullet,\bullet,\bullet)\qquad (\bullet,q,\bullet)\qquad (q,\bullet,\bullet)
+\]
 
-\Heading{A call whose result remembers its argument}
+\paragraph{A call whose result remembers its argument.}
 
-\Para{Use \(\to\) for a nondependent product.
+Use \(\to\) for a nondependent product.
 Work in the extended system, where we assume the two-variable test too.
-Use fresh binders.}
+Use fresh binders.
 
-\begin{formulas}
-  \(H\)\qquad \((\bullet \to V) \to \bullet\)\par
-  \(\Xi\)\qquad \(\Gamma,h\ty H,w\ty U\)\par
-  \(g\)\qquad \(\lambda y\ty V. \lambda r\ty h\,(\lambda z\ty\bullet.y).\bullet\)\par
-\end{formulas}
+\[
+\begin{gathered}
+H\qquad (\bullet \to V) \to \bullet \\
+\Xi\qquad \Gamma,h\ty H,w\ty U \\
+g\qquad \lambda y\ty V. \lambda r\ty h\,(\lambda z\ty\bullet.y).\bullet
+\end{gathered}
+\]
 
-\Para{We have \(H\ty\bullet\) and \(H\) has the inhabitant \(\lambda j\ty(\bullet \to V).\bullet\).
+We have \(H\ty\bullet\) and \(H\) has the inhabitant \(\lambda j\ty(\bullet \to V).\bullet\).
 In \(\Xi,y\ty V\) the term \(\lambda z\ty\bullet.y\) has type \(\bullet \to V\) using the second rule, so \(h\,(\lambda z\ty\bullet.y)\) has type \(\bullet\).
-By the first and third rules \(g\) has the following type, itself of sort \(\bullet\).}
+By the first and third rules \(g\) has the following type, itself of sort \(\bullet\).
 
-\begin{formulas}
-  \(\Pi y\ty V. \Pi r\ty h\,(\lambda z\ty\bullet.y).\bullet\)\par
-\end{formulas}
+\[
+\Pi y\ty V. \Pi r\ty h\,(\lambda z\ty\bullet.y).\bullet
+\]
 
-\Para{Since \(V \equiv U\), the argument on page 2 gives \(\Xi \mathrel{\mathrm{R}} g\,w \ty C\) and \(\Xi \mathrel{\mathrm{R}} C \ty s\).
+Since \(V \equiv U\), the argument in Section~\ref{part:2} gives \(\Xi \mathrel{\mathrm{R}} g\,w \ty C\) and \(\Xi \mathrel{\mathrm{R}} C \ty s\).
 It uses two further independent variables and then substitutes \(g\) and \(w\).
-It never needs \(w\ty V\).}
+It never needs \(w\ty V\).
 
-\Heading{Reading the answer}
+\paragraph{Reading the answer.}
 
-\Para{Invert the application and both lambda typings.
+\begin{proof}[Conclusion of the converse]
+Invert the application and both lambda typings.
 Before any reductions the inner lambda is introduced at \(\Pi r\ty h\,(\lambda z\ty\bullet.y).F\) for some \(F\).
 This product reduces to the codomain used at the outer introduction.
 Further product reductions can change both domain and codomain.
 Substitute \(w\) for \(y\) and include trailing reductions.
-Thus \(C\) is a reduct of}
+Thus \(C\) is a reduct of
 
-\begin{formulas}
-  \(\Pi r\ty h\,(\lambda z\ty\bullet.w).F[w/y]\).\par
-\end{formulas}
+\[
+\Pi r\ty h\,(\lambda z\ty\bullet.w).F[w/y].
+\]
 
-\Para{The domain has no redex.
+The domain has no redex.
 Sorting \(C\) therefore types \(h\,(\lambda z\ty\bullet.w)\), hence \(\lambda z\ty\bullet.w\).
 Its introduction gives \(w\ty E\) under \(z\ty\bullet\) and sorts \(\Pi z\ty\bullet.E\).
 Variable typing gives \(U \Rto E\).
 Only \(\bullet\) sorts \(\bullet\).
-The two rules starting with \(\bullet\) force \(E\) to have sort \(\bullet\) or \(q\).}
+The two rules starting with \(\bullet\) force \(E\) to have sort \(\bullet\) or \(q\).
 
-\Para{Substitute \(\bullet\) for \(z,b\) for \(w\) and the constant above for \(h\).
+Substitute \(\bullet\) for \(z,b\) for \(w\) and the constant above for \(h\).
 \(U\) is unchanged.
 The reduct \(E\) after substitution contains no \(\bullet\).
 In an old context, an \(R\) proof on an old subject uses only old sorts.
@@ -272,41 +283,36 @@ For products both input sorts are old, for lambdas read the body first to get an
 Shifts preserve and reflect old syntax.
 Substitution and reduction preserve it.
 Thus \(E\) has sort \(q\) in \(P\).
-Page 6 details the inversion, reflection and return to EP.}
+Appendix~\ref{part:6} details the inversion, reflection and return to EP.
+\end{proof}
 
-\Sources{%
-  \Proof{GuardTest}{90}{Forcing}\sep
-  \Proof{GuardTest}{67}{Inversion}\sep
-  \Proof{Guard}{125}{Reflection}\sep
-  \Proof{GuardTest}{111}{Transfer}\sep
-  \Repo{sources/README.md}{Sources}}
+\appendix
 
-% Page 5
-\PaperPage{Appendix A   /   proofs for R}{Substitution and generation}
+\section{Substitution and generation}\label{part:5}
 
-\Heading{Simultaneous substitution}
+\paragraph{Simultaneous substitution.}
 
-\Para{In a valid context each declaration has an \(R\) sorting in the preceding prefix.
+In a valid context each declaration has an \(R\) sorting in the preceding prefix.
 Let \(\sigma\) assign each variable of \(\Gamma a\) term in a valid \(\Delta\), typed in \(R\) at its declared type after \(\sigma\).
 Lift \(\sigma\) through a binder by keeping the fresh variable fixed and weakening all other images.
-Then \(\Gamma \mathrel{\mathrm{R}} m \ty T\) implies \(\Delta \mathrel{\mathrm{R}} m[\sigma] \ty T[\sigma]\).}
+Then \(\Gamma \mathrel{\mathrm{R}} m \ty T\) implies \(\Delta \mathrel{\mathrm{R}} m[\sigma] \ty T[\sigma]\).
 
-\Para{First, substitution preserves reduction.
+First, substitution preserves reduction.
 Induct on the reduction.
 Reflexivity, composition and congruence follow directly, lifting under binders.
 A root contraction works because \((b[a/x])[\sigma]\) equals \(b[\sigma\text{ lifted}][a[\sigma]/x]\).
 Prove this equality by induction on \(b\).
 Both substitutions send \(x\) to \(a[\sigma]\) and older variables to their \(\sigma\) images.
-Sorts are fixed, application acts componentwise and both sides lift under fresh binders.}
+Sorts are fixed, application acts componentwise and both sides lift under fresh binders.
 
-\Para{First isolate two facts.
+First isolate two facts.
 A typed product gives a sorted domain by induction tracing its formation back through trailing reductions and weakening.
 Only the domain must be shifted, using ordinary weakening.
 Given \(\sigma\) as above and a sorting of \(A[\sigma]\) in \(\Delta\), its lift is typed into \(\Delta,x\ty A[\sigma]\).
 Use start for \(x\) and ordinary weakening for each older image.
-Neither fact requires substitution on typing derivations.}
+Neither fact requires substitution on typing derivations.
 
-\Para{Induct now on typing.
+Induct now on typing.
 An axiom is available in \(\Delta\) by weakening.
 At a variable use its image.
 At weakening restrict the substitution to the earlier declarations.
@@ -315,45 +321,37 @@ At abstraction use induction on the product premise first.
 Its sorted domain licenses the lift for the body.
 Apply abstraction.
 At application use the substitution identity above.
-At a type reduction use stability as proved above.}
+At a type reduction use stability as proved above.
 
-\Heading{Reading back the rules}
+\paragraph{Reading back the rules.}
 
-\Para{A variable has a reduct of its declaration.
+A variable has a reduct of its declaration.
 A product at a sort has formation premises at exactly that output sort.
 A typing of \(\lambda x\ty A.b\) at \(T\) supplies \(b\ty E\) under \(x\ty A\) and a sorted \(\Pi x\ty A.E\) reducing to \(T\).
-A typing of \(g\,a\) at \(T\) supplies \(g\ty\Pi x\ty A.B\) and \(a\ty A\) with \(B[a/x] \Rto T\).}
+A typing of \(g\,a\) at \(T\) supplies \(g\ty\Pi x\ty A.B\) and \(a\ty A\) with \(B[a/x] \Rto T\).
 
-\Para{Induct on the \(R\) proof in each case.
+Induct on the \(R\) proof in each case.
 The matching rule gives the witnesses with a reflexive path.
 Other subject constructors are impossible.
 A trailing reduction extends the path, fixing any sort.
 At weakening, shift the preceding witnesses, also under the binder for a codomain or body.
 This last operation now follows from substitution by the lifted variable inclusion.
 In the larger context the old variables have their original types by weakening.
-The binder maps to itself by start.}
+The binder maps to itself by start.
 
-\Heading{Agreement for f x}
+\paragraph{Agreement for f x.}
 
-\Para{Two assignments at \(T_1\) and \(T_2\) give \(W \Rto \Pi y\ty A_1.B_1\) and \(W \Rto \Pi y\ty A_2.B_2\), with \(B_1[x/y] \Rto T_1\) and \(B_2[x/y] \Rto T_2\).
+Two assignments at \(T_1\) and \(T_2\) give \(W \Rto \Pi y\ty A_1.B_1\) and \(W \Rto \Pi y\ty A_2.B_2\), with \(B_1[x/y] \Rto T_1\) and \(B_2[x/y] \Rto T_2\).
 Join the products.
 Their common codomain reduces from \(B_1\) and \(B_2\).
 Substitution of \(x\) preserves both paths, so \(T_1 \equiv T_2\).
-This uses a common declaration for \(f\), even if one subject can have unrelated types in the system.}
+This uses a common declaration for \(f\), even if one subject can have unrelated types in the system.
 
-\Sources{%
-  \Proof{Beta}{80}{Reduction}\sep
-  \Proof{Regular}{77}{Substitution}\sep
-  \Proof{Regular}{99}{Under a binder}\sep
-  \Proof{Repair}{64}{Lambda}\sep
-  \Proof{Pair}{96}{Agreement}}
+\section{Inversion and the final judgment}\label{part:6}
 
-% Page 6
-\PaperPage{Appendix B   /   proofs for the extension}{Inversion and the final judgment}
+\paragraph{Recovering a sorted reduct.}
 
-\Heading{Recovering a sorted reduct}
-
-\Para{Keep the names from page 4.
+Keep the names from Section~\ref{part:4}.
 Write \(J(y) = h\,(\lambda z\ty\bullet.y)\).
 If \(g\,w \ty C\), application generation gives \(g \ty \Pi y\ty L.M\) and \(M[w/y] \Rto C\).
 Lambda generation gives an outer introduction at \(\Pi y\ty V.N\) reducing to \(\Pi y\ty L.M\).
@@ -361,29 +359,29 @@ Thus \(N \Rto M\).
 Its body \(\lambda r\ty J(y).\bullet\) has type \(N\).
 Generate again.
 For some \(F\) we have \(\Pi r\ty J(y).F \Rto N\).
-Hence}
+Hence
 
-\begin{formulas}
-  \(\Pi r\ty J(w).F[w/y] \Rto N[w/y] \Rto M[w/y] \Rto C\).\par
-\end{formulas}
+\[
+\Pi r\ty J(w).F[w/y] \Rto N[w/y] \Rto M[w/y] \Rto C.
+\]
 
-\Para{The variable \(h\) cannot contract and the argument \(\lambda z\ty\bullet.w\) is normal.
+The variable \(h\) cannot contract and the argument \(\lambda z\ty\bullet.w\) is normal.
 Thus product inversion on \(C\) gives the \(R\) sorting of \(J(w)\) with no change to the context or the domain.
 Application generation gives an \(R\) assignment to \(\lambda z\ty\bullet.w\).
 Its introduction really uses the binder \(\bullet\), even if a different product was used at application.
 The body \(w\) has type \(E\) under \(z\ty\bullet\) and \(\Pi z\ty\bullet.E\) has a sort.
 Variable generation gives \(U \Rto E\).
-Formation and the unique axiom for \(\bullet\) leave just the two possible sorts on page 4.}
+Formation and the unique axiom for \(\bullet\) leave just the two possible sorts in Section~\ref{part:4}.
 
-\Heading{Reflection}
+\paragraph{Reflection.}
 
-\Para{Call syntax old when \(\bullet\) is absent.
+Call syntax old when \(\bullet\) is absent.
 The added axioms and rules preserve every original derivation by inclusion.
 Conversely assume an old context and old subject in \(R\).
 We prove together that the assigned type is old and the judgment holds after removing the inclusion of sort names.
-Induct on the extended \(R\) proof.}
+Induct on the extended \(R\) proof.
 
-\Para{At an axiom the input is old, forcing an old axiom.
+At an axiom the input is old, forcing an old axiom.
 At a variable the declaration is old and its sorting follows by induction.
 At weakening shifts do not affect sort names, so apply induction to both premises.
 In formation the two inductions give old input sorts.
@@ -396,20 +394,42 @@ Substitute \(\bullet\) for \(z\) using \(\bullet\ty\bullet\).
 Weaken \(b\) under \(h\) and substitute it for \(w\), then substitute \(\lambda j\ty(\bullet \to V).\bullet\) for \(h\).
 The path from \(U\) persists by substitution.
 Its start is unchanged since \(U\) mentions none of these names.
-Its endpoint is therefore old and can only have the second of the two candidate sorts, \(q\).}
+Its endpoint is therefore old and can only have the second of the two candidate sorts, \(q\).
 
-\Heading{Two separate applications of one proved lemma}
+\paragraph{Two separate applications of one proved lemma.}
 
-\Para{The induction on page 3 proves \(L\) for all \(\Gamma,m\) and \(T\), where \(L\) sends any \(D\) judgment to an \(R\) proof at some reduct of its type. \(L\) never invokes EP.
+The induction in Section~\ref{part:3} proves \(L\) for all \(\Gamma,m\) and \(T\), where \(L\) sends any \(D\) judgment to an \(R\) proof at some reduct of its type. \(L\) never invokes EP.
 Once \(L\) is proved, take a new input and use \(L\) on it.
 If its type \(T\) has a \(D\) sort, use \(L\) a second time with subject \(T\).
 There is no recursive call within \(L\).
-The second use gives the exact \(R\) sort premise for the single permitted final expansion.}
+The second use gives the exact \(R\) sort premise for the single permitted final expansion.
 
-\Sources{%
-  \Proof{GuardTest}{39}{Sort choice}\sep
-  \Proof{Guard}{174}{Old reducts}\sep
-  \Proof{PairTest}{10}{Local sufficiency}\sep
-  \Proof{Repair}{30}{Last step}}
+\section*{Lean verification}
+
+The links below identify the Lean declarations at the proof revision \href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/af1236fb74d423248c18b26c4fcb44b7b1288f3d/formal}{\texttt{af1236fb74}}. For the current audit and kernel replay run \texttt{python3.12 scripts/check\_formal.py} from the repository root.
+
+\noindent\textit{Section~\ref{part:1}.} \Proof{Pair}{11}{Test}, \Proof{PairTest}{18}{Theorem}, \Proof{PairTest}{38}{Example}.
+
+\noindent\textit{Section~\ref{part:2}.} \Proof{Pair}{89}{Necessity}, \Proof{Pair}{136}{Application}.
+
+\noindent\textit{Section~\ref{part:3}.} \Proof{Companion}{28}{Second type}, \Proof{Repair}{37}{Induction}, \Proof{Companion}{68}{Functional}, \Proof{Companion}{74}{All pairs}.
+
+\noindent\textit{Section~\ref{part:4}.} \Proof{GuardTest}{90}{Forcing}, \Proof{GuardTest}{67}{Inversion}, \Proof{Guard}{125}{Reflection}, \Proof{GuardTest}{111}{Transfer}.
+
+\noindent\textit{Appendix~\ref{part:5}.} \Proof{Beta}{80}{Reduction}, \Proof{Regular}{77}{Substitution}, \Proof{Regular}{99}{Under a binder}, \Proof{Repair}{64}{Lambda}, \Proof{Pair}{96}{Agreement}.
+
+\noindent\textit{Appendix~\ref{part:6}.} \Proof{GuardTest}{39}{Sort choice}, \Proof{Guard}{174}{Old reducts}, \Proof{PairTest}{10}{Local sufficiency}, \Proof{Repair}{30}{Last step}.
+
+\begin{thebibliography}{9}
+
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/opltlcasu30.html}{Problem 23}. In \emph{Open Problems in Typed Lambda Calculi}, 1992, revised 2014.
+
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. \emph{B{\aa}stad proceedings}, 1992, pp.~271--288, Table~6.
+
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{Journal of Functional Programming} 8 (1998), pp.~89--96.
+
+\bibitem{links} Source locations and related results. \href{https://kar.kent.ac.uk/21695/1/expansion\_postponement\_for\_normalising\_poll.pdf\#page=5}{Poll, Problem 6}, \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{TLCA sheet}, \href{https://kar.kent.ac.uk/21695/1/expansion\_postponement\_for\_normalising\_poll.pdf\#page=4}{Poll, Theorem 2 and Problem 5}, \Repo{sources/README.md}{Sources}.
+
+\end{thebibliography}
 
 \end{document}

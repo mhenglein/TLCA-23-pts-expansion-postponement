@@ -1,192 +1,196 @@
-% Working paper. Compile from paper/ with tectonic one-sort.tex
+% Self-contained source, including the bibliography. Run from this directory with
+% SOURCE_DATE_EPOCH=1797120000 tectonic --reruns 1 one-sort.tex
 \documentclass[a4paper,11pt]{article}
-\usepackage{tlca23}
-\Paper{When one sort suffices}{fbe378bbc9d328662c66a0cd8811dfb86be2a792}{4}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={When one sort suffices | TLCA 23},pdfauthor={TLCA 23 research notes},
+  pdfsubject={Expansion postponement in pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\Rto}{\mathrel{\twoheadrightarrow}}
+\newcommand{\judg}[1]{\mathrel{\vdash_{\mathrm{#1}}}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\st}{\mathord{\bigstar}}
+\newcommand{\Repo}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/fbe378bbc9d328662c66a0cd8811dfb86be2a792/#1}{#2}}
+\newcommand{\Proof}[3]{\Repo{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+
+\title{When one sort suffices}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
 \begin{document}
+\maketitle
 
-% Page 1
-\PaperPage{The question}{When one sort suffices}
+\begin{abstract}
+The one-sort system with \(\st\ty\st\) suffices to test expansion postponement over all functional pure type systems and, separately, over systems admitting a product rule for each pair of sorts. The proof restores the erased sorts using two derivations. We give the limit of this restoration argument.
+\end{abstract}
 
-\Para{A pure type system specifies sorts, axioms \((s,t)\) and rules \((s,t,u)\).
+\section{Three forms of the question}\label{part:1}
+
+A pure type system specifies sorts, axioms \((s,t)\) and rules \((s,t,u)\).
 Take just one sort \(\st\), the axiom \(\st \ty \st\) and the rule \((\st,\st,\st)\).
-What would postponement here imply?}
+What would postponement here imply?
 
-\Heading{Theorem 1\enspace/\enspace Three equivalent statements}
+\begin{theorem}[Three equivalent statements]
+The following assertions are equivalent.
+\begin{enumerate}
+\item Historical expansion postponement (EP) holds in the one-sort system above.
 
-\Para{1.
-Historical expansion postponement (EP) holds in the one-sort system above.}
-
-\Para{2.
-EP holds in every functional system.
+\item EP holds in every functional system.
 Each sort has at most one axiom output.
-Each pair of sorts has at most one product output.}
+Each pair of sorts has at most one product output.
 
-\Para{3.
-EP holds in every system with at least one product output for each pair of sorts.
-There is no condition on the axioms in this case.}
+\item EP holds in every system with at least one product output for each pair of sorts.
+There is no condition on the axioms in this case.\end{enumerate}
+\end{theorem}
 
-\Para{We replace all sort names by \(\st\), then restore them using two derivations together.
+We replace all sort names by \(\st\), then restore them using two derivations together.
 An ordinary proof supplies the original sorts.
 A proof without expansion supplies the shape of the assigned type.
-The one-sort question and general EP remain open here.}
+The one-sort question and general EP remain open here.
 
-\Heading{Which expansion?}
+\paragraph{Which expansion?}
 
-\Para{Terms are variables, sorts, applications, annotated lambdas and products, up to renaming of bound variables.
+Terms are variables, sorts, applications, annotated lambdas and products, up to renaming of bound variables.
 Write \(\Rto\) for zero or more \(\beta\) contractions anywhere, including in annotations.
 Write \(\equiv\) for \(\beta\) conversion.
 Use capture-free substitution. \(D\) and \(R\) share these rules, each using its own judgment throughout.
-Put \(\Delta = \Gamma,x\ty A\) for fresh \(x\).}
+Put \(\Delta = \Gamma,x\ty A\) for fresh \(x\).
 
-\begin{formulas}
-  \Rule{Axiom}{\(\vdash s \ty t\) in the empty context for an axiom \((s,t)\).}
-  \Rule{Start}{\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
-  \Rule{Weaken}{\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
-  \Rule{Product}{\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) for a rule \((s,t,u)\).}
-  \Rule{Abstract}{\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
-  \Rule{Apply}{\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
-\end{formulas}
+\begin{description}
+\item[\textnormal{\textit{Axiom}}] {\(\vdash s \ty t\) in the empty context for an axiom \((s,t)\).}
+  \item[\textnormal{\textit{Start}}] {\(\Gamma \vdash A \ty s\) gives \(\Delta \vdash x \ty A\).}
+  \item[\textnormal{\textit{Weaken}}] {\(\Gamma \vdash m \ty T\) and \(\Gamma \vdash A \ty s\) give \(\Delta \vdash m \ty T\).}
+  \item[\textnormal{\textit{Product}}] {\(\Gamma \vdash A \ty s\) and \(\Delta \vdash B \ty t\) give \(\Gamma \vdash \Pi x\ty A.B \ty u\) for a rule \((s,t,u)\).}
+  \item[\textnormal{\textit{Abstract}}] {\(\Delta \vdash b \ty B\) and \(\Gamma \vdash \Pi x\ty A.B \ty s\) give \(\Gamma \vdash \lambda x\ty A.b \ty \Pi x\ty A.B\).}
+  \item[\textnormal{\textit{Apply}}] {\(\Gamma \vdash f \ty \Pi x\ty A.B\) and \(\Gamma \vdash a \ty A\) give \(\Gamma \vdash f\,a \ty B[a/x]\).}
+\end{description}
 
-\Para{\(D\) permits changing \(B\) to \(T\) if \(B \equiv T\) and \(\Gamma \judg{D} T \ty s\).
+\(D\) permits changing \(B\) to \(T\) if \(B \equiv T\) and \(\Gamma \judg{D} T \ty s\).
 \(R\) permits changing \(B\) to \(T\) if \(B \Rto T\), with no sorting premise.
-EP requires each \(\Gamma \judg{D} m \ty T\) to have an \(R\) proof or just one final step from}
+EP requires each \(\Gamma \judg{D} m \ty T\) to have an \(R\) proof or just one final step from
 
-\begin{formulas}
-  \(\Gamma \judg{R} m \ty B\)\qquad \(\Gamma \judg{R} T \ty s\)\qquad \(T \Rto B\).\par
-\end{formulas}
+\[
+\Gamma \judg{R} m \ty B\qquad \Gamma \judg{R} T \ty s\qquad T \Rto B.
+\]
 
-\Para{Both premises must be free of expansion.
+Both premises must be free of expansion.
 This is the reading of Pollack and Poll.
 The TLCA sheet instead sorts \(B\) and asks for \(B \Rto T\).
 That step is already a reduction.
 So for input using only the printed rules, relabel every printed expansion as a reduction.
-For ordinary input the printed replacement fails, as shown on page 4.}
+For ordinary input the printed replacement fails, as shown in Section~\ref{part:4}.
 
-\Para{Links point to Lean.
-Our earlier paper (linked on page 2) proves the background facts on pp. 5–7 and a sufficient condition used only in the example.
-EP holds if no product output sort is a product domain sort (pp. 1–4 and 8).}
+Links point to Lean.
+Our earlier paper (cited below) proves the background facts on its original pp. 5--7 and a sufficient condition used only in the example.
+EP holds if no product output sort is a product domain sort (pp. 1--4 and 8).
 
-\Sources{%
-  \Proof{Reflection}{220}{Functional}\sep
-  \Proof{Reflection}{226}{All pairs}\sep
-  \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed sheet}\sep
-  \href{https://doi.org/10.1017/S095679689700292X}{Poll (1998)}\sep
-  \Repo{sources/README.md}{Sources}\sep
-  \Repo{formal/audit.json}{Lean audit}}
+\section{What must survive an abstraction?}\label{part:2}
 
-% Page 2
-\PaperPage{Restoring ordinary products}{What must survive an abstraction?}
-
-\Para{Write \(|m|\) for \(m\) with each sort replaced by \(\st\).
+Write \(|m|\) for \(m\) with each sort replaced by \(\st\).
 Apply this map to every declaration of a context.
 It retains all binders, applications and annotations.
-We will prove the following stronger result under either hypothesis on the original system in Theorem 1.}
+We will prove the following stronger result under either hypothesis on the original system in Theorem 1.
 
-\Heading{Lemma 2\enspace/\enspace Restoring an assigned type}
-
-\begin{formulas}
-  Given \(\Gamma \judg{D} m \ty T\) and \(|\Gamma| \judg{R} |m| \ty U\) in their respective systems,\par
+\begin{lemma}[Restoring an assigned type]
+\begin{quote}
+Given \(\Gamma \judg{D} m \ty T\) and \(|\Gamma| \judg{R} |m| \ty U\) in their respective systems,\par
   there is \(V\) with \(\Gamma \judg{R} m \ty V,V \equiv T\) and \(|V| = U\).\par
-\end{formulas}
+\end{quote}
+\end{lemma}
 
-\Para{The equality prescribes a whole term.
+The equality prescribes a whole term.
 Conversion of the two erased types would be weaker.
-To build \(V\), we will need the following property of ordinary typing alone.}
+To build \(V\), we will need the following property of ordinary typing alone.
 
-\Heading{Product replacement}
+\paragraph{Product replacement.}
 
-\begin{formulas}
-  If \(\Gamma \judg{D} \Pi x\ty A.B \ty s,\Gamma,x\ty A \judg{D} b \ty E\) and \(E \equiv B\),\par
+\begin{quote}
+If \(\Gamma \judg{D} \Pi x\ty A.B \ty s,\Gamma,x\ty A \judg{D} b \ty E\) and \(E \equiv B\),\par
   then \(\Gamma \judg{D} \Pi x\ty A.E \ty u\) for some \(u\).\par
-\end{formulas}
+\end{quote}
 
-\Para{We recall the facts used below.
+We recall the facts used below.
 By confluence, convertible terms have a common reduct.
 A product reduces only in its two parts.
 Thus convertible products have convertible domains and codomains.
-Sorts cannot reduce, so convertible sorts are equal.}
+Sorts cannot reduce, so convertible sorts are equal.
 
-\Para{Ordinary generation recovers the premises for the outer constructor of a subject, with the resulting type convertible to the assigned type.
+Ordinary generation recovers the premises for the outer constructor of a subject, with the resulting type convertible to the assigned type.
 Induct on the proof.
 A conversion extends this path.
 Weakening shifts each recovered premise, also below a binder.
 The latter follows by exact substitution of the old variables into the enlarged context.
 For a variable use its declaration.
-In \(R\) the same argument gives a reduction path instead.}
+In \(R\) the same argument gives a reduction path instead.
 
-\Para{We also use ordinary subject reduction and correctness of types.
+We also use ordinary subject reduction and correctness of types.
 An assigned type is either a sort or itself sorted.
 Thus \(R\) implies \(D\) by induction.
-For a proper reduction of an assigned type its source is sorted, so ordinary subject reduction sorts its target for conversion.}
+For a proper reduction of an assigned type its source is sorted, so ordinary subject reduction sorts its target for conversion.
 
-\Para{In a functional system ordinary types of the same term are convertible.
+In a functional system ordinary types of the same term are convertible.
 Induct on the term and use generation twice.
 For variables use the same declaration, for sorts the same axiom output.
 At a product the two inductions identify the component sorts, so the rule outputs agree.
 At a lambda apply induction to the body under its actual binder.
-At application compare the two function types, then substitute the same argument in the convertible codomains.}
+At application compare the two function types, then substitute the same argument in the convertible codomains.
 
-\Para{To prove replacement, recover \(A \ty p,B \ty q\) and \((p,q,s)\).
+To prove replacement, recover \(A \ty p,B \ty q\) and \((p,q,s)\).
 If \(E\) is a sort, \(B \Rto E\) by confluence, so \(E \ty q\).
 Otherwise \(E\) has a sort \(r\).
 In the functional case join \(B\) and \(E\).
 Their common reduct has both sorts \(q\) and \(r\), hence \(q = r\).
 Reuse \((p,q,s)\).
 In the all-pairs case simply use a rule for \((p,r)\).
-No axiom for every sort is assumed.}
+No axiom for every sort is assumed.
 
-\Sources{%
-  \Proof{Uniqueness}{21}{Generation}\sep
-  \Proof{Uniqueness}{70}{Uniqueness}\sep
-  \Proof{Uniqueness}{108}{Replacement}\sep
-  \Proof{Uniqueness}{117}{Functional case}\sep
-  \Proof{Uniqueness}{133}{All pairs}}
+\section{Recover the domain before the codomain}\label{part:3}
 
-\Sources{%
-  \Proof{Regular}{141}{Type correctness}\sep
-  \Proof{Subject}{127}{Subject reduction}\sep
-  \Proof{Subject}{130}{R implies D}\sep
-  \Repo{output/pdf/passing-a-lambda.pdf}{Earlier paper and proof appendices}}
-
-% Page 3
-\PaperPage{Proof of Lemma 2}{Recover the domain before the codomain}
-
-\Para{Call a context \(R\)-valid when its declarations are sorted in \(R\) in their preceding contexts.
+Call a context \(R\)-valid when its declarations are sorted in \(R\) in their preceding contexts.
 Start and weakening then give all declared variables and all axioms.
-Assume product replacement.}
+Assume product replacement.
 
-\Heading{The induction statement}
+\paragraph{The induction statement.}
 
-\Para{Induct on any one-sort \(R\) proof \(\Xi \judg{R} v \ty w\).
+Induct on any one-sort \(R\) proof \(\Xi \judg{R} v \ty w\).
 Allow any \(R\)-valid original context \(\Delta\) and any variable map \(\rho\) into \(\Delta\).
 For each declaration \(x\ty X\) of \(\Xi\) require a declaration \(\rho(x)\ty A\) with \(|A| = X\rho\).
 Rename free variables only, fixing fresh binders.
-Prove the following implication.}
+Prove the following implication.
 
-\begin{formulas}
-  If \(\Delta \judg{D} m \ty T\) and \(|m| = v\rho\), then some \(V\) satisfies\par
+\begin{quote}
+If \(\Delta \judg{D} m \ty T\) and \(|m| = v\rho\), then some \(V\) satisfies\par
   \(\Delta \judg{R} m \ty V,V \equiv T\) and \(|V| = w\rho\).\par
-\end{formulas}
+\end{quote}
 
-\Para{Also, if \(v = \Pi x\ty X.Y\), retain this same implication for \(X\) at \(\st\), with all maps and contexts.
-In either implication if \(T\) is a sort and the one-sort output is \(\st\), then \(V\) is a sort convertible to \(T\), hence \(V = T\).}
+Also, if \(v = \Pi x\ty X.Y\), retain this same implication for \(X\) at \(\st\), with all maps and contexts.
+In either implication if \(T\) is a sort and the one-sort output is \(\st\), then \(V\) is a sort convertible to \(T\), hence \(V = T\).
 
-\Heading{The cases}
-
-\Para{For an axiom, generation in \(D\) gives the original axiom.
+\begin{proof}[Proof of Lemma 2]
+For an axiom, generation in \(D\) gives the original axiom.
 For start, use the declared type of the image variable.
 Both are available by validity.
 For weakening restrict \(\rho\) to the earlier declarations, leaving \(\Delta\) and the \(D\) proof unchanged.
-Restriction also preserves the extra domain assertion.}
+Restriction also preserves the extra domain assertion.
 
-\Para{At a product, recover its two \(D\) sortings and rule.
+At a product, recover its two \(D\) sortings and rule.
 Use induction on the domain at its original sort.
 Extend \(\Delta\) by this \(R\)-sorted domain and \(\rho\) by the fresh variable.
 The new declaration meets the image condition.
 Restore the codomain at its original sort, then use the same rule.
-Save the domain induction separately as required.}
+Save the domain induction separately as required.
 
-\Para{At a lambda, \(D\) gives \(b \ty B\) under \(x\ty A\) and a sorted \(\Pi x\ty A.B\) convertible to \(T\).
+At a lambda, \(D\) gives \(b \ty B\) under \(x\ty A\) and a sorted \(\Pi x\ty A.B\) convertible to \(T\).
 The one-sort proof uses body type \(Y\).
 We may lack \(|B| = Y\rho\).
 First use the saved domain assertion of the product premise to sort \(A\) in \(R\).
@@ -196,36 +200,30 @@ Thus \(b \ty E\) also holds in \(D\).
 Product replacement sorts \(\Pi x\ty A.E\) in \(D\).
 Its image now agrees exactly with the renamed product premise.
 Its induction restores this sorting in \(R\).
-Abstract at \(\Pi x\ty A.E\).}
+Abstract at \(\Pi x\ty A.E\).
 
-\Para{At application \(f\,a\), \(D\) gives \(f \ty \Pi x\ty A.B\) and \(a \ty A\), with \(B[a/x] \equiv T\).
+At application \(f\,a\), \(D\) gives \(f \ty \Pi x\ty A.B\) and \(a \ty A\), with \(B[a/x] \equiv T\).
 If the one-sort function type is \(\Pi x\ty X.Y\), induction gives \(f \ty \Pi x\ty L.E\) and \(a \ty Z\) in \(R\).
 The product shape follows from its image.
 By conversion \(L \equiv A \equiv Z\) and \(E \equiv B\).
 Join \(L\) and \(Z\) at \(W\).
 Reduce the assignments to \(\Pi x\ty W.E\) and \(W\) and apply.
 The domain disappears.
-The image of \(E[a/x]\) is exactly \(Y\rho\) with \(|a|\) substituted.}
+The image of \(E[a/x]\) is exactly \(Y\rho\) with \(|a|\) substituted.
 
-\Para{For a final type reduction, lift the renamed path to the restored type.
+For a final type reduction, lift the renamed path to the restored type.
 This works step by step since erasure preserves each constructor and commutes with substitution by structural induction.
 At a redex the original head must be a lambda.
 Reduce the \(R\) assignment.
-Retain any domain assertion unchanged.}
+Retain any domain assertion unchanged.
+\end{proof}
 
-\Sources{%
-  \Proof{Reflection}{112}{Induction}\sep
-  \Proof{Reflection}{57}{Domain}\sep
-  \Proof{Reflection}{69}{Lambda}\sep
-  \Proof{Reflection}{89}{Application}\sep
-  \Proof{Collapse}{94}{Path lifting}}
+\section{Where the proof stops}\label{part:4}
 
-% Page 4
-\PaperPage{Conclusion and limit}{Where the proof stops}
+\paragraph{Recovering the context and the last step.}
 
-\Heading{Recovering the context and the last step}
-
-\Para{Lemma 2 assumes an \(R\) proof over \(|\Gamma|\).
+\begin{proof}[Proof of Theorem 1]
+Lemma 2 assumes an \(R\) proof over \(|\Gamma|\).
 No EP is needed here.
 Prove \(R\)-validity of \(\Gamma\) by length induction from any \(D\) proof over \(\Gamma\) and any \(R\) proof over \(|\Gamma|\).
 The empty case is immediate.
@@ -233,67 +231,87 @@ For \(\Gamma = \Delta,x\ty A\), at start or weakening read the declaration sorti
 Otherwise follow the product premise at a lambda and the first premise elsewhere.
 This gives \(\Delta \judg{D} A \ty s\) and \(|\Delta| \judg{R} |A| \ty \st\).
 Induction gives \(R\)-validity of \(\Delta\).
-Page 3 on these two sortings with the identity map gives \(\Delta \judg{R} A \ty s\).
+Section~\ref{part:3} on these two sortings with the identity map gives \(\Delta \judg{R} A \ty s\).
 Extend by \(A\).
-Use the identity again on the two original proofs to finish Lemma 2.}
+Use the identity again on the two original proofs to finish Lemma 2.
 
-\Para{Erasure preserves \(D\) and \(R\) by induction on typing.
+Erasure preserves \(D\) and \(R\) by induction on typing.
 The one-sort system has the required axiom and rule, and erasure commutes with substitution and reduction.
 Assume EP there.
 Erase \(\Gamma \judg{D} m \ty T\) and discard any final expansion from its one-sort answer.
 Lemma 2 gives \(\Gamma \judg{R} m \ty V\) with \(V \equiv T\).
-Join \(V\) and \(T\) at \(W\) and reduce the assignment to \(W\).}
+Join \(V\) and \(T\) at \(W\) and reduce the assignment to \(W\).
 
-\Para{We have proved uniformly that some reduct of each ordinary type is attainable in \(R\).
+We have proved uniformly that some reduct of each ordinary type is attainable in \(R\).
 If \(T\) is a sort then \(W = T\).
 Otherwise \(\Gamma \judg{D} T \ty s\).
 Use the completed result on this judgment to get \(\Gamma \judg{R} T \ty s\) since \(s\) cannot reduce.
-This licenses exactly the final expansion to \(T\).}
+This licenses exactly the final expansion to \(T\).
 
-\Para{Conversely, the one-sort system belongs to both classes.
+Conversely, the one-sort system belongs to both classes.
 Even if the singleton is taken in another universe, relabel \(\st\) by its unique sort, apply EP, then erase the returned proof.
 This works in any system containing \(o\ty o\) and \((o,o,o)\).
 Erasing after relabelling restores each original one-sort term.
-This proves Theorem 1.}
+This proves Theorem 1.
+\end{proof}
 
-\Heading{A system where Lemma 2 fails}
+\paragraph{A system where Lemma 2 fails.}
 
-\begin{formulas}
-  Axioms\quad \(0\ty 0,0 \ty 1,1 \ty 2\).\qquad Rules \((0,0,3),(2,1,3)\).\par
-\end{formulas}
+\begin{quote}
+Axioms\quad \(0\ty 0,0 \ty 1,1 \ty 2\).\qquad Rules \((0,0,3),(2,1,3)\).\par
+\end{quote}
 
-\Para{Use natural numbers as sorts and only these axioms and rules.
+Use natural numbers as sorts and only these axioms and rules.
 Put \(Y = (\lambda z\ty0.0) 0\).
 The first rule gives \(Y \ty 0\) and \(Y \Rto 0\).
 In context \(y\ty Y\), reduce the assigned type of \(y\) to 0.
 The second rule gives \(\Pi x\ty1.0 \ty 3\), so \(\lambda x\ty1.y\) has this product type in \(R\).
 After erasure we may instead keep \(|Y|\) as codomain, since \(|Y| \ty \st\).
-Thus \(\lambda x\ty\st.y\) has type \(\Pi x\ty\st.|Y|\) in the erased context.}
+Thus \(\lambda x\ty\st.y\) has type \(\Pi x\ty\st.|Y|\) in the erased context.
 
-\Para{Yet \(Y \ty 1\) is impossible even in \(D\).
+Yet \(Y \ty 1\) is impossible even in \(D\).
 Otherwise generation gives the head type \(\Pi z\ty L.B\) with \(B[0/z] \equiv 1\) and a sorted introduction product \(\Pi z\ty0.E\) with \(E \equiv B\).
 Since 0 lacks sort 2, only the first rule can form this product.
 Hence \(E \ty 0\) under \(z\ty0\).
 Substituting 0 gives \(E[0/z] \ty 0\).
-It reduces to 1 by confluence, forcing \(1\ty 0\) by subject reduction, impossible.}
+It reduces to 1 by confluence, forcing \(1\ty 0\) by subject reduction, impossible.
 
-\Para{Any \(R\) introduction for \(\lambda x\ty1.y\) uses a codomain below \(Y\), either \(Y\) or 0.
+Any \(R\) introduction for \(\lambda x\ty1.y\) uses a codomain below \(Y\), either \(Y\) or 0.
 The former would require \(Y \ty 1\) since 1 has only sort 2.
 The latter stays 0 under reduction.
 Neither restores \(|Y|\).
-EP still holds by the result cited on page 1.
-The sole output 3 is never a domain sort.}
+EP still holds by the result cited in Section~\ref{part:1}.
+The sole output 3 is never a domain sort.
 
-\Para{The same \(Y\) witnesses the printed failure on page 1.
+The same \(Y\) witnesses the printed failure in Section~\ref{part:1}.
 In context \(x\ty0\), \(D\) assigns \(x\) the type \(Y\) by conversion. \(R\) can only assign 0, and the printed step adds nothing.
-A historical final expansion works because \(Y\) has sort 0 in \(R\) and reduces to 0.}
+A historical final expansion works because \(Y\) has sort 0 in \(R\) and reduces to 0.
 
-\Sources{%
-  \Proof{Reflection}{185}{Context}\sep
-  \Proof{Collapse}{138}{Transfer}\sep
-  \Proof{Repair}{30}{Final step}\sep
-  \Proof{Collapse}{80}{Converse}\sep
-  \Proof{ManySorts}{131}{Example}\sep
-  \Proof{Functions}{194}{Disjoint sorts}}
+\newpage
+\section*{Lean verification}
+
+The links below identify the Lean declarations at the proof revision \href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/fbe378bbc9d328662c66a0cd8811dfb86be2a792/formal}{\texttt{fbe378bbc9}}. For the current audit and kernel replay run \texttt{python3.12 scripts/check\_formal.py} from the repository root.
+
+\noindent\textit{Section~\ref{part:1}.} \Proof{Reflection}{220}{Functional}, \Proof{Reflection}{226}{All pairs}, \Repo{formal/audit.json}{Lean audit}.
+
+\noindent\textit{Section~\ref{part:2}.} \Proof{Uniqueness}{21}{Generation}, \Proof{Uniqueness}{70}{Uniqueness}, \Proof{Uniqueness}{108}{Replacement}, \Proof{Uniqueness}{117}{Functional case}, \Proof{Uniqueness}{133}{All pairs}.
+
+\noindent\textit{Section~\ref{part:2}.} \Proof{Regular}{141}{Type correctness}, \Proof{Subject}{127}{Subject reduction}, \Proof{Subject}{130}{R implies D}.
+
+\noindent\textit{Section~\ref{part:3}.} \Proof{Reflection}{112}{Induction}, \Proof{Reflection}{57}{Domain}, \Proof{Reflection}{69}{Lambda}, \Proof{Reflection}{89}{Application}, \Proof{Collapse}{94}{Path lifting}.
+
+\noindent\textit{Section~\ref{part:4}.} \Proof{Reflection}{185}{Context}, \Proof{Collapse}{138}{Transfer}, \Proof{Repair}{30}{Final step}, \Proof{Collapse}{80}{Converse}, \Proof{ManySorts}{131}{Example}, \Proof{Functions}{194}{Disjoint sorts}.
+
+\begin{thebibliography}{9}
+
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/opltlcasu30.html}{Problem 23}. In \emph{Open Problems in Typed Lambda Calculi}, 1992, revised 2014.
+
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. \emph{B{\aa}stad proceedings}, 1992, pp.~271--288, Table~6.
+
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{Journal of Functional Programming} 8 (1998), pp.~89--96.
+
+\bibitem{links} Source locations and related results. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Printed sheet}, \href{https://doi.org/10.1017/S095679689700292X}{Poll (1998)}, \Repo{sources/README.md}{Sources}, \Repo{output/pdf/passing-a-lambda.pdf}{Earlier paper and proof appendices}.
+
+\end{thebibliography}
 
 \end{document}
