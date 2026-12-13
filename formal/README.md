@@ -145,3 +145,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## An odd walk of argument dependencies
 
 [Alternating](FrontierResearch/Alternating.lean) defines the two classes using Spines. [Pivotal](FrontierResearch/Pivotal.lean) isolates a single argument and [OddWalk](FrontierResearch/OddWalk.lean) proves the exact graph criterion. [SortColour](FrontierResearch/SortColour.lean) verifies a sufficient condition on the rules. [ColourTest](FrontierResearch/ColourTest.lean) checks the multivalued cyclic system and the limits. [Proof](../research/claims/C033.md) · [Review and 36 audits](../reviews/alternating.md)
+
+## Alternating product rules without an axiom condition
+
+[TreeGap](FrontierResearch/TreeGap.lean) excludes product trees from every difference of the two classes. [ColourConflict](FrontierResearch/ColourConflict.lean) proves that a conflict of colours forces a tree when the products alternate. [RuleColour](FrontierResearch/RuleColour.lean) propagates one sort through a list and proves EP. [ColourConflictTest](FrontierResearch/ColourConflictTest.lean) checks two uses of a function type with opposite colours and the limit of the tree implication. [Proof](../research/claims/C034.md) · [Review and 18 audits](../reviews/tree-colour.md)

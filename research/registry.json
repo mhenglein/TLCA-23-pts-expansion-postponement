@@ -2137,20 +2137,86 @@
     {
       "id": "Q031",
       "title": "Can arbitrary axioms be allowed with alternating product rules?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q031.md",
-      "next_step": "Test the colouring with unrestricted axioms in Q031.",
+      "next_step": "C034 removes the axiom condition. Test combining colours and ranks in Q032.",
       "depends_on": [
         "C030",
         "C033"
       ],
       "evidence": [
-        "formal/FrontierResearch/Alternating.lean",
-        "formal/FrontierResearch/Pivotal.lean",
-        "formal/FrontierResearch/OddWalk.lean",
-        "formal/FrontierResearch/SortColour.lean",
-        "formal/FrontierResearch/ColourTest.lean",
+        "formal/FrontierResearch/TreeGap.lean",
+        "formal/FrontierResearch/ColourConflict.lean",
+        "formal/FrontierResearch/RuleColour.lean",
+        "formal/FrontierResearch/ColourConflictTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/tree-colour.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Exclude product trees from the argument graph",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A046.md",
+      "next_step": "Try to combine ranks with colours in Q032.",
+      "depends_on": [
+        "C026",
+        "C030",
+        "C033",
+        "Q031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TreeGap.lean",
+        "formal/FrontierResearch/ColourConflict.lean",
+        "formal/FrontierResearch/RuleColour.lean",
+        "formal/FrontierResearch/ColourConflictTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/tree-colour.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Alternating product rules suffice with arbitrary axioms",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C034.md",
+      "next_step": "Try to combine ranks with colours in Q032.",
+      "depends_on": [
+        "A046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TreeGap.lean",
+        "formal/FrontierResearch/ColourConflict.lean",
+        "formal/FrontierResearch/RuleColour.lean",
+        "formal/FrontierResearch/ColourConflictTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/tree-colour.md"
+      ]
+    },
+    {
+      "id": "Q032",
+      "title": "Can ranks and alternating product rules be combined without restricting axioms?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q032.md",
+      "next_step": "Try to combine ranks with colours in Q032.",
+      "depends_on": [
+        "C014",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TreeGap.lean",
+        "formal/FrontierResearch/ColourConflict.lean",
+        "formal/FrontierResearch/RuleColour.lean",
+        "formal/FrontierResearch/ColourConflictTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

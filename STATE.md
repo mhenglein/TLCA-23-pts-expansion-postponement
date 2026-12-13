@@ -80,6 +80,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C033](research/claims/C033.md) proves EP for some cyclic rules and gives an exact odd-walk obstruction on argument tests. The walks ignore direction and the arrows require unbounded evidence. [Q031](research/questions/Q031.md) asks about unrestricted axioms.
 
+[C034](research/claims/C034.md) proves EP with arbitrary axioms if each product has the colour of its codomain and the opposite colour to its domain. The two argument tests agree on product trees in every system. [Q032](research/questions/Q032.md) proposes combining colours and ranks.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -126,5 +128,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A043, C031 | TLCA-23 neutral-type | Context change and substitution 63aaa39 |
 | A044, C032 | TLCA-23 context-step | One contraction in a declaration f6bf67a |
 | A045, C033 | TLCA-23 alternating | Pivotal arguments and two colours e6bca40 |
+| A046, C034 | TLCA-23 tree-colour | Arbitrary axioms under alternating product rules 45a9809 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

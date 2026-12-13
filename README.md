@@ -6,7 +6,9 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
-**[A case with cyclic rules](research/claims/C033.md)** has historical EP. Colour each sort red or blue. Require all axiom targets of the same source to agree in colour. Each product must have its codomain's colour and the opposite colour to its domain. This allows several sorts for one type. [Lean theorem](formal/FrontierResearch/SortColour.lean) · [Example](formal/FrontierResearch/ColourTest.lean) · [What any failure must do](formal/FrontierResearch/OddWalk.lean#L72-L90)
+**[Alternating product rules suffice](research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. The rule (★,★,★) is still open. [Lean theorem](formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
+
+**[Any failure forces a finite odd walk](research/claims/C033.md)** among tests on typed arguments. Each step records an argument whose admission changes a test. The walk may traverse an arrow in either direction. [Lean proof](formal/FrontierResearch/OddWalk.lean#L72-L90)
 
 **[One contraction in one declaration](research/claims/C032.md)** suffices to test the full historical question. Change g's type from Πz:A.h z ((λx:A.b) z) to Πz:A.h z b[z/x]. If λd:e.g a had a type before, does any reduct have any type after the change? Both declarations have sort e by reductions alone. [Lean equivalence](formal/FrontierResearch/ContextForce.lean#L120-L160) · [Why the old type can fail](formal/FrontierResearch/ContextTest.lean#L56-L72)
 

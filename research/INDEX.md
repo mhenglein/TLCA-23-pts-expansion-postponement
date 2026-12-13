@@ -186,6 +186,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the colouring with unrestricted axioms in Q031.
 
+- [A046: Exclude product trees from the argument graph](../research/approaches/A046.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Try to combine ranks with colours in Q032.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -320,6 +324,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test the colouring with unrestricted axioms in Q031.
 
+- [C034: Alternating product rules suffice with arbitrary axioms](../research/claims/C034.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Try to combine ranks with colours in Q032.
+
 ## Experiments
 
 No records yet.
@@ -446,6 +454,10 @@ No records yet.
   - Owner: Unassigned
   - Next: C033 gives a sufficient colouring and an odd-walk criterion. Test arbitrary axioms in Q031.
 
-- [Q031: Can arbitrary axioms be allowed with alternating product rules?](../research/questions/Q031.md) (open)
+- [Q031: Can arbitrary axioms be allowed with alternating product rules?](../research/questions/Q031.md) (resolved)
   - Owner: Unassigned
-  - Next: Test the colouring with unrestricted axioms in Q031.
+  - Next: C034 removes the axiom condition. Test combining colours and ranks in Q032.
+
+- [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (open)
+  - Owner: Unassigned
+  - Next: Try to combine ranks with colours in Q032.

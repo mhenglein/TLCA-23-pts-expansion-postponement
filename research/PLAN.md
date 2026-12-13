@@ -86,3 +86,5 @@
 [A044](approaches/A044.md) answers [Q029](questions/Q029.md). [C032](claims/C032.md) reduces the whole historical problem to one contraction in a sorted declaration. The old type can fail even when it stays sorted. [Q030](questions/Q030.md) returns to C014 and asks whether two alternating classes of arguments can justify the application step.
 
 [A045](approaches/A045.md) proves [C033](claims/C033.md). Failure forces an odd closed walk of single additions to admissible arguments. A colouring proves EP even with cyclic, multivalued rules. [Q031](questions/Q031.md) tests removing the axiom restriction by excluding finite product trees from any arrow.
+
+[A046](approaches/A046.md) resolves [Q031](questions/Q031.md). [C034](claims/C034.md) proves EP when product rules alternate, with no condition on axioms. At a type reducing to a tree, the argument tests agree for every specification. [Q032](questions/Q032.md) asks about combining colours with ranks.
