@@ -74,6 +74,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C030](research/claims/C030.md) proves immediate substitution when parts of a declaration reduce to products of sorts. [Q028](research/questions/Q028.md) asks about arbitrary reductions to a declaration with a sort.
 
+[C031](research/claims/C031.md) proves context change at a convertible sorted declaration without product reducts. [Q029](research/questions/Q029.md) proposes to test a single contraction inside a product declaration.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -117,5 +119,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A040, C028 | TLCA-23 product-head | Product exposure c267c8b |
 | A041, C029 | TLCA-23 head-call | Weak-head projection and substitution 39c6888 |
 | A042, C030 | TLCA-23 binder-change | Changed declarations and substitution baf7ca9 |
+| A043, C031 | TLCA-23 neutral-type | Context change and substitution 63aaa39 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

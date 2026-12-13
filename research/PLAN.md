@@ -80,3 +80,5 @@
 [A041](approaches/A041.md) proves that recovering any typing of any reduct after one substitution suffices. [C029](claims/C029.md) handles arbitrary additional reductions and nonconvertible function types. [Q027](questions/Q027.md) asks for an actual recovery and proposes a relation on the mismatched types.
 
 [A042](approaches/A042.md) answers part of [Q027](questions/Q027.md). [C030](claims/C030.md) permits a change of any disjoint subterms to products of sorts. It gives immediate substitution even when a function appears twice. [Q028](questions/Q028.md) asks about arbitrary reductions to a declaration with an R sort.
+
+[A043](approaches/A043.md) proves [C031](claims/C031.md). A declaration may be replaced by any convertible R-sorted type with no product reduct. A split into two tests isolates a potential failure where the argument and its assigned types can only reduce to applications. [Q029](questions/Q029.md) proposes to encode any substitution by changing a product declaration in just one step.

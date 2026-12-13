@@ -1941,7 +1941,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q028.md",
-      "next_step": "Test arbitrary changes of declaration with a sorted target in Q028.",
+      "next_step": "C031 covers declarations without product reducts. Test the product case in Q029.",
       "depends_on": [
         "C030"
       ],
@@ -1950,6 +1950,74 @@
         "formal/FrontierResearch/ChangeSubst.lean",
         "formal/FrontierResearch/ChangeDomain.lean",
         "formal/FrontierResearch/ChangeTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A043",
+      "title": "Can an argument with a sorted type that never exposes a product be substituted?",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A043.md",
+      "next_step": "Test one contraction inside a sorted product declaration in Q029.",
+      "depends_on": [
+        "C011",
+        "C026",
+        "C029",
+        "C030",
+        "Q028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortWitness.lean",
+        "formal/FrontierResearch/ResultTail.lean",
+        "formal/FrontierResearch/NeutralSubst.lean",
+        "formal/FrontierResearch/NeutralCase.lean",
+        "formal/FrontierResearch/NeutralTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/neutral-type.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Changing a sorted declaration that cannot reduce to a product",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C031.md",
+      "next_step": "Test one contraction inside a sorted product declaration in Q029.",
+      "depends_on": [
+        "A043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortWitness.lean",
+        "formal/FrontierResearch/ResultTail.lean",
+        "formal/FrontierResearch/NeutralSubst.lean",
+        "formal/FrontierResearch/NeutralCase.lean",
+        "formal/FrontierResearch/NeutralTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/neutral-type.md"
+      ]
+    },
+    {
+      "id": "Q029",
+      "title": "Does a single change inside a function declaration suffice to test EP?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q029.md",
+      "next_step": "Test one contraction inside a sorted product declaration in Q029.",
+      "depends_on": [
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortWitness.lean",
+        "formal/FrontierResearch/ResultTail.lean",
+        "formal/FrontierResearch/NeutralSubst.lean",
+        "formal/FrontierResearch/NeutralCase.lean",
+        "formal/FrontierResearch/NeutralTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

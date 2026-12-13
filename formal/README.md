@@ -133,3 +133,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Substitution with partially reduced types
 
 [TypeChange](FrontierResearch/TypeChange.lean) proves closure and projection for replacements by trees of products and sorts. [ChangeSubst](FrontierResearch/ChangeSubst.lean) preserves exact sortings and proves simultaneous substitution. [ChangeDomain](FrontierResearch/ChangeDomain.lean) applies this to actual calls and states the remaining test in Ω. [ChangeTest](FrontierResearch/ChangeTest.lean) checks two dependent calls and the obstruction from C011. [Proof](../research/claims/C030.md) · [Review and 36 audits](../reviews/binder-change.md)
+
+## Context change without a product reduct
+
+[SortWitness](FrontierResearch/SortWitness.lean) tracks the subject of two ordinary typings. [ResultTail](FrontierResearch/ResultTail.lean) changes the end of an assigned type, with exact recovery of the sort after further reduction. [NeutralSubst](FrontierResearch/NeutralSubst.lean) handles context change and arbitrary bodies. [NeutralCase](FrontierResearch/NeutralCase.lean) splits the remaining test and checks the failure conditions. [NeutralTest](FrontierResearch/NeutralTest.lean) gives controls. [Proof](../research/claims/C031.md) · [Review and 31 audits](../reviews/neutral-type.md)

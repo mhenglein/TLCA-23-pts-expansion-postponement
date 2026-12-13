@@ -174,6 +174,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test arbitrary changes of declaration with a sorted target in Q028.
 
+- [A043: Can an argument with a sorted type that never exposes a product be substituted?](../research/approaches/A043.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test one contraction inside a sorted product declaration in Q029.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -296,6 +300,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test arbitrary changes of declaration with a sorted target in Q028.
 
+- [C031: Changing a sorted declaration that cannot reduce to a product](../research/claims/C031.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test one contraction inside a sorted product declaration in Q029.
+
 ## Experiments
 
 No records yet.
@@ -412,4 +420,8 @@ No records yet.
 
 - [Q028: What if both declarations have R sorts?](../research/questions/Q028.md) (open)
   - Owner: Unassigned
-  - Next: Test arbitrary changes of declaration with a sorted target in Q028.
+  - Next: C031 covers declarations without product reducts. Test the product case in Q029.
+
+- [Q029: Does a single change inside a function declaration suffice to test EP?](../research/questions/Q029.md) (open)
+  - Owner: Unassigned
+  - Next: Test one contraction inside a sorted product declaration in Q029.
