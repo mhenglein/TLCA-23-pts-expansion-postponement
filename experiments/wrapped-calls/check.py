@@ -15,7 +15,7 @@ PREFIX = "FrontierResearch.WrappedCalls."
 # Group by the exact axioms reported for each public theorem.
 GROUPS = {
     "": """
-        Descent.suffix Descent.clearSuffix Descent.frameMove Occurrence.Back.up
+        Descent.suffix Descent.clearSuffix Descent.frameMove Frames.Plain.up Occurrence.Back.up
         Occurrence.Wrap.ren Occurrence.Want.ren Projection.ofNeed Projection.clearPi
         Supply.Feed.step Supply.argument Supply.Twice.map Supply.Quiet.red
         Supply.Quiet.app Supply.Consume.feed Supply.Active.need
@@ -28,7 +28,8 @@ GROUPS = {
     """,
     "propext Quot.sound": """
         Chain.sorted Checks.untyped Checks.convertible Checks.shorter Checks.down
-        Checks.finiteSteps Descent.child Descent.nextTyped Loop.seedTyped Loop.supply
+        Checks.finiteSteps Descent.child Descent.nextTyped FrameTest.impossible FrameTest.lengths
+        FrameTest.neutral Frames.recoverVisit Frames.bound Frames.noSequence Loop.seedTyped Loop.supply
         Loop.result Loop.endless Loop.notAccessibleForNeed Loop.stops Loop.ignored Loop.rejected
         Occurrence.atCall Occurrence.Wrap.ready Occurrence.Want.ready Occurrence.lowerImage
         Occurrence.origin Occurrence.Wrap.typed Occurrence.Want.typed Projection.reflectProject
