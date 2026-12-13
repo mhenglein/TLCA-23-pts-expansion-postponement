@@ -1,7 +1,7 @@
 import FrontierResearch.WrappedCalls.Occurrence
 
-namespace FrontierResearch.WrappedCalls.Supply
-open Tm Occurrence Demand HeadFrame TwinStream
+namespace FrontierResearch.WrappedCalls.Projection
+open Tm Supply Occurrence Demand HeadFrame TwinStream
 universe u
 variable {S : Type u} {m n X Y A B b T : Tm S} {σ : Nat → Tm S}
 
@@ -76,20 +76,20 @@ theorem reflectProject (h : Acc Project (m.sub σ)) : Acc Project m := by
 
 /-- Only an identity whose annotation fails the auxiliary descent
     can obstruct the transport. Independent of the supply relation. -/
-def Blocked (Y m : Tm S) := Need Y m ∧ ¬ Acc Project Y
+def Blocked (Y m : Tm S) := Active Y m ∧ ¬ Acc Project Y
 
 theorem Blocked.sub (g : Blocked Y m) (σ : Nat → Tm S) :
     Blocked (Y.sub σ) (m.sub σ) :=
   ⟨g.1.sub σ,fun h => g.2 (reflectProject h)⟩
 
-theorem filter (g : Acc Need m) : Acc Blocked m := by
+theorem ofNeed (g : Acc Need m) : Acc Blocked m := by
   induction g with
-  | intro m _ ih => exact Acc.intro _ (fun _ h => ih _ h.1)
+  | intro m _ ih => exact Acc.intro _ (fun _ h => ih _ h.1.need)
 
-/-- With equal annotations (true), recursively check the identity
-    supplies that fail Project. For arbitrary annotations (false), exclude them. -/
+/-- For a head path from X to Y (true), recursively check the identity
+    supplies that fail Project. For arbitrary annotations (false), exclude active supplies. -/
 def Clear (eq : Bool) (m : Tm S) :=
-  if eq then Acc Blocked m else ∀ y, ¬ Need y m
+  if eq then Acc Blocked m else ∀ y, ¬ Active y m
 
 variable {eq : Bool}
 
@@ -119,7 +119,7 @@ theorem clearPi (eq : Bool) (A B : Tm S) : Clear eq (pi A B) := by
     | nil => cases f
     | cons s _ => cases s
   cases eq
-  · exact no
-  · exact Acc.intro _ (fun y h => (no y h.1).elim)
+  · exact fun y h => no y h.need
+  · exact Acc.intro _ (fun y h => (no y h.1.need).elim)
 
-end FrontierResearch.WrappedCalls.Supply
+end FrontierResearch.WrappedCalls.Projection

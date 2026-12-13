@@ -186,9 +186,9 @@ private theorem comesFromVar (d : Fixes i σ) (h : m.sub σ = var i) : m = var i
   | _ => cases h
 
 private theorem comesFromId (h : m.sub σ = ident Y) :
-    (∃ X, m = ident X ∧ X.sub σ = Y) ∨ ∃ i, σ i = ident Y := by
+    (∃ X, m = ident X ∧ X.sub σ = Y) ∨ ∃ i, σ i = ident Y ∧ m = var i := by
   cases m with
-  | var j => exact .inr ⟨j,h⟩
+  | var j => exact .inr ⟨j,h,rfl⟩
   | lam A b =>
     obtain ⟨e,k⟩ := Tm.lam.inj h
     cases comesFromVar (atZero σ) k
@@ -217,7 +217,8 @@ theorem lowerImage (d : FromImage (lift σ) Y) : FromImage σ Y := by
   | _ => rw [g] at p; cases p
 
 private theorem pullHead (d : Fixes i σ) (e : m.sub σ = app (ident Y) (var i)) :
-    (∃ X, m = app (ident X) (var i) ∧ X.sub σ = Y) ∨ FromImage σ Y := by
+    (∃ X, m = app (ident X) (var i) ∧ X.sub σ = Y) ∨
+    (FromImage σ Y ∧ ∀ a, ¬ Quiet σ (app m a)) := by
   cases m with
   | var j =>
     rcases d j with ⟨_,g⟩|k
@@ -226,9 +227,10 @@ private theorem pullHead (d : Fixes i σ) (e : m.sub σ = app (ident Y) (var i))
   | app f a =>
     obtain ⟨h,p⟩ := Tm.app.inj e
     cases comesFromVar d p
-    rcases comesFromId h with ⟨_,rfl,v⟩|⟨j,v⟩
+    rcases comesFromId h with ⟨_,rfl,v⟩|⟨j,v,rfl⟩
     · exact .inl ⟨_,rfl,v⟩
-    · exact .inr ⟨j,_,id,v,⟨id,fun _ => rfl⟩,(Spines.renId _).symm⟩
+    · exact .inr ⟨⟨j,_,id,v,⟨id,fun _ => rfl⟩,(Spines.renId _).symm⟩,
+        fun _ q => q j _ v ⟨_,.refl,.here⟩⟩
   | _ => cases e
 
 inductive Extension : (Nat → Tm S) → (Nat → Tm S) → Prop
@@ -236,7 +238,8 @@ inductive Extension : (Nat → Tm S) → (Nat → Tm S) → Prop
   | up {σ τ : Nat → Tm S} : Extension (lift σ) τ → Extension σ τ
 
 private theorem pull (d : Fixes i σ) (h : Wrap i (m.sub σ) Y) :
-    (∃ X τ, Extension σ τ ∧ Wrap i m X ∧ X.sub τ = Y) ∨ FromImage σ Y := by
+    (∃ X τ, Extension σ τ ∧ Wrap i m X ∧ X.sub τ = Y ∧
+      (Quiet σ m → Quiet τ X)) ∨ (FromImage σ Y ∧ ¬ Quiet σ m) := by
   induction m generalizing i σ with
   | var j =>
     rcases d j with ⟨_,p⟩ | q
@@ -249,41 +252,43 @@ private theorem pull (d : Fixes i σ) (h : Wrap i (m.sub σ) Y) :
     cases h with
     | here =>
       rcases pullHead d ef with ⟨_,e,p⟩|q
-      · subst f; exact .inl ⟨_,_,.same,.here,p⟩
-      · exact .inr q
+      · subst f; exact .inl ⟨_,_,.same,.here,p,fun g => g.app.1.app.1.lam.1⟩
+      · exact .inr ⟨q.1,q.2 a⟩
     | left h =>
       subst F
-      rcases u d h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,u₁,.left w,p⟩
-      · exact .inr q
+      rcases u d h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,u₁,.left w,p,fun g => r g.app.1⟩
+      · exact .inr ⟨q.1,fun g => q.2 g.app.1⟩
     | right h =>
-      rcases v d h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,u₁,.right w,p⟩
-      · exact .inr q
+      rcases v d h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,u₁,.right w,p,fun g => r g.app.2⟩
+      · exact .inr ⟨q.1,fun g => q.2 g.app.2⟩
   | pi A b u v =>
     cases h with
     | dom h =>
-      rcases u d h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,u₁,.dom w,p⟩
-      · exact .inr q
+      rcases u d h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,u₁,.dom w,p,fun g => r g.pi.1⟩
+      · exact .inr ⟨q.1,fun g => q.2 g.pi.1⟩
     | cod h =>
-      rcases v (up d) h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,.up u₁,.cod w,p⟩
-      · exact .inr (lowerImage q)
+      rcases v (up d) h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,.up u₁,.cod w,p,fun g => r g.pi.2⟩
+      · exact .inr ⟨lowerImage q.1,fun g => q.2 g.pi.2⟩
   | lam A b u v =>
     cases h with
     | ann h =>
-      rcases u d h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,u₁,.ann w,p⟩
-      · exact .inr q
+      rcases u d h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,u₁,.ann w,p,fun g => r g.lam.1⟩
+      · exact .inr ⟨q.1,fun g => q.2 g.lam.1⟩
     | body h =>
-      rcases v (up d) h with ⟨_,_,u₁,w,p⟩|q
-      · exact .inl ⟨_,_,.up u₁,.body w,p⟩
-      · exact .inr (lowerImage q)
+      rcases v (up d) h with ⟨_,_,u₁,w,p,r⟩|q
+      · exact .inl ⟨_,_,.up u₁,.body w,p,fun g => r g.lam.2⟩
+      · exact .inr ⟨lowerImage q.1,fun g => q.2 g.lam.2⟩
 
 theorem origin (h : Wrap 0 (b.sub (lift σ)) Y) :
-    (∃ X τ, Extension σ τ ∧ Wrap 0 b X ∧ X.sub τ = Y) ∨ FromImage σ Y :=
-  (pull (atZero σ) h).imp (fun ⟨x,τ,e,p,q⟩ => ⟨x,τ,.up e,p,q⟩) lowerImage
+    (∃ X τ, Extension σ τ ∧ Wrap 0 b X ∧ X.sub τ = Y ∧
+      (Quiet (lift σ) b → Quiet τ X)) ∨ (FromImage σ Y ∧ ¬ Quiet (lift σ) b) :=
+  (pull (atZero σ) h).imp (fun ⟨x,τ,e,p,q⟩ => ⟨x,τ,.up e,p,q⟩) (fun g => ⟨lowerImage g.1,g.2⟩)
+
 def Typed (P : Spec S) (m : Tm S) := ∃ Γ T, D P Γ m T
 
 theorem Wrap.typed (w : Wrap i m Y) (d : D P Γ m T) : Typed P Y := by

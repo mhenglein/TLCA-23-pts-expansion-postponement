@@ -1,7 +1,7 @@
 import FrontierResearch.WrappedCalls.Checks
 
 namespace FrontierResearch.WrappedCalls.Loop
-open Tm Regular TwinStream Supply HeadFrame Checks FrontierResearch.Loop
+open Tm Projection Regular TwinStream Supply HeadFrame Checks FrontierResearch.Loop
 open FrontierResearch.WrappedCalls.Descent
 open Delay (P)
 
@@ -74,7 +74,7 @@ theorem result (i : Nat) : Head (atIndex i) fixed :=
 theorem endless (i : Nat) : Need (atIndex (i+1)) (atIndex i) :=
   ⟨⟨_,_,result (i+1)⟩,_,_,supply i,.root,_,_,.nil⟩
 
-theorem notClear : ¬ Acc Need (atIndex 0) := by
+theorem notAccessibleForNeed : ¬ Acc Need (atIndex 0) := by
   intro g
   suffices ∀ x, Acc Need x → ∀ i, atIndex i ≠ x from this _ g 0 rfl
   intro x h
@@ -97,6 +97,32 @@ theorem stops (eq : Bool) (i : Nat) :
   · rintro x ⟨_,_,h,k⟩
     rw [HeadFrame.same h (Head.nil (m := base)) rfl rfl] at k
     exact Or.elim k id id
+
+theorem ignored (i : Nat) : ¬ Consume (run (atIndex (i+1))) (ident (atIndex (i+1))) fixed := by
+  intro c
+  have k : ¬ May 0 fixed := by
+    rintro ⟨t,r,w⟩
+    have h : ∀ {u : Term} {n : Nat}, Twice n u → Demand.Uses n u := by
+      intro u n j
+      induction j with
+      | here => exact Or.inr (Or.inl (Or.inl rfl))
+      | left _ ih => exact Or.inr (Or.inl ih)
+      | right _ ih => exact Or.inr (Or.inr ih)
+      | dom _ ih | ann _ ih => exact Or.inl ih
+      | cod _ ih | body _ ih => exact Or.inr ih
+    have e : fixed.ren Nat.succ = fixed := rfl
+    have a : R P [] fixed s := Certify.certificate (k := 16) rfl
+    have y : D P [s] t s := by
+      have p := Has.wk (Subject.sound a) (Has.ax (s := ()) (t := ()) trivial)
+      rw [e] at p
+      exact Subject.reduction p r
+    obtain ⟨_,_,z⟩ := DirectDemand.required y .zero (h w)
+    cases z with
+    | cons j _ => cases j
+  generalize e : fixed = t at c
+  cases c with
+  | root y => exact k y
+  | left f => cases f
 
 private theorem baseOnly {x : Term} (h : Report x fixed) : x = base := by
   simp only [fixed,ex,base,arr,s,ident,ren,Report,or_false,false_or] at h

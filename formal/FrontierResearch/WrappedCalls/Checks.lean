@@ -3,7 +3,7 @@ import FrontierResearch.DemandTest
 import FrontierResearch.DescentTest
 
 namespace FrontierResearch.WrappedCalls.Checks
-open Tm Regular TwinStream HeadFrame Supply Occurrence FrontierResearch.WrappedCalls.Descent
+open Tm Projection Regular TwinStream HeadFrame Supply Occurrence FrontierResearch.WrappedCalls.Descent
 open Loop (Term s arr)
 open Delay (P)
 open FrontierResearch.Stream (Closed)
@@ -74,9 +74,11 @@ private theorem first (x : Closed W) (y : Closed B) :
   rw [Stream.contractPi x y]
   exact .nil
 
-private theorem needNext (x : Closed W) (y : Closed B) (r : Ready W) :
-    Need W (Stream.next W B) := by
-  refine ⟨r,_,_,.nil,.root,s,Stream.out W B,?_⟩
+private theorem activeNext (x : Closed W) (y : Closed B) (r : Ready W) :
+    Active W (Stream.next W B) := by
+  have j : May 0 (pi s ((Stream.test W B).ren Nat.succ)) := by
+    exact ⟨_,.refl,.cod (.cod (.right (.body .here)))⟩
+  refine ⟨r,_,_,.nil,.root j,s,Stream.out W B,?_⟩
   rw [Stream.contractPi x y]
   exact .nil
 
@@ -118,13 +120,13 @@ theorem down (n : Nat) :
 /-- No uniform finite cap. Every prescribed number of both kinds
     of steps occurs, descending the C020 family toward its base. -/
 theorem finiteSteps (n : Nat) :
-    Next true (finite n) (finite (n+1)) ∧ Need (finite n) (finite (n+1)) := by
+    Next true (finite n) (finite (n+1)) ∧ Active (finite n) (finite (n+1)) := by
   let l := DescentTest.family n
   have q : Move true l.W (Stream.next l.W l.B) := by
     refine ⟨_,_,first l.x l.y,.inr (.inr (.inr (.inl ⟨rfl,.inr ⟨_,.here,?_⟩⟩)))⟩
     intro _
     exact ⟨Nat.succ,⟨Nat.pred,fun _ => rfl⟩,by rw [l.x.renames]; exact .nil⟩
-  exact ⟨⟨Supply.filter (down (n+1)).2.2,q⟩,needNext l.x l.y (down n).2.1⟩
+  exact ⟨⟨Projection.ofNeed (down (n+1)).2.2,q⟩,activeNext l.x l.y (down n).2.1⟩
 
 /-- Q036 implies the stronger dependency and, separately, refutes
     historical EP for the one-sort specification via C020. -/

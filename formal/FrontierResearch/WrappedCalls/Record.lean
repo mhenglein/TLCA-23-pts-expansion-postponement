@@ -1,7 +1,7 @@
 import FrontierResearch.WrappedCalls.Projection
 
 namespace FrontierResearch.WrappedCalls.Record
-open Tm Demand Supply HeadFrame TwinStream Occurrence Regular Uniqueness
+open Tm Projection Demand Supply HeadFrame TwinStream Occurrence Regular Uniqueness
 universe u
 variable {S : Type u} {m n f b a A B X Y Z T : Tm S} {σ : Nat → Tm S} {eq : Bool}
   {P : Spec S} {Γ : List (Tm S)}
@@ -19,16 +19,18 @@ inductive Safe (eq : Bool) : Tm S → Prop
       Safe eq (lam A b)
 
 private theorem pullWant (w : Want eq (A.sub σ) (b.sub (lift σ)) Z) :
-    (∃ z τ, Extension σ τ ∧ Want eq A b z ∧ z.sub τ = Z) ∨
-    ∃ Y, Wrap 0 (b.sub (lift σ)) Y ∧ FromImage σ Y ∧ Z = (if eq then Y else A.sub σ) := by
+    (∃ z τ, Extension σ τ ∧ Want eq A b z ∧ z.sub τ = Z ∧
+       (Quiet σ (lam A b) → Quiet τ z)) ∨
+    ∃ Y, Wrap 0 (b.sub (lift σ)) Y ∧ FromImage σ Y ∧ Z = (if eq then Y else A.sub σ) ∧
+      ¬ Quiet σ (lam A b) := by
   cases w with
-  | direct d => exact .inl ⟨_,σ,.same,.direct (lifted d),rfl⟩
+  | direct d => exact .inl ⟨_,σ,.same,.direct (lifted d),rfl,fun t => t.lam.1⟩
   | wrap h =>
-    rcases origin h with ⟨_,τ,r,g,p⟩|j
+    rcases origin h with ⟨_,τ,r,g,p,c⟩|j
     · cases eq
-      · exact .inl ⟨_,σ,.same,.wrap g,rfl⟩
-      · exact .inl ⟨_,τ,r,.wrap g,p⟩
-    · exact .inr ⟨_,h,j,rfl⟩
+      · exact .inl ⟨_,σ,.same,.wrap g,rfl,fun t => t.lam.1⟩
+      · exact .inl ⟨_,τ,r,.wrap g,p,fun t => c t.lam.2⟩
+    · exact .inr ⟨_,h,j.1,rfl,fun t => j.2 t.lam.2⟩
 
 /-- In addition to its ordinary record, a supplied identity may need
     the record of its first product. The condition includes weakenings. -/
@@ -48,10 +50,6 @@ private theorem up (d : Images eq σ) : Images eq (lift σ) := by
   · exact varImage _ _
   · rw [lift,ren_ren]
     exact d _ _ (Back.comp (show Back Nat.succ from ⟨Nat.pred,fun _ => rfl⟩) r)
-
-private theorem current (d : Images eq σ) (i : Nat) : Safe eq (σ i) := by
-  have h := (d i id ⟨id,fun _ => rfl⟩).1
-  rwa [Spines.renId] at h
 
 /-- Renamings need no typing. For a genuine identity image it suffices
     to have ordinary typing of the target. -/
@@ -111,34 +109,55 @@ private theorem checkAt {τ} (d : Check σ (lam A b)) (e : Extension σ τ)
   obtain ⟨_,_,q⟩ := w.typed t
   exact .inr ⟨P,_,_,Subject.reduction q (mapHead k τ).red⟩
 
-theorem Safe.sub (h : Safe eq m) (g : Images eq σ) (d : Check σ (m.sub σ)) :
+def Stored (eq : Bool) (σ : Nat → Tm S) := ∀ i ρ, Back ρ → Safe eq ((σ i).ren ρ)
+
+private theorem upStored (h : Stored eq σ) : Stored eq (lift σ) := by
+  rintro (_|i) ρ r
+  · exact .var
+  · rw [lift,ren_ren]
+    exact h _ _ (Back.comp (show Back Nat.succ from ⟨Nat.pred,fun _ => rfl⟩) r)
+
+private theorem extStored {τ} (e : Extension σ τ) (h : Stored eq σ) : Stored eq τ := by
+  induction e with
+  | same => exact h
+  | up _ ih => exact ih (upStored h)
+
+theorem Safe.transfer (h : Safe eq m) (t : Stored eq σ)
+    (g : Images eq σ ∨ Quiet σ m) (d : Check σ (m.sub σ)) :
     Safe eq (m.sub σ) := by
   induction h generalizing σ with
-  | var => exact current g _
+  | @var i =>
+    have v := t i id ⟨id,fun _ => rfl⟩
+    rwa [Spines.renId] at v
   | sort => exact .sort
   | app _ _ u v =>
     obtain ⟨j,k⟩ := appCheck d
-    exact .app (u g j) (v g k)
+    exact .app (u t (g.imp_right (fun q => q.app.1)) j) (v t (g.imp_right (fun q => q.app.2)) k)
   | pi _ _ u v =>
     obtain ⟨j,k⟩ := piCheck d
-    exact .pi (u g j) (v (up g) k)
+    exact .pi (u t (g.imp_right (fun q => q.pi.1)) j) (v (upStored t) (g.imp up (fun q => q.pi.2)) k)
   | @lam A b _ _ r _ u v ih =>
     obtain ⟨j,k⟩ := lamCheck d
-    refine .lam (u g j) (v (up g) k) ?_ ?_
+    refine .lam (u t (g.imp_right (fun q => q.lam.1)) j) (v (upStored t) (g.imp up (fun q => q.lam.2)) k) ?_ ?_
     · intro z w
-      rcases pullWant w with ⟨x,τ,_,p,rfl⟩|⟨y,e,l,rfl⟩
+      rcases pullWant w with ⟨x,τ,_,p,rfl,_⟩|⟨y,e,l,rfl,no⟩
       · exact readySub (r x p) τ
-      · obtain ⟨t,b,_⟩ := newUse d g e l
+      · obtain ⟨t,b,_⟩ := newUse d (g.resolve_right no) e l
         simp only [b,if_true]; exact t
     · intro z w x y h c
-      rcases pullWant w with ⟨z,τ,e₁,p,rfl⟩|⟨z,e,l,rfl⟩
+      rcases pullWant w with ⟨z,τ,e₁,p,rfl,rq⟩|⟨z,e,l,rfl,no⟩
       · obtain ⟨a,b,k⟩ := r z p
         rw [same h (mapHead k τ) rfl rfl]
-        exact ih z p _ _ k (Supply.reflect c) (extendImages e₁ g) (checkAt d e₁ w k)
-      · obtain ⟨_,t,o⟩ := newUse d g e l
+        exact ih z p _ _ k (Projection.reflect c) (extStored e₁ t)
+          (g.imp (extendImages e₁) (fun q => (rq q).red k.red)) (checkAt d e₁ w k)
+      · obtain ⟨_,t,o⟩ := newUse d (g.resolve_right no) e l
         have b : (if eq then z else A.sub σ) = z := if_pos t
         rw [b] at h c
         exact o _ _ h c
+
+theorem Safe.sub (h : Safe eq m) (g : Images eq σ) (d : Check σ (m.sub σ)) :
+    Safe eq (m.sub σ) :=
+  h.transfer (fun i ρ r => (g i ρ r).1) (.inl g) d
 
 theorem Safe.ren (h : Safe eq m) (ρ : Nat → Nat) : Safe eq (m.ren ρ) := by
   rw [ren_as_sub]
@@ -168,7 +187,7 @@ theorem Extra.ren {ρ} (e : Extra eq a) (v : Back ρ) : Extra eq (a.ren ρ) := b
     obtain ⟨_,_,j⟩ := t
     rw [same h (j.ren ρ) rfl rfl]
     rw [ren_as_sub] at g
-    exact (k _ _ j (Supply.reflect g)).ren ρ
+    exact (k _ _ j (Projection.reflect g)).ren ρ
   | _ => cases p
 
 theorem Safe.inst (d : Safe eq b) (g : Safe eq a) (e : Extra eq a)
@@ -178,26 +197,38 @@ theorem Safe.inst (d : Safe eq b) (g : Safe eq a) (e : Extra eq a)
   · exact ⟨g.ren ρ,e.ren h⟩
   · exact varImage _ _
 
+theorem Safe.silent (d : Safe eq b) (g : Safe eq a) (n : ¬ May 0 b)
+    (t : D P Γ (b.inst a) T) : Safe eq (b.inst a) := by
+  refine d.transfer (σ := single a) ?_ (.inr ?_) (.inr ⟨_,_,_,t⟩)
+  · rintro (_|i) ρ _
+    · exact g.ren ρ
+    · exact .var
+  · rintro (_|i) Y p
+    · exact n
+    · cases p
+
 def ProductRecord (eq : Bool) (P : Spec S) (m : Tm S) :=
   ∀ ⦃Γ T A B⦄, D P Γ m T → Safe eq m → Head m (pi A B) → Safe eq (pi A B)
 
 private theorem feed (d : Feed m a n) (t : D P Γ m T) (g : Safe eq m)
-    (k : ∀ Y, a = ident Y → Ready Y → eq = true ∧ ProductRecord eq P Y) :
+    (k : ∀ Y, a = ident Y → Ready Y → Consume m a n → eq = true ∧ ProductRecord eq P Y) :
     Safe eq n := by
   induction d generalizing T with
   | left _ ih =>
     cases view t with
     | app f _ _ =>
       cases g with
-      | app u v => exact .app (ih f u k) v
+      | app u v => exact .app (ih f u (fun Y p r c => k Y p r (.left c))) v
   | @root L b a =>
     cases g with
     | app u v =>
       cases u with
       | lam _ body _ _ =>
+        by_cases y : May 0 b
+        case neg => exact body.silent v y (Subject.reduction t .beta)
         apply body.inst v _ (Subject.reduction t .beta)
         intro Y p r
-        obtain ⟨yes,q⟩ := k Y p r
+        obtain ⟨yes,q⟩ := k Y p r (.root y)
         subst a
         cases v with
         | lam z _ _ _ =>
@@ -211,16 +242,16 @@ private theorem feed (d : Feed m a n) (t : D P Γ m T) (g : Safe eq m)
 /-- No recursive use of preservation on the new, substituted proof.
     The only subsidiary head evaluations are at actual identity arguments. -/
 private theorem path (d : Head m n) (t : D P Γ m T) (g : Safe eq m)
-    (r : Ready n) (k : ∀ Y, Need Y m → eq = true ∧ ProductRecord eq P Y) :
+    (r : Ready n) (k : ∀ Y, Active Y m → eq = true ∧ ProductRecord eq P Y) :
     Safe eq n := by
   induction d with
   | nil => exact g
-  | cons s h ih =>
+  | @cons m z₀ t₀ s h ih =>
     obtain ⟨a,f⟩ := argument s
     obtain ⟨_,_,z⟩ := r
-    have e : ∀ Y, a = ident Y → Ready Y → eq = true ∧ ProductRecord eq P Y := by
-      rintro Y rfl q
-      exact k Y ⟨q,_,_,.nil,f,_,_,h.trans z⟩
+    have e : ∀ Y, a = ident Y → Ready Y → Consume m a z₀ → eq = true ∧ ProductRecord eq P Y := by
+      rintro Y rfl q l
+      exact k Y ⟨q,_,_,.nil,l,_,_,h.trans z⟩
     apply ih (Subject.reduction t s.red) (feed f t g e) ⟨_,_,z⟩
     rintro y ⟨q,_,_,u,l,o⟩
     exact k y ⟨q,_,_,.cons s u,l,o⟩

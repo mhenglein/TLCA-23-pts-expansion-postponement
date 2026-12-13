@@ -1,7 +1,7 @@
 import FrontierResearch.WrappedCalls.Record
 
 namespace FrontierResearch.WrappedCalls.Descent
-open Tm TwinStream HeadFrame Supply Occurrence Regular Uniqueness Record
+open Tm Projection TwinStream HeadFrame Supply Occurrence Regular Uniqueness Record
 universe u
 variable {S : Type u} {m n X Y A B b T : Tm S} {P : Spec S} {Γ : List (Tm S)}
   {eq : Bool}
@@ -26,7 +26,7 @@ theorem suffix (p : Head m n) (q : Head m (pi A B)) : Head n (pi A B) := by
     | cons k t => cases det e k; exact ih t
 
 theorem clearSuffix (p : Head m n) (c : Clear eq m) : Clear eq n := by
-  have back : ∀ y, Need y n → Need y m := by
+  have back : ∀ y, Active y n → Active y m := by
     rintro y ⟨d,x,z,h,j,r⟩
     exact ⟨d,x,z,p.trans h,j,r⟩
   cases eq
@@ -154,7 +154,7 @@ theorem equalCase (W : Nat → Tm S) (g : D P Γ (W 0) T)
 
 theorem arbitraryCase (W : Nat → Tm S) (g : D P Γ (W 0) T)
     (c : ∀ i, Move false (W (i+1)) (W i)) (n : Nat) :
-    ∃ j Y, n ≤ j ∧ Need Y (W j) := by
+    ∃ j Y, n ≤ j ∧ Active Y (W j) := by
   obtain ⟨j,p,h⟩ := obstruction W g c n
   exact Classical.byContradiction fun no => h (fun y v => no ⟨j,y,p,v⟩)
 
