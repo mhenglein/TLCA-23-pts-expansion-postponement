@@ -1,0 +1,141 @@
+# Three provisional arguments for expansion postponement
+
+13 December 2026 · [Review mandate](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/85) · [A075](../research/approaches/A075.md). Attribution is by investigation. These are mathematical proposals and tests reported by the respective investigators. The reader should treat each as **unverified** except where a checked claim is linked. The examples and counts from their exploratory runs are recorded for replication. They are not part of the formal gate.
+
+Use [the historical direction](../research/problem.md). R reduces assigned types without a sort premise. D also allows conversion to a sorted target. An expansion to T requires two R premises, m:B and T:s, with T ↠ B. Write →β for one compatible contraction and ≡ for conversion. All declarations below are fresh, and omitted weakenings are understood.
+
+## Diagonal repair
+
+[Issue 74](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/74) studies [Q014](../research/questions/Q014.md), with ★:★ and the single rule (★,★,★). These reductions would concentrate the difficulty in a normal subject with just five nodes. They do not supply a failing context.
+
+### Five nodes and a dependent change
+
+From a [direct call](../research/claims/C029.md) get x:A ⊢R b:B, a sorted Πx:A.B and a:X with A ↠ X in a common prefix. Add h:Πx:A.Πy:B.★. Write
+
+    C(x) = h x b                  J = C(a)
+    E = (λx:A.C(x)) a             I = h a ((λx:A.b) a)
+    S = (λx:A.★ → ((λy:A.C(y)) x)) a
+    W = (λx:A.★ → C(x)) a.
+
+C(y) means the whole body renamed, including b. I and E are R-sorted and each contracts to J. A typable reduct of J gives a typing below b[a/x] by rigid-head inversion and thinning h. Conversely ordinary uniqueness in the diagonal system lets a recovered assignment be joined to B[a/x] for application of h a. This step needs only a domain join, with no sorting of the join. Every common reduct of I and E is below J since I retains head h and E must contract at the root.
+
+S contracts to W or to ★ → E. Both contract to ★ → J. All but the final corner have an R sorting by construction. For g:W, consider η(g) = λd:★.g d. Any R typing uses a sorted body assignment under d. Every product reached from W lies below its first product ★ → J by [factorization](../formal/FrontierResearch/TwinStream.lean). The assignment of g d is therefore a reduct of J up to weakening. [Thin.drop](../formal/FrontierResearch/Thin.lean#L118-L131) removes d and g. Conversely given J ↠ D with D:★ in R, assign ★ → D to g and introduce the lambda. The proposed equivalence keeps the precise subject, including its annotation.
+
+For a dependent test declare k:Πz:S.(★ → E) → ★. The two types
+
+    Πz:S.(k z ((λw:S.η(w)) z) → ★)
+    Πz:S.(k z η(z) → ★)
+
+differ by one internal contraction. The product exposed on the second path out of S sorts the open eta expansion. Specializing at g by S →β W gives k g η(g), already normal. It needs exactly the preceding repair. With A = (λs:★.★) ★, a = v:★, b = x and B = ★, one gets J = h v v, which works. The old assignment ★ → E for g is lost. Losing that particular assignment is insufficient. The five-node subject, the seven-node application of a unary variable to it and this nine-node dependent use count different expressions. Minimality proposals below five or seven must account for every short annotation. The verified [C047](../research/claims/C047.md) lower bound is for assignments of applications.
+
+### Earlier fork and objections
+
+An earlier test uses P = (λw:V.f w) z, Q = f z at V:★, f:V → ★ and z:V in R. For an R-sorted reduct R₀ of P ask for a typable common reduct of R₀ and Q. The proposed two-contraction bound separates four cases. Contracting the outer redex already gives a reduct of Q. If f w survives, drop w from the function typing and join the two domains. If z is unchanged use exact substitution. If f was a literal lambda its original annotation reduces to V and can reproduce the surviving branch. The remaining case must expose a lambda, use it, and change z.
+
+The three-contraction proposal sets F = λx:A.b, T = Πx:A.h x (F x), T′ = Πx:A.h x b. Use g:T′ and u:I, V = I → T and U = E → T. Put
+
+    M(w) = Πk:((★ → I) → ★). k (λd:★.(w u) a)
+    f₀ = λw:U.M(w)        v = λt:I.g
+    f = id_(V→★) f₀       z = id_V v.
+
+The competing path contracts both identities and f₀ w. If the outer application survives on both paths, sorting its common annotation requires a sorted common descendant of I,E. If it contracts, inversion of M(v) and its reducts must extract a sorted result below J. This last argument needs an exhaustive residual analysis. A suggested positive case when S and an R-sorted replacement Y expose products with literally identical bodies uses a variant of [C031](../research/claims/C031.md). It cannot be applied just because the bodies are convertible.
+
+### Refinement to one fixed identity
+
+Let H(z) = ★ → z, D(z,b) = Πk:(H(z) → ★).k b → ★ and idᵃ = λx:a.x. Define the following closed types.
+
+    T = Πz:★.Πy:H(z).D(z,λd:★.y d)
+    U = Πz:★.Πy:H(z).D(z,λd:★.(id_(H(z)) y) d)
+    r = λz:★.λy:H(z).λk:(H(z) → ★).λp:k (λd:★.y d).★
+    P = T → U       Q = T → T       v = idᵀ
+
+U →β T by an internal contraction. T is normal with r:T and v:Q. Reduce the assigned domain of idᴾ from P to Q to type idᴾ v:P. The proposed test fixes this one contraction idᴾ v →β v independently of the instance. The outer identity uses a reduced assigned domain.
+
+With E,W,J as above in Δ use L = D(E,λd:★.(id_(H(E)) g) d). For a single hole x:P take
+
+    C(x) = ΠΔ.Πg:W.Πp:((★ → L) → ★).p (λt:★.(x r) E g).
+
+The telescope closes the instance. x r has type U, so C(idᴾ v) sorts by exact substitution. In C(v), full head computation exposes k (λd:★.g d) in an annotation. The proposal is that any sortable reduct forces the same eta test even when head computation is incomplete. **Checks still required.** Follow all reductions in the telescope and in E. Transport typings from reduced declarations back to the original R-valid prefix. Before the last application contracts, invert every possible intermediate introduction and result type. Thinning only applies after establishing independence. Replacing the eta expressions in T,U by y and its identity application respectively removes the issue. In that control k g can be typed by a raw join. A proof for exact inputs alone also misses the distinction between P and Q.
+
+## Terminal results
+
+[Issue 75](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/75) studies [Q041](../research/questions/Q041.md). Keep the entire quantification over ordinary argument lists and variable maps of [C043](../research/claims/C043.md). Ask for a lambda-free reduct only at stopping points which can reach a product. Here are the proposed special cases in ★:★.
+
+### Fixed and variable endpoints
+
+Take Y = ΠX:★.X → X, h:★ → ★ and P = Πf:Y.h (f ★ (f ★ ★)). For A ↠ P, Γ,x:A ⊢R b:B, Γ ⊢R a:L with A ≡ L, seek Γ ⊢R b[a/x]:V for some B[a/x] ↠ V. The variable version replaces ★ in the two calls by a fixed Z:★ and the last argument by z:Z, using j:Z → ★ and P′ = Πf:Y.j (f Z (f Z z)). The proposal includes expansions of P and P′, where the intermediate type parameter need not be fixed during reduction.
+
+For a concrete challenge take
+
+    k : ΠX:★.(★ → X) → X → X
+    d = λX:★.λv:X.k X (λt:★.v) v
+    D = (λu:★.★) ★       E = (λu:★.u) D       R₀ = (λu:★.u) ★
+    A = Πf:Y.(λX:D.λj:X → ★.λz:X.j (f X (f X z))) E h ★.
+
+Although D ↠ ★, the variable X under that binder does not reduce to ★. Retain both occurrences in X → X. After substitution E → E can reduce to D → R₀, with incomparable inputs. Similarly d E reaches λv:D.k R₀ (λt:★.v) v. Join the two assigned domains to ★ separately when applying, preserving R₀ as the result. Sorting an arbitrary common reduct is not justified.
+
+The proposed induction marks the supplied functions and records all surviving argument occurrences as separate fields. Under relative substitution require evidence at every earlier depth. For a contraction inside a supplied template relabel the selected occurrence, replay the path and update its surviving copies from the inside outward. For example (λr:C.r (r (r ★))) (λx:★.p x), C = ★ → ★, has one initial p but endpoint p (p (p ★)). If p decodes to λv:★.g (λt:★.v) v, contracting p x before duplication gives seven copies of a consumed template and eight leaves, still at depth three. Fields must be typable in the actual scope. Invert down to the field and use thinning through fresh binders. If a product-typed field forms a redex with another template, combine the two, discard erased annotations and copy surviving fields separately. For Y the intended normal assignments are Y, Z → Z and Z, with ★ in the first example. Ordinary uniqueness can restore those assignments after some R typing has been obtained.
+
+**Unverified obligations.** Prove that the simultaneous replacement commutes with substitution even at a boundary of two templates. Prove projection, product inversion and formation with the actual scope of each field. The cumulative depth condition is needed to avoid assuming the conclusion at the current depth. In the initial variable-map case the old h stays a variable by [Keeps](../formal/FrontierResearch/BareResult.lean#L80-L93). A later substitution for a freshly bound parameter is a different operation. The investigation reported 179 projection checks, 16 intermediate typings, 256 independent four-copy choices and 512 competing paths. A later six-copy test reported 4,096 choices including 3,072 unequal domain and result choices. These are finite controls without an archived executable here.
+
+### A family of sorted results
+
+A subsequent proposal in the same investigation extends the fixed nonproduct of C031. In one R-valid Γ let each E in a family F have R sort ★. Whenever E reaches a product require **some** path E ↠ Πx:L.E′ with E′ in F independent of x. Given A ≡ E and X ↠ E, a:X in R should then suffice for the preceding substitution conclusion. No sorting of the displayed product is assumed.
+
+Relate assignments by equality, by replacement with a convertible member of F, or by keeping a product domain and relating the bodies under weakening. At a whole replacement use its sorting for formation. In application, a replacement for a product exposes the required Πx:L.E′ by confluence. Join just the argument and L. Independence makes the substituted old result convertible to E′. This suggests induction on the derivation, with no recursion on F. Verify substitution stability of the relation under later binders before using this argument. In particular one may not assume every convertible endpoint has an R sorting.
+
+For T(d) = d ★ ★ and U(d) = d ★ (Πv:T(d).T(d)), d:Y in D, the proposed dichotomy is that if U(d) reaches a product it reduces to ★ → ★. In the open context X:★,v:X, d X v:X cannot expose a product by ordinary subject reduction. Neither image X ↦ ★, v ↦ Πv:T(d).T(d) reaches a lambda. By [product reflection](../formal/FrontierResearch/NeutralImage.lean), a product after substitution must come from v. Then d X v ↠ v and hence T(d) ↠ ★. To test real nesting use the identity I:Y and the independent d above. V = I ★ (Πv:T(d).T(d)) exposes an arrow returning T(d), whose normal form k ★ (λt:★.★) ★ contains a lambda. F = {V,T(d)} is the suggested control. Reported reduction counts for the two-function case are 432 terms including 144 products. The next case Πv:T(d).b v depends on the actual argument. The proposed family condition does not cover it.
+
+## Finite obstruction and the missing column
+
+[Issue 76](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/76) audited the two pointwise claims. The lead checked the following parts in Lean in [C051](../research/claims/C051.md). A normal auxiliary expression N in an extension of any valid prefix can transfer all its possible R sorts back to A. No claim of convertibility is needed. The product proof must run the second induction on the old dependent premise, with its original domain. Thinning is needed even when a marker declaration has no term of its type in the original context. The condition e:u, (t,u,v), (q,e,w) for each (s,q,t) is sufficient. It suffices even to use the disjunction with C050 at the two finite triggers.
+
+In a [full C047 table](../research/claims/C047.md) the original table is extended by e:e and (p,e,e) for every old p, then fresh q,r with exactly r:r and (e,e,q), (q,e,e), (r,q,e). All second inputs and product outputs have the column. **The r entry is absent.** No rule returns r or takes it as second input. An expression at r must be a variable or the literal r, by generation and inactivity. In particular its only reduct is itself. This is the exceptional case in the ordinary proposal for moving binders. C051 proves a general form using inert sorts, including full contexts with q and r. The EP, Pair, H, S and Call equivalences are pointwise. They give no witness of failure.
+
+### The additional fork proposal
+
+The following step is separate from C051. Assume [PairWitness.Test](../formal/FrontierResearch/PairWitness/Fork.lean#L31-L39) in that very extension. For any typed direct call, inversion gives under z:A a typing b:B, a sorted Πz:A.B, and a:L with A ↠ L. Write p,d for the input sorts. If p = r, A is normal and exact R substitution works. Otherwise (p,e,e) holds and d cannot be r. Form the checker h:Πz:A.Πw:B.e. Write
+
+    t = h z b        I = h a ((λz:A.b) a)       J = h a (b[a/z])
+    V = Πw:e.I       U = (λz:A.Πw:e.t) a.
+
+Reducing both assigned domains to L gives I:e. We also have t:e in the open premise. Form V:q using (e,e,q), and U:e using (e,e,e) and (p,e,e). The step I →β J is one compatible step. The [fork lemma](../formal/FrontierResearch/PairWitness/Fork.lean#L67-L80) should recover an R-sorted reduct of J. The rigid h preserves the last argument. Invert and [remove h](../formal/FrontierResearch/ContextForce.lean#L12-L20) to get Call. Conversely EP gives the test by necessity. The special point to check is that the old [calls construction](../formal/FrontierResearch/PairWitness/Calls.lean) assumes a whole column and tests an extension. It cannot simply be invoked unchanged inside an already extended table. The proposed stronger implication also allows inputs already containing q,r.
+
+### Controls against exact matching and counting contractions
+
+* Take old e,b,c with e:e, b:e, c:b, c:e and all (p,e,e) plus (e,b,e). In its full extension put D = (λz:e.b) e, A = Πv:e.D, Fᵢ = Πv:e.i and a = λv:e.c. The only R assignments of a are F_b,F_e. Neither reaches A, while A ↠ F_b. Let I = (λh:F_e.h e) a and t = g e under g:A. The fork inputs hold. U = (λg:A.Πw:e.g e) a has exactly four reducts including itself. The two applications cannot have sort q. The other two are Πw:e.a e and Πw:e.c. Both have sort q using a:F_e or c:e. A new introduction repairs the loss of the old exact assignment.
+* Earlier dependent candidates reported minimum repairs of two and four contractions. The latter needs a redex created by substitution in an open annotation. One copy can change without the other copy changing. A proposed induction allowing closed annotations normalizable by earlier permitted contractions has no known stability proof for arbitrary open substitutions.
+* The strongest proposed positive control requires one outer contraction and two disjoint three-contraction repairs. Its full recipe follows so that the proposed minimum can be challenged. Use old e,b,c,d,i,n,s,l,a with axioms e:e, b:e, c:b, c:i, d:b, i:e, s:e, l:e. Give every old p the rule (p,e,e) and add (b,b,b), (e,b,e), (s,b,e), (i,b,n), (b,n,e), (b,l,a), (b,a,e), (e,l,e). Use the full fresh extension. All variables are declared in dependency order.
+
+```text
+F = Πv:e.e                L = λv:e.e            j : Πg:F.Πx:d.b
+D = Πx:d.j L x            t : D                 k : Πy:D.D
+D⁺ = (λv:D.D) t           Q = Πu:D.b            C = (λv:D.Q) t
+Z = Πm:C.Q                w = λu:D.c            f = λm:Q.λy:D.m (k y)
+p : Πz:Z.Πy:D.z w y       h : ΠY:b.Πv:Y.Πg:F.b   δ : s
+```
+
+For z:Z, y:D⁺ write the following abbreviations.
+
+```text
+O = z w y                 T = (λv:O.O) (p z y)
+H = Πv:O.b                B = Πg:(Πv:T.b).b
+M(z,y) = (λX:B.X (λv:O.O)) (λg:H.g (p z y))
+P(z,y) = Πv:M(z,y).h M(z,y) v L
+A(z) = Πy:D⁺.P(z,y)       Test(z) = Πu:δ.P(z,t)
+J : Πz:Z.Πg:Test(z).b     S : Πz:Z.Πg:Test(z).J z g
+K : Πz:Z.Πg:Test(z).l
+X(z,x) = λu:δ.x t
+B₂(z,x) = Πv:J z X(z,x).P(z,t)
+Y(z,x,y) = λu:δ.y (S z X(z,x))
+Body(z) = Πx:A(z).Πy:B₂(z,x).K z Y(z,x,y)
+U = (λz:Z.Body(z)) f
+```
+
+The input f has assignment Πm:Q.Q below Z. After substitution each distinguished M(f,y) can reach N(y) = (λv:O(f,y).(λv:D.w (k v)) y) (p f y) in three steps. This expression has sorts b and i. Replace the domain M of each P by N, leaving the copy under h alone. The resulting P′ retains b and gains n. The b sorting permits λu:δ.x t at the new Πu:δ.P′(t) by (s,b,e). Reduce the assigned domain of J f to this new product. Repeat for Y. The n sort permits both enclosing domains at e by (b,n,e), yielding the outer q. Replacing D⁺ in the right input by (λv:D.D) (k t) gives an incomparable input with a common reduct.
+
+The proposed lower bound relies on excluding every other formation, including contractions before duplication. For the first domain A to have e, P must reach n. For the second product to have e with fixed last sort l, its domain must also have e, forcing its own P to reach n. Both copies of M would then need i. In the proposed variant add (i,b,i) and h₀:Πu:D.Πv:c.Πg:F.b and take w = λu:D.Πv:c.h₀ u v L. The permanent lambda L excludes a bare reduct, while the two alternative sorts remain. The claim about all shorter paths and the variant remain provisional. None of these examples shows failure on every reduct.
+
+## Boundaries of the evidence
+
+The next tests are independent. In issue 74 verify the entire identity reduction under arbitrary changing telescopes. In issue 75 prove the indexed substitution property where a product result depends on its argument. In issue 76 verify the fixed-table fork without assuming the missing column entry. A formal result from any one of these would need its own statement, checks and review.
