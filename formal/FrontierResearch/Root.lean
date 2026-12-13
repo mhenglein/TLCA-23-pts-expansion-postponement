@@ -32,7 +32,7 @@ theorem fromLam (r : Red (lam A b) T) :
   | lam r s => cases e; exact ⟨_, _, rfl, r, s⟩
   | _ => cases e
 
-private theorem fromApp (r : Red (app f a) U) :
+theorem fromApp (r : Red (app f a) U) :
     ∃ g c, Red f g ∧ Red a c ∧
       (U = app g c ∨ ∃ X d, g = lam X d ∧ Red (d.inst c) U) := by
   generalize e : app f a = m at r
@@ -141,20 +141,27 @@ private theorem abstraction {t u} (ga : Sorted P Γ A s) (gB : Sorted P (A :: Γ
   exact ⟨_, _, .lam p q, .pi (ra.trans p) (bw.trans wz),
     .abs (.reduce rfl hb wz) (.prod ha hz rule)⟩
 
+/-- Follow all requests on one term at a further reduct of its type. -/
+def Handles (P : Spec S) (Γ : List (Tm S)) (m T : Tm S) :=
+  ∀ {U}, Red m U → ∃ V W, Red U V ∧ Red T W ∧ R P Γ V W
+
+/-- The application case can be proved in the fixed target context. -/
+def Combine (P : Spec S) : Prop :=
+  ∀ {Γ f a A B}, Handles P Γ f (pi A B) → Handles P Γ a A →
+    Handles P Γ (app f a) (B.inst a)
+
 /-- Lift through an application. Split at the first contraction of the outer
     application, even if its head takes many steps to expose a lambda. -/
-private theorem applyGood (calls : Calls P) (gf : Good P Γ f (pi A B)) (ga : Good P Γ a A) :
-    Good P Γ (app f a) (B.inst a) := by
-  intro Δ ρ U e r
-  obtain ⟨g, c, fg, ac, k⟩ := fromApp (f := f.ren ρ) (a := a.ren ρ) r
-  obtain ⟨G, D, gG, pd, hg⟩ := gf e fg
-  obtain ⟨d, W, cd, aw, hd⟩ := ga e ac
-  obtain ⟨X, Y, rfl, ax, by'⟩ := Red.pi_inv (A := A.ren ρ) (B := B.ren (under ρ)) pd
+private theorem applyGood (calls : Calls P) : Combine P := by
+  intro Γ f a A B gf ga U r
+  obtain ⟨g, c, fg, ac, k⟩ := fromApp r
+  obtain ⟨G, D, gG, pd, hg⟩ := gf fg
+  obtain ⟨d, W, cd, aw, hd⟩ := ga ac
+  obtain ⟨X, Y, rfl, ax, by'⟩ := Red.pi_inv pd
   obtain ⟨Z, xz, wz⟩ := Conv.join (.trans (.symm (.red ax)) (.red aw))
-  have h : R P Δ (app G d) (Y.inst d) :=
+  have h : R P Γ (app G d) (Y.inst d) :=
     .app (.reduce rfl hg (.pi xz .refl)) (.reduce rfl hd wz)
-  have out : Red ((B.inst a).ren ρ) (Y.inst d) := by
-    rw [ren_inst]
+  have out : Red (B.inst a) (Y.inst d) := by
     exact .trans (by'.sub (single _)) (arg _ (ac.trans cd))
   rcases k with rfl | ⟨L, y, rfl, yu⟩
   · exact ⟨_, _, .app gG cd, out, h⟩
@@ -178,7 +185,7 @@ private theorem partsWk {X : Tm S} (pm : Parts P Γ m) :
     exact ⟨s,t,u,k,move i shift,move j (underEmb shift)⟩
   | _ => cases e
 
-private theorem allGood (calls : Calls P) (h : R P Γ m T) :
+private theorem allGood (combine : Combine P) (h : R P Γ m T) :
     Good P Γ m T ∧ Parts P Γ m := by
   induction h with
   | ax a =>
@@ -201,7 +208,11 @@ private theorem allGood (calls : Calls P) (h : R P Γ m T) :
   | abs _ _ i j =>
     obtain ⟨_, _, _, rule, ga, gB⟩ := j.2 rfl
     exact ⟨abstraction ga gB rule i.1, fun e => by cases e⟩
-  | app _ _ i j => exact ⟨applyGood calls i.1 j.1, fun e => by cases e⟩
+  | @app Γ f a A B _ _ i j =>
+    refine ⟨?_, fun e => by cases e⟩
+    intro Δ ρ U e r
+    rw [ren_inst]
+    exact combine (A := A.ren ρ) (B := B.ren (under ρ)) (fun p => i.1 e p) (fun q => j.1 e q) r
   | conv bad => cases bad
   | reduce _ _ r i => exact ⟨reduceType i.1 r, i.2⟩
 
@@ -215,11 +226,11 @@ theorem follow (calls : Calls P) (h : R P Γ m T) (r : Red m U) :
     intro i X k
     rw [renId]
     exact ⟨_, .refl, (valid h).vars k⟩
-  have g := (allGood calls h).1 e (U := U)
+  have g := (allGood (applyGood calls) h).1 e (U := U)
   rw [renId, renId] at g
   exact g r
 
-theorem sufficient (calls : Calls P) : EP P := by
+theorem ofCombine (combine : Combine P) : EP P := by
   apply Application.sufficient
   intro Γ Δ f a s U n h r
   have env : Env P Γ Δ id := by
@@ -228,9 +239,11 @@ theorem sufficient (calls : Calls P) : EP P := by
     obtain ⟨Y, k, q⟩ := n.lookup l
     rw [renId]
     exact ⟨_, q, (n.validTarget (valid h)).vars k⟩
-  have g := atSort (s := s) (m := app f a) (U := U) (allGood calls h).1 env
+  have g := atSort (s := s) (m := app f a) (U := U) (allGood combine h).1 env
   rw [renId] at g
   exact g r
+
+theorem sufficient (calls : Calls P) : EP P := ofCombine (applyGood calls)
 
 theorem criterion : EP P ↔ Calls P := ⟨necessary, sufficient⟩
 

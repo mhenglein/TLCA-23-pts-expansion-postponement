@@ -90,3 +90,14 @@ import FrontierResearch
 #print axioms FrontierResearch.Erasure.Control.noTwo
 #print axioms FrontierResearch.Erasure.Control.boundary
 #print axioms FrontierResearch.Erasure.Control.oneSort
+#print axioms FrontierResearch.Root.ofCombine
+#print axioms FrontierResearch.Functions.commutesAt
+#print axioms FrontierResearch.Functions.split
+#print axioms FrontierResearch.Functions.necessary
+#print axioms FrontierResearch.Functions.combine
+#print axioms FrontierResearch.Functions.criterion
+#print axioms FrontierResearch.Functions.overlap
+#print axioms FrontierResearch.Functions.disjoint
+#print axioms FrontierResearch.Functions.Control.flatEP
+#print axioms FrontierResearch.Functions.Control.flatFinal
+#print axioms FrontierResearch.Functions.Control.exposed

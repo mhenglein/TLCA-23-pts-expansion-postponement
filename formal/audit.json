@@ -699,6 +699,93 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Root.ofCombine",
+      "module": "FrontierResearch.Root",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.commutesAt",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.split",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.necessary",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.combine",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.criterion",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.overlap",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.disjoint",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.Control.flatEP",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.Control.flatFinal",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Functions.Control.exposed",
+      "module": "FrontierResearch.Functions",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
