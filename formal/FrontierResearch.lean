@@ -1,4 +1,4 @@
-import FrontierResearch.Delay
+import FrontierResearch.Budget
 namespace FrontierResearch
 open Tm
 

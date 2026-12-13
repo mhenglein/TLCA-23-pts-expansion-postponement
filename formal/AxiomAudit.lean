@@ -35,3 +35,13 @@ import FrontierResearch
 #print axioms FrontierResearch.Delay.alignedOne
 #print axioms FrontierResearch.Delay.unaligned
 #print axioms FrontierResearch.Delay.noBudget
+#print axioms FrontierResearch.Budget.forget
+#print axioms FrontierResearch.Budget.grade
+#print axioms FrontierResearch.Budget.products
+#print axioms FrontierResearch.Budget.exactType
+#print axioms FrontierResearch.Budget.fromNarrow
+#print axioms FrontierResearch.Budget.narrowed
+#print axioms FrontierResearch.Budget.criterion
+#print axioms FrontierResearch.Budget.productCriterion
+#print axioms FrontierResearch.Budget.Control.family
+#print axioms FrontierResearch.Budget.Control.sharp
