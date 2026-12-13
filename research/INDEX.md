@@ -178,6 +178,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test one contraction inside a sorted product declaration in Q029.
 
+- [A044: One variable argument inside the newest declaration](../research/approaches/A044.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test the two alternating argument classes proposed in Q030.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -304,6 +308,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test one contraction inside a sorted product declaration in Q029.
 
+- [C032: One contraction in a declaration tests expansion postponement](../research/claims/C032.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test the two alternating argument classes proposed in Q030.
+
 ## Experiments
 
 No records yet.
@@ -420,8 +428,12 @@ No records yet.
 
 - [Q028: What if both declarations have R sorts?](../research/questions/Q028.md) (open)
   - Owner: Unassigned
-  - Next: C031 covers declarations without product reducts. Test the product case in Q029.
+  - Next: C032 proves equivalence with universal EP. Test the alternating classes of Q030.
 
-- [Q029: Does a single change inside a function declaration suffice to test EP?](../research/questions/Q029.md) (open)
+- [Q029: Does a single change inside a function declaration suffice to test EP?](../research/questions/Q029.md) (resolved)
   - Owner: Unassigned
-  - Next: Test one contraction inside a sorted product declaration in Q029.
+  - Next: C032 proves sufficiency. Existence remains open in Q028.
+
+- [Q030: Can alternating tests admit all the arguments needed for EP?](../research/questions/Q030.md) (open)
+  - Owner: Unassigned
+  - Next: Test the two alternating argument classes proposed in Q030.

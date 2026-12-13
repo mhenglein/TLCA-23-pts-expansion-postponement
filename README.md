@@ -6,7 +6,9 @@
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
-**[Changing a declaration](research/claims/C031.md).** Suppose two convertible declarations each have a sort by reductions alone. If the new declaration cannot reduce to a product, the body stays typable without changing it. [Lean also proves exact substitution](formal/FrontierResearch/NeutralSubst.lean#L88-L108) in this case. [One change inside a product](research/questions/Q029.md) may suffice to test the full problem.
+**[One contraction in one declaration](research/claims/C032.md)** suffices to test the full historical question. Change g's type from Πz:A.h z ((λx:A.b) z) to Πz:A.h z b[z/x]. If λd:e.g a had a type before, does any reduct have any type after the change? Both declarations have sort e by reductions alone. [Lean equivalence](formal/FrontierResearch/ContextForce.lean#L120-L160) · [Why the old type can fail](formal/FrontierResearch/ContextTest.lean#L56-L72)
+
+**[Changing a declaration](research/claims/C031.md).** Suppose two convertible declarations each have a sort by reductions alone. If the new declaration cannot reduce to a product, the body stays typable without changing it. [Lean also proves exact substitution](formal/FrontierResearch/NeutralSubst.lean#L88-L108) in this case.
 
 **[A case where substitution works](research/claims/C030.md).** Suppose x has declared type A. Replace parts of A by products of sorts to which they reduce, leaving the rest unchanged. If the argument has this new type by reductions alone, the substituted body itself has a type by reductions alone. [Lean proof](formal/FrontierResearch/ChangeSubst.lean#L119-L158) · [A limit of this test](formal/FrontierResearch/ChangeTest.lean#L68-L83)
 

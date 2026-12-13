@@ -76,6 +76,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C031](research/claims/C031.md) proves context change at a convertible sorted declaration without product reducts. [Q029](research/questions/Q029.md) proposes to test a single contraction inside a product declaration.
 
+[C032](research/claims/C032.md) reduces the universal problem to one contraction inside a sorted declaration. The old type may be impossible by reductions alone. Existence of any typing for any reduct remains open. [Q030](research/questions/Q030.md) proposes alternating tests for arguments.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -120,5 +122,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A041, C029 | TLCA-23 head-call | Weak-head projection and substitution 39c6888 |
 | A042, C030 | TLCA-23 binder-change | Changed declarations and substitution baf7ca9 |
 | A043, C031 | TLCA-23 neutral-type | Context change and substitution 63aaa39 |
+| A044, C032 | TLCA-23 context-step | One contraction in a declaration f6bf67a |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

@@ -6,7 +6,7 @@ Use Lean 4.33.1 with Lake and Python 3.11 or later. No additional Lean packages 
 python3.12 scripts/check_formal.py
 ```
 
-The checker compares the actual axiom sets to [the inventory](audit.json) and runs leanchecker on each named module. The declarations in this comparison use no axioms.
+The checker compares the actual axiom sets to [the inventory](audit.json) and runs leanchecker on each named module. The original printed-rule comparison uses no axioms. The inventory gives the exact dependencies for the later results.
 
 [Rules](FrontierResearch/Rules.lean) defines the two typing relations and the two possible final steps. [The witness](FrontierResearch.lean) proves separation. EP itself is a proposition, still open here.
 
@@ -137,3 +137,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Context change without a product reduct
 
 [SortWitness](FrontierResearch/SortWitness.lean) tracks the subject of two ordinary typings. [ResultTail](FrontierResearch/ResultTail.lean) changes the end of an assigned type, with exact recovery of the sort after further reduction. [NeutralSubst](FrontierResearch/NeutralSubst.lean) handles context change and arbitrary bodies. [NeutralCase](FrontierResearch/NeutralCase.lean) splits the remaining test and checks the failure conditions. [NeutralTest](FrontierResearch/NeutralTest.lean) gives controls. [Proof](../research/claims/C031.md) · [Review and 31 audits](../reviews/neutral-type.md)
+
+## One contraction in a declaration
+
+[ContextStep](FrontierResearch/ContextStep.lean) defines the three context tests. [ContextInput](FrontierResearch/ContextInput.lean) constructs the two declarations and application typings. [ContextForce](FrontierResearch/ContextForce.lean) extracts the original substitution and proves the universal equivalences, including the test on the application alone. [ContextTest](FrontierResearch/ContextTest.lean) verifies the strict example and final expansion. [Proof](../research/claims/C032.md) · [Review and 45 audits](../reviews/context-step.md)

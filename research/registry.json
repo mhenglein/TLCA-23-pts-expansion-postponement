@@ -1941,7 +1941,7 @@
       "status": "open",
       "owner": "Unassigned",
       "path": "research/questions/Q028.md",
-      "next_step": "C031 covers declarations without product reducts. Test the product case in Q029.",
+      "next_step": "C032 proves equivalence with universal EP. Test the alternating classes of Q030.",
       "depends_on": [
         "C030"
       ],
@@ -2005,20 +2005,81 @@
     {
       "id": "Q029",
       "title": "Does a single change inside a function declaration suffice to test EP?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q029.md",
-      "next_step": "Test one contraction inside a sorted product declaration in Q029.",
+      "next_step": "C032 proves sufficiency. Existence remains open in Q028.",
       "depends_on": [
         "C031"
       ],
       "evidence": [
-        "formal/FrontierResearch/SortWitness.lean",
-        "formal/FrontierResearch/ResultTail.lean",
-        "formal/FrontierResearch/NeutralSubst.lean",
-        "formal/FrontierResearch/NeutralCase.lean",
-        "formal/FrontierResearch/NeutralTest.lean",
+        "formal/FrontierResearch/ContextStep.lean",
+        "formal/FrontierResearch/ContextInput.lean",
+        "formal/FrontierResearch/ContextForce.lean",
+        "formal/FrontierResearch/ContextTest.lean",
         "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/context-step.md"
+      ]
+    },
+    {
+      "id": "A044",
+      "title": "One variable argument inside the newest declaration",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A044.md",
+      "next_step": "Test the two alternating argument classes proposed in Q030.",
+      "depends_on": [
+        "C029",
+        "C031",
+        "Q029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextStep.lean",
+        "formal/FrontierResearch/ContextInput.lean",
+        "formal/FrontierResearch/ContextForce.lean",
+        "formal/FrontierResearch/ContextTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/context-step.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "One contraction in a declaration tests expansion postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C032.md",
+      "next_step": "Test the two alternating argument classes proposed in Q030.",
+      "depends_on": [
+        "A044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextStep.lean",
+        "formal/FrontierResearch/ContextInput.lean",
+        "formal/FrontierResearch/ContextForce.lean",
+        "formal/FrontierResearch/ContextTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/context-step.md"
+      ]
+    },
+    {
+      "id": "Q030",
+      "title": "Can alternating tests admit all the arguments needed for EP?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q030.md",
+      "next_step": "Test the two alternating argument classes proposed in Q030.",
+      "depends_on": [
+        "C014",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spines.lean"
       ],
       "reviews": []
     }
