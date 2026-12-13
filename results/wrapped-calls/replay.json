@@ -1,0 +1,28 @@
+{
+  "axioms": {
+    "Quot.sound": 1,
+    "none": 16,
+    "propext": 1,
+    "propext Classical.choice Quot.sound": 9,
+    "propext Quot.sound": 51
+  },
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "python": "3.12.5",
+  "revision": "afdbc03d4c4bb537c338821d18ce1f751a44f8f7",
+  "sha256": {
+    "experiments/wrapped-calls/check.py": "91f738792f6afc495be3861dd99e2339504ccfa83077e6ce381155b1e1f2344b",
+    "formal/FrontierResearch/WrappedCalls/Chain.lean": "177991e85f4cf5c434b9570feec7b109c04aa615961322164fb048e1ffc4d011",
+    "formal/FrontierResearch/WrappedCalls/Checks.lean": "adaad0dbc00ec31ecda2cd8e2250ed289c425502762875e1177309cd6ae0ce13",
+    "formal/FrontierResearch/WrappedCalls/Descent.lean": "9bfb0fdecde3a56ea64d671fd1ec0b045ddc83b72fb6a512c44d9a3fbb977b96",
+    "formal/FrontierResearch/WrappedCalls/FrameTest.lean": "f7d8c18f314e55d042a3796efddefa7ac00852b292f3a2acf910147e1ab9d9c2",
+    "formal/FrontierResearch/WrappedCalls/Frames.lean": "540a2c4062b3261b84356e52e23f7ee779114201db963392ac16facb9d49461e",
+    "formal/FrontierResearch/WrappedCalls/Loop.lean": "f4f217bce17e8b7749f3e05a35d0f9008578a2308fecf4b9e45855e09ecd9dce",
+    "formal/FrontierResearch/WrappedCalls/Occurrence.lean": "c722baee6aa8faeab640119868f9d1e8b33cfe785f53526c0443a84988797f41",
+    "formal/FrontierResearch/WrappedCalls/Projection.lean": "74ea69f160d27dfb3073fe3d0ea4d7c273a3a9ee1e9fb6ee288754278b1dfae0",
+    "formal/FrontierResearch/WrappedCalls/Provenance.lean": "58b57705d1b16e5019492b353b9b7f3e6f0ac8b88ff6f20efb2b4275bf0e6b25",
+    "formal/FrontierResearch/WrappedCalls/Record.lean": "c7f54488a4dfedc6e899c4425e6bbea62ff754273826f1191e9fdfcdf711301b",
+    "formal/FrontierResearch/WrappedCalls/Supply.lean": "87244d31f74146a92b42baa1b23539e10eac1da7a3b4c2734a46a350d3e46344"
+  },
+  "status": "PASS",
+  "summary": "78 exact audits and 11 kernel replays"
+}
