@@ -20,6 +20,7 @@ import FrontierResearch.HeadCallTest
 import FrontierResearch.ChangeTest
 import FrontierResearch.NeutralTest
 import FrontierResearch.ContextTest
+import FrontierResearch.ColourTest
 namespace FrontierResearch
 open Tm
 
