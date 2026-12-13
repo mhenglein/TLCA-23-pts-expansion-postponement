@@ -2039,6 +2039,175 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Saturation.substitutionFits",
+      "module": "FrontierResearch.Saturation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SpineDepth.readFree",
+      "module": "FrontierResearch.SpineDepth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.meet",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Disjoint.Full.conv",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.Full.sub",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.fullOfInstance",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.Contains.full",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.transfer",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.repeatFull",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.noBound",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Disjoint.noNormal",
+      "module": "FrontierResearch.Disjoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.recover",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.identityType",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.receives",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.underBinders",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.contains",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.repeated",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Slot.incompatible",
+      "module": "FrontierResearch.Slot",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotTest.families",
+      "module": "FrontierResearch.SlotTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotTest.concrete",
+      "module": "FrontierResearch.SlotTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotTest.shorter",
+      "module": "FrontierResearch.SlotTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SlotTest.longer",
+      "module": "FrontierResearch.SlotTest",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

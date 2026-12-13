@@ -107,6 +107,16 @@ private theorem readFits (f : Fits ρ m t) (h : Covers ρ E F) (d : Seen F w t) 
     | hole p k => exact .hit (h.1 _ p) k
     | pi _ k => exact .cod (ih k (coversUp h))
 
+/-- On abstracting all images of a simultaneous substitution, any new
+    permission to stop is on a free head of the original term. -/
+theorem readFree {σ : Nat → Tm S} (d : Can empty w (m.sub σ)) :
+    Can (fun _ => True) w m := by
+  obtain ⟨_, r, v⟩ := d
+  have h : Fits (fun _ => none) m (m.sub σ) :=
+    substitutionFits (by intro _ _ e; cases e) m
+  obtain ⟨_, q, f⟩ := simulate h r
+  exact ⟨_, q, readFits f ⟨fun _ _ => trivial, fun _ _ _ _ => trivial⟩ v⟩
+
 private theorem readLive (p : Live a) (d : Can empty w (b.inst a)) :
     Can (push empty (Live a)) w b := by
   obtain ⟨_, r, v⟩ := d

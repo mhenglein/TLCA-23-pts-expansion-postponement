@@ -163,30 +163,31 @@ def skipFirst : Map
   | 0 => none
   | i+1 => some i
 
-theorem instanceFits (m a : Tm S) : Fits skipFirst m (m.inst a) := by
-  have aux {ρ : Map} {σ : Nat → Tm S}
-      (e : ∀ i j, ρ i = some j → σ i = var j) (b : Tm S) : Fits ρ b (b.sub σ) := by
-    have step {ρ : Map} {σ : Nat → Tm S} (e : ∀ i j, ρ i = some j → σ i = var j) :
-        ∀ i j, up ρ i = some j → lift σ i = var j := by
-      intro i j g
-      cases i with
-      | zero => cases g; rfl
-      | succ i =>
-        rw [up] at g
-        cases p : ρ i with
-        | none => rw [p] at g; cases g
-        | some k => rw [p] at g; cases g; rw [lift, e i k p]; rfl
-    induction b generalizing ρ σ with
-    | var i =>
-      rw [sub]
+theorem substitutionFits {ρ : Map} {σ : Nat → Tm S}
+    (e : ∀ i j, ρ i = some j → σ i = var j) (b : Tm S) : Fits ρ b (b.sub σ) := by
+  have step {ρ : Map} {σ : Nat → Tm S} (e : ∀ i j, ρ i = some j → σ i = var j) :
+      ∀ i j, up ρ i = some j → lift σ i = var j := by
+    intro i j g
+    cases i with
+    | zero => cases g; rfl
+    | succ i =>
+      rw [up] at g
       cases p : ρ i with
-      | none => exact .hole p .var
-      | some j => rw [e i j p]; exact .var p
-    | sort => exact .sort
-    | app _ _ i j => exact .app (i e) (j e)
-    | lam _ _ i j => exact .lam (i e) (j (step e))
-    | pi _ _ i j => exact .pi (i e) (j (step e))
-  apply aux
+      | none => rw [p] at g; cases g
+      | some k => rw [p] at g; cases g; rw [lift, e i k p]; rfl
+  induction b generalizing ρ σ with
+  | var i =>
+    rw [sub]
+    cases p : ρ i with
+    | none => exact .hole p .var
+    | some j => rw [e i j p]; exact .var p
+  | sort => exact .sort
+  | app _ _ i j => exact .app (i e) (j e)
+  | lam _ _ i j => exact .lam (i e) (j (step e))
+  | pi _ _ i j => exact .pi (i e) (j (step e))
+
+theorem instanceFits (m a : Tm S) : Fits skipFirst m (m.inst a) := by
+  apply substitutionFits
   intro i j p
   cases i with
   | zero => cases p
