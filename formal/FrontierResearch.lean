@@ -7,6 +7,7 @@ import FrontierResearch.MarkChecks
 import FrontierResearch.Intrinsic
 import FrontierResearch.LoopTest
 import FrontierResearch.PairTest
+import FrontierResearch.DescentTest
 namespace FrontierResearch
 open Tm
 
