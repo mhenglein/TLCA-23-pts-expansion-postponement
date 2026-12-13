@@ -49,8 +49,8 @@ Typing \(R\) permits only reduction of an assigned type, with no sort check.}
   \(\Gamma\judg{R}m\ty B,\qquad \Gamma\judg{R}A\ty s,\qquad A\Rto B.\)\par
 \end{formulas}
 \Para{This is Pollack and Poll's direction.
-The printed TLCA sheet checks \(B\ty s\) and \(B\Rto A\), duplicating reduction.
-Page 4 gives a judgment that separates the two.
+The TLCA sheet checks \(B\ty s\) and \(B\Rto A\), duplicating reduction.
+The example on page 4 needs the historical direction.
 The unrestricted historical question remains open here.
 Poll treated normalizing systems. Here the hypothesis concerns just the rules and axioms.}
 
@@ -60,7 +60,7 @@ Poll treated normalizing systems. Here the hypothesis concerns just the rules an
   \Proof{Component}{10-L13}{Test}\sep
   \Proof{Component}{41-L75}{Lean theorem}}
 
-\PaperPage{The starting sort}{Choose the last reachable mark}
+\PaperPage{The starting sort}{Choose a bottom reachable mark}
 
 \Para{Assume a judgment fails. Fix any finite table deriving it in \(D\).
 Such a table exists because proofs are finite. Failure persists there since either final derivation would also work in the full specification.
@@ -84,7 +84,7 @@ Failure gives a maximally narrowed pair \(L\subseteq U\) with}
   \(L=F(U),\qquad U=F(L),\qquad L\subsetneq U.\)\par
 \end{formulas}
 \Para{The pair is chosen by enlarging the lower class and shrinking the upper class while maintaining \(L\subseteq F(U)\) and \(F(L)\subseteq U\).
-A chain has a bound because a failing test uses only finitely many arguments.
+On a chain, take the union below and the intersection above. The classes stay nested by comparability. Both inclusions persist since \(F\) reverses inclusion.
 At a maximal pair both inclusions are equalities. If the classes coincide, the fixed point argument of the earlier paper proves postponement.
 Call a triple in the difference a gap.
 Mark \(p\) if some gap has a type convertible to an expression of sort \(p\) in its own context in \(D\).
@@ -95,21 +95,21 @@ At least one sort is marked.}
 \Para{Start at any mark.
 Move to a reachable mark unable to return whenever one exists.
 No earlier start can recur. Every new start is a rule input in our finite table.
-At the last mark \(s\), each reachable mark can return to \(s\).}
+At this bottom mark \(s\), each reachable mark can return to \(s\).}
 
-\Para{The earlier comparison gives an odd return at this very \(s\).
+\Para{The comparison from the earlier paper forces an odd return at this very \(s\).
 Indeed its only parity hypothesis for a contradiction is absence of such a return at \(s\).
 If paths of opposite parities from \(s\) meet and continue to a mark, append the same path back to \(s\). One return is odd.
 This is exactly the local premise used in the comparison.}
 
 \Para{In more detail, draw an edge from a gap to a triple in \(U\) if adding that triple to some class between \(L\) and \(U\) makes the gap fail a previously passed test.
 The earlier comparison shows that paths from \(s\) to representatives of a given gap would have a unique parity.
-Lemma 3 makes the gaps with reachable representatives closed under these edges. Each edge changes parity.
+The path argument on page 3 makes the gaps with reachable representatives closed under these edges. Each edge changes parity.
 The resulting two-colouring of a nonempty closed set contradicts maximality by the earlier paper, p.~3.}
 
 \Sources{\Repo{output/pdf/signed-rules.pdf}{Earlier proof, including the argument classes}\sep
   \Proof{Interval}{36-L83}{Tight pair}\sep
-  \Proof{RuleRoute}{67-L85}{Last mark}\sep
+  \Proof{RuleRoute}{67-L85}{Bottom mark}\sep
   \Proof{ConflictList}{55-L112}{Comparison}\sep
   \Proof{LocalSign}{18-L24}{Local lemma}}
 
@@ -127,11 +127,11 @@ The domain represents the argument type.
 Ordinary conversion and substitution give a representative of the next type at the codomain sort.
 Repeat up to the first missing argument.}
 
-\Para{The same calculation works for lists over any two classes, starting with any sorted representative. For an edge on page 2 use the larger class with just the new triple added. The missing argument must be that triple. The path takes only codomain arrows until its one final domain arrow. The permitted renaming at the start preserves the representative's sorting.}
+\Para{The same calculation works for lists over any two classes, starting with any sorted representative. For an edge on page 2 use the larger class with just the new triple added. The missing argument must be that triple. The path takes only codomain arrows until its one final domain arrow. Renaming preserves the sorting.}
 
 \Heading{The new restriction}
 
-\Para{Assume no \(t\sim s\) has an axiom and a rule as on page 1.
+\Para{Suppose no \(t\sim s\) has an axiom supporting I or II.
 Call a typed substitution \(\sigma\) rigid if it sends each variable declared at a type convertible to a sort \(t\sim s\) to a variable.
 Typing here is ordinary.
 The image of each variable must have its substituted declared type.
@@ -145,7 +145,7 @@ More precisely, with source \(\Gamma\) and target \(\Delta\), require \(\Delta\)
 \Para{\textbf{Claim.} If \(s\) reaches \(p\) and \(\Gamma\judg{D}T\ty p\), every \(U\)-list from \(T\sigma\) is an \(L\)-list with the same ending type for every rigid \(\sigma\).
 If \(p\) cannot return to \(s\), even unrestricted typed substitution works.
 Indeed if transfer failed there, ordinary substitution would sort \(T\sigma\) at \(p\).
-Lemma 3 would yield a path from \(p\) to a mark.
+The missing argument gives a path from \(p\) to a mark.
 That mark is reachable from \(s\), so it leads back to \(s\), a contradiction.}
 
 \Para{One consequence of the claim at \(T\) is important.
@@ -161,14 +161,14 @@ Now \(d\) passes by \(U=F(L)\), as needed for \(L=F(U)\).}
 \Heading{Induction on T}
 
 \Para{We may take \(p\sim s\).
-A sort and a variable allow only empty lists, since the variable stays a variable by generation and rigidity.
+A sort admits only empty lists. For \(T=x\), generation \emph{in the source} gives \(x\ty A\) with \(A\equiv p\), so rigidity keeps its image a variable. If only \(A\sigma\equiv p\), this source case cannot arise.
 No lambda has a sort as its type.
 For an application of type \(p\), generation gives a function product with codomain of some sort \(u\).
 The instance still has sort \(u\) and is convertible to \(p\), hence reduces to \(p\).
 Ordinary subject reduction gives \(p\ty u\), an axiom by inversion.
 The product rule has second input \(u\), giving I.}
 
-\Sources{\Proof{Barrier}{12-L39}{Missing argument}\sep
+\Sources{\Proof{Barrier}{12-L54}{Missing argument}\sep
   \Proof{RigidList}{11-L54}{Rigidity and renaming}\sep
   \Proof{SortPaths}{108-L128}{Application}\sep
   \Proof{RigidList}{115-L146}{Induction}}
@@ -186,14 +186,14 @@ Since reductions of products act on their parts, we obtain}
   \(X\equiv A\sigma,\qquad Y\equiv E[\sigma,x\mathrel{:=} x].\)\par
 \end{formulas}
 \Para{All substitutions avoid capture. The second equation uses the extension under the binder.
-The domain induction and the consequence on page 3 put \(d\ty X\) in \(L\).}
+Induction on \(A\) and page 3 put \(d\ty X\) in \(L\).}
 
 \Para{Extend \(\sigma\) by \(x\mathrel{:=} d\).
 This is typed by ordinary conversion.
 The tail starts at \(Y[d/x]\equiv E[\sigma,x\mathrel{:=} d]\).
-If \(v\) cannot return, lemma 3 suffices.
+If \(v\) cannot return, page 3 suffices.
 Otherwise \(v\sim s\).
-Only \(x\) could break rigidity.
+Test rigidity in the source of the codomain induction, \(\Gamma,x\ty A\). Old declarations and images are unchanged up to shifting. Only \(x\) could break rigidity.
 That would require \(A\equiv t\) for some \(t\sim s\) \emph{before} substitution.
 Confluence gives \(A\Rto t\).
 Ordinary subject reduction and inversion give an axiom \(t\ty b\).
