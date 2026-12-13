@@ -318,6 +318,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 singleton
   - Next: Test a root contraction on the left and an internal contraction on the right.
 
+- [A079: Present the one-declaration equivalence](../research/approaches/A079.md) (completed)
+  - Owner: Codex TLCA-23 singleton-paper
+  - Next: Decide the closed product test in C062.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

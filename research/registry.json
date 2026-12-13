@@ -3734,6 +3734,26 @@
       ]
     },
     {
+      "id": "A079",
+      "title": "Present the one-declaration equivalence",
+      "status": "completed",
+      "owner": "Codex TLCA-23 singleton-paper",
+      "path": "research/approaches/A079.md",
+      "next_step": "Decide the closed product test in C062.",
+      "depends_on": [
+        "A078",
+        "C062"
+      ],
+      "evidence": [
+        "paper/one-declaration.tex",
+        "output/pdf/one-declaration.pdf",
+        "formal/FrontierResearch/SingletonTest.lean"
+      ],
+      "reviews": [
+        "reviews/one-declaration.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",

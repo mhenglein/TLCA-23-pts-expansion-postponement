@@ -1,0 +1,153 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 one-declaration.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={One declaration suffices to test expansion postponement | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\EP}{\mathrm{EP}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\emptyctx}{\varnothing}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\bx}[1]{\mathsf{B}(#1)}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/fe81ab464da37df82a19555c8b6d7208f587296a/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\title{One declaration suffices to test\\ expansion postponement}
+\author{TLCA 23 research notes}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single normal abstraction in a context of one variable tests expansion postponement for all pure type systems. We bind the earlier declarations inside a product. Two fresh sorts distinguish forming this product from recovering a particular sort at its innermost binder. This gives a second test on two closed products. Whether either test always succeeds remains open.
+\end{abstract}
+
+\section{The question and the reduction}
+In an arbitrary pure type specification write \(D\) for ordinary typing, with conversion of an assignment to a \(\beta\)-convertible, sorted target. In \(R\) one may only reduce the assigned type, without a sort premise. Both require the body typing and the formation of the same dependent product for abstraction. Let \(\one\) contract one \(\beta\)-redex anywhere, including in an annotation or under a binder. Write \(\red\) for zero or more steps.
+
+Following Pollack and Poll \cite{pollack,poll}, let \(\EE\) say that in \emph{every} specification, each \(\Gamma\D m\ty T\) holds in \(R\) or follows by the final step
+\[
+  \frac{\Gamma\R m\ty B\qquad\Gamma\R T\ty p\qquad T\red B}
+       {\Gamma\vdash m\ty T}.
+\]
+The printed rule \cite{adams} checks \(B\ty p\) and \(B\red T\). It duplicates reduction and fails to replace conversion \cite{earlier}.
+
+\begin{theorem}\label{main}
+For the fixed system \(P\) of Section~\ref{system}, each of the following is equivalent to \(\EE\). Quantify over all indicated terms and types.
+\begin{enumerate}
+\item If \(\emptyctx\R X\ty a\) and \(x\ty X\D\lambda d\ty b.x\ty T\), then \(x\ty X\R\lambda d\ty b.x\ty T'\) for some \(T'\).
+\item If \(\lambda x\ty X.\lambda d\ty b.x\) has a \(D\) type in the empty context, it has an \(R\) type there.
+\item Suppose \(F=\Pi z\ty A.B\) and \(G=\Pi z\ty A.C\) have \(R\) sorts \(a,b\), respectively, in the empty context, and \(B\one W\), \(C\one W\) are each a single contraction. Some reduct of \(F\) has \(R\) sort \(b\) there.
+\item Under the same hypotheses, \(\emptyctx\R\Pi z\ty A.W\ty b\).
+\end{enumerate}
+\end{theorem}
+\newpage
+
+\section{What the unused binder requires}\label{system}
+A rule \((i,j,k)\) forms a product of sort \(k\) from a domain of sort \(i\) and a codomain of sort \(j\) under the new declaration. Take the countable system \(\Theta\) used in the earlier three-node test \cite{earlier}. We give its full specification.
+\begin{itemize}
+\item For each pair \(t\) of finite lists of axioms and rules on natural numbers, take sorts \((t,n)\) for every natural number \(n\). Copy the listed axioms and rules with that tag on every index.
+\item Add \(e\ty e\) and \((i,e,e)\) for each tagged \(i\) and for \(i=e\). Add fresh \(q,r\), the axiom \(r\ty r\), and just \((e,e,q),(q,e,e),(r,q,e)\).
+\end{itemize}
+Call all these sorts old. For \(P\), add two fresh sorts \(a,b\) with \(a\ty a\) and \(b\ty b\). Add \((i,a,a),(i,b,b)\) for every old \(i\), and exactly
+\[
+   (a,e,a),\qquad (a,q,b),\qquad (a,b,a),\qquad (b,b,b).
+\]
+The two rules with old first input and new second input preserve the second sort while we bind a context. The rules with first input \(a\) will distinguish the two sorts \(e,q\) at its inner end.
+
+In part 1 the subject has three nodes, counting its annotation. The type \(X\) of the sole variable can be arbitrarily large. Part 2 imposes no sort-\(a\) hypothesis on \(X\). There \(X\) is part of the subject and can contain redexes.
+
+\begin{lemma}\label{demand}
+Given \(\emptyctx\R X\ty a\), the term \(\lambda d\ty b.x\) has an \(R\) type under \(x\ty X\) if and only if \(X\red Z\) with \(\emptyctx\R Z\ty b\) for some \(Z\).
+\end{lemma}
+\begin{proof}
+Invert abstraction before any reductions of the assigned type. The product domain \(b\) has only sort \(b\). The only rule with first input \(b\) forces the assigned type of \(x\) to have sort \(b\). Variable inversion makes it a reduct of \(X\). A reduct cannot acquire free occurrences of \(d,x\). Drop these two unused variables in order from the sorting derivation by thinning \cite{thin}. Conversely, give \(x\) the weakened type \(Z\) by reduction and introduce \(d\) using \((b,b,b)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, first implications]
+From \(\EE\) read the \(R\) typing before any final expansion to get 1 and 2. Ordinary subject reduction from \(G\) gives \(\Pi z\ty A.W\) sort \(b\) in \(D\). Apply \(\EE\) at this irreducible sort to obtain 4, which implies 3.
+
+Either 1 or 2 gives 3. Since \(F\) and \(G\) have a common reduct, convert \(x\ty F\) to \(x\ty G\) in \(D\). Introduce \(d\) using \((b,b,b)\), then \(x\) using \((a,b,a)\). This provides the ordinary premise of each assertion. Here we use 2 only at \(X=F\). Inverting its \(R\) answer gives the inner abstraction an \(R\) type under \(x\ty F\), as does 1 directly. Lemma~\ref{demand} gives 3.
+\end{proof}
+\newpage
+
+\section{Closing and reopening the context}
+We use the following earlier reduction \cite{fork}. In \(\Theta\), write \(\bx{M}=\Pi w\ty e.M\) with \(w\) fresh. It suffices for \(\EE\) to prove that under the hypotheses
+\[
+\begin{gathered}
+  U=(\lambda z\ty A.\bx{m})\,n,\qquad V=\bx{I},\qquad I\one m[n/z],\\
+  \Gamma\R U\ty e,\qquad \Gamma\R V\ty q
+\end{gathered}
+\]
+some reduct of \(U\) has \(R\) sort \(q\) in \(\Gamma\). The cited result tests a two-variable application. Its inversion gives exactly this demand because \(V\) and \(U\) are convertible. Indeed, both contract once to \(L=\bx{m[n/z]}\). We use this previously proved equivalence for \(\Theta\), with no restriction on \(\Gamma\).
+
+Here \(\Gamma\) is a finite \(R\)-valid context of \(\Theta\), since the premises supply its formation. For any old expression \(T\), put
+\[
+ K(T)=\Pi\Gamma.\Pi w\ty a.T.
+\]
+Bind the declarations in their actual order, oldest outermost. The new \(w\) is unused. For example, if \(\Gamma=(x\ty H,y\ty J(x))\), then
+\[
+  K(T)=\Pi x\ty H.\Pi y\ty J(x).\Pi w\ty a.T(x,y).
+\]
+Identify old syntax with its copy in \(P\).
+
+\begin{lemma}\label{unpack}
+If \(\Gamma\) is \(R\)-valid in \(\Theta\) and a reduct of \(K(T)\) has \(R\) sort \(b\) in the empty context of \(P\), some reduct of the old term \(T\) has \(R\) sort \(q\) in \(\Gamma\) in \(\Theta\).
+\end{lemma}
+\begin{proof}
+An \(R\) typing of an old subject in an old context has an old assigned type and is derivable in \(\Theta\). Induct on the derivation. For product formation both inputs are old and every added rule has a new input. In abstraction, first use the body premise in the old extended context to see that the codomain is old. Then recover the product typing. Application substitutes an old argument into an old codomain. Reduction preserves old syntax. Variable, axiom and weakening use old declarations and axioms.
+
+A reduct of a product is a product of reducts. Invert the sorting of the outer products of the witness, starting with the oldest declaration. Suppose the original domain was \(H\) and the new one is \(H'\). The latter is old, so its sort is old by the preceding argument. The only available rule with old first input and result \(b\) has second input \(b\). Restore \(x\ty H\) before continuing. Indeed \(H\) was sorted in this original prefix and \(H\red H'\). The identity substitution from derivations under \(x\ty H'\) into the context with \(x\ty H\) is typed in \(R\), since \(x\) can receive \(H'\) by reduction.
+
+The remaining domain \(a\) is unchanged. Only \((a,q,b)\) applies. Drop \(w\) by thinning and use the first paragraph to recover the old sorting.
+\end{proof}
+\newpage
+
+\begin{proof}[Proof of Theorem~\ref{main}, conclusion]
+Apply 3 to \(K(U)\) and \(K(V)\). The inner products have sorts \(a,b\) by \((a,e,a)\) and \((a,q,b)\). Binding each old declaration preserves the respective sort. Both products have the same outer domain, even for empty \(\Gamma\). The two steps to \(K(L)\) are still single contractions in the respective codomains. By 3 some reduct of \(K(U)\) has \(R\) sort \(b\). Lemma~\ref{unpack} supplies the required reduct of \(U\) in the original context. The earlier reduction now gives \(\EE\).
+\end{proof}
+
+\section{A strict example}
+Take \(\Gamma\) empty and put
+\[
+ I=(\lambda z\ty e.e)\,e,\qquad
+ U=(\lambda z\ty e.\bx{e})\,e,\qquad V=\bx{I}.
+\]
+Using \(e\ty e\) and \((e,e,e)\) gives \(I\) and \(U\) sort \(e\). The rule \((e,e,q)\) gives \(V\) sort \(q\). Both contract once to \(\bx{e}\). Thus \(K(U)\) and \(K(V)\) meet the premises of 3. Yet \(K(U)\) itself cannot have sort \(b\). Inversion would give the application \(U\) sort \(q\). For any application of sort \(q\), ordinary type correctness gives a sorted product for the function. Substitute the argument into the sorted codomain. Its instance reduces to \(q\) by conversion and confluence, so ordinary subject reduction gives an axiom out of \(q\) \cite{active}. There is none. The actual common reduct \(K(\bx{e})\) has sort \(b\).
+
+The valid entry \(x\ty a\) alone would not suffice for the test. The sort \(a\) cannot reduce to an expression of sort \(b\), so Lemma~\ref{demand} rules out the \(R\) typing. Here the ordinary premise also fails, since an ordinary type of \(x\) of sort \(b\) would reduce to \(a\), forcing \(a\ty b\).
+
+It remains open whether any such pair can lack \emph{every} suitable reduct of the first product. Statement 3 permits a path that bypasses the displayed common reduct. Its equivalence to 4 concerns the two universally quantified assertions.
+
+\section{Lean verification}
+The proof uses Lean 4.33.1. See \Lean{SingletonTest}{39-L54}{Lemma~\ref{demand}}, \Lean{Singleton}{41-L147}{Lemma~\ref{unpack}}, \Lean{SingletonTest}{111-L162}{the four equivalences} and \Lean{SingletonControl}{14-L53}{the controls}. The formal proof of conservativity first collapses \(a,b\) to one fresh sort. Run \texttt{python3.12 scripts/check\_formal.py} at the \GH{formal/README.md}{repository root}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad proceedings, 1992, pp.~271--288, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, revised 2014.
+\bibitem{earlier} TLCA 23 research notes. \Cite{001}, printed counterexample. \Cite{024} and \Cite{054}, the countable specification and three-node test.
+\bibitem{thin} TLCA 23 research notes. \Lean{Thin}{118-L131}{Thinning for a reduct of a weakened term}.
+\bibitem{fork} TLCA 23 research notes. \Cite{047}, \Lean{PairWitness/Calls}{57-L65}{fixed fork} and \Lean{PairWitness/Terminal}{132-L142}{inversion}.
+\bibitem{active} TLCA 23 research notes. \Lean{SortPaths}{112-L128}{Application sorts} and \Cite{026}.
+\end{thebibliography}\endgroup
+\end{document}

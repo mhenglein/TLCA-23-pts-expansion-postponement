@@ -148,3 +148,5 @@
 Keep [the articles and their editable LaTeX](../paper/README.md) synchronized on public main. New working results stay in the claims and evidence until a checked article incorporates them. The later labelled-path suggestion and the [diagonal and terminal arguments](../notes/parallel-readings.md) remain outside the Lean claims.
 
 [A078](approaches/A078.md) gives [C062](claims/C062.md) in an extension of Θ. The lead retains the underlying question in [issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83). Work from the two closed products. When the contraction is in the codomain of a nested product, the dependent context must survive unchanged on reopening. Start at a left root contraction opposite a right internal contraction. A positive answer must yield the requested sort on some reduct. A negative answer must exclude them all.
+
+[A079](approaches/A079.md) publishes the [article](../output/pdf/one-declaration.pdf) and [standalone LaTeX](../paper/one-declaration.tex) on C062. Keep both in sync. Check the old context and all possible reducts before using any example as a counterexample.

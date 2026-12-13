@@ -4,13 +4,13 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**One declaration suffices.** In [a fixed extension by two sorts](research/claims/C062.md), assume X has reduction-only sort a in the empty context. If λd:b.x has an ordinary type under just x:X, must it have some reduction-only type there? This is equivalent to the full historical question. X has no size bound. [Lean proof](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Example and checks](reviews/singleton.md)
+**[One declaration suffices to test expansion postponement (PDF)](output/pdf/one-declaration.pdf)** · [Editable LaTeX](paper/one-declaration.tex) · [Lean](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Review](reviews/one-declaration.md)
+
+In [a fixed extension by two sorts](research/claims/C062.md), assume X has reduction-only sort a in the empty context. If λd:b.x has an ordinary type under just x:X, must it have some reduction-only type there? This is equivalent to the full historical question. X has no size bound. [Example and checks](reviews/singleton.md)
 
 In [the earlier fixed system](research/claims/C054.md), it suffices to ask whether **λd:r.x** has any reduction-only type whenever it has an ordinary type in a reduction-only valid context. That term has three nodes. Even when every earlier declaration passes its own test, the full question reduces to typing [one seven-node product](research/claims/C060.md). Its inner sort comes from an arbitrary finite table. No failing instance is known here. [Lean proof](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L115-L135) · [Review and limits](reviews/parallel-integration.md)
 
-**[Expansion postponement in one fixed specification (PDF)](output/pdf/normal-domains.pdf)** · [Standalone LaTeX](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
-
-**In the paper.** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open.
+**[Earlier paper on a fixed specification](output/pdf/normal-domains.pdf).** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open. [Source](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
 
 **[Active sorts and product results (PDF)](output/pdf/active-results.pdf)** · [Standalone LaTeX](paper/active-results.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L53-L58) · [Paper review](reviews/active-results.md)
 
@@ -24,6 +24,7 @@ In [the earlier fixed system](research/claims/C054.md), it suffices to ask wheth
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [One declaration suffices to test expansion postponement](output/pdf/one-declaration.pdf) | [LaTeX](paper/one-declaration.tex) |
 | [Expansion postponement in one fixed specification](output/pdf/normal-domains.pdf) | [LaTeX](paper/normal-domains.tex) |
 | [Active sorts and product results](output/pdf/active-results.pdf) | [LaTeX](paper/active-results.tex) |
 | [Odd walks and expansion postponement](output/pdf/odd-walk.pdf) | [LaTeX](paper/odd-walk.tex) |

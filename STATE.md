@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/normal-domains.pdf) · [LaTeX](paper/normal-domains.tex) · [Review](reviews/normal-domains-paper.md)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/one-declaration.pdf) · [LaTeX](paper/one-declaration.tex) · [Review](reviews/one-declaration.md)
 
 [C062](research/claims/C062.md) reduces the historical question to one declaration in an extension of Θ by two sorts. Equivalently, two closed products of sorts a and b can have the same domain and reach the same term by contracting once in each body. Must some reduct of the first product have R sort b? [Proof and controls](reviews/singleton.md) · [Issue 87](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/87)
 
