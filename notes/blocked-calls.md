@@ -398,3 +398,214 @@ From a clean checkout run
     python3.12 scripts/reproduce.py --output /tmp/tlca23-loss-infrastructure
 
 Choose a fresh external output directory. The first command after export checks all 95 public theorems in the 19 new modules and replays `FrontierResearch.BlockedCalls.LossChain.Surface` with its imports. The [receipt](../results/blocked-calls/loss/replay.json) pins the source files, exact normalized statement digest and axiom counts. Separate checks on the returned text rejected a removed name, a dropped negation, an injected `sorryAx` in place of `Quot.sound`, and an omitted audit line. No seed or search bound is used. The finite certificate checks above only support the positive typings by soundness. No negative claim uses a fuel cutoff. The second command checks repository infrastructure independently. The shared import list, registry and audits remain with the lead.
+
+## 8. Closed products reducing to ★ → ★
+
+13 December 2026 · Continue from `161bdfe136e7992e34dfc8b46bb59abdff83c0e4` under [issue 67](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/67). Use ordinary D in ★:★ with its one product rule and the same raw relations. Can a closed product at ★ reducing to B = ★ → ★ start an infinite Project path? If so, check actual Q038 selections separately.
+
+### Plan
+
+The reduction to B can discard an arbitrarily complicated term including every reported annotation. Instead locate the first contraction that would create failure of accessibility. Try to restrict this to a single change inside a **fixed closed function**. Replace each application with a literal identity argument by an immediate call of a dependent function that supplies that identity. Preserve raw calls inside the original application as well as subsequent head paths. A shared free variable in place of the function need not support the original conversions, so use identical closed copies. In a second version delay the identity inside each copy by one contraction. Show that without literal arguments there can be no infinite chain. Compare the two versions by enabling one occurrence at a time. Check whether the critical change can really affect the reported annotation or the selected binder, and separate matching from full Q038.
+
+### Plan after the single change
+
+Cut out the changed function, putting one fresh variable in its place. Test whether the open product needs an ordinary typing to rule out the change. Try the weaker hypothesis of separate typings just at its first lambdas, even in unrelated contexts. Check that a pair of ordinary typings at the two endpoints need not give this hypothesis. Then track the change through actual head paths to see where one choice can first be lost.
+
+### Control plan
+
+Take two closed products with the same erasing outer contraction. Force the open variable with exactly three arguments in a reported annotation. Use an active receiver whose new wrapper would report Y but select B, where Y reduces internally to B. Test the open lambda typing, both endpoint typings and the full sets of calls after forcing. Test equality separately.
+
+### Result
+
+**The closed-product question remains open.** We can reduce it exactly to preservation of accessibility by **one specified contraction in one fixed closed term**. Two additional necessary conditions constrain where this can fail. There is an example meeting both conditions with a real change to the choices, but with all paths still finite.
+
+Here and below use D for ordinary typing and R for typing with reduction alone. A *target* is a literal product M in the one-sort system with ∅ D M : ★ and M →* B. It may have reductions in its subterms that do not terminate. As in section 1, Project first reaches a product by head steps. It can then take any report, even inside annotations. At λh:X.b it reports X for a direct use, or Y at the use depth for an occurrence of (I(Y) h) a. In the second case full Q038 instead takes X. Both count initial parts of longer applications.
+
+Define the following terms, with binders fresh and weakenings understood.
+
+    delay(W)  = (λd:★. W) ★
+    A(X)      = X → X
+    G         = λX:★. λT:(A(X) → ★). λk:(Πu:A(X). T u). k I(X)
+    G₋        = λX:★. λT:(A(X) → ★). λk:(Πu:A(X). T u). k delay(I(X))
+    S         = ΠX:★. ΠT:(A(X) → ★). Πk:(Πu:A(X). T u). T I(X)
+
+G₋ contracts to G just by erasing the displayed d redex under the three lambdas. Both functions have **the same closed R typing at S**. In G₋ the inferred result T delay(I(X)) reduces to T I(X). The R checks are `genTyped` and `waitTyped` in [Source.lean](../formal/FrontierResearch/BlockedCalls/Product/Source.lean).
+
+Write M₋ ↝ M₊ for replacing **one occurrence** of G₋ by G anywhere in the syntax. The occurrence can be below binders or inside annotations. There is no reduction anywhere else. Then
+
+    Some target fails Project-accessibility
+      ↔ there are targets M₋ ↝ M₊ with
+           Acc Project M₋ and ¬ Acc Project M₊.
+
+Independently the same equivalence holds with full Q038 in both positions. Neither theorem implies that a witness for one relation works for the other. The Project version is also equivalent to a fixed-context Loss run by section 7. [Boundary.lean](../formal/FrontierResearch/BlockedCalls/Product/Boundary.lean)
+
+### Why one fixed change suffices
+
+**No literal identity arguments.** Say a term passes the argument test if no application anywhere in it has a literal identity as immediate argument. An identity in function position is allowed. Renaming preserves the test. Substitution preserves it if all images pass the test and none is itself a literal identity. Indeed, the only way a lambda body can become its newest variable through lifting is if it already was that variable. All head contractions of a passing term therefore preserve the test. No passing term can supply a literal identity on that path.
+
+For a typed passing term this suffices for Project-accessibility. Otherwise `fromProject` supplies a typed failure at a place of section 2. The test passes to subterms and through taking the open codomain of a first product. That failure would thus pass the test and still give a Loss edge, impossible by the preceding paragraph. For full Q038, use the first-round accessibility theorem restricted to sources without active supplies. The argument test persists to each selected annotation, so induction on that accessibility removes the restriction. [Silent.lean](../formal/FrontierResearch/BlockedCalls/Product/Silent.lean)
+
+**Preparing the syntax.** A prepared term is generated from variables, ★ and copies of G by products, lambdas and applications with a nonidentity immediate argument. Copies are written out in full. Only inside them may a literal identity occur as an argument. There is no extra constant, typing rule or sharing assumption.
+
+For every Γ D m : V, construct a prepared n of the same type reducing to m. The translation is structural except at f I(X). To explain that case let g and Y be the translations of f and X. Use the following expression, with T and L chosen below.
+
+    F = (λd:L. g) (g delay(I(Y)))
+    n = G Y T F
+
+It is important that the discarded argument **contains g applied to something**. Otherwise a direct use of a variable f, or a final application making a wrapper in f I(X), could be lost in the raw syntax. G Y T F takes three head contractions to F I(Y). One further head contraction in function position gives g I(Y).
+
+Here is the typing argument including a dependent result. Suppose f : Πu:J.C and I(X) : J. Then J ≡ A(Y) by identity generation and Y →* X. Choose a prepared nonidentity T reducing to λu:J.C. It has type A(Y) → ★ by ordinary conversion. This auxiliary expression need not preserve any choices. Prepare its syntax by delaying every application argument recursively, then delay the entire family. These are ordinary typed expansions. Each delay is typed by weakening, abstraction and application. At an application use reduction of the changed argument to convert back to the original assigned result. Under each binder, convert the newest declaration back to the previous one using the identity substitution on variables. [Prepare.lean](../formal/FrontierResearch/BlockedCalls/Product/Prepare.lean)
+
+Now g has type Πu:A(Y). T u by conversion. Under the binder the application of the weakened T to u reduces to C. Take L = T delay(I(Y)). The argument discarded in F has exactly this type. So F has the same function type as g. G Y T F has type T I(Y), which reduces to C[I(X)/u]. Regularity supplies the old sorting needed for conversion. Finally Y cannot be a literal identity since it has type ★, and both T and F have application at the root. All new arguments outside G therefore pass the syntactic requirement. This completes the exceptional case. In the ordinary application case a translated nonidentity argument stays a nonidentity by inspection. [Specialize.lean](../formal/FrontierResearch/BlockedCalls/Product/Specialize.lean)
+
+**Simulation.** The relation `Copy m n` allows either a structural copy of an application or the displayed special case with arbitrary T,L. It commutes with renaming and related substitutions. For the extra case, G is closed and the shift under d commutes with lifting. The relation allows a literal identity argument to occur again during computation.
+
+Every head step on m has a finite matching head path on n. At an exceptional application first take the four steps above to return to a structural application. At a root contraction use the substitution lemma. For a contraction in function position lift the matched path there. Iterating takes a first product to a corresponding first product. [Copy.lean](../formal/FrontierResearch/BlockedCalls/Product/Copy.lean)
+
+Direct uses and wrappers in the given syntax persist at the same binder depths. In the exceptional case use the copy of g in g delay(I(Y)) for uses in f or at the application itself. In particular if f is syntactically I(Z) h, then g is syntactically I(Z′) h, with Z′ a copy of Z. That inner argument h is a variable, so that application had to be copied structurally. For occurrences inside X take the first argument Y of G. No occurrence is lost inside the identity's variable body. Induction thus matches every report and every full selection with a copy of its child. Induct on accessibility of n to infer accessibility of m, separately for each relation. This is one-way simulation. A copied wrapper alone does not give the additional head comparison required in the matching variant. [Choices.lean](../formal/FrontierResearch/BlockedCalls/Product/Choices.lean)
+
+**Enabling one occurrence at a time.** A hypothetical bad target gives a prepared bad target by the simulation. Replace all the preparation's G leaves by G₋. This preserves the old typing. In the leaf case use the common R typing, ordinary uniqueness up to conversion in this functional specification, and regularity. Elsewhere use ordinary conversion under binders and at application results as above. A nonidentity argument cannot have become an identity, since the reverse change never removes an identity at the root. The fully delayed term passes the argument test. [Switch.lean](../formal/FrontierResearch/BlockedCalls/Product/Switch.lean)
+
+Return to the prepared target by a finite list of single changes. Every intermediate term is still a product, has the same type by subject reduction and still reduces to B. The first failure of accessibility on that list supplies the asserted pair. The reverse implication uses its second member. No decision procedure for accessibility is assumed.
+
+### What must happen at the changed occurrence
+
+Suppose the two targets have opposite **Project** accessibility in the indicated direction. Cut out the one changed occurrence, using a fresh variable z with all necessary shifts. This gives an open product C such that C[G₋/z] = M₋ and C[G/z] = M₊. [Hole.lean](../formal/FrontierResearch/BlockedCalls/Product/Hole.lean)
+
+1. **A lambda fails even local typing.** As in section 7, descend through both children of products and applications, stopping at the first lambda on each branch. Some such lambda cannot be typed in any context, at any type, even varying the rules on the one sort. This holds for every open template giving the two endpoints by these substitutions.
+2. **The variable must be used with three or more arguments.** There is a finite Project path starting at C to a term that has no first product and whose open head computation reaches z applied to at least three arguments, at the appropriate lifted index. Along the path, corresponding actual choices on the G side continue to fail accessibility. At each ready open site on this path, the whole open term has no ordinary typing for any rules on the one sort.
+
+For 1, C is Project-accessible by reflection from M₋. Since it is a product, every raw report in C is accessible. The closed G is an input in the sense of section 4. It is not an identity, and direct inspection of its raw reports gives only accessible types. If every first lambda had an ordinary typing, apply `transportClean` to each such lambda separately, with the lifted substitution. Paste the results through the intervening syntax. Every report in M₊ would then be accessible, a contradiction. This uses no relation between the separate typings or between their contexts and G. [Constraint.lean](../formal/FrontierResearch/BlockedCalls/Product/Constraint.lean)
+
+For 2, more generally suppose m is Project-accessible but its instance under images that are variables or G is not. Induct on the accessibility of m. If m is ready, the actual first product is the corresponding instance. A bad report in that product comes from an open report. A report entirely inside G would be accessible. A new wrapper would require a literal identity image, impossible here. Direct uses reflect through lifting. We therefore descend to an open Project child and its bad instance with images of the same kind. Section 4's transport theorem excludes every typing of this ready m.
+
+If m is unready, examine the head path of its ready instance. Pull each step back until the first step without an open predecessor. At that point the open function spine must start at a variable filled with G. An unchanged head constructor or an image variable cannot account for the step. With zero, one or two arguments, G can only expose a lambda before head evaluation stops. At least three are necessary for readiness. This proves the terminal assertion. The initial C is a product, so the path must take at least one Project step. [Force.lean](../formal/FrontierResearch/BlockedCalls/Product/Force.lean)
+
+This asserts existence of a synchronized path up to that use. The open terms in the path have no assumed typings. No arbitrary conversion is used to identify two reports. We do not infer that every argument at the terminal call was present in the original syntax or that the same sequence consists of actual Q038 selections.
+
+### An actual change of choices
+
+With B = ★ → ★ put
+
+    E              = Πr:★. I(★) ★
+    c              = λx:★. ★
+    frame(u)       = Πr:((λh:B. (u h) ★) c). ★
+    handler        = λu:(B → B). frame(u)
+    test(X,g)      = g X (λv:A(X). ★) handler
+    container(X,g) = Πr:((λd:(B → ★). ★) (λq:test(X,g). q ★)). ★
+
+E reduces to B under the product. The three rows below have closed R typings at ★ for both test and container. One contraction in the domain of each container gives B. The two E containers differ by one switch. In all three, q gives a direct projection and a matching Q038 selection to test. Cutting out g in either E container gives a first lambda at q with no possible ordinary typing. Its direct use would require readiness of test(E,z), which is already stuck at z with exactly three arguments. This realizes both the local typing failure and the forced open call. [Example.lean](../formal/FrontierResearch/BlockedCalls/Product/Example.lean)
+
+| X, g | First product of test | Project from test | Full Q038 from test | Matching Q038 from test |
+| --- | --- | --- | --- | --- |
+| E, G₋ | frame(delay(I(E))) | None | None | None |
+| E, G | frame(I(E)) | Only E | Only B | None |
+| B, G | frame(I(B)) | B occurs | B occurs | B occurs |
+
+The first product takes four head steps. In the delayed row there is no active supply. Reduction inside the product would change the choices and is forbidden. With G in the E row the supply is active. The wrapper reports E, while the binder annotation is B. No renaming of B has a head path to E. Checking the remaining lambdas rules out other choices. With B in both positions the comparison holds by equality. [Observe.lean](../formal/FrontierResearch/BlockedCalls/Product/Observe.lean)
+
+**Every path from any of the three containers terminates**, both for Project and for full Q038. In test as written and in each frame shown, every lambda annotation has a root other than application. In any such syntax, structural induction gives accessibility of all those annotations. Only a product at the root can take a step, and each choice in that product is again a lambda annotation strictly inside it. This handles the raw choices in test as well as the choices in its first product. Thus test itself is accessible. The only further annotation requiring this argument in the container is precisely test at q. In particular the active supply of E does not yield a Blocked edge, and there is no infinite Q038 chain hidden elsewhere in the product. [Finite.lean](../formal/FrontierResearch/BlockedCalls/Product/Finite.lean)
+
+### Path question
+
+Can a bad path just recycle the result of a single call of G forever? To check this, label the lambdas that already have ready annotations at a given cut on the path. Track the labels through head steps and actual choices. For a report at an unlabelled identity, trace the whole lambda and wrapper back to the substitution that first put them together. Check separately what this says about Q038, which follows the other annotation.
+
+### A necessary event on every infinite path
+
+**Ordinary proof only.** This part uses the definitions and results above, with an extra argument on labelled syntax. It is outside the Lean replay below. It works from an ordinarily typed start in any specification.
+
+Fix an infinite Project path m₀,m₁,… and choose actual occurrences witnessing its steps. After **any** cut n there must be i,j with n ≤ i ≤ j and an annotation Y such that
+
+* the head path of mᵢ contracts (λu:L.b) I(Y), possibly with trailing arguments. The open b already contains λh:X.c with (u h) a in c, allowing intervening binders,
+* this gives Blocked Y mᵢ, and the first product of mᵢ itself contains the resulting wrapper. Thus Project can take Y weakened to that occurrence **at i**,
+* the chosen step at j reports a copy of this very wrapper's identity annotation. In particular mⱼ₊₁ is Y up to weakening, and
+* the supplied identity traces to an immediate application argument I(Z) in mₙ with Z **unready** there. The actual Y is an instance of Z.
+
+The two weakenings need not be equal. The Blocked edge uses Y itself. No assertion of a syntactically common child of both relations is needed.
+
+**Proof of the label argument.** At the cut label every lambda whose annotation is ready at that position, with the surrounding variables still open. During head steps copy and erase labels with the syntax. In a report keep the labels within the chosen annotation. Along this path there must eventually be a choice of an unlabelled lambda's annotation. For a wrapper, label status here concerns the identity lambda itself.
+
+Indeed form an inductive record on labelled terms, storing records of the immediate children. At each labelled lambda also require readiness of its annotation and records at every prefix of the head path of that annotation. Readiness ignores labels. Head paths keep the labels by ordinary copying. This is the archive argument of section 3 with a fixed bit on each lambda instead of a test on its body.
+
+* The record transports by substitution if each image has a record under every renaming. Induct on the record, lifting under binders. For a labelled annotation the old path to a product maps to the new path to a product. Determinism up to that product makes every new prefix an instance of an old one, so use the induction hypothesis on that entry. This gives renaming stability by using variable images.
+* A head step preserves the record. At a root contraction use substitution with the recorded argument, and for a left step use the immediate child record. Thus the specified labelling at the cut admits the record by induction on syntax, applying this head preservation to the annotation record already constructed.
+* In such a record each labelled annotation admits only finite paths of labelled choices. Induct on the record. The immediate child cases use their induction hypotheses. At the labelled lambda itself the stored record at the first product gives this conclusion for every labelled annotation in that product. Applying head preservation once to the cut term now excludes an infinite path choosing only labelled annotations.
+
+All subjects on the given path have ordinary typings by subject reduction and generation. A direct use of a bound h at a later stage must come from a direct use under the same lambda at the cut. A head step takes place under no binder. If the lambda lies in the copied argument, trace that copy. In a substituted body neither h nor an application with h as function can come from an older image, by freshness. Taking a subterm only discards syntax. So a direct choice has a labelled annotation by ordinary typing at the cut.
+
+Consider the required unlabelled choice, necessarily a wrapper. Trace the **pair** consisting of the enclosing lambda h and the occurrence (I(Y′) h) a back through the finite history, through copies in arguments as well as the surrounding syntax. If it reached the cut as a pair, ordinary typing would make both annotations ready there, by [Wrap.ready](../formal/FrontierResearch/WrappedCalls/Occurrence.lean). This contradicts the missing label.
+
+The only remaining case is the creation of the pair by a head contraction. Descending to a report cannot create a pair. At a contraction, a pair inside the copied argument already existed. For a lambda h in the substituted body, both application nodes above h and h itself were present by freshness. If the function at h was already a lambda, it already returned its own variable, since a lifted substitution cannot create that body. Thus the only new case is a variable u at that position filled by the actual argument I(Y). This proves the asserted form of b. From this creation through to the chosen report the pair has surviving copies, in particular in the first product at i.
+
+The argument was supplied under no binder. All later copies of that identity within the traced pair have exactly its old annotation up to weakening. Substitution for a surrounding binder introduced since the supply cannot affect it, and head steps never reduce inside the identity. The selected copy has an infinite continuation. Hence Y is ready and fails Project-accessibility, by reflection of readiness and preservation of accessibility under renaming of a typed term (section 4). The open occurrence (u h) a gives activity without even using compatible reduction. This proves the Blocked and Project claims.
+
+Finally trace the supplied immediate argument backwards. A head step never contracts inside an argument. An immediate identity in a substituted body either was an immediate identity already or was a variable replaced by the contracted redex's own immediate identity argument. In a copied argument trace the occurrence there. These cases preserve the label of the identity and express its later annotation as a substitution instance of its earlier one. They lead to the claimed unlabelled argument at the cut.
+
+**Consequence for prepared terms.** In a prepared start only a marked copy of G can contain such an immediate argument. The same conclusion holds after a cut, with one qualification. On successful head paths group the three steps at a marked G into a single passage from G X T k to k I(X), keeping any trailing arguments. With fewer than three it could not reach a product. Other head steps copy or discard whole marked functions since they are closed. A report internal to an intact G gives only a lambda-free annotation with no possible infinite continuation.
+
+Outside intact copies, any immediate identity argument at a cut must therefore come from a previous such passage. This follows by the same backwards argument. Its annotation has stayed unchanged up to weakening since it was released at the head. An unready such annotation cannot later become ready. Consequently each cut requires a **new** passage through some marked G, whose released identity is subsequently supplied and actually reported. In particular finitely many such passages cannot sustain an infinite path. Since there are finitely many original copies, one of them must account for infinitely many passages through its descendants.
+
+**Full Q038.** The label proof works for Q038 if one tracks the selected lambda h instead. The unlabelled choice again requires a new wrapper after the cut, with the same open (u h) a and an active identity supply. The identity annotation need not be unlabelled. The selected term is the binder annotation, which may undergo substitutions after the supply. There is no proof here that this gives a Blocked step or that the Project reports form a Q038 path. The E row above exhibits the disagreement.
+
+### The actual source of the reported type
+
+**Further ordinary proof.** In G itself the open identity annotation is just a variable. Does this account for the whole obstruction? To test that, follow variables to the arguments that fill them, including when a head computation returns a bare variable. This gives a stronger necessary condition on the syntax at **every** cut n of an infinite Project path.
+
+In addition to the conclusions above we can require an occurrence W in mₙ with all the following properties.
+
+1. W is either Z itself in the immediate argument I(Z), or an immediate application argument somewhere in mₙ.
+2. W reaches v b₁ … bₖ by head steps with **k ≥ 1**, where v is bound by a lambda enclosing W in mₙ.
+3. The actual bad annotation Y has a head path to Wσ for some substitution σ. In particular this instance has the same first product as Y, and itself fails Project-accessibility.
+
+In a prepared initial term the first alternative cannot work. Each eligible Z inside G is just a variable. Nor does any immediate argument inside G reach a nonempty variable spine. Thus the **written term outside the marked functions** must supply such an argument. The test concerns only the indicated argument positions.
+
+**Proof.** Give every lambda annotation and every immediate application argument a tag. Tags do not affect the raw computation. Write green if the expression is ready, a reference to x if it heads to the bare variable x, and red otherwise. These tests are disjoint by determinism. Use them only at the cut. Later tags are inherited as follows.
+
+In a substitution provide each image with its own tag in addition to any tags inside it. Replace a tag referring to x by the supplied tag of the image of x. Leave green and red unchanged. Lift under binders by weakening older references and using the new variable's own reference. At a head contraction use the tag on the actual argument for the removed variable. References in the surrounding context stay references to their respective variables. At a report retain all tags inside the chosen expression. As usual, surrounding variables remain available. These operations commute with composition of tagged substitutions. For a tag this is just two successive lookups in the reference case, and for terms use structural recursion. In particular tagged head steps commute with substitution, including when the step consumes an argument whose tag refers to an older variable.
+
+Use an inductive record with the immediate child entries as before. At each of the two kinds of tagged position impose the following extra field.
+
+* For green, require a head path to a product with a record **at that product**.
+* For a reference to x, require a head path to x.
+* For red, impose no condition.
+
+In particular the field for a reference has no recursive premise. For transport require each tagged image to have a record and satisfy its own field under all renamings. Induct on the record. The green field maps by head simulation and induction on the product entry. A reference path now leads to the image of x, so append the path in its tag field when there is one and use the supplied product record if green. Red is unchanged. Lifting is valid by composition of renamings. Thus variable images also prove stability under renaming, including for a tagged expression with its field. A root step preserves the record by using the argument and its field in this transport. A left step leaves its argument field untouched. Consequently the initial record exists by structural induction, using head preservation on the previously constructed child record at each green field.
+
+Induction on this record as above rules out an infinite path choosing only green annotations. A reference cannot be chosen because an actual report is ready by typing and a reference heads to a bare variable. Hence some choice is red. Direct uses and pre-existing pairs at the cut have green annotations, which stay green. Repeat the preceding backward argument for a new pair, this time at the red choice. The tag at the identity annotation was already red at the supply, since copies under weakening cannot change a reference to red.
+
+Trace that red tag back from the supply. While inherited as red, the associated expression is just a substitution instance of the older one. When it came through a reference, the older expression had a head path to a variable, so the new expression heads to the actual argument up to weakening. Continue tracing the argument's tag. Each change of position goes back through a contraction, so this process ends. Compose the paths using stability of head steps under substitution. Without any reference transfer this ends at Z as above. With a transfer it ends at an argument W of an application at the cut. Head steps never rewrite inside such argument positions. Neither taking a subterm nor copying an argument introduces a new application node. This gives 1 and the path in 3.
+
+At the cut W was red, so it reached neither a product nor a bare variable. Pull the successful head computation of Wσ back through σ. Each open head step maps to the corresponding actual one. Since the actual product is reached in finitely many steps, the open computation must stall at a variable with arguments. A lambda or sort stuck at the head cannot account for the first step without an open predecessor. Zero arguments would give a reference. Only variables bound by enclosing lambdas at the cut can have nonvariable images, since all substitutions here come from head contractions. This proves 2. Determinism gives the remaining assertion in 3.
+
+**Control for the stronger condition, on paper.** In the previous container replace test(E,G) everywhere in its definition by
+
+    (λw:B. λk:(A(w ★) → ★). G (w ★) (λv:A(w ★). ★) k) (λx:★. E) handler.
+
+The body is well typed with the variable k at the displayed type. After substituting for w, the handler fits by conversion since Y = (λx:★. E) ★ reduces to B. The closed container is again an ordinary target. The written argument W = w ★ has a nonempty variable spine before substitution. The two outer contractions lead to test(Y,G), with W instantiated to the actual identity annotation Y. Its active supply gives a wrapper that reports Y and selects B. Y heads to E, so both continuations stop. There are no other infinite paths here. Inside the displayed syntax all lambda annotations have nonapplication roots, and the same holds in frame(I(Y)), so the structural argument for the earlier controls applies. The new occurrence test is necessary only.
+
+### Choosing the new wrapper immediately
+
+**Ordinary corollary, with no negative accessibility test in the step.** For any typed start an infinite Project path exists from it if and only if an infinite path exists from that same start consisting of the following finite segments.
+
+1. Set the three kinds of tags afresh. Take zero or more Project steps choosing green annotations, carrying the tags along.
+2. On this subject's head path, supply I(Y) by a contraction with the displayed open (u h) a under h. In the resulting first product take a Project step at a surviving copy of the wrapper created by this contraction. Require the reported annotation to be red. End the segment here.
+
+For the forward implication choose the **first** red report j after setting the tags. All steps up to but excluding i in the argument above are green. At i choose the surviving wrapper immediately, even if i < j. The identity's tag is already red at the supply and remains red in this copy. The newly chosen child is a weakening of Y. Since Y fails accessibility, so does the child by [reflectProject](../formal/FrontierResearch/WrappedCalls/Projection.lean). The child has an ordinary typing by generation. Repeat by classical choice. Conversely each segment is nonempty and consists of actual Project steps, so concatenate them. On any such infinite path each final supply is also Blocked, by preservation of accessibility under typed renaming applied contrapositively.
+
+From any one start the tree of green prefixes is finite. Its branching is finite by head determinism and the finite syntax at the first product. Induct on accessibility for green choices, taking the finite union of the immediate subtrees. Each last step also has only finitely many witnesses on the finite head path and in that product. This is a mathematical finiteness assertion. Classifying tags or detecting that no product will appear need not be computable by this argument.
+
+### Limit and next question
+
+There is still no proof that all such paths end and no typed counterexample. A weak reduction to B can erase all of the relevant syntax. The path result excludes a last supply followed by endless copying, but a finite term can duplicate its own supplying functions. Can the successive segments above keep reporting instances of a nonempty variable spine while each new wrapper survives into the first product of its own supplying step? The earlier infinite loop discards its identity and fails this survival requirement. The example with w meets the new occurrence and survival tests but gives no infinite continuation. The full Q038 question and historical expansion postponement remain open.
+
+### Reproduction of the Lean results in section 8
+
+The source and [checker](../experiments/blocked-calls/product/replay.py) are at `1e0746d3b58731a4127ab36cf18f93208816ff30`. Main was `9e299dc2ea7dddd1788305d91e9b6bc01072d1aa` at continuation. Use a clean checkout, Lean 4.33.1, Python 3.12.5 and a fresh external output directory.
+
+    export LEAN_NUM_THREADS=1
+    python3.12 -B experiments/blocked-calls/product/replay.py
+    python3.12 scripts/reproduce.py --output /tmp/tlca23-product-infrastructure
+
+The [fresh replay receipt](../results/blocked-calls/product/replay.json) covers 76 public theorems in 14 new modules through `Product.Finite` and kernel replay with imports. The exact statement digest and source checksums are in the receipt. Of the 76, 18 use no axioms, 5 use only `propext`, 42 use `propext` and `Quot.sound`, and 11 also use `Classical.choice`. The text checker accepted the original output and rejected a missing name, a dropped negation, substitution of `sorryAx` for `Quot.sound`, and an omitted audit line. The bounded certificate checks are only for positive typings by soundness. No negative claim uses a bound. There was no random search.
+
+The later arguments about labelled paths, the origin of W, the additional control with w and the finite segments are **ordinary proofs only**. The last command checks repository infrastructure separately. Shared imports, audits, integration and review remain with the lead.
