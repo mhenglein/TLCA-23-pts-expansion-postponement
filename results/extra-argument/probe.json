@@ -1,0 +1,102 @@
+{
+  "sha256": "a8794d6c9e0edfc3ee38683c1ee419ab541a85207be4b78357435f252d69d364",
+  "stages": 8,
+  "head_limit": 48,
+  "raw": {
+    "plain": {
+      "status": "PASS",
+      "visits": 8,
+      "head_steps": [
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "internal_steps": 0
+    },
+    "packed": {
+      "status": "PASS",
+      "visits": 8,
+      "head_steps": [
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "internal_steps": 0
+    },
+    "changing": {
+      "status": "PASS",
+      "visits": 8,
+      "head_steps": [
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "internal_steps": 16
+    },
+    "mixed_0r_then_e": {
+      "status": "PASS",
+      "visits": 8,
+      "head_steps": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "internal_steps": 0
+    },
+    "mixed_1r_then_e": {
+      "status": "PASS",
+      "visits": 16,
+      "head_steps": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "internal_steps": 0
+    },
+    "mixed_3r_then_e": {
+      "status": "PASS",
+      "visits": 32,
+      "head_steps": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "internal_steps": 0
+    }
+  },
+  "finite_r_visits": 8,
+  "positive": 1,
+  "negative": 4,
+  "one_step_budget": "UNKNOWN",
+  "infinite_all_r_in_three_sort_table": "UNKNOWN"
+}
