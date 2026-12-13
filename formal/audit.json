@@ -14043,7 +14043,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.embed",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14051,7 +14051,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.restore",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14059,7 +14059,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.loose",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14067,7 +14067,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.strict",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14075,7 +14075,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.unbind",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14083,7 +14083,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.unpack",
-      "module": "FrontierResearch.Singleton",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14091,7 +14091,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.demand",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14099,7 +14099,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.ordinary",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14107,14 +14107,14 @@
     },
     {
       "name": "FrontierResearch.OneEntry.Square.conv",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.OneEntry.weakOfSingle",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14122,7 +14122,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.weakOfClosed",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14130,14 +14130,14 @@
     },
     {
       "name": "FrontierResearch.OneEntry.weakOfExact",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "propext"
       ]
     },
     {
       "name": "FrontierResearch.OneEntry.shifted",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14145,7 +14145,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.packSteps",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14153,7 +14153,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.sufficient",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14161,7 +14161,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.weakCriterion",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14170,7 +14170,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.exactCriterion",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14179,7 +14179,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.singleCriterion",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14188,7 +14188,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.closedCriterion",
-      "module": "FrontierResearch.SingletonTest",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14197,7 +14197,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.Control.square",
-      "module": "FrontierResearch.SingletonControl",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14205,7 +14205,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.Control.mismatch",
-      "module": "FrontierResearch.SingletonControl",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14213,7 +14213,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.Control.answer",
-      "module": "FrontierResearch.SingletonControl",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
@@ -14221,7 +14221,7 @@
     },
     {
       "name": "FrontierResearch.OneEntry.Control.missing",
-      "module": "FrontierResearch.SingletonControl",
+      "module": "FrontierResearch",
       "allowed_axioms": [
         "Quot.sound",
         "propext"
