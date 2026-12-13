@@ -358,6 +358,42 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Growth.expose",
+      "module": "FrontierResearch.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Growth.input",
+      "module": "FrontierResearch.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Growth.upper",
+      "module": "FrontierResearch.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Growth.lower",
+      "module": "FrontierResearch.Growth",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Growth.second",
+      "module": "FrontierResearch.Growth",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

@@ -45,3 +45,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Budget.productCriterion
 #print axioms FrontierResearch.Budget.Control.family
 #print axioms FrontierResearch.Budget.Control.sharp
+#print axioms FrontierResearch.Growth.expose
+#print axioms FrontierResearch.Growth.input
+#print axioms FrontierResearch.Growth.upper
+#print axioms FrontierResearch.Growth.lower
+#print axioms FrontierResearch.Growth.second
