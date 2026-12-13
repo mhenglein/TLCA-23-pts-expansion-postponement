@@ -26,6 +26,7 @@ import FrontierResearch.DirectedTest
 import FrontierResearch.SignedTest
 import FrontierResearch.GapTest
 import FrontierResearch.TwinTest
+import FrontierResearch.CastHead
 namespace FrontierResearch
 open Tm
 
