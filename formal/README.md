@@ -153,3 +153,7 @@ Of the 20 new audit entries, Jump.accessible, Loop.left and Loop.unfoldCall use 
 ## Directed walks of opposite parity
 
 [Maximal](FrontierResearch/Maximal.lean) proves the chain-union principle. [Interval](FrontierResearch/Interval.lean) applies it to the argument classes and [Directed](FrontierResearch/Directed.lean#L73-L120) gives the criterion with repeated forward walks. [DirectedTest](FrontierResearch/DirectedTest.lean) separates nonempty walks, directed returns and graph kernels. These are abstract controls. [Proof](../research/claims/C035.md) · [Review and 27 audits](../reviews/directed.md)
+
+## Closed walks in the rules
+
+[RuleRoute](FrontierResearch/RuleRoute.lean) counts domain steps modulo two. [Barrier](FrontierResearch/Barrier.lean) compares lists after substitution. [ConflictList](FrontierResearch/ConflictList.lean) excludes opposite parities at a gap. [LocalSign](FrontierResearch/LocalSign.lean) proves the finite case. [SignedRules](FrontierResearch/SignedRules.lean#L20-L73) gives the local and unrestricted-size versions and the rank corollary. [SignedTest](FrontierResearch/SignedTest.lean) checks a product with a variable child, both strictness examples and failure of the converse. [Proof](../research/claims/C036.md) · [Review and 35 audits](../reviews/signed-rules.md)

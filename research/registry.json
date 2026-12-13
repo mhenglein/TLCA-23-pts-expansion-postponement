@@ -65,7 +65,7 @@
     },
     {
       "id": "A003",
-      "title": "Raw \u03b2 confluence and structural transport",
+      "title": "Raw β confluence and structural transport",
       "status": "completed",
       "owner": "Codex TLCA-23",
       "path": "research/approaches/A003.md",
@@ -2204,10 +2204,10 @@
     {
       "id": "Q032",
       "title": "Can ranks and alternating product rules be combined without restricting axioms?",
-      "status": "open",
+      "status": "resolved",
       "owner": "Unassigned",
       "path": "research/questions/Q032.md",
-      "next_step": "Try to combine ranks with colours in Q032.",
+      "next_step": "C036 proves the rank criterion. Try Q034 for some odd walks.",
       "depends_on": [
         "C014",
         "C034"
@@ -2297,6 +2297,76 @@
         "formal/FrontierResearch/Interval.lean",
         "formal/FrontierResearch/Directed.lean",
         "formal/FrontierResearch/DirectedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A049",
+      "title": "Signed walks in the product rules",
+      "status": "completed",
+      "owner": "Codex TLCA-23",
+      "path": "research/approaches/A049.md",
+      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "depends_on": [
+        "Q032",
+        "C035",
+        "C024",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RuleRoute.lean",
+        "formal/FrontierResearch/Barrier.lean",
+        "formal/FrontierResearch/ConflictList.lean",
+        "formal/FrontierResearch/LocalSign.lean",
+        "formal/FrontierResearch/SignedRules.lean",
+        "formal/FrontierResearch/SignedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/signed-rules.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Odd domain parity is necessary for failure",
+      "status": "established",
+      "owner": "Codex TLCA-23",
+      "path": "research/claims/C036.md",
+      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "depends_on": [
+        "A049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RuleRoute.lean",
+        "formal/FrontierResearch/Barrier.lean",
+        "formal/FrontierResearch/ConflictList.lean",
+        "formal/FrontierResearch/LocalSign.lean",
+        "formal/FrontierResearch/SignedRules.lean",
+        "formal/FrontierResearch/SignedTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/signed-rules.md"
+      ]
+    },
+    {
+      "id": "Q034",
+      "title": "Must an odd closed walk be able to reach an active sort?",
+      "status": "open",
+      "owner": "Unassigned",
+      "path": "research/questions/Q034.md",
+      "next_step": "Test whether an odd walk must be able to reach an active sort in Q034.",
+      "depends_on": [
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RuleRoute.lean",
+        "formal/FrontierResearch/Barrier.lean",
+        "formal/FrontierResearch/ConflictList.lean",
+        "formal/FrontierResearch/LocalSign.lean",
+        "formal/FrontierResearch/SignedRules.lean",
+        "formal/FrontierResearch/SignedTest.lean",
         "formal/audit.json"
       ],
       "reviews": []

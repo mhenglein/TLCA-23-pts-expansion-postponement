@@ -86,6 +86,8 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 
 [C035](research/claims/C035.md) strengthens the odd-walk criterion. Each failure gives nonempty even and odd walks to the same next triple, repeated indefinitely and following arrows forward. [Q033](research/questions/Q033.md) asks whether every intermediate triple can have a lambda subject with a reduction-only proof.
 
+[C036](research/claims/C036.md) answers [Q032](research/questions/Q032.md). Historical EP holds if every closed walk from product results to inputs has an even number of domain steps. For one judgment a single supporting finite table with this property suffices. The [examples](formal/FrontierResearch/SignedTest.lean) prove the converse false. [Q034](research/questions/Q034.md) tests allowing some odd walks. The unrestricted [one-contraction test](research/claims/C032.md) remains open.
+
 | Work | Session | Evidence |
 |---|---|---|
 | A001 | TLCA-23 sources | Source review e5a8e43 |
@@ -135,5 +137,6 @@ Exact assigned images in [Q013](research/questions/Q013.md) can be restored when
 | A046, C034 | TLCA-23 tree-colour | Arbitrary axioms under alternating product rules 45a9809 |
 | A047 | TLCA-23 colour-paper | Alternating product rules 2cbd194 |
 | A048, C035 | TLCA-23 directed | Repeated forward walks of opposite parity 27c96f5 |
+| A049, C036 | TLCA-23 signed-rules | Even domain parity on closed rule walks 56491e1 |
 
 [Plan](research/PLAN.md) · [Index](research/INDEX.md) · [Formal checks](formal/README.md)

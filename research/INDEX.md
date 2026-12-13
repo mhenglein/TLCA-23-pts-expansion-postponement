@@ -198,6 +198,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
 
+- [A049: Signed walks in the product rules](../research/approaches/A049.md) (completed)
+  - Owner: Codex TLCA-23
+  - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -340,6 +344,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23
   - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
 
+- [C036: Odd domain parity is necessary for failure](../research/claims/C036.md) (established)
+  - Owner: Codex TLCA-23
+  - Next: Test whether an odd walk must be able to reach an active sort in Q034.
+
 ## Experiments
 
 No records yet.
@@ -470,10 +478,14 @@ No records yet.
   - Owner: Unassigned
   - Next: C034 removes the axiom condition. Test combining colours and ranks in Q032.
 
-- [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (open)
+- [Q032: Can ranks and alternating product rules be combined without restricting axioms?](../research/questions/Q032.md) (resolved)
   - Owner: Unassigned
-  - Next: Try to combine ranks with colours in Q032.
+  - Next: C036 proves the rank criterion. Try Q034 for some odd walks.
 
 - [Q033: Can all the walks use actual lambda terms with reduction-only proofs?](../research/questions/Q033.md) (open)
   - Owner: Unassigned
   - Next: Test using actual reduction-only lambda proofs throughout the walks in Q033.
+
+- [Q034: Must an odd closed walk be able to reach an active sort?](../research/questions/Q034.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether an odd walk must be able to reach an active sort in Q034.

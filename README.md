@@ -1,12 +1,14 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
-[Alternating product rules](output/pdf/alternating-products.pdf) · [Lean theorem](formal/FrontierResearch/RuleColour.lean#L76) · [Independent proof review](reviews/tree-colour.md) · [Paper review](reviews/alternating-paper.md) · [Prior work](sources/README.md)
+[Odd domain parity](research/claims/C036.md) · [Lean theorem](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Independent review](reviews/signed-rules.md) · [Earlier paper](output/pdf/alternating-products.pdf) · [Prior work](sources/README.md)
 
 **The printed replacement is false. The historical question remains open for arbitrary specifications.** In the [printed rule](https://tlca.di.unito.it/opltlca/problem23.pdf) the old type reduces to the new one. [Pollack and Poll](sources/README.md) require the new type to be sorted and to reduce to the old one.
 
 Take two sorts o and i. Allow only o:o and the product rule (o,o,i). Declare x:o. Ordinary conversion gives x the type (λy:o.y) o. One historical expansion also works. The printed rules can only give x the type o. [Lean example](formal/FrontierResearch/Functions.lean)
 
-**[Alternating product rules suffice](research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. The rule (★,★,★) is still open. [Lean theorem](formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
+**[A failure needs an odd closed walk](research/claims/C036.md)** in every set of rules supporting the judgment. Start at a product’s result sort. Move to either input. Count only moves to the domain. If every return to the start has even count, historical postponement holds, with arbitrary axioms. The converse fails even for simple types. [Proof](formal/FrontierResearch/SignedRules.lean#L20-L73) · [Examples](formal/FrontierResearch/SignedTest.lean)
+
+**[Alternating product rules suffice](research/claims/C034.md)** with arbitrary axioms. Colour the sorts red or blue. Each product must have its codomain's colour and the opposite colour to its domain. A single type can have sorts of both colours. This test misses the rule (★,★,★). [Paper](output/pdf/alternating-products.pdf) · [Paper review](reviews/alternating-paper.md) · [Proof review](reviews/tree-colour.md) · [Lean theorem](formal/FrontierResearch/RuleColour.lean#L63-L76) · [Two-sort example](formal/FrontierResearch/ColourConflictTest.lean#L8-L55)
 
 **[Every failure forces repeated forward walks](research/claims/C035.md)** in the argument tests below. Each triple in a sequence reaches the next by both an odd and an even number of forward steps. Both lengths are positive. This need not give a directed cycle. [Lean proof](formal/FrontierResearch/Directed.lean#L94-L120) · [Examples](formal/FrontierResearch/DirectedTest.lean)
 
