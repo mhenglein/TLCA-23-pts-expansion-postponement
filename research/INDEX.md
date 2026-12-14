@@ -510,6 +510,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 two identities
   - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
 
+- [A127: Stopping a marked spine after a dependent call](../research/approaches/A127.md) (completed)
+  - Owner: Codex TLCA-23 dependent last call
+  - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -911,6 +915,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C100: Two supplied identities and arbitrarily late loss](../research/claims/C100.md) (established)
   - Owner: Codex TLCA-23 two identities
   - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
+
+- [C101: Cofinal sorting after a dependent last application](../research/claims/C101.md) (established)
+  - Owner: Codex TLCA-23 dependent last call
+  - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
 
 ## Experiments
 

@@ -4801,6 +4801,32 @@
       ]
     },
     {
+      "id": "A127",
+      "title": "Stopping a marked spine after a dependent call",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent last call",
+      "path": "research/approaches/A127.md",
+      "next_step": "Can several successive inputs influence the final return while preserving cofinal sorting?",
+      "depends_on": [
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C092",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "formal/FrontierResearch/LastCallCofinal.lean",
+        "formal/FrontierResearch/LastCallFinal.lean",
+        "formal/FrontierResearch/LastCallFixed.lean"
+      ],
+      "reviews": [
+        "reviews/last-call.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6215,6 +6241,41 @@
       ],
       "reviews": [
         "reviews/two-actuals.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "Cofinal sorting after a dependent last application",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent last call",
+      "path": "research/claims/C101.md",
+      "next_step": "Can several successive inputs influence the final return while preserving cofinal sorting?",
+      "depends_on": [
+        "A127",
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C092",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "formal/FrontierResearch/LastCall.lean",
+        "formal/FrontierResearch/LastCallBoundary.lean",
+        "formal/FrontierResearch/LastCallCofinal.lean",
+        "formal/FrontierResearch/LastCallControl.lean",
+        "formal/FrontierResearch/LastCallDevelopment.lean",
+        "formal/FrontierResearch/LastCallFinal.lean",
+        "formal/FrontierResearch/LastCallFixed.lean",
+        "formal/FrontierResearch/LastCallNormal.lean",
+        "formal/FrontierResearch/LastCallSpine.lean",
+        "formal/FrontierResearch/LastCallTelescope.lean",
+        "formal/FrontierResearch/LastCallTyping.lean"
+      ],
+      "reviews": [
+        "reviews/last-call.md"
       ]
     }
   ]
