@@ -102,6 +102,7 @@ import FrontierResearch.PredicateHeadTests
 import FrontierResearch.DependentReadHandles
 import FrontierResearch.ResidualCallHandles
 import FrontierResearch.DomainDescentCheck
+import FrontierResearch.InteriorSupplyFinal
 namespace FrontierResearch
 open Tm
 
