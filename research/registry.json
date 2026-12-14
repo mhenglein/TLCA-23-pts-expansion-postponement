@@ -5072,6 +5072,34 @@
       ]
     },
     {
+      "id": "A137",
+      "title": "Can one recover a later argument whose type depends on an earlier one?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent arguments",
+      "path": "research/approaches/A137.md",
+      "next_step": "Can the failed comparison be localized at the actual substitution used in the enclosing typing?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C092",
+        "C097",
+        "C099",
+        "C100",
+        "C105",
+        "C110"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "formal/FrontierResearch/DependentReadHandles.lean",
+        "formal/FrontierResearch/DependentReadLate.lean",
+        "formal/FrontierResearch/DependentReadPreserve.lean",
+        "formal/FrontierResearch/DependentReadRecord.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-read.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6866,6 +6894,54 @@
       ],
       "reviews": [
         "reviews/predicate-head.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Reading dependent arguments at the first loss of sorting",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent arguments",
+      "path": "research/claims/C111.md",
+      "next_step": "Can the failed comparison be localized at the actual substitution used in the enclosing typing?",
+      "depends_on": [
+        "A137",
+        "C075",
+        "C089",
+        "C092",
+        "C097",
+        "C099",
+        "C100",
+        "C105",
+        "C110"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "formal/FrontierResearch/DependentRead.lean",
+        "formal/FrontierResearch/DependentReadApply.lean",
+        "formal/FrontierResearch/DependentReadChain.lean",
+        "formal/FrontierResearch/DependentReadControl.lean",
+        "formal/FrontierResearch/DependentReadCross.lean",
+        "formal/FrontierResearch/DependentReadEvent.lean",
+        "formal/FrontierResearch/DependentReadExamples.lean",
+        "formal/FrontierResearch/DependentReadFactor.lean",
+        "formal/FrontierResearch/DependentReadHandles.lean",
+        "formal/FrontierResearch/DependentReadInputs.lean",
+        "formal/FrontierResearch/DependentReadLate.lean",
+        "formal/FrontierResearch/DependentReadLoss.lean",
+        "formal/FrontierResearch/DependentReadMap.lean",
+        "formal/FrontierResearch/DependentReadPack.lean",
+        "formal/FrontierResearch/DependentReadPass.lean",
+        "formal/FrontierResearch/DependentReadPreserve.lean",
+        "formal/FrontierResearch/DependentReadProject.lean",
+        "formal/FrontierResearch/DependentReadRecord.lean",
+        "formal/FrontierResearch/DependentReadReturn.lean",
+        "formal/FrontierResearch/DependentReadShift.lean",
+        "formal/FrontierResearch/DependentReadTrace.lean",
+        "formal/FrontierResearch/DependentReadUse.lean",
+        "formal/FrontierResearch/DependentReadWatch.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-read.md"
       ]
     }
   ]
