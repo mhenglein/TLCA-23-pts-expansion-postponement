@@ -371,3 +371,21 @@ A single variable can witness loss of every sort on every reduct of the codomain
 No normal form is needed to follow a failure through further requests. An application step gives permanent loss of every sort in the generic codomain. A rule step gives permanent loss at a specified sort. Functionality or total product availability excludes the latter.
 
 [C104](../research/claims/C104.md) · [Pointwise test](FrontierResearch/NormalLossCriterion.lean) · [Change the last domain](FrontierResearch/NormalLossRecast.lean) · [Prescribed first loss](FrontierResearch/NormalLossDelay.lean) · [Long tests](FrontierResearch/NormalLossFinal.lean) · [Review](../reviews/normal-loss.md)
+
+## Polymorphic arrow trees
+
+[C105](../research/claims/C105.md) · [Projection](FrontierResearch/PolyReturnProject.lean) · [Multiple parameters](FrontierResearch/PolyReturnWatch.lean) · [Substitution](FrontierResearch/PolyReturnUse.lean) · [Last argument](FrontierResearch/PolyReturnBoundary.lean) · [Round six](FrontierResearch/PolyReturnSix.lean) · [Separation](FrontierResearch/PolyReturnControl.lean) · [Review](../reviews/poly-return.md)
+
+At an isolated sort e with the mixed rules, apply Tree.family and Tree.normal to transport through any two expansions of a closed tree. The finite tree grammar allows arbitrary nesting of ΠX:e and independent arrows. The more general Scheme.arrow has a separate sorting premise. Raw substitution does not decide cofinal sorting.
+
+## Fixed predicate application
+
+[C106](../research/claims/C106.md) · [Types](FrontierResearch/FixedPredicate.lean) · [Tracking](FrontierResearch/FixedPredicateTrack.lean) · [Unary identity](FrontierResearch/FixedPredicateOnce.lean) · [Tests](FrontierResearch/FixedPredicateTests.lean) · [Normal forms](FrontierResearch/FixedPredicateFinal.lean) · [Review](../reviews/fixed-predicate.md)
+
+The fields of FixedPredicate.universal and FixedPredicate.single are individual equivalences. The first declaration change uses the fixed order X,F,x. The monoSupply and monoCall fields use the same unary identity at J, with requested type J → J′.
+
+## Comparison at one closed predicate
+
+[C107](../research/claims/C107.md) · [Pair](FrontierResearch/PredicateBinderCompare.lean) · [Normal input](FrontierResearch/PredicateBinderBoundary.lean) · [Pointwise result](FrontierResearch/PredicateBinderExact.lean) · [Tests](FrontierResearch/PredicateBinderTests.lean) · [Restrictions](FrontierResearch/PredicateBinderFinal.lean) · [Review](../reviews/predicate-binder.md)
+
+Use PredicateBinder.universal or single for all predicates, normalTests or weakTests for Six. In PairData the second path must be weak-head. The comparison asks for some sorted reduct of the exposed return.
