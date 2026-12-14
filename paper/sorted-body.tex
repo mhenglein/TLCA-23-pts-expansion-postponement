@@ -75,7 +75,7 @@ Write \(\unif(I,a)\) for the following property. Take any simultaneous substitut
  \ \Longrightarrow\
  \exists U,\quad T[a\sigma/x]\red U,\quad \Delta\R b[a\sigma/x]\ty U .
 \]
-A map can turn a variable into a product, so we check \(\nf\) again after applying it. We choose the body only then. The target sort or type of \(a\) need not be known in advance.
+A map can turn a variable into a product, so we check \(\nf\) again after applying it. We choose the body only then. We require no typing of \(a\) in advance.
 
 \begin{theorem}\label{point}
 The following conditions are equivalent.
@@ -127,7 +127,11 @@ It suffices instead to ask for recovery of \(P(g\,e)\) in the construction above
 EP gives the exact sort by ordinary conversion of \(g\,e\) to \(I\), then substitution into \(\chk{x}\). Conversely Theorem~\ref{point} gives a sorted assignment to \(g\,e\), since it has no distinct reduct. Finish as above. No bound on the terms inside \(I,W\) follows.
 \end{proof}
 
-The \Lean{SortedBodyTest}{15-L25}{formal test} admits any prefix ending in \(g\), with \(I\ty e\) and \(g\,e\ty J\) by \(R\), a root step \(I\one J\), and all assignments of \(g\,e\) below \(J\). Every reduct of \(J\) must be an application whose function is not a lambda. We can exclude cases where a finite sequence of changes from \Cite{078} takes \(I\) to an assignment of \(g\,e\). Such changes preserve sorting, so Theorem~\ref{point} already gives the result there.
+The \Lean{SortedBodyTest}{15-L25}{formal test} admits any prefix ending in \(g\), with \(I\ty e\) and \(g\,e\ty J\) by \(R\), a root step \(I\one J\), and all assignments of \(g\,e\) below \(J\). Every reduct of \(J\) must be an application whose function is not a lambda. The final premise is
+\[
+ \neg\exists U,\quad \mathsf{Run}(I,U)\ \land\ \Gamma\R g\,e\ty U,
+\]
+where \(\Gamma\) includes \(g\) and \Lean{ArgumentCriterionRun}{9-L22}{\(\mathsf{Run}\)} chains the changes of \Cite{078}. Indeed a chain preserves sorting and implies reduction. If such a \(U\) exists, it has sort \(e\) and \(I\equiv U\). Theorem~\ref{point} applies with \(Y=U\).
 
 \newpage
 \section{How small can a failure be?}
