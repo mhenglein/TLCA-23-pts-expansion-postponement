@@ -4,6 +4,8 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. Historical expansion postponement remains open.
+
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
 **[What must go wrong inside a declaration?](research/claims/C091.md)** Convertible assignments survive dependent applications. A failure of the fixed tests requires a call in a source declaration with normal operands at a sorted normal product. Its argument must be a lambda outside the earlier sufficient classes. Losing a normal form alone cannot decide the question. [Lean](formal/FrontierResearch/DependentTransportCriterion.lean) · [Checks](reviews/dependent-transport.md)
