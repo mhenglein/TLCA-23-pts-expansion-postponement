@@ -165,4 +165,73 @@ At \GH{reviews/variable-arguments.md}{the reviewed revision} run \texttt{python3
 \bibitem{prior} TLCA 23 research notes. \GH{output/pdf/reduced-argument.pdf}{When a reduced argument has the required type}, \Cite{075}.
 \bibitem{tests} TLCA 23 research notes. \Cite{001}, \Cite{024}, \Cite{029}, \Cite{055}, \Cite{068}, \Cite{076}.
 \end{thebibliography}\endgroup
+
+\newpage
+\appendix
+\newcommand{\NewProof}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/53f5b0e0a7679b4cdee493ea494a31c70da187e0/formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\section{When a sort can replace the variable}
+
+Call a term \emph{stationary} if it has no distinct beta reduct. A step returning to the same term is allowed. Call it \emph{inert} here if it is stationary and its outer constructor is not a lambda. The latter condition allows lambdas inside the term. Every variable and every sort is inert.
+
+\begin{theorem}\label{inert}
+For any pure type specification, Theorem~\ref{app} holds with any inert term \(a\) in place of \(z\). In particular,
+\[
+ \frac{\Gamma\R f\ty [\Pi x\ty A.B]\qquad A\red L\qquad \Gamma\R e\ty L}
+      {\Gamma\R f\,e\ty [B[e/x]]}
+ \qquad(e\text{ a sort}).
+\]
+\end{theorem}
+
+The key is closure of \(\chg\) under simultaneous substitutions with inert images. The level of a binder matters. For example, if variable zero is \(z\), then \(z\,e\) is inert. At level one we may replace \(z\) by \(\lambda u\ty e.e\). Hence \(z\,e\) need not be stable at one.
+
+\begin{lemma}\label{stationary}
+If \(T\) is stationary and every image of \(\sigma\) is inert, then \(T\sigma\) is stationary.
+\end{lemma}
+\begin{proof}
+Use parallel beta reduction, which allows simultaneous steps in subterms and a root contraction with parallel steps in its body and argument. Its reflexive transitive closure is \(\red\). A parallel step after renaming comes from a parallel step before renaming, by inspection of the rules. Thus renamings preserve inertness. In particular the lifted substitution still has inert images.
+
+More generally, if \(m\sigma\) steps in parallel to \(n\), then \(m\) steps in parallel to some \(p\) with \(p\sigma=n\). Induct on \(m\). A variable image cannot change. At a binder lift the map. The only nonstructural case is a root contraction at an application. A lambda in function position must already have been there before substitution, since no variable image is a lambda. Use the induction hypotheses in the body and argument and commute substitution with instantiation. For stationary \(m\) we get \(p=m\), hence \(n=m\sigma\). Iterate.
+\end{proof}
+
+\paragraph{A factorisation.}
+Recall that \(T\) is stable at \(k\) when \(T\delta\) is stationary for every map \(k\to0\) of Section~2. Suppose \(\sigma i\) is inert for \(i\ge k\), with no assumption below \(k\). Then \(T\sigma\) is still stationary. Indeed, use the old map
+\[
+ \delta i =
+ \begin{cases}
+     (\sigma i)[j\mapsto 2j] & i<k,\\
+     \text{variable }2i+1 & i\ge k .
+ \end{cases}
+\]
+The first line doubles the free indices. Follow by the substitution sending \(2j\) to variable \(j\), and \(2i+1\) to \(\sigma i\) for \(i\ge k\). Leave unused odd indices alone. This second substitution has only inert images. It takes the stationary term \(T\delta\) to \(T\sigma\), so Lemma~\ref{stationary} applies.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{inert}]
+Allow \(\sigma\) from \(k\) to \(l\) if \((\sigma i)\tau\) is inert for every \(i\ge k\) and every old map \(\tau:l\to0\). If \(T\) is stable at \(k\), the factorisation gives stationarity of \((T\sigma)\tau\), so \(T\sigma\) is stable at \(l\). These maps lift from \(k+1\) to \(l+1\). Given a later map from \(l+1\) to zero, dropping its newest image gives an old map from \(l\) to zero acting on the unshifted images.
+
+The substitution induction of \cite{prior}, Lemma~2, uses its output map condition only to lift the map at structural binders and transport stability at a retained call. The conversion and variable hypotheses of that lemma stay unchanged. Thus its conclusion holds for the new maps. Apply it with identity image lists and all variables available, substituting \(\sigma\) on both sides. The variable hypotheses hold by reflexivity of a round. Iterate to obtain
+\[
+                     m\W{k}n\quad\Longrightarrow\quad m\sigma\W{l}n\sigma .
+\]
+At zero to zero every substitution with inert images qualifies, since the later maps are renamings. Hence \(B\chg Y\) implies \(B\sigma\chg Y\sigma\). Use the path case just proved or lift the inert images and descend through a product, again at zero. Now repeat the proof of Theorem~\ref{app}, substituting \(a\) in the final step.
+\end{proof}
+
+\section{A closed normal lambda can fail}
+
+Assume \(e\ty e\) and all rules \((p,e,e)\). With fresh names define
+\begin{align*}
+ G &= \Pi v\ty e.\Pi F\ty(v\to e).\Pi z\ty v.e,\\
+ H &= \lambda v\ty e.\lambda F\ty(v\to e).\lambda z\ty v.F\,z,\\
+ T(h) &= \Pi v\ty e.\Pi F\ty(v\to e).\Pi z\ty v.\Pi u\ty e.h\,v\,F\,z,\\
+ B(h) &= \Pi f\ty(T(h)\to e).\Pi a\ty T(h).\Pi d\ty e.(\lambda y\ty T(h).f\,y)\,a .
+\end{align*}
+Let \(C(h)\) replace the final call by \(f\,a\). Set \(P=\Pi h\ty G.B(h)\) and \(Q=\Pi h\ty G.C(h)\). The closed normal \(H\) has type \(G\). Under \(h\ty G\), three applications type \(h\,v\,F\,z\) at \(e\). Formation gives \(T(h)\ty e\), so the inner lambda's type \(T(h)\to e\) has sort \(e\). This forms \(P\) at \(e\). For variable \(h\), \(T(h)\) is normal. Descend through four products and contract the call by \(W_0\). Thus \(P\chg Q\), giving \(Q\ty e\).
+
+Take \(q\ty Q\). Then \(q\ty[P]\) and \(q\,H\ty C(H)\). As \(Q\) is normal, every assignment of \(q\,H\) reduces from \(C(H)\). As on page~2, tracking \(B(H)\) would force
+\[
+                   (\lambda y\ty T(H).f\,y)\,a\chg f\,a.
+\]
+Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This gives exactly \(A\) of page~2. Project the alleged change by Lemma~\ref{paths}. The normal right side stays put, so the result is the impossible change of page~2 up to renaming. Normality alone is insufficient. Yet \(B(H)\red C(H)\) by the final call. Product inversion at \(P\) and exact substitution of \(H\ty G\) sort \(B(H)\). Thus the historical final step works here.
+
+\paragraph{Lean verification of the appendices.}
+See \NewProof{StationaryArgument}{10-L81}{pullback}, \NewProof{StationaryArgumentMap}{8-L79}{maps}, \NewProof{DelayedTreeProjection}{95-L119}{the induction}, \NewProof{StationaryArgumentApply}{22-L63}{application}, \NewProof{StationaryArgumentLambda}{9-L73}{projection} and \NewProof{StationaryArgumentTyping}{13-L70}{typing}. The formal decoration on page~3 retains its original variable test.
 \end{document}
