@@ -27,3 +27,18 @@ A read-only Codex reader started with [Adams](https://tlca.di.unito.it/opltlca/o
 An independent read-only Lean reviewer checked the rule distinction, the five new modules, imported hypotheses and inventory on the formal revision. The reader verified ordinary coverage, the choice of codomain **before** the lambda entry, the two matching product premises in Clear.split, exact lookup through weakening and the R-valid context furnished by the body witness. No functionality, injectivity, normalization or finite-table assumption enters the equivalence. The reader found no proof gap and did not run a second build.
 
 The reviewer emphasized that the loop uses one sort. It tests the existential choice at each member in that system. It provides no genuinely nonfunctional example. Also, only the selected lists from coverage have the cone guarantee, and arbitrarily long contexts need not have arbitrarily many essential variables.
+
+## Rechecking the loop
+
+On rereading [the expanded appendix](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/4115c1bc4a452e868cef9ab529fc0d509fc078fb), the paper reader withdrew the weakening objection and checked the types and shared result used to apply c₀ Δ h₀ to S c₀. Two points remained. The update h⁺ was implicit in p⁺. We defined the operation on every b and displayed the type of h⁺. We also made the reduction of the domain of c₀ Δ explicit.
+
+The reader asked whether R typing had to hold at all stages. We do not assume this or import such a result. [Active](../formal/FrontierResearch/FinitePlanControl.lean#L10-L11) includes Request, so ordinary generation at the product, application and identity gives the sorting of its current annotation in the actual context. [Progress](../formal/FrontierResearch/FinitePlanControl.lean#L13-L50) uses that sorting under the new binder. Ordinary subject reduction sorts the chosen product reduct. The inhabitant is the bound variable by conversion. The raw invariant [Live](../formal/FrontierResearch/LoopTest.lean#L10-L21) alone would not imply typing. Only [the start](../formal/FrontierResearch/FinitePlanControl.lean#L52-L64) needs the checked R seed. We made this boundary explicit on pages 4 and 5.
+
+## Article and release
+
+The [expanded article](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/c727f6d1a2b1918731606d9d5176a1b2bd7dc6af) has a four-page core and one appendix. A first draft used a changing cross-reference in a section title, which triggered a rerun warning. The stable heading builds with the standard two passes. We compared the standalone file built with the command in its header and the clean-clone build with `python3.12 paper/compile.py finite-plans` to the committed PDF. Both matched byte for byte using Tectonic 0.17.0 with the [documented settings](../paper/README.md#build-the-papers). We inspected all five rendered pages, A4 dimensions, embedded fonts, link rectangles, text extraction and 20 distinct URI targets. Sixteen point to checked paths and ranges at the proof revision. The three DOI links returned HTTP 200 and the printed problem returned a PDF range with HTTP 206.
+
+* LaTeX SHA-256 `9bcea00ec376e1797ae627d38ae255bf345821280de9a5d5dee33918802b75e3`
+* PDF SHA-256 `f0cb753aea2883060372acab41fb16d16b7676344c151307f808cdfaa4480566`
+
+The integration receipt, final revision and public checks belong on [issue 116](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/116). The support question continues under [issue 117](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/117).
