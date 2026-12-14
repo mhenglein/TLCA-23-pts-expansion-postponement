@@ -425,3 +425,9 @@ ResidualCall.redex works in any PTS. ResidualCall.universal and single keep C100
 [C113](../research/claims/C113.md) · [Switch](FrontierResearch/DomainDescentStep.lean) · [Exclusion](FrontierResearch/DomainDescentClosed.lean) · [Interior slot](FrontierResearch/DomainDescentSplit.lean) · [Equivalences](FrontierResearch/DomainDescentFinal.lean) · [Review](../reviews/domain-descent.md)
 
 DomainDescent.universal and star retain the entire C096 Exact sample. The shorter universalTest and starTest require only a normal R-valid telescope sorting seven and the indicated Split. The failing instance uses an ordinary prefix substitution. The new loss is at the literal contractum. It need not be permanent.
+
+## Permanent loss with the original supply
+
+[C114](../research/claims/C114.md) · [Reapplication](FrontierResearch/InteriorSupplyTransport.lean) · [Slot](FrontierResearch/InteriorSupplySame.lean) · [All prefixes](FrontierResearch/InteriorSupplyFrontier.lean) · [Equivalences](FrontierResearch/InteriorSupplyFinal.lean) · [Review](../reviews/interior-supply.md)
+
+InteriorSupply.cross takes the C096 crossing, target and original supply. The selected position supports C113's origin and C097's obstruction. NoPrefix excludes every R-typed reduct after any initial segment of the remaining arguments, including the bare case. InteriorSupply.universal and star retain the length bound. Their shorter Test versions need only one surviving redex and the losses.

@@ -562,6 +562,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 domain descent
   - Next: Can the interior binder retain all later arguments and exclude later recovery?
 
+- [A140: Can the interior binder of the crossing recover later?](../research/approaches/A140.md) (completed)
+  - Owner: Codex TLCA-23 interior supply
+  - Next: Can the younger annotations reduce together after changing the selected declaration to an assignment of its actual?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -1015,6 +1019,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C113: An interior binder must lose every assignment in one contraction](../research/claims/C113.md) (established)
   - Owner: Codex TLCA-23 domain descent
   - Next: Can the interior binder retain all later arguments and exclude later recovery?
+
+- [C114: The same interior binder loses every typing permanently](../research/claims/C114.md) (established)
+  - Owner: Codex TLCA-23 interior supply
+  - Next: Can the younger annotations reduce together after changing the selected declaration to an assignment of its actual?
 
 ## Experiments
 
