@@ -4878,6 +4878,33 @@
       ]
     },
     {
+      "id": "A130",
+      "title": "A normalizing witness for round six",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal loss",
+      "path": "research/approaches/A130.md",
+      "next_step": "Can a sorted reduct of the shorter product always be used at the last closed argument?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C096",
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "research/claims/C104.md",
+        "formal/FrontierResearch/NormalLossCriterion.lean",
+        "formal/FrontierResearch/NormalLossDelay.lean",
+        "formal/FrontierResearch/NormalLossFinal.lean",
+        "formal/FrontierResearch/NormalLossRecast.lean"
+      ],
+      "reviews": [
+        "reviews/normal-loss.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6400,6 +6427,46 @@
       ],
       "reviews": [
         "reviews/principal-supply.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "Normal forms at the first permanent loss",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal loss",
+      "path": "research/claims/C104.md",
+      "next_step": "Can a sorted reduct of the shorter product always be used at the last closed argument?",
+      "depends_on": [
+        "A130",
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C096",
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "research/claims/C104.md",
+        "formal/FrontierResearch/NormalLoss.lean",
+        "formal/FrontierResearch/NormalLossCriterion.lean",
+        "formal/FrontierResearch/NormalLossDelay.lean",
+        "formal/FrontierResearch/NormalLossEdge.lean",
+        "formal/FrontierResearch/NormalLossFast.lean",
+        "formal/FrontierResearch/NormalLossFinal.lean",
+        "formal/FrontierResearch/NormalLossFour.lean",
+        "formal/FrontierResearch/NormalLossFrame.lean",
+        "formal/FrontierResearch/NormalLossLift.lean",
+        "formal/FrontierResearch/NormalLossPrefix.lean",
+        "formal/FrontierResearch/NormalLossRecast.lean",
+        "formal/FrontierResearch/NormalLossRounds.lean",
+        "formal/FrontierResearch/NormalLossShift.lean",
+        "formal/FrontierResearch/NormalLossSteps.lean",
+        "formal/FrontierResearch/NormalLossSuffix.lean",
+        "formal/FrontierResearch/NormalLossThree.lean"
+      ],
+      "reviews": [
+        "reviews/normal-loss.md"
       ]
     }
   ]

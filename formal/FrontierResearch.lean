@@ -92,6 +92,7 @@ import FrontierResearch.TwoActualIterate
 import FrontierResearch.LastCallFinal
 import FrontierResearch.SortInputsFinal
 import FrontierResearch.PrincipalSupplyFinal
+import FrontierResearch.NormalLossFinal
 namespace FrontierResearch
 open Tm
 

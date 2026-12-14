@@ -16,6 +16,8 @@
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
 
+**[When could the first permanent loss occur?](research/claims/C104.md)** A failed sixth-round test is equivalent to a restricted identity test reaching a lost normal form at any prescribed round from ten onward, keeping its original sort until then. Whether such a failure exists is open. [Lean](formal/FrontierResearch/NormalLossFinal.lean) · [Checks](reviews/normal-loss.md)
+
 **[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. Both possibilities remain open. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
 
 **[Several dependent calls](research/claims/C102.md)** preserve cofinal sorting at identities such as the one at Πx:e.Πy:e.x. The final type can depend on any earlier sort argument. [Lean](formal/FrontierResearch/SortInputsCofinal.lean) · [Checks](reviews/sort-inputs.md)
