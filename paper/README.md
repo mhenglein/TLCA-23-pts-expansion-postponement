@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/sorted-body.pdf) · [Edit the LaTeX](sorted-body.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/sorted-body.md)
+[Read the latest paper](../output/pdf/finite-plans.pdf) · [Edit the LaTeX](finite-plans.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/finite-plans.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Which lambda requests are unavoidable?
+
+[Four pages](../output/pdf/finite-plans.pdf) · [LaTeX](finite-plans.tex) · [Review](../reviews/finite-plans.md) · [C081](../research/claims/C081.md)
+
+One request for each lambda gives a criterion for failure in each specification. Every possible plan must list a further member of the family. Page 4 tests the weaker condition of just one such plan. Rebuild with `python3.12 paper/compile.py finite-plans`.
 
 ## Testing substitution with five nodes
 

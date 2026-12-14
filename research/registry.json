@@ -4345,6 +4345,28 @@
       ]
     },
     {
+      "id": "A107",
+      "title": "Test all choices of codomain at once",
+      "status": "completed",
+      "owner": "Codex TLCA-23 finite plans",
+      "path": "research/approaches/A107.md",
+      "next_step": "Can a family force repeated visits to a product with a bound head and identity argument?",
+      "depends_on": [
+        "C002",
+        "C017",
+        "C018",
+        "C069"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/FinitePlanTrap.lean"
+      ],
+      "reviews": [
+        "reviews/finite-plans.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5088,6 +5110,31 @@
       ],
       "reviews": [
         "reviews/identity-map.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "Which lambda requests are unavoidable?",
+      "status": "established",
+      "owner": "Codex TLCA-23 finite plans",
+      "path": "research/claims/C081.md",
+      "next_step": "Can a family force repeated visits to a product with a bound head and identity argument?",
+      "depends_on": [
+        "A107",
+        "C002",
+        "C004",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FinitePlan.lean",
+        "formal/FrontierResearch/FinitePlanCover.lean",
+        "formal/FrontierResearch/FinitePlanEscape.lean",
+        "formal/FrontierResearch/FinitePlanTrap.lean",
+        "formal/FrontierResearch/FinitePlanControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/finite-plans.md"
       ]
     }
   ]

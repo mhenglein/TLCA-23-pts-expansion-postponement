@@ -4,6 +4,10 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
+
+**New result.** At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
+
 **[Testing substitution with five nodes (PDF)](output/pdf/sorted-body.pdf)** · [Editable LaTeX](paper/sorted-body.tex) · [Lean](formal/FrontierResearch/SortedBodyProbe.lean#L12-L102) · [Independent review](reviews/sorted-body.md) · [Reproduce](#reproduce-the-checks)
 
 **What changed in [Appendix A](output/pdf/sorted-body.pdf).** Replace one variable F by the identity function. This can expose a product type and allow a new body to be typed. For the fixed body λd:e.x e, proving that substitution works for **every permitted input** would settle the [historical question](research/claims/C080.md). In this test no earlier typed body can yield that term, even up to conversion. [Lean](formal/FrontierResearch/IdentityMapTest.lean#L62-L78) · [Review](reviews/identity-map.md)
@@ -46,7 +50,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the latest paper use `python3.12 paper/compile.py sorted-body`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the latest paper use `python3.12 paper/compile.py finite-plans`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -64,6 +68,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Which lambda requests are unavoidable?](output/pdf/finite-plans.pdf) | [LaTeX](paper/finite-plans.tex) |
 | [Testing substitution with five nodes](output/pdf/sorted-body.pdf) | [LaTeX](paper/sorted-body.tex) |
 | [Changing a function type under a binder](output/pdf/tracked-applications.pdf) | [LaTeX](paper/tracked-applications.tex) |
 | [When a reduced argument has the required type](output/pdf/reduced-argument.pdf) | [LaTeX](paper/reduced-argument.tex) |

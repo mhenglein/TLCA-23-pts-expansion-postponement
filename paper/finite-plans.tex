@@ -1,0 +1,157 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 finite-plans.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Which lambda requests are unavoidable? | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/8e174f56fd97d49320039c56fb98fccb8df8c553/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\st}{\mathord{\star}}
+\newcommand{\Pl}[4]{#1\vdash #2\ty #3\,[#4]}
+\newcommand{\req}[3]{\langle #1,#2,#3\rangle}
+\newcommand{\G}{\Gamma}
+\newcommand{\Ga}{\Gamma,x\ty A}
+\title{Which lambda requests are unavoidable?}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a lambda, checking the body can leave the task of sorting its assigned type. We record one such request per lambda. For each pure type specification, historical expansion postponement fails exactly when some nonempty family of ordinary requests meets every list obtained at each member. An infinite sequence of possible choices can start even at a solved judgment. Whether an unavoidable family exists remains open.
+\end{abstract}
+
+\section{A criterion for failure}
+
+Fix arbitrary sorts, axioms and product rules. Write \(\red\) for zero or more compatible beta steps, including in annotations, and \(\equiv\) for conversion. Ordinary typing \(D\) allows conversion to a type proved to have a sort. In \(R\), replace conversion by reduction of the assigned type. Historical expansion postponement (EP) asks that \(\G\D m\ty T\) imply
+\[
+  \G\R m\ty T \quad\text{or}\quad
+  \exists U,s\quad \G\R m\ty U,\quad \G\R T\ty s,\quad T\red U .
+\]
+Both premises use \(R\) throughout \cite{pollack,poll}. The printed rule \cite{adams} checks \(U\ty s\) and \(U\red T\). It duplicates reduction and fails as a replacement (\Cite{001}).
+
+A \emph{request} \(\req{\Ga}{B}{q}\) asks to sort \(B\) at \(q\). Require witnesses \(p,t,b\) with
+\[
+ \G\D A\ty p,\quad (p,q,t)\text{ a rule},\quad \Ga\D b\ty B,\quad \Ga\D B\ty q .
+\]
+A \emph{plan} \(\Pl{\G}{m}{T}{L}\) follows the syntax of \(m\) and lists the requests \(L\). Axioms and declaration lookups in the current context give empty lists. Product formation and application use the usual two premises as plans and concatenate their lists. Reduction of the assigned type keeps the list. The only remaining rule is
+\[
+ \frac{\Pl{\G}{A}{p}{L}\qquad \Pl{\Ga}{b}{B}{K}\qquad \Ga\D B\ty q
+       \qquad (p,q,t)\text{ a rule}}
+      {\Pl{\G}{\lambda x\ty A.b}{\Pi x\ty A.B}{\req{\Ga}{B}{q}::(L+K)}} .
+\]
+Here \(+\) concatenates lists and \(::\) prepends. The ordinary side proof contributes no entries. Call a nonempty set \(X\) of requests a \emph{trap} if
+\[
+ \forall\req{\G}{m}{s}\in X\ \ \forall L,\quad
+ \Pl{\G}{m}{s}{L}\ \Longrightarrow\ \exists y\in L,\quad y\in X .
+\]
+
+\begin{theorem}\label{main}
+For each specification, EP fails if and only if a trap exists.
+\end{theorem}
+\newpage
+\section{There are always plans}
+
+We use confluence, preservation of ordinary typing by reduction of the subject, and ordinary type correctness. The latter says that an assigned type is a sort or has a sort. Generation for \(D\) recovers the immediate premises for each term and a conversion from the resulting type to the given type. These facts hold without functionality or normalization (\Cite{004}, \Lean{Uniqueness}{11-L44}{generation}).
+
+In an ordinarily valid context every plan gives the stated \(D\) judgment. Induct on the plan. A domain plan validates the extended context. If a type reduces, it either stays a sort or its sorting reduces by ordinary subject reduction, permitting conversion. Thus every entry is a request, using the actual body at that lambda. The list has one entry per lambda occurrence, including annotations, and each entry extends the starting context by at least one binder.
+
+\begin{lemma}\label{cover}
+Fix any set \(X\) of triples. If \(\G\D m\ty T\), there are \(T\red U\) and a plan \(\Pl{\G}{m}{U}{L}\) such that every \(\req{\Delta}{C}{q}\in L\cap X\) satisfies
+\[
+      C\red V\quad\Longrightarrow\quad \req{\Delta}{V}{q}\in X .
+\]
+\end{lemma}
+\begin{proof}
+Induct on \(m\). At any stage, to adjust the target to a convertible type, join the new target and the inferred type by confluence. Reduce the plan's assignment to the join. This keeps its list. In particular a sort target is recovered exactly.
+
+Use generation. A variable takes its declaration, a sort its axiom. At a product both recursive targets are sorts. Form the product with the recovered rule.
+
+At an application \(f\,a\) let the original premises have types \(\Pi x\ty A.B\) and \(A\). The recursive plans return \(\Pi x\ty A'.B'\) and \(A''\), since a product reduces componentwise. Join \(A',A''\) below \(A\). Reduce both assignments to agree on that domain. Apply using the original \(a\). The result \(B'[a/x]\) is below \(B[a/x]\).
+
+At an abstraction recover \(A\ty p,b\ty B,B\ty q\) and a rule \((p,q,t)\) by generation, including generation on the product premise. Recursion gives \(A\ty p\) and \(b\ty C\) with \(B\red C\). If some \(C\red V\) leaves \(X\) at the given context and sort, choose it. Otherwise take \(V=C\). Reduce the body's assignment to \(V\). Ordinary subject reduction supplies \(V\ty q\). Use the lambda rule with \(V\), then adjust the assigned product as above.
+\end{proof}
+
+Thus each trap member admits a plan at its exact sort. Some entry belongs to the trap with \emph{all} its reducts. Repeat from such an entry. The context lengths grow without bound, even among these entries. Each member contains a lambda. This rules out a finite set of literal triples, but permits families given by a finite description.
+
+\begin{example}
+In \(\st\ty\st\) with rule \((\st,\st,\st)\), put \(E=(\lambda z\ty\st.z)\,\st\). Under \(y\ty E\), the plan for \(\lambda x\ty\st.y\) can request \(E\) or reduce the assignment of \(y\) and request \(\st\). Both resulting products reduce to \(\st\to\st\). The second request has a plan with empty list.
+\end{example}
+
+\newpage
+\section{Proof of the criterion}
+
+A plan is \emph{clear} of \(X\) if none of its entries belongs to \(X\). Say \(X\) meets its plans if it satisfies the displayed implication on page~1. Here membership need not imply ordinary typing.
+
+\begin{lemma}\label{escape}
+If \(X\) meets its plans, every \(R\) judgment has a clear plan for the exact same judgment.
+\end{lemma}
+\begin{proof}
+Induct on the \(R\) proof. Generalize to any renaming into an ordinarily valid context that preserves declaration lookup exactly. Extract the plan there. We cannot assume that renaming a clear list preserves clearness.
+
+An axiom uses the same axiom. Start uses the image of the new variable. For weakening compose with the shift that skips the added declaration. Application and reduction follow by the plan rules, since renaming commutes with instantiation and preserves reduction. For a product, the domain plan gives ordinary validity under its binder. Lift the renaming by fixing the new variable and shifting the older images. It still preserves lookup. Use the induction hypothesis there for the codomain.
+
+For abstraction write the renamed formation premise as \(\Pi x\ty A.B\ty s\). Its clear plan splits into clear plans for \(A\ty p\) and \(B\ty q\) with a single rule \((p,q,t)\). Indeed, strip trailing assignment reductions. Only product formation remains, and its list is a concatenation. The second plan certifies both \(\Ga\D B\ty q\) and \(\req{\Ga}{B}{q}\notin X\), since a member cannot have a clear plan. Apply induction to the body under the lifted renaming. The lambda rule adds exactly the entry just excluded.
+
+Finally take the identity. An \(R\) proof gives ordinary validity by soundness, using ordinary type correctness and subject reduction at assignment reductions.
+\end{proof}
+
+A member of a trap therefore has no \(R\) proof of its sorting. EP would give exactly that proof since the requested sort cannot reduce. This proves one implication.
+
+For the converse let \(M\) consist of the requests whose domain \(A\ty p\) and body \(b\ty B\) can be witnessed in \(R\), with the same rule as in the definition, but with no \(R\) proof of \(B\ty q\). In any \(R\)-valid context a plan clear of \(M\) gives an exact \(R\) proof. Induct on the plan. Use validity for axioms and lookups. A domain proof validates the extension in products and abstractions. At a lambda, induction gives \(A\ty p\) and \(b\ty B\) in \(R\). If \(B\ty q\) failed in \(R\), the new entry would be in \(M\). Thus we can form the product and abstract. Application and reduction are immediate. Since each member has an \(R\) body witness, its context is \(R\)-valid. Hence \(M\) meets its plans.
+
+If \(M\) were empty, Lemma~\ref{cover} would now recover each ordinary judgment up to reduction of its type in any \(R\)-valid context. Recover validity itself in declaration order, since each declaration has an ordinary sort in its prefix and that sort is recovered exactly. Finally, a requested type which is a sort is unchanged. Any other requested type has an ordinary sort by type correctness. Recover that sorting exactly as well, giving both premises of the final expansion. This proves EP, as required. \(\square\)
+
+\newpage
+\section{Why one possible continuation is too weak}
+
+\begin{proposition}
+In the one-sort system of the example there is a nonempty family of requests such that at each member \emph{some} plan lists another member. Yet its starting judgment has an \(R\) proof.
+\end{proposition}
+\begin{proof}
+Use the typed loop from \Cite{018}, a specialization of Barthe and Coquand \cite{loop} based on Hurkens \cite{hurkens}. We recall precisely the facts needed. Write
+\[
+ F(Y)=\Pi h\ty((Y\to Y)\to\st).\,h\,(\lambda x\ty Y.x).
+\]
+There is a closed \(T_0\) with \(\R T_0\ty\st\) and an indexed family with \(T_i\red F(T_{i+1})\). The index can change. We need no fixed point. Call a type live if it is convertible to a renamed stage. The Lean proof allows all stages of the two head computations in \Cite{018}. Every live \(Y\) reduces to
+\[
+       \Pi h\ty A'.\,h\,(\lambda x\ty Y'.x)
+\]
+with \(Y'\) live. Indeed join \(Y\) with the next displayed frame. The product, bound head, lambda and variable body persist, and the new annotation is a reduct of the shifted next stage.
+
+Take requests whose term has this product shape with a live annotation \(Y\). They include the sorting of \(F(T_0)\) under \(w\ty F(T_0)\), inhabited by \(w\). The closed product has sort \(\st\) in \(R\) by forming \(T_0\to T_0\), typing the identity and applying \(h\). Weaken to get the starting sorting.
+
+Given any member, plan the product domain and the identity annotation by Lemma~\ref{cover}. Under \(h,x\ty Y\), reduce the assignment of \(x\) to the displayed product reduct of \(Y\). It has ordinary sort \(\st\) by weakening and subject reduction. The identity therefore requests this new product. To apply \(h\), its declaration is convertible to a product whose domain is convertible to \(Y\to Y\), by generation at the application and the identity. Join the declaration with that product, then join the exposed domain with the identity's new assignment. Reduce both assignments accordingly. As in Lemma~\ref{cover}, the result reduces to the required sort. Product formation preserves the new request, which belongs to the family. Lemma~\ref{escape} excludes this family as a trap.
+\end{proof}
+
+\section{Lean verification}
+Run \texttt{LEAN\_NUM\_THREADS=1 python3.12 scripts/check\_formal.py} at the \GH{formal/lean-toolchain}{linked revision} with Lean 4.33.1. See \Lean{FinitePlan}{8-L96}{plans}, \Lean{FinitePlanCover}{39-L102}{coverage and depth}, \Lean{FinitePlanEscape}{67-L108}{renaming}, \Lean{FinitePlanTrap}{13-L70}{equivalence} and \Lean{FinitePlanControl}{10-L67}{the loop}. Lean seeds \(M\) directly from the \Lean{Repair}{93-L135}{abstraction obstruction}. Split its clear product plan using Lemma~\ref{escape} and rebuild both premises. A sorting of the returned body type would re-form the forbidden product. The proof uses classical logic.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{pollack} R. Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} E. Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), Problem~5.
+\bibitem{adams} R. Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{loop} G. Barthe and T. Coquand. \href{https://doi.org/10.1017/S0956796803004726}{Remarks on the equational theory of non-normalizing pure type systems}. \emph{JFP} 16 (2006), Fig.~3 and Prop.~16.
+\bibitem{hurkens} A. J. C. Hurkens. \href{https://doi.org/10.1007/BFb0014058}{A simplification of Girard's paradox}. TLCA 1995, \S3.
+\end{thebibliography}\endgroup
+\end{document}

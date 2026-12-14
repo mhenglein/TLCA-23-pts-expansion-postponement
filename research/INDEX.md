@@ -430,6 +430,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 identity map
   - Next: Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.
 
+- [A107: Test all choices of codomain at once](../research/approaches/A107.md) (completed)
+  - Owner: Codex TLCA-23 finite plans
+  - Next: Can a family force repeated visits to a product with a bound head and identity argument?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -751,6 +755,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C080: When the identity exposes a product](../research/claims/C080.md) (established)
   - Owner: Codex TLCA-23 identity map
   - Next: Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.
+
+- [C081: Which lambda requests are unavoidable?](../research/claims/C081.md) (established)
+  - Owner: Codex TLCA-23 finite plans
+  - Next: Can a family force repeated visits to a product with a bound head and identity argument?
 
 ## Experiments
 
