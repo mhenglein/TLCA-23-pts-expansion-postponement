@@ -59,12 +59,13 @@ theorem fourTest (r : Rules P e) (lo : Nat) :
   · rintro ⟨_, v, _, n, d⟩
     exact impossible v _ n d lo
 
-theorem threeTest (r : Rules P e) (only : ∀ p : S, p = e) (lo : Nat) :
+theorem threeTest (r : Rules P e) (lo : Nat) :
     (¬ Six P e lo) ↔ ∃ m, Seed P e m ∧ Edge P e 2 m := by
   constructor
   · intro h
     obtain ⟨_, _, _, _, v, p, l⟩ := boundary r h
-    exact edgeThree v only p l
+    obtain ⟨_, u, w, d⟩ := recast v p l
+    exact edgeThree u w d
   · rintro ⟨_, v, _, n, d⟩
     exact impossible v _ n d lo
 

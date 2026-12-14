@@ -9,7 +9,7 @@ open PrincipalSupply (WN)
 open Delay (advance)
 open LambdaInput (Cofinal)
 universe u
-variable {S : Type u} {P : Spec S} {e p s : S} {I g c a d m n : Tm S} {j k l lo : Nat}
+variable {S : Type u} {P : Spec S} {e s : S} {I g c a d m n : Tm S} {j k l lo : Nat}
 
 theorem eleven (r : Rules P e) (lo j : Nat) :
     (¬ Six P e lo) ↔ Restricted P e lo (10+7*j) := by
@@ -21,12 +21,22 @@ theorem eleven (r : Rules P e) (lo j : Nat) :
   · rintro ⟨_, v, _, _, _, n, d⟩
     exact impossible (v.again lo) _ n d lo
 
-theorem ten (lo j : Nat) : (¬ Six Delay.P () lo) ↔ Restricted Delay.P () lo (9+7*j) := by
+theorem ten (r : Rules P e) (lo j : Nat) : (¬ Six P e lo) ↔ Restricted P e lo (9+7*j) := by
   constructor
   · intro h
-    obtain ⟨_, v, g⟩ := (threeTest NormalTelescope.starRules (by intro p; cases p; rfl) lo).mp h
+    obtain ⟨_, v, g⟩ := (threeTest r lo).mp h
     rw [show 9+7*j = 7+(7*j+2) by omega]
     exact restricted v g lo j
+  · rintro ⟨_, v, _, _, _, n, d⟩
+    exact impossible (v.again lo) _ n d lo
+
+theorem exactRound (r : Rules P e) (lo j : Nat) :
+    (¬ Six P e lo) ↔ Restricted P e lo (9+j) := by
+  constructor
+  · intro h
+    obtain ⟨_, v, g⟩ := (prescribed r lo j).mp h
+    rw [show 9+j = 7+(7*0+(2+j)) by omega]
+    exact restricted v g lo 0
   · rintro ⟨_, v, _, _, _, n, d⟩
     exact impossible (v.again lo) _ n d lo
 
@@ -52,12 +62,12 @@ theorem remaining (r : Rules P e) (s : Six P e lo) (n : Nat) :
 
 theorem split (r : Rules P e) (lo j n : Nat) :
     (¬ ClosedReturn.One P e) ↔
-    Restricted P e lo (10+7*j) ∨ (Six P e lo ∧ Remaining P e lo n) := by
+    Restricted P e lo (9+j) ∨ (Six P e lo ∧ Remaining P e lo n) := by
   constructor
   · intro h
     by_cases s : Six P e lo
     · exact .inr ⟨s, (remaining r s n).mp h⟩
-    exact .inl ((eleven r lo j).mp s)
+    exact .inl ((exactRound r lo j).mp s)
   · rintro (⟨_, v, _, _, _, _, l⟩ | ⟨s, g⟩)
     · intro h
       have y := v.again lo
@@ -67,13 +77,12 @@ theorem split (r : Rules P e) (lo j n : Nat) :
 
 theorem universal (lo j n : Nat) :
     (¬ ∀ (I : Type u) (Q : Spec I), EP Q) ↔
-    Restricted system none lo (10+7*j) ∨ (Six system none lo ∧ Remaining system none lo n) :=
+    Restricted system none lo (9+j) ∨ (Six system none lo ∧ Remaining system none lo n) :=
   (not_congr ClosedReturn.universalOne).trans (split NormalTelescope.rules lo j n)
 
 theorem single (lo j n : Nat) :
-    (¬ EP Delay.P) ↔ Restricted Delay.P () lo (9+7*j) ∨
-      (Six Delay.P () lo ∧ Remaining Delay.P () lo n) := by
-  rw [ClosedReturn.singleOne, split NormalTelescope.starRules lo j n,
-    ← eleven NormalTelescope.starRules lo j, ten lo j]
+    (¬ EP Delay.P) ↔ Restricted Delay.P () lo (9+j) ∨
+      (Six Delay.P () lo ∧ Remaining Delay.P () lo n) :=
+  (not_congr ClosedReturn.singleOne).trans (split NormalTelescope.starRules lo j n)
 
 end FrontierResearch.NormalLoss

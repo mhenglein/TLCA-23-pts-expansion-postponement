@@ -11,7 +11,7 @@ open PrincipalSupply (question)
 open Delay (advance)
 open DependentDomain (fixed)
 universe u
-variable {S : Type u} {P : Spec S} {Z : List (Tm S)} {e p q : S} {A E g b a d m n z : Tm S}
+variable {S : Type u} {P : Spec S} {Z : List (Tm S)} {e p : S} {A E g b a d m n z : Tm S}
   {σ : Nat → Tm S} {j k l lo : Nat}
 
 open ContextStep (underOne)
@@ -28,23 +28,21 @@ theorem maskedDev (n : NF A) (b : NF E) (e : S) :
     fixed u, advance]
   exact ContextStep.cancel E
 
-theorem fast (v : Input P e (A :: Z) E σ) (only : ∀ p : S, p = e)
-    (p : PrefixSorted P A E σ) :
+theorem fast (v : Input P e (A :: Z) E σ)
+    (p : Pinned P e Z A E σ) :
     advance 3 (top e (openQ e (A :: Z) (masked A E (var Z.length)) σ)) =
       question e (A :: Z) E σ := by
-  obtain ⟨q, a⟩ := domain (inputPrefix v).typed
-  cases only q
-  rw [advance, top, dev, fixed (fastSeed v only p).norm, fixed (ClosedReturn.fixed v.rules).2.1,
-    plug v (fastFormal v a).1, maskedPlug v, iterate v]
+  rw [advance, top, dev, fixed (fastSeed v p).norm, fixed (ClosedReturn.fixed v.rules).2.1,
+    plug v (fastFormal v p.formal).1, maskedPlug v, iterate v]
   cases v.tel with
   | cons _ n _ => rw [maskedDev n v.normal]
 
-theorem edgeThree (v : Input P e (A :: Z) E σ) (only : ∀ p : S, p = e)
-    (p : PrefixSorted P A E σ) (l : Lost P [] (E.sub σ)) :
+theorem edgeThree (v : Input P e (A :: Z) E σ)
+    (p : Pinned P e Z A E σ) (l : Lost P [] (E.sub σ)) :
     ∃ m, Seed P e m ∧ Edge P e 2 m := by
-  refine ⟨_, fastSeed v only p, startTwo (fastSeed v only p), ?_, ?_⟩
-  · rw [fast v only p]; exact PrincipalSupply.questionNF v
-  · rw [fast v only p, TwoActual.noSort]
+  refine ⟨_, fastSeed v p, startTwo (fastSeed v p), ?_, ?_⟩
+  · rw [fast v p]; exact PrincipalSupply.questionNF v
+  · rw [fast v p, TwoActual.noSort]
     exact fun h => TwoActual.noSort.mp l (recover v v.typed h)
 
 /-- At some last argument the shorter product succeeds. No assumption

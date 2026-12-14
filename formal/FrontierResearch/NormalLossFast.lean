@@ -1,4 +1,4 @@
-import FrontierResearch.NormalLossEdge
+import FrontierResearch.NormalLossRecast
 import FrontierResearch.Functions
 
 namespace FrontierResearch.NormalLoss
@@ -65,11 +65,13 @@ theorem maskedJoined (v : Input P e (A :: Z) E σ) :
   rw [maskedSub, joinedTail, joinedZero, (Tm.pi.inj u).1, (Tm.pi.inj u).2, sub]
   simp [joined]
 
-theorem maskedSorted (v : Input P e (A :: Z) E σ) (only : ∀ p : S, p = e)
-    (p : PrefixSorted P A E σ) :
+theorem maskedSorted (v : Input P e (A :: Z) E σ)
+    (p : Pinned P e Z A E σ) :
     SomeSort P [H e] ((masked A E (var Z.length)).sub (joined (A :: Z) σ)) := by
-  obtain ⟨X, U, q, _, l, g, x, z, _, a, c⟩ := extract v p
-  cases only q
+  obtain ⟨X, U, _, l, g, x, z⟩ := p.instanceAt
+  obtain ⟨_, a, h⟩ := v.args.get .zero
+  rw [sub_ren] at h
+  have c := h.trans (.red l)
   have w := Tel.nil.valid.extend v.h
   have y := ClosedReturn.atType (w.vars (SingleChange.firstVar v.h [])) (anywhere x w)
   have b := NormalTelescope.applyConv y (anywhere a w) c
@@ -78,12 +80,10 @@ theorem maskedSorted (v : Input P e (A :: Z) E σ) (only : ∀ p : S, p = e)
   rw [maskedJoined v]
   exact ⟨_, _, (g.sub _).trans (Root.arg U (.app (.app .refl l) .refl)), u⟩
 
-theorem fastSeed (v : Input P e (A :: Z) E σ) (only : ∀ p : S, p = e)
-    (p : PrefixSorted P A E σ) :
+theorem fastSeed (v : Input P e (A :: Z) E σ)
+    (p : Pinned P e Z A E σ) :
     Seed P e (openQ e (A :: Z) (masked A E (var Z.length)) σ) := by
-  obtain ⟨q, a⟩ := domain (inputPrefix v).typed
-  cases only q
-  exact ready v (fastFormal v a).1 (fastFormal v a).2 (maskedSorted v only p)
+  exact ready v (fastFormal v p.formal).1 (fastFormal v p.formal).2 (maskedSorted v p)
 
 theorem maskedPlug (v : Input P e (A :: Z) E σ) :
     (masked A E (var Z.length)).sub (lifted (A :: Z) (Tm.single (identity e))) =

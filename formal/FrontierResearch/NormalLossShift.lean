@@ -1,4 +1,4 @@
-import FrontierResearch.NormalLossCriterion
+import FrontierResearch.NormalLossDelay
 
 namespace FrontierResearch.NormalLoss
 open Tm Regular
