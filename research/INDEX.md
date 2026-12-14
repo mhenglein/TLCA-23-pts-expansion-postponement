@@ -460,7 +460,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A114: Test a normal product in the third case](../research/approaches/A114.md) (completed)
   - Owner: Codex TLCA-23 normal returns
-  - Next: Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?
+  - Next: Test the closed specialization needed for C089 and the five-node test with a represented precursor.
+
+- [A115: Specialize a normal telescope while fixing the subject](../research/approaches/A115.md) (completed)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?
 
 ## Claims
 
@@ -814,7 +818,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C088: One normal call tests historical expansion postponement](../research/claims/C088.md) (established)
   - Owner: Codex TLCA-23 normal returns
-  - Next: Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?
+  - Next: Test the closed specialization needed for C089 and the five-node test with a represented precursor.
+
+- [C089: Change the declarations and keep the same five or seven nodes](../research/claims/C089.md) (established)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?
 
 ## Experiments
 

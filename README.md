@@ -6,7 +6,9 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
-**[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. This [ordinary proof](reviews/normal-telescopes.md) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**
+**[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. The [Lean proof](formal/FrontierResearch/NormalTelescopeCriterion.lean) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**
+
+[The same five or seven nodes](research/claims/C089.md) can be kept on both sides of a substitution. The source declarations must all be normal. Supply closed normal terms for the older parameters and keep the remaining variables in order at convertible declarations. Can λd:e.g e lose every reduction-only typing? [Lean](formal/FrontierResearch/NormalTelescopeSubstitution.lean) · [Checks](reviews/normal-specialization.md)
 
 [Two Lean proofs](research/claims/C087.md) exclude repeated parameters under a syntactic condition and identities at chains of arrows between normal nonproducts. They work in arbitrary specifications. [Precise criteria](formal/FrontierResearch/NormalReturnCriterion.lean) · [Checks](reviews/normal-returns.md)
 

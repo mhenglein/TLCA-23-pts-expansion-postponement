@@ -4497,16 +4497,38 @@
       "status": "completed",
       "owner": "Codex TLCA-23 normal returns",
       "path": "research/approaches/A114.md",
-      "next_step": "Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?",
+      "next_step": "Test the closed specialization needed for C089 and the five-node test with a represented precursor.",
       "depends_on": [
         "C068",
         "C085"
       ],
       "evidence": [
-        "research/claims/C088.md"
+        "research/claims/C088.md",
+        "formal/FrontierResearch/NormalTelescopeCriterion.lean"
       ],
       "reviews": [
         "reviews/normal-telescopes.md"
+      ]
+    },
+    {
+      "id": "A115",
+      "title": "Specialize a normal telescope while fixing the subject",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/approaches/A115.md",
+      "next_step": "Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?",
+      "depends_on": [
+        "C068",
+        "C071",
+        "C080",
+        "C088"
+      ],
+      "evidence": [
+        "research/claims/C089.md",
+        "formal/FrontierResearch/NormalTelescopeSubstitution.lean"
+      ],
+      "reviews": [
+        "reviews/normal-specialization.md"
       ]
     },
     {
@@ -5447,7 +5469,7 @@
       "status": "established",
       "owner": "Codex TLCA-23 normal returns",
       "path": "research/claims/C088.md",
-      "next_step": "Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?",
+      "next_step": "Test the closed specialization needed for C089 and the five-node test with a represented precursor.",
       "depends_on": [
         "A114",
         "C024",
@@ -5458,10 +5480,52 @@
       "evidence": [
         "research/claims/C088.md",
         "formal/FrontierResearch/SortArgumentTest.lean",
-        "formal/FrontierResearch/Guard.lean"
+        "formal/FrontierResearch/Guard.lean",
+        "formal/FrontierResearch/NormalTelescope.lean",
+        "formal/FrontierResearch/NormalTelescopeBody.lean",
+        "formal/FrontierResearch/NormalTelescopeCall.lean",
+        "formal/FrontierResearch/NormalTelescopeCast.lean",
+        "formal/FrontierResearch/NormalTelescopeClosure.lean",
+        "formal/FrontierResearch/NormalTelescopeCriterion.lean",
+        "formal/FrontierResearch/NormalTelescopeEnriched.lean",
+        "formal/FrontierResearch/NormalTelescopeFactor.lean",
+        "formal/FrontierResearch/NormalTelescopeImage.lean",
+        "formal/FrontierResearch/NormalTelescopeIntroduction.lean",
+        "formal/FrontierResearch/NormalTelescopeNeutral.lean",
+        "formal/FrontierResearch/NormalTelescopeParameters.lean",
+        "formal/FrontierResearch/NormalTelescopeRepresentation.lean",
+        "formal/FrontierResearch/NormalTelescopeSpecialization.lean",
+        "formal/FrontierResearch/NormalTelescopeSupply.lean",
+        "formal/FrontierResearch/NormalTelescopeTest.lean"
       ],
       "reviews": [
         "reviews/normal-telescopes.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Change the declarations and keep the same five or seven nodes",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/claims/C089.md",
+      "next_step": "Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?",
+      "depends_on": [
+        "A115",
+        "C029",
+        "C068",
+        "C088"
+      ],
+      "evidence": [
+        "research/claims/C089.md",
+        "formal/FrontierResearch/NormalTelescopeBlocks.lean",
+        "formal/FrontierResearch/NormalTelescopeChange.lean",
+        "formal/FrontierResearch/NormalTelescopeControl.lean",
+        "formal/FrontierResearch/NormalTelescopeFixed.lean",
+        "formal/FrontierResearch/NormalTelescopeObstacle.lean",
+        "formal/FrontierResearch/NormalTelescopeSubstitution.lean"
+      ],
+      "reviews": [
+        "reviews/normal-specialization.md"
       ]
     }
   ]

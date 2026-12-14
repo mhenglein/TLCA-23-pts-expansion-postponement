@@ -279,3 +279,9 @@ The projection needs no typing hypothesis. The two typing conclusions assume `En
 [Repeated parameters](FrontierResearch/NormalReturnCofinal.lean) · [Identities at chains](FrontierResearch/NormalReturnChainCofinal.lean) · [Restricted failure criteria](FrontierResearch/NormalReturnCriterion.lean) · [Review and controls](../reviews/normal-returns.md)
 
 Both sufficient tests preserve cofinal sorting after substitution in an arbitrary specification. They do not decide the remaining normal application or either case without a normal form.
+
+## One normal call and fixed subjects
+
+[Normal product](FrontierResearch/NormalTelescopeCriterion.lean) · [Normal representatives](FrontierResearch/NormalTelescopeRepresentation.lean) · [Specialization and fixed subjects](FrontierResearch/NormalTelescopeSubstitution.lean) · [Necessary obstruction and control](FrontierResearch/NormalTelescopeControl.lean)
+
+[Section 1 of C088](../research/claims/C088.md#1-a-normal-call) constructs a normal lambda argument and a closed normal product. The three tests Good, Test and Family each suffice for universal EP in the specified extension Ω⁺. They also suffice separately for one-sort EP in ★. [C089](../research/claims/C089.md) asks for a sorted reduct under normal substitutions at convertible assignments. It suffices to test preservation of the same five- or seven-node subject between the source and target contexts. The length bounds apply to the normal application and the two fixed-subject tests. The equivalences leave open whether any test fails.
