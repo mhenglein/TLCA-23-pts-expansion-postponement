@@ -510,6 +510,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 two identities
   - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
 
+- [A127: Stopping a marked spine after a dependent call](../research/approaches/A127.md) (completed)
+  - Owner: Codex TLCA-23 dependent last call
+  - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
+
+- [A128: Following several sort inputs before a dependent result](../research/approaches/A128.md) (completed)
+  - Owner: Codex TLCA-23 sort inputs
+  - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
+
+- [A129: Exposing products after a closed specialization](../research/approaches/A129.md) (completed)
+  - Owner: Codex TLCA-23 principal supply
+  - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -911,6 +923,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C100: Two supplied identities and arbitrarily late loss](../research/claims/C100.md) (established)
   - Owner: Codex TLCA-23 two identities
   - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
+
+- [C101: Cofinal sorting after a dependent last application](../research/claims/C101.md) (established)
+  - Owner: Codex TLCA-23 dependent last call
+  - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
+
+- [C102: Several sort arguments before a dependent result](../research/claims/C102.md) (established)
+  - Owner: Codex TLCA-23 sort inputs
+  - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
+
+- [C103: Round six is equivalent to exact typing of normal judgments](../research/claims/C103.md) (established)
+  - Owner: Codex TLCA-23 principal supply
+  - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
 
 ## Experiments
 

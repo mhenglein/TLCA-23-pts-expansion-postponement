@@ -89,6 +89,9 @@ import FrontierResearch.VisibleArgumentFinal
 import FrontierResearch.AppliedHoleFinal
 import FrontierResearch.FreshAppliedFinal
 import FrontierResearch.TwoActualIterate
+import FrontierResearch.LastCallFinal
+import FrontierResearch.SortInputsFinal
+import FrontierResearch.PrincipalSupplyFinal
 namespace FrontierResearch
 open Tm
 

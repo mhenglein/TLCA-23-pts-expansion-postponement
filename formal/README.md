@@ -310,6 +310,24 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Round six and normal judgments
+
+[C103](../research/claims/C103.md) · [Copy](FrontierResearch/PrincipalSupply.lean) · [Checker](FrontierResearch/PrincipalSupplyTag.lean) · [Induction](FrontierResearch/PrincipalSupplyNormal.lean) · [Equivalences](FrontierResearch/PrincipalSupplyCriterion.lean) · [Weak normalization](FrontierResearch/PrincipalSupplyFinal.lean) · [Review](../reviews/principal-supply.md)
+
+C100's sixth round suffices to test all normal judgments. If it always succeeds, a permanently lost C092 test cannot have a normal form.
+
+## Several sort arguments
+
+[C102](../research/claims/C102.md) · [Prefix](FrontierResearch/SortInputs.lean) · [Assignment changes](FrontierResearch/SortInputsEnd.lean) · [Cofinality](FrontierResearch/SortInputsCofinal.lean) · [Fixed tests](FrontierResearch/SortInputsFixed.lean) · [Example](FrontierResearch/SortInputsExample.lean) · [Review](../reviews/sort-inputs.md)
+
+An arbitrary dependent result can follow a sequence of literal domains. The polymorphic identity still escapes because the second domain is a variable.
+
+## A dependent last application
+
+[C101](../research/claims/C101.md) · [Non-lambda](FrontierResearch/LastCall.lean) · [Typing](FrontierResearch/LastCallTyping.lean) · [Cofinality](FrontierResearch/LastCallCofinal.lean) · [Telescope](FrontierResearch/LastCallNormal.lean) · [Strictness](FrontierResearch/LastCallControl.lean) · [Boundary](FrontierResearch/LastCallBoundary.lean) · [Review](../reviews/last-call.md)
+
+The new final product can have any normal nonproduct domain and generic codomain. The latter may expose products after substitution. In particular the identity at Πz:e.z works.
+
 ## Two supplied identities
 
 [C100](../research/claims/C100.md) · [Normal input](FrontierResearch/TwoActualSuffix.lean) · [Sixth round](FrontierResearch/TwoActualSix.lean) · [Inversion](FrontierResearch/TwoActualRead.lean) · [Restoration](FrontierResearch/TwoActualWrite.lean) · [Shift](FrontierResearch/TwoActualGap.lean) · [Equivalences](FrontierResearch/TwoActualFinal.lean) · [Iteration](FrontierResearch/TwoActualIterate.lean) · [Review](../reviews/two-actuals.md)
