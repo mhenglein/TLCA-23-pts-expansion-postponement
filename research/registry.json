@@ -4599,6 +4599,32 @@
       ]
     },
     {
+      "id": "A119",
+      "title": "Move changes through both sides of a dependent product",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent domains",
+      "path": "research/approaches/A119.md",
+      "next_step": "Can an exposed dependent result force permanent loss after further applications?",
+      "depends_on": [
+        "C018",
+        "C030",
+        "C031",
+        "C089",
+        "C090",
+        "C091",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C093.md",
+        "formal/FrontierResearch/DependentDomainControl.lean",
+        "formal/FrontierResearch/DependentDomainSix.lean",
+        "formal/FrontierResearch/DependentDomainTransfer.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-domains.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5716,6 +5742,51 @@
       ],
       "reviews": [
         "reviews/closed-returns.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "Changing a dependent assignment through later applications",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent domains",
+      "path": "research/claims/C093.md",
+      "next_step": "Can an exposed dependent result force permanent loss after further applications?",
+      "depends_on": [
+        "A119",
+        "C018",
+        "C030",
+        "C031",
+        "C089",
+        "C090",
+        "C091",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C093.md",
+        "formal/FrontierResearch/DependentDomain.lean",
+        "formal/FrontierResearch/DependentDomainAction.lean",
+        "formal/FrontierResearch/DependentDomainAdvance.lean",
+        "formal/FrontierResearch/DependentDomainControl.lean",
+        "formal/FrontierResearch/DependentDomainCriterion.lean",
+        "formal/FrontierResearch/DependentDomainFirm.lean",
+        "formal/FrontierResearch/DependentDomainFrontier.lean",
+        "formal/FrontierResearch/DependentDomainGap.lean",
+        "formal/FrontierResearch/DependentDomainInfinite.lean",
+        "formal/FrontierResearch/DependentDomainLookup.lean",
+        "formal/FrontierResearch/DependentDomainLoop.lean",
+        "formal/FrontierResearch/DependentDomainProject.lean",
+        "formal/FrontierResearch/DependentDomainRange.lean",
+        "formal/FrontierResearch/DependentDomainRead.lean",
+        "formal/FrontierResearch/DependentDomainRename.lean",
+        "formal/FrontierResearch/DependentDomainSix.lean",
+        "formal/FrontierResearch/DependentDomainSpine.lean",
+        "formal/FrontierResearch/DependentDomainSupply.lean",
+        "formal/FrontierResearch/DependentDomainTransfer.lean",
+        "formal/FrontierResearch/DependentDomainTwice.lean",
+        "formal/FrontierResearch/DependentDomainWalk.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-domains.md"
       ]
     }
   ]
