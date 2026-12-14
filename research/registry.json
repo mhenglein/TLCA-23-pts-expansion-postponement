@@ -4177,6 +4177,24 @@
       ]
     },
     {
+      "id": "A099",
+      "title": "Publish the test using a reduced argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23 reduced argument",
+      "path": "research/approaches/A099.md",
+      "next_step": "Keep the PDF and LaTeX together. Test domain changes under products when the actual arguments are variables.",
+      "depends_on": [
+        "C075"
+      ],
+      "evidence": [
+        "paper/reduced-argument.tex",
+        "output/pdf/reduced-argument.pdf"
+      ],
+      "reviews": [
+        "reviews/reduced-argument.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",

@@ -16,7 +16,9 @@
 
 **[Two rules for contracting calls](research/claims/C074.md).** They preserve the exact sort even in annotations. One permits a surviving function argument. The other checks when a piece becomes a tree of sorts after substitution. Together they handle [two expansions ending in h (z ★)](formal/FrontierResearch/DelayedTreeControl.lean#L8-L76). [Lean theorem](formal/FrontierResearch/DelayedTreeChain.lean#L55-L74) · [Review](reviews/delayed-trees.md)
 
-**[When a reduced argument has the required type](research/claims/C075.md).** The argument may reach a suitable type only after it reduces. The new proof allows earlier variables to stay open. [Lean](formal/FrontierResearch/PrefixMatch.lean#L9-L44) · [Example](formal/FrontierResearch/PrefixControl.lean#L95-L124) · [Review](reviews/prefix-calls.md)
+**[When a reduced argument has the required type (PDF)](output/pdf/reduced-argument.pdf)** · [Editable LaTeX](paper/reduced-argument.tex) · [Review](reviews/reduced-argument.md)
+
+An argument may need a beta step before its type matches. The proof allows earlier variables to stay open. Binding four of them gives a closed example where this method stops. [C075](research/claims/C075.md) · [Lean](formal/FrontierResearch/PrefixMatch.lean#L9-L44) · [Example](formal/FrontierResearch/PrefixControl.lean#L95-L124)
 
 **Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114), including calls where a reduced argument has a matching type. The prefix and W have no size bound.
 
@@ -50,6 +52,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [When a reduced argument has the required type](output/pdf/reduced-argument.pdf) | [LaTeX](paper/reduced-argument.tex) |
 | [Two contraction rules for reduction-only typing](output/pdf/retained-arguments.pdf) | [LaTeX](paper/retained-arguments.tex) |
 | [Substitution with one surviving argument](output/pdf/one-survivor.pdf) | [LaTeX](paper/one-survivor.tex) |
 | [A seven-node assignment and expansion postponement](output/pdf/seven-nodes.pdf) | [LaTeX](paper/seven-nodes.tex) |

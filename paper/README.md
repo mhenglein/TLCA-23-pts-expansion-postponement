@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/retained-arguments.pdf) · [Edit the LaTeX](retained-arguments.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/retained-arguments.md)
+[Read the latest paper](../output/pdf/reduced-argument.pdf) · [Edit the LaTeX](reduced-argument.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/reduced-argument.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## When a reduced argument has the required type
+
+[Four pages and two appendices](../output/pdf/reduced-argument.pdf) · [LaTeX](reduced-argument.tex) · [Review](../reviews/reduced-argument.md) · [Claim and scope](../research/claims/C075.md)
+
+The first example needs a beta step on the argument. A second example isolates the point at which an earlier variable can receive an arbitrary term. Rebuild with `python3.12 paper/compile.py reduced-argument`.
 
 ## Two contraction rules for reduction-only typing
 

@@ -398,6 +398,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 prefix calls
   - Next: Test repairs at application sites with no path from the written domain to the argument type.
 
+- [A099: Publish the test using a reduced argument](../research/approaches/A099.md) (completed)
+  - Owner: Codex TLCA-23 reduced argument
+  - Next: Keep the PDF and LaTeX together. Test domain changes under products when the actual arguments are variables.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
