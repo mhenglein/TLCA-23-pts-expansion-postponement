@@ -14,6 +14,12 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Which open annotations allow repair?](research/claims/C117.md)** If each lambda annotation uses only variables from the original context, reduction preserves typing at a reduct of the assignment. A failure would require repeated insertion of arguments outside the proved class. [Lean](formal/FrontierResearch/RigidPrefixRigid.lean) · [Checks](reviews/rigid-prefix.md)
+
+**[Three inputs to the identity](research/claims/C116.md)** suffice for a normal call with a normal product. The raw return has an R sort. Its seven-node normal form is the open case. [Lean](formal/FrontierResearch/ThreeInputsFinal.lean) · [Checks](reviews/three-inputs.md)
+
+**[One younger argument](research/claims/C115.md)** suffices. A failure would give a normal call with exactly one R assignment. That assignment is normal and itself has no R type. [Lean](formal/FrontierResearch/PenultimateFinal.lean) · [Checks](reviews/penultimate.md)
+
 **[Permanent loss at the same binder](research/claims/C114.md)** would already occur before applying any younger arguments. Every typable reduct on the earlier side must retain that redex. [Lean](formal/FrontierResearch/InteriorSupplyFinal.lean) · [Checks](reviews/interior-supply.md)
 
 **[An interior binder](research/claims/C113.md)** would give one R-typed call whose contractum has no R type. Closed lambda annotations at every depth exclude such a loss in any PTS. [Lean](formal/FrontierResearch/DomainDescentFinal.lean) · [Checks](reviews/domain-descent.md)

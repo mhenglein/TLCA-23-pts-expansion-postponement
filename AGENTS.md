@@ -13,9 +13,30 @@ Read these files in order:
 3. `research/INDEX.md` and `research/registry.json` for existing records.
 4. The relevant approach, claim, experiment, or conjecture record.
 
-Search open issues and recent pull requests before repeating an approach. Use a
-scoped issue claim for non-trivial research, review, formalization, tooling, or
-documentation work. An unassigned record or a quiet branch is not free work.
+Use [#128](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/128)
+to find the current research questions. Check the linked claims, latest comments,
+open issues and recent pull requests against current `main`. A proposed question
+does not reserve files. An unassigned record or quiet branch does not release them.
+
+## Choosing and handing off work
+
+- Prioritize a proof or counterexample for historical expansion postponement.
+  Before another equivalent formulation or restricted theorem, name the obstacle
+  it removes and the remaining implication to the full question. If the same
+  obstacle survives, record why and reconsider the approach.
+- Use one issue per distinct question. Reuse an existing issue for the same
+  target. Link a new question to #128 and the relevant research records.
+  Keep detailed work on the question, with only a short update on the index
+  when the priority, blocker or conclusion changes.
+- Claim non-trivial research, review, formalization, tooling or documentation
+  work as described below. State the first test that could disprove the approach,
+  the evidence needed for success and when to stop. Check for assumptions
+  equivalent to the goal before building on a conditional result.
+- At handoff, link the exact revision and evidence. State what changed, what
+  remains open, which checks ran and which paths you release or retain.
+  Distinguish local results from results on `main`. Close a scoped question
+  once its answer is verified and recorded, with any remaining question linked
+  separately. An inconclusive search leaves the mathematical question open.
 
 ## Established problem statement
 
@@ -64,7 +85,7 @@ Never commit credentials, scratch exports, or extracted private data.
 
 Exploration may be parallel. Integration is serialized and reviewed.
 
-- Use a named branch and separate worktree for each implementation or proof attempt.
+- Use a named branch and separate worktree for each implementation or proof attempt, branched from current `origin/main` rather than from another unmerged worker branch. Keep branches short and flat: integrate small verified increments onto `main` frequently, and if a speculative multi-step route is not yet ready for `main`, keep pushing to the same branch instead of stacking new branch names. If a repo already has more than 5 unmerged worker branches, integrate and retire ready branches before opening new ones.
 - Give each worker a base commit, exact question, allowed paths, dependencies, limits, and required evidence.
 - Use one writer per path. Shared ledgers, generated indexes, import aggregators, and workflows need an explicit integrator.
 - Research workers do not publish directly to `main`. An owner-authorized integrator reviews and validates the combined tree.
@@ -76,6 +97,14 @@ Before integration, re-read the current `main`, issue comments, and branch
 heads. Check the actual patch and declarations, then run the relevant checks on
 the combined tree. Record exact revisions and distinguish `PASS`, `FAIL`,
 `PENDING`, `SKIPPED`, and `NOT RUN`. A skipped check is not a pass.
+
+After integration into `main`, verify that the worker branch's HEAD is merged
+(or its commits are fully incorporated), then delete the remote branch
+immediately (`git push origin --delete <branch>`, or let GitHub delete it on PR
+merge). When a stacked chain of branches is integrated or superseded by a newer
+tip, retire the intermediate branches too so remote branch counts stay small.
+Never delete a branch with unmerged commits or an active, unreleased owner
+claim unless its contents have been explicitly archived or superseded.
 
 ## Formalization and review
 

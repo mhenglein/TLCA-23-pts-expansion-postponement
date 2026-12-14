@@ -431,3 +431,21 @@ DomainDescent.universal and star retain the entire C096 Exact sample. The shorte
 [C114](../research/claims/C114.md) · [Reapplication](FrontierResearch/InteriorSupplyTransport.lean) · [Slot](FrontierResearch/InteriorSupplySame.lean) · [All prefixes](FrontierResearch/InteriorSupplyFrontier.lean) · [Equivalences](FrontierResearch/InteriorSupplyFinal.lean) · [Review](../reviews/interior-supply.md)
 
 InteriorSupply.cross takes the C096 crossing, target and original supply. The selected position supports C113's origin and C097's obstruction. NoPrefix excludes every R-typed reduct after any initial segment of the remaining arguments, including the bare case. InteriorSupply.universal and star retain the length bound. Their shorter Test versions need only one surviving redex and the losses.
+
+## Penultimate crossing
+
+[C115](../research/claims/C115.md) · [Open body](FrontierResearch/PenultimateOpen.lean) · [Unique return](FrontierResearch/PenultimateUnique.lean) · [Enlarged input](FrontierResearch/PenultimateStep.lean) · [Tests](FrontierResearch/PenultimateFinal.lean) · [Review](../reviews/penultimate.md)
+
+Penultimate.raise constructs a new seven-node seed and C114 frontier at the penultimate variable. The lifted target has two more declarations. The variable call in the target before adding the checker has exactly one R assignment. Its return is a weakening of the original seven-node failure. The common product itself would have no R sort.
+
+## Three inputs to the polymorphic identity
+
+[C116](../research/claims/C116.md) · [Arity](FrontierResearch/ThreeInputsBoundary.lean) · [Normal product](FrontierResearch/ThreeInputsVia.lean) · [Single contraction](FrontierResearch/ThreeInputsJump.lean) · [Tests](FrontierResearch/ThreeInputsFinal.lean) · [Review](../reviews/three-inputs.md)
+
+ThreeInputs.testsUniversal and testsStar each give three equivalences. The first two test a normal open predicate. Direct and Via produce actual C085 case-3 calls in one more binder. One tests a root contraction with a variable actual. Its annotation can be reducible.
+
+## Keeping the older variables fixed
+
+[C117](../research/claims/C117.md) · [Levels](FrontierResearch/RigidPrefix.lean) · [Repair](FrontierResearch/RigidPrefixRepair.lean) · [Growth](FrontierResearch/RigidPrefixGrowth.lean) · [Survivors](FrontierResearch/RigidPrefixBoundary.lean) · [Weak head loss](FrontierResearch/RigidPrefixFinal.lean) · [Review](../reviews/rigid-prefix.md)
+
+RigidPrefix.Flat.subject permits open annotations independent of intervening binders. RigidPrefix.retained starts a descent at each permanent C114 survivor. RigidPrefix.located separately finds an immediate loss at a literal stage of the C116 construction. The local maps preserve the original indices up to shifts. The testing contexts may change.

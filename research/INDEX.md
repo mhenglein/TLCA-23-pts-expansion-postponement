@@ -566,6 +566,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 interior supply
   - Next: Can the younger annotations reduce together after changing the selected declaration to an assignment of its actual?
 
+- [A141: Can the crossing be fixed to the penultimate variable?](../research/approaches/A141.md) (completed)
+  - Owner: Codex TLCA-23 penultimate binder
+  - Next: Can the unique unsorted return be forced with a fixed normal lambda argument and a single contraction to a fixed normal term?
+
+- [A142: How many inputs to the polymorphic identity can force a loss?](../research/approaches/A142.md) (completed)
+  - Owner: Codex TLCA-23 three inputs
+  - Next: Which normal open predicates preserve sorting at the fixed seven-node weak head endpoint?
+
+- [A143: Keep the original variables fixed in the domain descent](../research/approaches/A143.md) (completed)
+  - Owner: Codex TLCA-23 rigid prefix
+  - Next: Can internal rises alone sustain the descent when later link substitutions import no uncovered arguments?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -1023,6 +1035,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C114: The same interior binder loses every typing permanently](../research/claims/C114.md) (established)
   - Owner: Codex TLCA-23 interior supply
   - Next: Can the younger annotations reduce together after changing the selected declaration to an assignment of its actual?
+
+- [C115: One younger argument and a unique normal return](../research/claims/C115.md) (established)
+  - Owner: Codex TLCA-23 penultimate binder
+  - Next: Can the unique unsorted return be forced with a fixed normal lambda argument and a single contraction to a fixed normal term?
+
+- [C116: Three inputs to the polymorphic identity and a fixed normal endpoint](../research/claims/C116.md) (established)
+  - Owner: Codex TLCA-23 three inputs
+  - Next: Which normal open predicates preserve sorting at the fixed seven-node weak head endpoint?
+
+- [C117: Keeping the original variables fixed in a failed domain comparison](../research/claims/C117.md) (established)
+  - Owner: Codex TLCA-23 rigid prefix
+  - Next: Can internal rises alone sustain the descent when later link substitutions import no uncovered arguments?
 
 ## Experiments
 

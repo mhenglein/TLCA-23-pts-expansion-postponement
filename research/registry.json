@@ -5173,6 +5173,83 @@
       ]
     },
     {
+      "id": "A141",
+      "title": "Can the crossing be fixed to the penultimate variable?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 penultimate binder",
+      "path": "research/approaches/A141.md",
+      "next_step": "Can the unique unsorted return be forced with a fixed normal lambda argument and a single contraction to a fixed normal term?",
+      "depends_on": [
+        "C089",
+        "C096",
+        "C097",
+        "C114"
+      ],
+      "evidence": [
+        "research/claims/C115.md",
+        "formal/FrontierResearch/PenultimateFinal.lean",
+        "formal/FrontierResearch/PenultimateFrontier.lean",
+        "formal/FrontierResearch/PenultimateStep.lean",
+        "formal/FrontierResearch/PenultimateUnique.lean"
+      ],
+      "reviews": [
+        "reviews/penultimate.md"
+      ]
+    },
+    {
+      "id": "A142",
+      "title": "How many inputs to the polymorphic identity can force a loss?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 three inputs",
+      "path": "research/approaches/A142.md",
+      "next_step": "Which normal open predicates preserve sorting at the fixed seven-node weak head endpoint?",
+      "depends_on": [
+        "C085",
+        "C088",
+        "C089",
+        "C092",
+        "C107",
+        "C115"
+      ],
+      "evidence": [
+        "research/claims/C116.md",
+        "formal/FrontierResearch/ThreeInputsBoundary.lean",
+        "formal/FrontierResearch/ThreeInputsFinal.lean",
+        "formal/FrontierResearch/ThreeInputsTests.lean",
+        "formal/FrontierResearch/ThreeInputsVia.lean"
+      ],
+      "reviews": [
+        "reviews/three-inputs.md"
+      ]
+    },
+    {
+      "id": "A143",
+      "title": "Keep the original variables fixed in the domain descent",
+      "status": "completed",
+      "owner": "Codex TLCA-23 rigid prefix",
+      "path": "research/approaches/A143.md",
+      "next_step": "Can internal rises alone sustain the descent when later link substitutions import no uncovered arguments?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C112",
+        "C113",
+        "C114",
+        "C116"
+      ],
+      "evidence": [
+        "research/claims/C117.md",
+        "formal/FrontierResearch/RigidPrefixBoundary.lean",
+        "formal/FrontierResearch/RigidPrefixFinal.lean",
+        "formal/FrontierResearch/RigidPrefixGrowth.lean",
+        "formal/FrontierResearch/RigidPrefixRepair.lean",
+        "formal/FrontierResearch/RigidPrefixRigid.lean"
+      ],
+      "reviews": [
+        "reviews/rigid-prefix.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -7131,6 +7208,121 @@
       ],
       "reviews": [
         "reviews/interior-supply.md"
+      ]
+    },
+    {
+      "id": "C115",
+      "title": "One younger argument and a unique normal return",
+      "status": "established",
+      "owner": "Codex TLCA-23 penultimate binder",
+      "path": "research/claims/C115.md",
+      "next_step": "Can the unique unsorted return be forced with a fixed normal lambda argument and a single contraction to a fixed normal term?",
+      "depends_on": [
+        "A141",
+        "C089",
+        "C096",
+        "C097",
+        "C114"
+      ],
+      "evidence": [
+        "research/claims/C115.md",
+        "formal/FrontierResearch/Penultimate.lean",
+        "formal/FrontierResearch/PenultimateCall.lean",
+        "formal/FrontierResearch/PenultimateCross.lean",
+        "formal/FrontierResearch/PenultimateFinal.lean",
+        "formal/FrontierResearch/PenultimateFixed.lean",
+        "formal/FrontierResearch/PenultimateFrontier.lean",
+        "formal/FrontierResearch/PenultimateInsert.lean",
+        "formal/FrontierResearch/PenultimateLift.lean",
+        "formal/FrontierResearch/PenultimateLoss.lean",
+        "formal/FrontierResearch/PenultimateOpen.lean",
+        "formal/FrontierResearch/PenultimateRealize.lean",
+        "formal/FrontierResearch/PenultimateStage.lean",
+        "formal/FrontierResearch/PenultimateStep.lean",
+        "formal/FrontierResearch/PenultimateUnique.lean"
+      ],
+      "reviews": [
+        "reviews/penultimate.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Three inputs to the polymorphic identity and a fixed normal endpoint",
+      "status": "established",
+      "owner": "Codex TLCA-23 three inputs",
+      "path": "research/claims/C116.md",
+      "next_step": "Which normal open predicates preserve sorting at the fixed seven-node weak head endpoint?",
+      "depends_on": [
+        "A142",
+        "C085",
+        "C088",
+        "C089",
+        "C092",
+        "C107",
+        "C115"
+      ],
+      "evidence": [
+        "research/claims/C116.md",
+        "formal/FrontierResearch/ThreeInputs.lean",
+        "formal/FrontierResearch/ThreeInputsBoundary.lean",
+        "formal/FrontierResearch/ThreeInputsCall.lean",
+        "formal/FrontierResearch/ThreeInputsFinal.lean",
+        "formal/FrontierResearch/ThreeInputsFixed.lean",
+        "formal/FrontierResearch/ThreeInputsHead.lean",
+        "formal/FrontierResearch/ThreeInputsInput.lean",
+        "formal/FrontierResearch/ThreeInputsJump.lean",
+        "formal/FrontierResearch/ThreeInputsOne.lean",
+        "formal/FrontierResearch/ThreeInputsPack.lean",
+        "formal/FrontierResearch/ThreeInputsShort.lean",
+        "formal/FrontierResearch/ThreeInputsTests.lean",
+        "formal/FrontierResearch/ThreeInputsVia.lean"
+      ],
+      "reviews": [
+        "reviews/three-inputs.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "Keeping the original variables fixed in a failed domain comparison",
+      "status": "established",
+      "owner": "Codex TLCA-23 rigid prefix",
+      "path": "research/claims/C117.md",
+      "next_step": "Can internal rises alone sustain the descent when later link substitutions import no uncovered arguments?",
+      "depends_on": [
+        "A143",
+        "C075",
+        "C089",
+        "C112",
+        "C113",
+        "C114",
+        "C116"
+      ],
+      "evidence": [
+        "research/claims/C117.md",
+        "formal/FrontierResearch/RigidPrefix.lean",
+        "formal/FrontierResearch/RigidPrefixBoundary.lean",
+        "formal/FrontierResearch/RigidPrefixCarry.lean",
+        "formal/FrontierResearch/RigidPrefixCover.lean",
+        "formal/FrontierResearch/RigidPrefixEdge.lean",
+        "formal/FrontierResearch/RigidPrefixEnv.lean",
+        "formal/FrontierResearch/RigidPrefixFinal.lean",
+        "formal/FrontierResearch/RigidPrefixGrowth.lean",
+        "formal/FrontierResearch/RigidPrefixIntrusion.lean",
+        "formal/FrontierResearch/RigidPrefixLaws.lean",
+        "formal/FrontierResearch/RigidPrefixLiteral.lean",
+        "formal/FrontierResearch/RigidPrefixLoad.lean",
+        "formal/FrontierResearch/RigidPrefixMark.lean",
+        "formal/FrontierResearch/RigidPrefixProject.lean",
+        "formal/FrontierResearch/RigidPrefixRepair.lean",
+        "formal/FrontierResearch/RigidPrefixRigid.lean",
+        "formal/FrontierResearch/RigidPrefixRise.lean",
+        "formal/FrontierResearch/RigidPrefixRoute.lean",
+        "formal/FrontierResearch/RigidPrefixSite.lean",
+        "formal/FrontierResearch/RigidPrefixSupply.lean",
+        "formal/FrontierResearch/RigidPrefixWeight.lean"
+      ],
+      "reviews": [
+        "reviews/rigid-prefix.md"
       ]
     }
   ]

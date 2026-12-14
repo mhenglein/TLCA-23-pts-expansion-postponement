@@ -103,6 +103,10 @@ import FrontierResearch.DependentReadHandles
 import FrontierResearch.ResidualCallHandles
 import FrontierResearch.DomainDescentCheck
 import FrontierResearch.InteriorSupplyFinal
+import FrontierResearch.PenultimateFinal
+import FrontierResearch.ThreeInputsFinal
+import FrontierResearch.RigidPrefixFinal
+import FrontierResearch.PendingDomainFinal
 namespace FrontierResearch
 open Tm
 
