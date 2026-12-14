@@ -50,10 +50,11 @@ theorem excluded : ¬ Allowed ident poly := by
       obtain ⟨_, _, eq, _⟩ := t.arrowParts
       exact dependentTail _ eq
 
-/-- Every restriction of the remaining five-node test holds.
-    The target still has a typing, constructed independently. -/
+/-- The one-development lookup fails and the oldest parameter
+    cannot be removed by either method. A right chain repairs this lookup. -/
 theorem boundary : Tel P problem ∧ Blocks P problem [unary] images ∧
-    Residual P problem [unary] images ∧ CanType P problem (five ()) ∧
+    (Critical P problem [unary] images ∧ ¬ Quick problem images ∧ Late P problem [unary] images) ∧
+    Covered P problem [unary] images ∧ CanType P problem (five ()) ∧
     CanType P [unary] (five ()) := by
   have x : R P [] star star := .ax trivial
   have y : R P [] unary star := .prod x (.wk x x) trivial
@@ -75,7 +76,7 @@ theorem boundary : Tel P problem ∧ Blocks P problem [unary] images ∧
     .cons (.cons .nil (.pi .sort (.pi .var .var)) f) (.pi .sort (h.ren _)) (dummySort starRules u)
   have b : Blocks P problem [unary] images :=
     .more (.base d) y (.symm (.red (.pi .refl (.trans (.app .beta .refl) .beta))))
-  refine ⟨t, b, ⟨?_, ?_, late t b.supply ?_⟩, ⟨_, genericFive starRules u⟩,
+  refine ⟨t, b, ⟨?_, ?_, late t b.supply ?_⟩, ?_, ⟨_, genericFive starRules u⟩,
     ⟨_, genericFive starRules x⟩⟩
   · rcases firstOrCritical t b with o | o
     · exact (excluded (o (.succ .zero) rfl)).elim
@@ -92,5 +93,14 @@ theorem boundary : Tel P problem ∧ Blocks P problem [unary] images ∧
   · intro g
     have r : Red unary (pi star (app idArg star)) := Pair.varInv (g .zero) .zero
     cases n.frozen r
+  · intro i T l
+    cases l with
+    | zero =>
+      have r : Right unary := Right.arrow NF.sort (.leaf NF.sort (by intro _ _ p; cases p.fromSort))
+      exact .inr ⟨unary, (), .red (.pi .refl (.trans (.app .beta .refl) .beta)), r, .wk y y, .start y⟩
+    | succ l =>
+      cases l with
+      | zero => exact .inl (.wk q y)
+      | succ z => cases z
 
 end FrontierResearch.SupplyReturn.Control

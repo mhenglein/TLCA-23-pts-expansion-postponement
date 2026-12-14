@@ -31,13 +31,13 @@ theorem fiveTest : Five P e lo ↔ HardFive P e lo := by
   | succ q j =>
     intro b
     obtain ⟨T, y⟩ := x
-    by_cases v : Aligned P Z (W :: Γ) σ
+    by_cases v : Covered P Z (W :: Γ) σ
     · have n : NF (five e) := .lam .sort (.app .var .sort (by intro _ _ h; cases h))
-      obtain ⟨_, a, _⟩ := afterOne z d.supply v y n
+      obtain ⟨_, a, _⟩ := mixedAfterOne z d.supply v y n
       rw [fiveFixed d, n.frozen (Par.id _).triangle.red] at a
       exact ⟨_, a⟩
-    have o := late z d.supply v
-    obtain ⟨_, _, _, i, w, _⟩ := NormalTelescope.closedParameter d o.obstacle
+    have o := gap z d.supply v
+    obtain ⟨_, _, _, i, w, _⟩ := NormalTelescope.closedParameter d (o.late z d.supply).obstacle
     have u := Nat.lt_of_le_of_lt i w
     have shorter (mode : Mode) (t : CanStart mode Z σ) : CanType P (W :: Γ) (five e) := by
       obtain ⟨_, _, p, g⟩ := peel z d u t
@@ -63,13 +63,13 @@ theorem sevenTest : Seven P e lo ↔ HardSeven P e lo := by
     exact ⟨_, t⟩
   | succ q j =>
     intro b
-    by_cases v : Aligned P Z (V :: W :: Γ) σ
+    by_cases v : Covered P Z (V :: W :: Γ) σ
     · have n := NormalTelescope.sevenNF e
-      have a := sortedAfterOne z d.supply v x n
+      have a := mixedSorted z d.supply v x n
       rw [sevenFixed d, n.frozen (Par.id _).triangle.red] at a
       exact ⟨_, a⟩
-    have o := late z d.supply v
-    obtain ⟨_, _, _, i, w, _⟩ := NormalTelescope.closedParameter d o.obstacle
+    have o := gap z d.supply v
+    obtain ⟨_, _, _, i, w, _⟩ := NormalTelescope.closedParameter d (o.late z d.supply).obstacle
     have u := Nat.lt_of_le_of_lt i w
     have shorter (mode : Mode) (t : CanStart mode Z σ) : CanType P (V :: W :: Γ) (seven e) := by
       obtain ⟨_, _, p, g⟩ := peel z d u t

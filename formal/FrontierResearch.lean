@@ -77,7 +77,7 @@ import FrontierResearch.LiteralIdentityControl
 import FrontierResearch.NormalReturnChainControl
 import FrontierResearch.NormalTelescopeControl
 import FrontierResearch.SupplyReturnSorted
-import FrontierResearch.SupplyReturnBoundary
+import FrontierResearch.SupplyReturnResidual
 namespace FrontierResearch
 open Tm
 

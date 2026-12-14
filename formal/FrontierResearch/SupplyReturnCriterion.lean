@@ -1,4 +1,5 @@
 import FrontierResearch.SupplyReturnCritical
+import FrontierResearch.SupplyReturnGap
 
 namespace FrontierResearch.SupplyReturn
 open Tm Regular
@@ -18,11 +19,11 @@ def QuickBody (Z : List (Tm S)) (σ : Nat → Tm S) (E : Tm S) :=
   Quick Z σ ∧ ∀ {δ}, Cut Z σ δ → NF (dev (E.sub δ))
 
 def Residual (P : Spec S) (Z Γ : List (Tm S)) (σ : Nat → Tm S) :=
-  Critical P Z Γ σ ∧ ¬ Quick Z σ ∧ Late P Z Γ σ
+  Critical P Z Γ σ ∧ ¬ Quick Z σ ∧ Gap P Z Γ σ
 
 def HardClosed (P : Spec S) (e : S) :=
   ∀ {Z E σ}, Tel P Z → R P Z E (sort e) → NF E → Supply P Z [] σ →
-    2 ≤ Z.length → Critical P Z [] σ → (¬ QuickBody Z σ E) → Late P Z [] σ →
+    2 ≤ Z.length → Critical P Z [] σ → (¬ QuickBody Z σ E) → Gap P Z [] σ →
     ∃ U s, Red (E.sub σ) U ∧ R P [] U (sort s)
 
 def HardFive (P : Spec S) (e : S) (lo : Nat) :=
@@ -62,9 +63,9 @@ theorem closed : ClosedSpecializes P e ↔ HardClosed P e := by
     · exact shorter .hereditary g (by intro e; cases e)
     by_cases q : QuickBody Z σ E
     · exact shorter .once q.1 (fun _ => q.2)
-    by_cases y : Aligned P Z [] σ
-    · exact ⟨_, _, (Par.id _).triangle.red, sortedAfterOne z d y x n⟩
-    exact h z x n d (by omega) g q (late z d y)
+    by_cases y : Covered P Z [] σ
+    · exact ⟨_, _, (Par.id _).triangle.red, mixedSorted z d y x n⟩
+    exact h z x n d (by omega) g q (gap z d y)
 
 theorem Removal.five {mode : Mode} (b : Removal P mode Z Δ σ δ) (l : 1 < Z.length)
     (x : CanType P Z (five e)) : CanType P Δ (five e) := by

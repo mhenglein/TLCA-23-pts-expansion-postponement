@@ -54,19 +54,18 @@ def Late (P : Spec S) (Z Γ : List (Tm S)) (σ : Nat → Tm S) :=
     i < j ∧ j < Z.length ∧ Demand.Uses j A ∧ σ j = lam L b ∧
     (¬ R P Γ (σ i) (dev (A.sub σ))) ∧ ¬ NF (dev (A.sub σ))
 
-theorem late (z : Tel P Z) (d : Supply P Z Γ σ) (h : ¬ Aligned P Z Γ σ) :
-    Late P Z Γ σ := by
-  apply Classical.byContradiction
-  intro no
-  apply h
-  intro i A g
-  apply Classical.byContradiction
-  intro loss
+theorem missed (z : Tel P Z) (d : Supply P Z Γ σ) (g : Lookup Z i A)
+    (loss : ¬ R P Γ (σ i) (dev (A.sub σ))) :
+    (¬ R P Γ (σ i) (A.sub σ)) ∧ ¬ NF (dev (A.sub σ)) ∧
+      ∃ j L b, i < j ∧ j < Z.length ∧ Demand.Uses j A ∧ σ j = lam L b := by
   have r : Red (A.sub σ) (dev (A.sub σ)) := (Par.id _).triangle.red
   have raw : ¬ R P Γ (σ i) (A.sub σ) := fun u => loss (.reduce rfl u r)
   obtain ⟨_, x, c⟩ := d.get g
   have bad : ¬ NF (dev (A.sub σ)) := fun v =>
     loss (.reduce rfl x (v.down (c.trans (.red r))))
+  refine ⟨raw, bad, ?_⟩
+  apply Classical.byContradiction
+  intro no
   let τ := fun j => if j < Z.length then σ j else var j
   obtain ⟨_, y⟩ := FailedReturn.assigned z.valid g
   apply raw
@@ -81,8 +80,19 @@ theorem late (z : Tel P Z) (d : Supply P Z Γ σ) (h : ¬ Aligned P Z Γ σ) :
   · intro j use L b eq
     unfold τ at eq
     split at eq
-    · exact no ⟨_, _, _, _, _, g, raw, NormalTelescope.olderUse g use, ‹_›, use, eq, loss, bad⟩
+    · exact no ⟨_, _, _, NormalTelescope.olderUse g use, ‹_›, use, eq⟩
     · cases eq
+
+theorem late (z : Tel P Z) (d : Supply P Z Γ σ) (h : ¬ Aligned P Z Γ σ) :
+    Late P Z Γ σ := by
+  apply Classical.byContradiction
+  intro no
+  apply h
+  intro i A g
+  apply Classical.byContradiction
+  intro loss
+  obtain ⟨raw, bad, _, _, _, p, w, u, e⟩ := missed z d g loss
+  exact no ⟨_, _, _, _, _, g, raw, p, w, u, e, loss, bad⟩
 
 theorem Late.obstacle (h : Late P Z Γ σ) : NormalTelescope.Obstacle P Z Γ σ := by
   obtain ⟨_, _, _, _, _, l, a, b, c, u, e, _⟩ := h
