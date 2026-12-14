@@ -4992,6 +4992,33 @@
       ]
     },
     {
+      "id": "A134",
+      "title": "Where can the extra identity matter?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate use",
+      "path": "research/approaches/A134.md",
+      "next_step": "Can the inner call be handled using its actual preceding arguments?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C096",
+        "C104",
+        "C107"
+      ],
+      "evidence": [
+        "research/claims/C108.md",
+        "formal/FrontierResearch/PredicateUse.lean",
+        "formal/FrontierResearch/PredicateUseApplication.lean",
+        "formal/FrontierResearch/PredicateUseCover.lean",
+        "formal/FrontierResearch/PredicateUseFinal.lean",
+        "formal/FrontierResearch/PredicateUseLinear.lean",
+        "formal/FrontierResearch/PredicateUseSharp.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-use.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6675,6 +6702,40 @@
       ],
       "reviews": [
         "reviews/predicate-binder.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "A normal failing predicate would need exactly two uses at minimum",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate use",
+      "path": "research/claims/C108.md",
+      "next_step": "Can the inner call be handled using its actual preceding arguments?",
+      "depends_on": [
+        "A134",
+        "C075",
+        "C089",
+        "C096",
+        "C104",
+        "C107"
+      ],
+      "evidence": [
+        "research/claims/C108.md",
+        "formal/FrontierResearch/PredicateUse.lean",
+        "formal/FrontierResearch/PredicateUseApplication.lean",
+        "formal/FrontierResearch/PredicateUseBoundary.lean",
+        "formal/FrontierResearch/PredicateUseCount.lean",
+        "formal/FrontierResearch/PredicateUseCover.lean",
+        "formal/FrontierResearch/PredicateUseFinal.lean",
+        "formal/FrontierResearch/PredicateUseLinear.lean",
+        "formal/FrontierResearch/PredicateUsePacked.lean",
+        "formal/FrontierResearch/PredicateUseScope.lean",
+        "formal/FrontierResearch/PredicateUseShare.lean",
+        "formal/FrontierResearch/PredicateUseSharp.lean",
+        "formal/FrontierResearch/PredicateUseType.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-use.md"
       ]
     }
   ]

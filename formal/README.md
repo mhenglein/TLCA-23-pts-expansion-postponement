@@ -389,3 +389,9 @@ The fields of FixedPredicate.universal and FixedPredicate.single are individual 
 [C107](../research/claims/C107.md) · [Pair](FrontierResearch/PredicateBinderCompare.lean) · [Normal input](FrontierResearch/PredicateBinderBoundary.lean) · [Pointwise result](FrontierResearch/PredicateBinderExact.lean) · [Tests](FrontierResearch/PredicateBinderTests.lean) · [Restrictions](FrontierResearch/PredicateBinderFinal.lean) · [Review](../reviews/predicate-binder.md)
 
 Use PredicateBinder.universal or single for all predicates, normalTests or weakTests for Six. In PairData the second path must be weak-head. The comparison asks for some sorted reduct of the exposed return.
+
+## Occurrences in the comparison
+
+[C108](../research/claims/C108.md) · [Projection](FrontierResearch/PredicateUse.lean) · [Structural check](FrontierResearch/PredicateUseCover.lean) · [One occurrence](FrontierResearch/PredicateUseLinear.lean) · [Two occurrences](FrontierResearch/PredicateUseSharp.lean) · [One redex](FrontierResearch/PredicateUseShare.lean) · [Review](../reviews/predicate-use.md)
+
+PredicateUse.oneUse handles normal predicates. PredicateUse.necessary instead exposes the outer lambda of an arbitrary failing predicate. Its count is on that body before supplying the operator.

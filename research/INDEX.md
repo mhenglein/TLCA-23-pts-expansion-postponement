@@ -538,6 +538,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 predicate binder
   - Next: Can a failed comparison always be witnessed by a normal predicate?
 
+- [A134: Where can the extra identity matter?](../research/approaches/A134.md) (completed)
+  - Owner: Codex TLCA-23 predicate use
+  - Next: Can the inner call be handled using its actual preceding arguments?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -967,6 +971,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C107: One predicate tests both the sixth round and historical postponement](../research/claims/C107.md) (established)
   - Owner: Codex TLCA-23 predicate binder
   - Next: Can a failed comparison always be witnessed by a normal predicate?
+
+- [C108: A normal failing predicate would need exactly two uses at minimum](../research/claims/C108.md) (established)
+  - Owner: Codex TLCA-23 predicate use
+  - Next: Can the inner call be handled using its actual preceding arguments?
 
 ## Experiments
 
