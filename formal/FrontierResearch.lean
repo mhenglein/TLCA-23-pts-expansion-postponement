@@ -71,6 +71,7 @@ import FrontierResearch.IdentityMapControl
 import FrontierResearch.IdentityMapReflect
 import FrontierResearch.RequestSupportControl
 import FrontierResearch.LocalBodiesControl
+import FrontierResearch.FailedReturnControl
 namespace FrontierResearch
 open Tm
 
