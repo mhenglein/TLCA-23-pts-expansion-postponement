@@ -4472,6 +4472,44 @@
       ]
     },
     {
+      "id": "A113",
+      "title": "Develop calls headed by the supplied variable",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/approaches/A113.md",
+      "next_step": "Test a marked parameter applied to a list of arguments, as in C088.",
+      "depends_on": [
+        "C085",
+        "C086",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalReturnCofinal.lean",
+        "formal/FrontierResearch/NormalReturnChainCofinal.lean"
+      ],
+      "reviews": [
+        "reviews/normal-returns.md"
+      ]
+    },
+    {
+      "id": "A114",
+      "title": "Test a normal product in the third case",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/approaches/A114.md",
+      "next_step": "Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?",
+      "depends_on": [
+        "C068",
+        "C085"
+      ],
+      "evidence": [
+        "research/claims/C088.md"
+      ],
+      "reviews": [
+        "reviews/normal-telescopes.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5369,6 +5407,61 @@
       ],
       "reviews": [
         "reviews/literal-identity.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "Two classes of normal arguments preserve cofinal sorting",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/claims/C087.md",
+      "next_step": "Test a marked parameter applied to a list of arguments, as in C088.",
+      "depends_on": [
+        "A113",
+        "C085",
+        "C031",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalReturn.lean",
+        "formal/FrontierResearch/NormalReturnChain.lean",
+        "formal/FrontierResearch/NormalReturnChainCofinal.lean",
+        "formal/FrontierResearch/NormalReturnChainControl.lean",
+        "formal/FrontierResearch/NormalReturnChainDevelopment.lean",
+        "formal/FrontierResearch/NormalReturnChainTyping.lean",
+        "formal/FrontierResearch/NormalReturnCofinal.lean",
+        "formal/FrontierResearch/NormalReturnControl.lean",
+        "formal/FrontierResearch/NormalReturnCriterion.lean",
+        "formal/FrontierResearch/NormalReturnDevelopment.lean",
+        "formal/FrontierResearch/NormalReturnShape.lean",
+        "formal/FrontierResearch/NormalReturnTyping.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/normal-returns.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "One normal call tests historical expansion postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal returns",
+      "path": "research/claims/C088.md",
+      "next_step": "Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?",
+      "depends_on": [
+        "A114",
+        "C024",
+        "C029",
+        "C068",
+        "C085"
+      ],
+      "evidence": [
+        "research/claims/C088.md",
+        "formal/FrontierResearch/SortArgumentTest.lean",
+        "formal/FrontierResearch/Guard.lean"
+      ],
+      "reviews": [
+        "reviews/normal-telescopes.md"
       ]
     }
   ]

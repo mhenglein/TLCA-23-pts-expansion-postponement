@@ -6,7 +6,11 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
-**New in [Appendix F, pp. 17–18](output/pdf/finite-plans.pdf).** The normal application in [Theorem 11](research/claims/C085.md) cannot use the identity λz:e.z at a literal sort e. After any reduction, a further reduction can recover a sort under the hypotheses of [Theorem 16](research/claims/C086.md). Other lambdas and two cases without normal forms remain open. [Lean](formal/FrontierResearch/LiteralIdentityCofinal.lean#L82-L104) · [Checks](reviews/literal-identity.md)
+**[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. This [ordinary proof](reviews/normal-telescopes.md) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**
+
+[Two Lean proofs](research/claims/C087.md) exclude repeated parameters under a syntactic condition and identities at chains of arrows between normal nonproducts. They work in arbitrary specifications. [Precise criteria](formal/FrontierResearch/NormalReturnCriterion.lean) · [Checks](reviews/normal-returns.md)
+
+**[Appendix F, pp. 17–18](output/pdf/finite-plans.pdf).** The normal application in [Theorem 11](research/claims/C085.md) cannot use the identity λz:e.z at a literal sort e. After any reduction, a further reduction can recover a sort under the hypotheses of [Theorem 16](research/claims/C086.md). The other two cases remain open in arbitrary specifications. [Lean](formal/FrontierResearch/LiteralIdentityCofinal.lean#L82-L104) · [Checks](reviews/literal-identity.md)
 
 **[Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. We have no witness for any case. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
 

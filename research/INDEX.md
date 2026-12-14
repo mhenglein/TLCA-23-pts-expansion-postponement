@@ -454,6 +454,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 literal identity
   - Next: Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?
 
+- [A113: Develop calls headed by the supplied variable](../research/approaches/A113.md) (completed)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Test a marked parameter applied to a list of arguments, as in C088.
+
+- [A114: Test a normal product in the third case](../research/approaches/A114.md) (completed)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -799,6 +807,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C086: An identity at a literal sort preserves cofinal sorting](../research/claims/C086.md) (established)
   - Owner: Codex TLCA-23 literal identity
   - Next: Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?
+
+- [C087: Two classes of normal arguments preserve cofinal sorting](../research/claims/C087.md) (established)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Test a marked parameter applied to a list of arguments, as in C088.
+
+- [C088: One normal call tests historical expansion postponement](../research/claims/C088.md) (established)
+  - Owner: Codex TLCA-23 normal returns
+  - Next: Can the particular normal call of C088 Section 1 ever return a normal form without an R sort?
 
 ## Experiments
 

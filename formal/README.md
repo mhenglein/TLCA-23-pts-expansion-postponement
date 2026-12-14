@@ -273,3 +273,9 @@ The seven-node bound applies to ordinary sortings in R-valid contexts under Refo
 [Erased applications](FrontierResearch/MarkedStopHide.lean) · [Raw projection](FrontierResearch/MarkedStop.lean#L233-L251) · [Occurrence typing](FrontierResearch/MarkedStopRead.lean) · [Domains](FrontierResearch/MarkedStopDomain.lean) · [Assignment changes](FrontierResearch/MarkedStopTail.lean) · [Substitution and context](FrontierResearch/MarkedStopSubst.lean#L104-L126) · [Controls](FrontierResearch/MarkedStopControl.lean) · [Review](../reviews/marked-stop.md)
 
 The projection needs no typing hypothesis. The two typing conclusions assume `End P C`. They leave [Q041](../research/questions/Q041.md) open when the marked argument is itself applied in the final result.
+
+## Normal lambda arguments
+
+[Repeated parameters](FrontierResearch/NormalReturnCofinal.lean) · [Identities at chains](FrontierResearch/NormalReturnChainCofinal.lean) · [Restricted failure criteria](FrontierResearch/NormalReturnCriterion.lean) · [Review and controls](../reviews/normal-returns.md)
+
+Both sufficient tests preserve cofinal sorting after substitution in an arbitrary specification. They do not decide the remaining normal application or either case without a normal form.
