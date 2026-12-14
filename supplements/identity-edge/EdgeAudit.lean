@@ -1,11 +1,11 @@
 import Lean
-import EdgeLower
+import EdgeFinal
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`EdgeBasic, `EdgePass, `EdgeCycle, `EdgeSolo, `EdgeExact, `EdgeBind, `EdgeBridge, `EdgeExpand, `EdgeList, `EdgeObserve, `EdgeLower] do
+  for mod in [`EdgeBasic, `EdgePass, `EdgeCycle, `EdgeSolo, `EdgeExact, `EdgeBind, `EdgeBridge, `EdgeExpand, `EdgeList, `EdgeObserve, `EdgeLower, `EdgeEnv, `EdgeFundamental, `EdgeCriterion, `EdgeLength, `EdgeIntro, `EdgeFinal] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -72,3 +72,35 @@ open Lean
 #print axioms FrontierResearch.IdentityEdge.project
 #print axioms FrontierResearch.IdentityEdge.allLists
 #print axioms FrontierResearch.IdentityEdge.promote
+#print axioms FrontierResearch.IdentityEdge.Args.ordinary
+#print axioms FrontierResearch.IdentityEdge.Args.move
+#print axioms FrontierResearch.IdentityEdge.Args.tail
+#print axioms FrontierResearch.IdentityEdge.Args.up
+#print axioms FrontierResearch.IdentityEdge.plugged
+#print axioms FrontierResearch.IdentityEdge.Args.add
+#print axioms FrontierResearch.IdentityEdge.Ready.safe
+#print axioms FrontierResearch.IdentityEdge.Ready.sorted
+#print axioms FrontierResearch.IdentityEdge.Ready.good
+#print axioms FrontierResearch.IdentityEdge.readyPi
+#print axioms FrontierResearch.IdentityEdge.readyLam
+#print axioms FrontierResearch.IdentityEdge.readyApp
+#print axioms FrontierResearch.IdentityEdge.fundamental
+#print axioms FrontierResearch.IdentityEdge.original
+#print axioms FrontierResearch.IdentityEdge.sufficient
+#print axioms FrontierResearch.IdentityEdge.promotion
+#print axioms FrontierResearch.IdentityEdge.criterion
+#print axioms FrontierResearch.IdentityEdge.graph
+#print axioms FrontierResearch.IdentityEdge.gap
+#print axioms FrontierResearch.IdentityEdge.failure
+#print axioms FrontierResearch.IdentityEdge.short
+#print axioms FrontierResearch.IdentityEdge.minimum
+#print axioms FrontierResearch.IdentityEdge.threeIff
+#print axioms FrontierResearch.IdentityEdge.introOfBad
+#print axioms FrontierResearch.IdentityEdge.badOfIntro
+#print axioms FrontierResearch.IdentityEdge.typed
+#print axioms FrontierResearch.IdentityEdge.separation
+#print axioms FrontierResearch.IdentityEdge.pattern
+#print axioms FrontierResearch.IdentityEdge.result
+#print axioms FrontierResearch.IdentityEdge.fixed
+#print axioms FrontierResearch.IdentityEdge.universal
+#print axioms FrontierResearch.IdentityEdge.single
