@@ -11,7 +11,7 @@ lake env lean --version
 lake build FrontierResearch.LambdaInputCriterion FrontierResearch.SortPaths FrontierResearch.ProductHead
 export LEAN_PATH="$tmp"
 lake env lean -R ../supplements/sort-recovery -o "$tmp/Recovery.olean" ../supplements/sort-recovery/Recovery.lean
-for name in DomainPaths DomainReplay DomainSite DomainLocate ListsAudit; do
+for name in DomainPaths DomainReplay DomainSite DomainLocate DomainSpine DomainPeak DomainDouble ListsAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v DomainLocate
+lake env leanchecker --fresh -v DomainDouble

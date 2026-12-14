@@ -8,7 +8,7 @@ variable {S : Type u} {P : Spec S} {Γ Δ : List (Tm S)}
 
 /- This comparison adapts SortRecovery.compare. The lambda case
    inspects both premises and retains the first failing subterm. -/
-private theorem constant (h : R P Γ m T)
+theorem constantTerm (h : R P Γ m T)
     (c : (∃ s, m = sort s) ∨ (∃ A B, m = pi A B)) : ∃ s, T = sort s := by
   induction h with
   | ax | prod => exact ⟨_, rfl⟩
@@ -36,14 +36,14 @@ theorem locate (x : R P Γ m T) (y : D P Γ m U) (no : ¬ Compare P Γ m T U) : 
         cases lookupEq i j
         exact (no (.inl (v.symm.trans w))).elim
   | sort =>
-    obtain ⟨_, rfl⟩ := constant x (.inl ⟨_, rfl⟩)
+    obtain ⟨_, rfl⟩ := constantTerm x (.inl ⟨_, rfl⟩)
     cases view y with
     | ax a c =>
       have z := (valid x).sorts a
       exact (no (.inr ⟨_, _, _, joint (Subject.sound x) (Subject.sound z) (.red .refl),
         .endAt, c, z⟩)).elim
   | pi A B i j =>
-    obtain ⟨_, rfl⟩ := constant x (.inr ⟨_, _, rfl⟩)
+    obtain ⟨_, rfl⟩ := constantTerm x (.inr ⟨_, _, rfl⟩)
     obtain ⟨_, _, a, b, _⟩ := Pair.form x
     cases view y with
     | prod d e r c =>
