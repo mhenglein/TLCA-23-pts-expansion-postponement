@@ -1,11 +1,11 @@
 import Lean
-import BelowNormal
+import BelowGood
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`BelowLocate, `BelowPrefix, `BelowNormal] do
+  for mod in [`BelowLocate, `BelowPrefix, `BelowNormal, `BelowSupply, `BelowCompare, `BelowGood] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -33,3 +33,21 @@ open Lean
 #print axioms FrontierResearch.BelowDomain.infer
 #print axioms FrontierResearch.BelowDomain.returnsNormal
 #print axioms FrontierResearch.BelowDomain.normal
+#print axioms FrontierResearch.BelowDomain.Map.id
+#print axioms FrontierResearch.BelowDomain.Map.up
+#print axioms FrontierResearch.BelowDomain.Map.comp
+#print axioms FrontierResearch.BelowDomain.Map.singleArg
+#print axioms FrontierResearch.BelowDomain.Map.under
+#print axioms FrontierResearch.BelowDomain.Reach.before
+#print axioms FrontierResearch.BelowDomain.Reach.sub
+#print axioms FrontierResearch.BelowDomain.product
+#print axioms FrontierResearch.BelowDomain.reachable
+#print axioms FrontierResearch.BelowDomain.cofinal
+#print axioms FrontierResearch.BelowDomain.Row.sub
+#print axioms FrontierResearch.BelowDomain.expose
+#print axioms FrontierResearch.BelowDomain.Row.form
+#print axioms FrontierResearch.BelowDomain.Blocked.impossible
+#print axioms FrontierResearch.BelowDomain.Found.impossible
+#print axioms FrontierResearch.BelowDomain.good
+#print axioms FrontierResearch.BelowDomain.reduct
+#print axioms FrontierResearch.BelowDomain.closed
