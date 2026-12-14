@@ -1,11 +1,11 @@
 import Lean
-import WorldSingle
+import WorldPromotion
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle] do
+  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle, `WorldSort, `WorldTests, `WorldBinder, `WorldSeal, `WorldCall, `WorldPath, `WorldObserve, `WorldPromotion] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -53,3 +53,62 @@ open Lean
 #print axioms FrontierResearch.ClosedWorld.allWorlds
 #print axioms FrontierResearch.ClosedWorld.one
 #print axioms FrontierResearch.ClosedWorld.allIff
+#print axioms FrontierResearch.ClosedWorld.Good.here
+#print axioms FrontierResearch.ClosedWorld.Good.move
+#print axioms FrontierResearch.ClosedWorld.Good.change
+#print axioms FrontierResearch.ClosedWorld.Good.extend
+#print axioms FrontierResearch.ClosedWorld.sortGood
+#print axioms FrontierResearch.ClosedWorld.endSort
+#print axioms FrontierResearch.ClosedWorld.End.change
+#print axioms FrontierResearch.ClosedWorld.End.good
+#print axioms FrontierResearch.ClosedWorld.arrowHandles
+#print axioms FrontierResearch.ClosedWorld.Good.arrow
+#print axioms FrontierResearch.ClosedWorld.Check.empty
+#print axioms FrontierResearch.ClosedWorld.Check.change
+#print axioms FrontierResearch.ClosedWorld.Safe.here
+#print axioms FrontierResearch.ClosedWorld.Safe.move
+#print axioms FrontierResearch.ClosedWorld.Safe.change
+#print axioms FrontierResearch.ClosedWorld.disjoint
+#print axioms FrontierResearch.ClosedWorld.atSort
+#print axioms FrontierResearch.ClosedWorld.stableNF
+#print axioms FrontierResearch.ClosedWorld.anti
+#print axioms FrontierResearch.ClosedWorld.close
+#print axioms FrontierResearch.ClosedWorld.openLow
+#print axioms FrontierResearch.ClosedWorld.included
+#print axioms FrontierResearch.ClosedWorld.Entry.move
+#print axioms FrontierResearch.ClosedWorld.upperMove
+#print axioms FrontierResearch.ClosedWorld.lowerMove
+#print axioms FrontierResearch.ClosedWorld.convertLow
+#print axioms FrontierResearch.ClosedWorld.stuck
+#print axioms FrontierResearch.ClosedWorld.varResponse
+#print axioms FrontierResearch.ClosedWorld.varLower
+#print axioms FrontierResearch.ClosedWorld.fresh
+#print axioms FrontierResearch.ClosedWorld.bindHandles
+#print axioms FrontierResearch.ClosedWorld.bindUpper
+#print axioms FrontierResearch.ClosedWorld.goodH
+#print axioms FrontierResearch.ClosedWorld.atK
+#print axioms FrontierResearch.ClosedWorld.liftAt
+#print axioms FrontierResearch.ClosedWorld.plugInside
+#print axioms FrontierResearch.ClosedWorld.specialize
+#print axioms FrontierResearch.ClosedWorld.openSeal
+#print axioms FrontierResearch.ClosedWorld.typeInside
+#print axioms FrontierResearch.ClosedWorld.inner
+#print axioms FrontierResearch.ClosedWorld.wrapUpper
+#print axioms FrontierResearch.ClosedWorld.acceptsOfEP
+#print axioms FrontierResearch.ClosedWorld.acceptsOpen
+#print axioms FrontierResearch.ClosedWorld.arrowUpper
+#print axioms FrontierResearch.ClosedWorld.three
+#print axioms FrontierResearch.ClosedWorld.expose
+#print axioms FrontierResearch.ClosedWorld.bridgeUpper
+#print axioms FrontierResearch.ClosedWorld.eliminate
+#print axioms FrontierResearch.ClosedWorld.shiftTwice
+#print axioms FrontierResearch.ClosedWorld.feedRen
+#print axioms FrontierResearch.ClosedWorld.literal
+#print axioms FrontierResearch.ClosedWorld.Path.move
+#print axioms FrontierResearch.ClosedWorld.argument
+#print axioms FrontierResearch.ClosedWorld.see
+#print axioms FrontierResearch.ClosedWorld.watchUpper
+#print axioms FrontierResearch.ClosedWorld.read
+#print axioms FrontierResearch.ClosedWorld.project
+#print axioms FrontierResearch.ClosedWorld.allLists
+#print axioms FrontierResearch.ClosedWorld.promote
