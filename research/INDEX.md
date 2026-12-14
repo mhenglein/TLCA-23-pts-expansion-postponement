@@ -486,6 +486,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 dependent spines
   - Next: Can the failure be forced at a single change of a sorted declaration?
 
+- [A121: Isolate one change of declaration in the seven-node test](../research/approaches/A121.md) (completed)
+  - Owner: Codex TLCA-23 single declaration
+  - Next: Can a closed change force loss even after substituting a normal lambda?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -863,6 +867,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C094: Infinite descent through open codomains, even without normal forms](../research/claims/C094.md) (established)
   - Owner: Codex TLCA-23 dependent spines
   - Next: Can the failure be forced at a single change of a sorted declaration?
+
+- [C095: One changed declaration with a shared normal domain](../research/claims/C095.md) (established)
+  - Owner: Codex TLCA-23 single declaration
+  - Next: Can a closed change force loss even after substituting a normal lambda?
 
 ## Experiments
 

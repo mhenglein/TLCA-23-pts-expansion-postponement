@@ -4651,6 +4651,33 @@
       ]
     },
     {
+      "id": "A121",
+      "title": "Isolate one change of declaration in the seven-node test",
+      "status": "completed",
+      "owner": "Codex TLCA-23 single declaration",
+      "path": "research/approaches/A121.md",
+      "next_step": "Can a closed change force loss even after substituting a normal lambda?",
+      "depends_on": [
+        "C027",
+        "C029",
+        "C032",
+        "C055",
+        "C068",
+        "C088",
+        "C089",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "formal/FrontierResearch/SingleChangeCriterion.lean",
+        "formal/FrontierResearch/SingleChangeFinal.lean"
+      ],
+      "reviews": [
+        "reviews/single-change.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5849,6 +5876,42 @@
       ],
       "reviews": [
         "reviews/dependent-spines.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "One changed declaration with a shared normal domain",
+      "status": "established",
+      "owner": "Codex TLCA-23 single declaration",
+      "path": "research/claims/C095.md",
+      "next_step": "Can a closed change force loss even after substituting a normal lambda?",
+      "depends_on": [
+        "A121",
+        "C027",
+        "C029",
+        "C032",
+        "C055",
+        "C068",
+        "C088",
+        "C089",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "formal/FrontierResearch/SingleChange.lean",
+        "formal/FrontierResearch/SingleChangeBoundary.lean",
+        "formal/FrontierResearch/SingleChangeChecker.lean",
+        "formal/FrontierResearch/SingleChangeCriterion.lean",
+        "formal/FrontierResearch/SingleChangeFeed.lean",
+        "formal/FrontierResearch/SingleChangeFinal.lean",
+        "formal/FrontierResearch/SingleChangeLocate.lean",
+        "formal/FrontierResearch/SingleChangePack.lean",
+        "formal/FrontierResearch/SingleChangeRestrictions.lean",
+        "formal/FrontierResearch/SingleChangeSelector.lean"
+      ],
+      "reviews": [
+        "reviews/single-change.md"
       ]
     }
   ]

@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[One closed declaration](research/claims/C095.md)** suffices to test the question. Both versions are arrows with the same normal domain. Can changing the declaration destroy every sort on every reduct of the remaining product? The new declaration has a closed normal inhabitant. [Lean](formal/FrontierResearch/SingleChangeFinal.lean) · [Checks](reviews/single-change.md)
+
 **[A failure must keep going](research/claims/C094.md)** even when no normal form exists. In ★ each step leads from an application to a failure in the open codomain under a fresh variable. The argument has yet to be substituted. [Lean](formal/FrontierResearch/DependentSpineIdentity.lean) · [Checks](reviews/dependent-spines.md)
 
 **[What could fail at round six?](research/claims/C093.md)** In the restricted identity test below, losing the original sort at that round requires two initial lambda arguments. The second must fail a compatibility test at a dependent declaration. The test allows infinitely many successive returns along independent arrows. [Lean](formal/FrontierResearch/DependentDomainSix.lean) · [Checks](reviews/dependent-domains.md)
