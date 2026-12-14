@@ -494,6 +494,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 actual identity
   - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
 
+- [A123: Keep one visible argument in a dependent result](../research/approaches/A123.md) (completed)
+  - Owner: Codex TLCA-23 visible argument
+  - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
+
+- [A124: After the applied argument contracts](../research/approaches/A124.md) (completed)
+  - Owner: Codex TLCA-23 applied arguments
+  - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
+
+- [A125: Applied arguments at an isolated sort](../research/approaches/A125.md) (completed)
+  - Owner: Codex TLCA-23 fresh applied
+  - Next: Can a dependent product return force loss on the restricted identity test?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -879,6 +891,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C096: One development of a call on a monomorphic identity](../research/claims/C096.md) (established)
   - Owner: Codex TLCA-23 actual identity
   - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
+
+- [C097: A visible argument carries a dependent result through substitution](../research/claims/C097.md) (established)
+  - Owner: Codex TLCA-23 visible argument
+  - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
+
+- [C098: Transport when the only surviving occurrence is applied](../research/claims/C098.md) (established)
+  - Owner: Codex TLCA-23 applied arguments
+  - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
+
+- [C099: An applied argument at an isolated sort](../research/claims/C099.md) (established)
+  - Owner: Codex TLCA-23 fresh applied
+  - Next: Can a dependent product return force loss on the restricted identity test?
 
 ## Experiments
 

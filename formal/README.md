@@ -310,6 +310,24 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Applied arguments at an isolated sort
+
+[C099](../research/claims/C099.md) · [Incompatible assignments](FrontierResearch/FreshApplied.lean) · [Backwards projection](FrontierResearch/FreshAppliedBackward.lean) · [Formation](FrontierResearch/FreshAppliedFormation.lean) · [Transport](FrontierResearch/FreshAppliedUse.lean) · [Ω⁺ and controls](FrontierResearch/FreshAppliedFinal.lean) · [Review](../reviews/fresh-applied.md)
+
+At the fresh e of Ω⁺ this gives the same two conclusions for Πz:e → e.h (z e) as in ★ below. The two-sort control refutes an intermediate domain comparison when isolation is dropped.
+
+## An applied argument in the dependent result
+
+[C098](../research/claims/C098.md) · [Cuts](FrontierResearch/AppliedHole.lean) · [Typing](FrontierResearch/AppliedHoleTyping.lean) · [Mark](FrontierResearch/AppliedHoleMark.lean) · [Unrestricted expansions](FrontierResearch/AppliedHoleTest.lean) · [Separation and reflection](FrontierResearch/AppliedHoleFinal.lean) · [Review](../reviews/applied-hole.md)
+
+The ★ proof covers an arbitrary expansion of Πz:★ → ★.h (z ★). It compares b with λ_:★.b ★. A version for a fixed R-sorted argument o also requires that o have no product reduct and that the family endpoint be sorted and reachable on the actual side.
+
+## Dependent results with one visible argument
+
+[C097](../research/claims/C097.md) · [Projection](FrontierResearch/VisibleArgumentProject.lean) · [Substitution](FrontierResearch/VisibleArgumentUse.lean) · [Position](FrontierResearch/VisibleArgumentLocate.lean) · [Witness](FrontierResearch/VisibleArgumentWitness.lean) · [Separation](FrontierResearch/VisibleArgumentControl.lean) · [Review](../reviews/visible-argument.md)
+
+A variable head can receive the bound parameter as a whole argument and apply it elsewhere in the result. The substitution theorem uses firmness, determinacy and either a normal domain or a lambda-free result. It excludes a class of failures at a specific position in a specialized C089 spine.
+
 ## One development of an identity call or product
 
 [C096](../research/claims/C096.md) · [All assignments](FrontierResearch/ActualIdentitySpine.lean) · [Substitution](FrontierResearch/ActualIdentityPlug.lean) · [Forced steps](FrontierResearch/ActualIdentityRoute.lean) · [Restoration](FrontierResearch/ActualIdentityRecover.lean) · [Both tests](FrontierResearch/ActualIdentityFinal.lean) · [Review](../reviews/actual-identity.md)

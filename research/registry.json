@@ -4703,6 +4703,79 @@
       ]
     },
     {
+      "id": "A123",
+      "title": "Keep one visible argument in a dependent result",
+      "status": "completed",
+      "owner": "Codex TLCA-23 visible argument",
+      "path": "research/approaches/A123.md",
+      "next_step": "Can a returned h (z ★) be transported when there is no whole occurrence of z?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "formal/FrontierResearch/VisibleArgumentFinal.lean",
+        "formal/FrontierResearch/VisibleArgumentUse.lean"
+      ],
+      "reviews": [
+        "reviews/visible-argument.md"
+      ]
+    },
+    {
+      "id": "A124",
+      "title": "After the applied argument contracts",
+      "status": "completed",
+      "owner": "Codex TLCA-23 applied arguments",
+      "path": "research/approaches/A124.md",
+      "next_step": "Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?",
+      "depends_on": [
+        "C015",
+        "C073",
+        "C074",
+        "C089",
+        "C093",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "formal/FrontierResearch/AppliedHoleFinal.lean",
+        "formal/FrontierResearch/AppliedHoleTest.lean",
+        "formal/FrontierResearch/AppliedHoleTyping.lean"
+      ],
+      "reviews": [
+        "reviews/applied-hole.md"
+      ]
+    },
+    {
+      "id": "A125",
+      "title": "Applied arguments at an isolated sort",
+      "status": "completed",
+      "owner": "Codex TLCA-23 fresh applied",
+      "path": "research/approaches/A125.md",
+      "next_step": "Can a dependent product return force loss on the restricted identity test?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C095",
+        "C097",
+        "C098"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "formal/FrontierResearch/FreshAppliedFinal.lean",
+        "formal/FrontierResearch/FreshAppliedTyping.lean"
+      ],
+      "reviews": [
+        "reviews/fresh-applied.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5971,6 +6044,115 @@
       ],
       "reviews": [
         "reviews/actual-identity.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "A visible argument carries a dependent result through substitution",
+      "status": "established",
+      "owner": "Codex TLCA-23 visible argument",
+      "path": "research/claims/C097.md",
+      "next_step": "Can a returned h (z ★) be transported when there is no whole occurrence of z?",
+      "depends_on": [
+        "A123",
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "formal/FrontierResearch/VisibleArgument.lean",
+        "formal/FrontierResearch/VisibleArgumentBare.lean",
+        "formal/FrontierResearch/VisibleArgumentControl.lean",
+        "formal/FrontierResearch/VisibleArgumentFamily.lean",
+        "formal/FrontierResearch/VisibleArgumentFinal.lean",
+        "formal/FrontierResearch/VisibleArgumentLocate.lean",
+        "formal/FrontierResearch/VisibleArgumentProject.lean",
+        "formal/FrontierResearch/VisibleArgumentSeparate.lean",
+        "formal/FrontierResearch/VisibleArgumentSwap.lean",
+        "formal/FrontierResearch/VisibleArgumentTrace.lean",
+        "formal/FrontierResearch/VisibleArgumentTransfer.lean",
+        "formal/FrontierResearch/VisibleArgumentUse.lean",
+        "formal/FrontierResearch/VisibleArgumentWitness.lean",
+        "formal/FrontierResearch/MarkedStop.lean",
+        "formal/FrontierResearch/MarkedStopHide.lean",
+        "formal/FrontierResearch/MarkedStopRead.lean"
+      ],
+      "reviews": [
+        "reviews/visible-argument.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Transport when the only surviving occurrence is applied",
+      "status": "established",
+      "owner": "Codex TLCA-23 applied arguments",
+      "path": "research/claims/C098.md",
+      "next_step": "Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?",
+      "depends_on": [
+        "A124",
+        "C015",
+        "C073",
+        "C074",
+        "C089",
+        "C093",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "formal/FrontierResearch/AppliedHole.lean",
+        "formal/FrontierResearch/AppliedHoleApply.lean",
+        "formal/FrontierResearch/AppliedHoleControl.lean",
+        "formal/FrontierResearch/AppliedHoleFinal.lean",
+        "formal/FrontierResearch/AppliedHoleLink.lean",
+        "formal/FrontierResearch/AppliedHoleMark.lean",
+        "formal/FrontierResearch/AppliedHoleProject.lean",
+        "formal/FrontierResearch/AppliedHoleTest.lean",
+        "formal/FrontierResearch/AppliedHoleTrace.lean",
+        "formal/FrontierResearch/AppliedHoleTyping.lean",
+        "formal/FrontierResearch/AppliedHoleUse.lean"
+      ],
+      "reviews": [
+        "reviews/applied-hole.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "An applied argument at an isolated sort",
+      "status": "established",
+      "owner": "Codex TLCA-23 fresh applied",
+      "path": "research/claims/C099.md",
+      "next_step": "Can a dependent product return force loss on the restricted identity test?",
+      "depends_on": [
+        "A125",
+        "C073",
+        "C089",
+        "C095",
+        "C097",
+        "C098"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "formal/FrontierResearch/FreshApplied.lean",
+        "formal/FrontierResearch/FreshAppliedApply.lean",
+        "formal/FrontierResearch/FreshAppliedBackward.lean",
+        "formal/FrontierResearch/FreshAppliedFinal.lean",
+        "formal/FrontierResearch/FreshAppliedFormation.lean",
+        "formal/FrontierResearch/FreshAppliedLink.lean",
+        "formal/FrontierResearch/FreshAppliedMark.lean",
+        "formal/FrontierResearch/FreshAppliedMask.lean",
+        "formal/FrontierResearch/FreshAppliedProject.lean",
+        "formal/FrontierResearch/FreshAppliedTrace.lean",
+        "formal/FrontierResearch/FreshAppliedTrim.lean",
+        "formal/FrontierResearch/FreshAppliedTyping.lean",
+        "formal/FrontierResearch/FreshAppliedUse.lean"
+      ],
+      "reviews": [
+        "reviews/fresh-applied.md"
       ]
     }
   ]

@@ -99,4 +99,12 @@ theorem Hide.erased (h : Hide 0 T U) (r : Red T (mark i)) : Red U (mark i) := by
   cases g with
   | app a b => cases a; cases b; exact d
 
+/-- Project through hiding without prescribing a particular normal form. -/
+theorem Hide.projectThrough (h : Hide i T U) (r : Red T V) :
+    ∃ W, Hide i V W ∧ Red U W :=
+  r.preserve (Q := fun x => ∃ y, Hide i x y ∧ Red U y) (by
+    rintro _ _ ⟨_,g,d⟩ p
+    obtain ⟨_,c,v⟩ := cross g p
+    exact ⟨_,c,d.trans v⟩) ⟨_,h,.refl⟩
+
 end FrontierResearch.MarkedStop

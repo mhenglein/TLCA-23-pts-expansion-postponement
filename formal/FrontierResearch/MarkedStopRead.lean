@@ -79,4 +79,16 @@ theorem restore (c : Uniqueness.Reforms P) (h : Red Z (mark i))
   cases j.fromSort
   exact .reduce rfl f l
 
+/-- It suffices that the variable is present. No particular shape
+    of the surrounding application is needed. -/
+theorem readOccurrence (d : R P Γ (Z.inst a) T)
+    (h : Z.ren id ≠ Z.ren (fun j => if j = 0 then 1 else j)) : CanType P Γ a := by
+  apply Classical.byContradiction
+  intro n
+  apply h
+  apply absent (σ := single a) d
+  rintro (_|j) c
+  · exact (n c).elim
+  · rfl
+
 end FrontierResearch.MarkedStop
