@@ -4,18 +4,12 @@ import FrontierResearch.NormalReturnCriterion
 namespace FrontierResearch.LastCall
 open Tm Regular
 open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh)
-open NormalTelescope (Rules Tel Supply prod feed skip tail system)
-open NormalReturn (one tr up marked call arr arrRen noPiRen shift start plug reduce markedRen markedRed fire devApp devInst smartDev notLambda)
+open NormalReturn (call arr arrRen noPiRen notLambda)
 open SortWitness (NoPi)
 open Demand (Uses)
-open LambdaInput (Cofinal)
-open Delay (advance)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t : S}
-  {A B C L X Y T U V W I E f g b c a d m n z w : Tm S}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j o lo : Nat}
-  {k l : Nat → Bool}
+variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {e p q : S}
+  {A B L X Y T f b c a d m n w : Tm S} {ρ : Nat → Nat} {i : Nat}
 
 /-- In last, the codomain may depend on the bound variable. Its
     instances may expose products, with no restriction on their domains. -/

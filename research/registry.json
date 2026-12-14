@@ -4801,6 +4801,110 @@
       ]
     },
     {
+      "id": "A127",
+      "title": "Stopping a marked spine after a dependent call",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent last call",
+      "path": "research/approaches/A127.md",
+      "next_step": "Can several successive inputs influence the final return while preserving cofinal sorting?",
+      "depends_on": [
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C092",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "formal/FrontierResearch/LastCallCofinal.lean",
+        "formal/FrontierResearch/LastCallFinal.lean",
+        "formal/FrontierResearch/LastCallFixed.lean"
+      ],
+      "reviews": [
+        "reviews/last-call.md"
+      ]
+    },
+    {
+      "id": "A128",
+      "title": "Following several sort inputs before a dependent result",
+      "status": "completed",
+      "owner": "Codex TLCA-23 sort inputs",
+      "path": "research/approaches/A128.md",
+      "next_step": "Can the second domain be the first argument, as in ΠX:e.X → X?",
+      "depends_on": [
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C102.md",
+        "formal/FrontierResearch/SortInputsFinal.lean",
+        "formal/FrontierResearch/SortInputsTyping.lean"
+      ],
+      "reviews": [
+        "reviews/sort-inputs.md"
+      ]
+    },
+    {
+      "id": "A129",
+      "title": "Exposing products after a closed specialization",
+      "status": "completed",
+      "owner": "Codex TLCA-23 principal supply",
+      "path": "research/approaches/A129.md",
+      "next_step": "Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?",
+      "depends_on": [
+        "C068",
+        "C075",
+        "C088",
+        "C089",
+        "C092",
+        "C096",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C103.md",
+        "formal/FrontierResearch/PrincipalSupplyCriterion.lean",
+        "formal/FrontierResearch/PrincipalSupplyFinal.lean",
+        "formal/FrontierResearch/PrincipalSupplyRecover.lean"
+      ],
+      "reviews": [
+        "reviews/principal-supply.md"
+      ]
+    },
+    {
+      "id": "A130",
+      "title": "A normalizing witness for round six",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal loss",
+      "path": "research/approaches/A130.md",
+      "next_step": "Can a sorted reduct of the shorter product always be used at the last closed argument?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C096",
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "research/claims/C104.md",
+        "formal/FrontierResearch/NormalLossCriterion.lean",
+        "formal/FrontierResearch/NormalLossDelay.lean",
+        "formal/FrontierResearch/NormalLossFinal.lean",
+        "formal/FrontierResearch/NormalLossRecast.lean"
+      ],
+      "reviews": [
+        "reviews/normal-loss.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6215,6 +6319,154 @@
       ],
       "reviews": [
         "reviews/two-actuals.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "Cofinal sorting after a dependent last application",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent last call",
+      "path": "research/claims/C101.md",
+      "next_step": "Can several successive inputs influence the final return while preserving cofinal sorting?",
+      "depends_on": [
+        "A127",
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C092",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C101.md",
+        "formal/FrontierResearch/LastCall.lean",
+        "formal/FrontierResearch/LastCallBoundary.lean",
+        "formal/FrontierResearch/LastCallCofinal.lean",
+        "formal/FrontierResearch/LastCallControl.lean",
+        "formal/FrontierResearch/LastCallDevelopment.lean",
+        "formal/FrontierResearch/LastCallFinal.lean",
+        "formal/FrontierResearch/LastCallFixed.lean",
+        "formal/FrontierResearch/LastCallNormal.lean",
+        "formal/FrontierResearch/LastCallSpine.lean",
+        "formal/FrontierResearch/LastCallTelescope.lean",
+        "formal/FrontierResearch/LastCallTyping.lean"
+      ],
+      "reviews": [
+        "reviews/last-call.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Several sort arguments before a dependent result",
+      "status": "established",
+      "owner": "Codex TLCA-23 sort inputs",
+      "path": "research/claims/C102.md",
+      "next_step": "Can the second domain be the first argument, as in ΠX:e.X → X?",
+      "depends_on": [
+        "A128",
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C102.md",
+        "formal/FrontierResearch/SortInputs.lean",
+        "formal/FrontierResearch/SortInputsCofinal.lean",
+        "formal/FrontierResearch/SortInputsControl.lean",
+        "formal/FrontierResearch/SortInputsDevelopment.lean",
+        "formal/FrontierResearch/SortInputsEnd.lean",
+        "formal/FrontierResearch/SortInputsExample.lean",
+        "formal/FrontierResearch/SortInputsFinal.lean",
+        "formal/FrontierResearch/SortInputsFixed.lean",
+        "formal/FrontierResearch/SortInputsNormal.lean",
+        "formal/FrontierResearch/SortInputsSpine.lean",
+        "formal/FrontierResearch/SortInputsTelescope.lean",
+        "formal/FrontierResearch/SortInputsTrack.lean",
+        "formal/FrontierResearch/SortInputsTyping.lean"
+      ],
+      "reviews": [
+        "reviews/sort-inputs.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "Round six is equivalent to exact typing of normal judgments",
+      "status": "established",
+      "owner": "Codex TLCA-23 principal supply",
+      "path": "research/claims/C103.md",
+      "next_step": "Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?",
+      "depends_on": [
+        "A129",
+        "C068",
+        "C075",
+        "C088",
+        "C089",
+        "C092",
+        "C096",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C103.md",
+        "formal/FrontierResearch/PrincipalSupply.lean",
+        "formal/FrontierResearch/PrincipalSupplyClosed.lean",
+        "formal/FrontierResearch/PrincipalSupplyContext.lean",
+        "formal/FrontierResearch/PrincipalSupplyCriterion.lean",
+        "formal/FrontierResearch/PrincipalSupplyFinal.lean",
+        "formal/FrontierResearch/PrincipalSupplyInput.lean",
+        "formal/FrontierResearch/PrincipalSupplyLocal.lean",
+        "formal/FrontierResearch/PrincipalSupplyNormal.lean",
+        "formal/FrontierResearch/PrincipalSupplyRecover.lean",
+        "formal/FrontierResearch/PrincipalSupplySelect.lean",
+        "formal/FrontierResearch/PrincipalSupplySpine.lean",
+        "formal/FrontierResearch/PrincipalSupplyTag.lean"
+      ],
+      "reviews": [
+        "reviews/principal-supply.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "Normal forms at the first permanent loss",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal loss",
+      "path": "research/claims/C104.md",
+      "next_step": "Can a sorted reduct of the shorter product always be used at the last closed argument?",
+      "depends_on": [
+        "A130",
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C096",
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "research/claims/C104.md",
+        "formal/FrontierResearch/NormalLoss.lean",
+        "formal/FrontierResearch/NormalLossCriterion.lean",
+        "formal/FrontierResearch/NormalLossDelay.lean",
+        "formal/FrontierResearch/NormalLossEdge.lean",
+        "formal/FrontierResearch/NormalLossFast.lean",
+        "formal/FrontierResearch/NormalLossFinal.lean",
+        "formal/FrontierResearch/NormalLossFour.lean",
+        "formal/FrontierResearch/NormalLossFrame.lean",
+        "formal/FrontierResearch/NormalLossLift.lean",
+        "formal/FrontierResearch/NormalLossPrefix.lean",
+        "formal/FrontierResearch/NormalLossRecast.lean",
+        "formal/FrontierResearch/NormalLossRounds.lean",
+        "formal/FrontierResearch/NormalLossShift.lean",
+        "formal/FrontierResearch/NormalLossSteps.lean",
+        "formal/FrontierResearch/NormalLossSuffix.lean",
+        "formal/FrontierResearch/NormalLossThree.lean"
+      ],
+      "reviews": [
+        "reviews/normal-loss.md"
       ]
     }
   ]

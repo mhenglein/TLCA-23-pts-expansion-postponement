@@ -8,11 +8,21 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[A criterion for each fixed system](notes/2026-12-14-cofinal-sort.md)** asks whether every reduct of a term sorted using reductions alone has a further reduct sorted that way. A [finite list of observers](notes/2026-12-14-dependent-packets.md) cannot sustain the proposed indexed loop under the stated assumptions. [Lean replay](supplements/persistent-sorting/replay-cofinal-sort.sh)
+
 **[One free variable suffices](notes/2026-12-14-short-context.md)** for the test on λd:e.g e. The type of g is unrestricted. The [fixed regularity proof](notes/2026-12-14-fixed-regularity.md) and [finite unfolding analysis](notes/2026-12-14-finite-unfolding.md) explain the remaining obstruction. [Lean replay](supplements/persistent-sorting/replay-short.sh)
 
 **[Recovery of assignments](notes/2026-12-14-sort-recovery.md)** holds when related sorts preserve outgoing axioms and the subject already has a reduction-only typing. The [separate Lean replay](supplements/sort-recovery/replay.sh) checks this criterion and its limits.
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
+
+**[When could the first permanent loss occur?](research/claims/C104.md)** A failed sixth-round test is equivalent to a restricted identity test reaching a lost normal form at any prescribed round from ten onward, keeping its original sort until then. Whether such a failure exists is open. [Lean](formal/FrontierResearch/NormalLossFinal.lean) · [Checks](reviews/normal-loss.md)
+
+**[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. Both possibilities remain open. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
+
+**[Several dependent calls](research/claims/C102.md)** preserve cofinal sorting at identities such as the one at Πx:e.Πy:e.x. The final type can depend on any earlier sort argument. [Lean](formal/FrontierResearch/SortInputsCofinal.lean) · [Checks](reviews/sort-inputs.md)
+
+**[An identity at a dependent product](research/claims/C101.md)** preserves cofinal sorting at Πz:e.z. Even when z becomes a product, the translated call can accept further arguments. [Lean](formal/FrontierResearch/LastCallCofinal.lean) · [Checks](reviews/last-call.md)
 
 **[Two supplied identities](research/claims/C100.md)** suffice for the closed test. If historical EP fails, then for any n a test can keep its sort through n complete developments and lose all sorts permanently later. [Lean](formal/FrontierResearch/TwoActualIterate.lean) · [Checks](reviews/two-actuals.md)
 

@@ -1,12 +1,12 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/2402676c81124015e9f11ac151267b94da124b0c) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/bcff3ea355b16bf69c4a03044b5cf9fc682da08c)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/7648ebaaeb178eff54c31d3482d3ce03c269c659) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/b70dca566561ede9f8311ddf6916ec27aecc2731)
 
-Main includes the verified work through `2b3589aaaf86db14819d8ca3c3f2d8fe85165cc1` and supersedes the earlier draft for those results. This snapshot uses research revision `2b3589aaaf86db14819d8ca3c3f2d8fe85165cc1`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `05e870ffe40ef40f4b77f1c7bee39c91180f2d01` and supersedes the earlier draft for those results. This snapshot uses research revision `05e870ffe40ef40f4b77f1c7bee39c91180f2d01`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-C100 and the one-variable criterion supersede the earlier draft. Check A127 on a final dependent call with normal domain and result admitting no product reduct. Replay the LastCall modules and verify the application to C100. The delay statement assumes failure. Determine whether the fixed normal term can ever lose every reduction-only type in a one-variable context. Check the distinction between a finite delay and permanent loss.
+C104 leaves nonnormalizing declarations open. Check whether a lost assignment with no normal form can be reduced to a normal witness. The prescribed losses are conditional.
 
 ## Verification
 
@@ -20,6 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `research/approaches/A127.md`
-- `formal/FrontierResearch/LastCall.lean`
-- `formal/FrontierResearch/LastCallTyping.lean`
+The previous draft is superseded by main. Only this resumption note differs.
