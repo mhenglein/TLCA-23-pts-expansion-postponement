@@ -502,6 +502,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 applied arguments
   - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
 
+- [A125: Applied arguments at an isolated sort](../research/approaches/A125.md) (completed)
+  - Owner: Codex TLCA-23 fresh applied
+  - Next: Can a dependent product return force loss on the restricted identity test?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -895,6 +899,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C098: Transport when the only surviving occurrence is applied](../research/claims/C098.md) (established)
   - Owner: Codex TLCA-23 applied arguments
   - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
+
+- [C099: An applied argument at an isolated sort](../research/claims/C099.md) (established)
+  - Owner: Codex TLCA-23 fresh applied
+  - Next: Can a dependent product return force loss on the restricted identity test?
 
 ## Experiments
 

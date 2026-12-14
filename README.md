@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Substitution in Ω⁺](research/claims/C099.md)** works at every expansion of Πz:e → e.h (z e), with e the fresh sort, even when ordinary types are ambiguous. [Lean](formal/FrontierResearch/FreshAppliedUse.lean) · [Checks](reviews/fresh-applied.md)
+
 **[An applied argument](research/claims/C098.md)** can disappear as a separate term when a function contracts. In ★, every expansion of Πz:★ → ★.h (z ★) allows substitution at a compatible type. [Lean](formal/FrontierResearch/AppliedHoleTest.lean) · [Checks](reviews/applied-hole.md)
 
 **[A dependent result](research/claims/C097.md)** can keep its sort when a variable receives the parameter as a whole argument. The other arguments can apply the parameter. A checked example uses a domain with no normal form. [Lean](formal/FrontierResearch/VisibleArgumentUse.lean) · [Checks](reviews/visible-argument.md)

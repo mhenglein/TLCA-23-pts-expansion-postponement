@@ -4753,6 +4753,29 @@
       ]
     },
     {
+      "id": "A125",
+      "title": "Applied arguments at an isolated sort",
+      "status": "completed",
+      "owner": "Codex TLCA-23 fresh applied",
+      "path": "research/approaches/A125.md",
+      "next_step": "Can a dependent product return force loss on the restricted identity test?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C095",
+        "C097",
+        "C098"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "formal/FrontierResearch/FreshAppliedFinal.lean",
+        "formal/FrontierResearch/FreshAppliedTyping.lean"
+      ],
+      "reviews": [
+        "reviews/fresh-applied.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6095,6 +6118,41 @@
       ],
       "reviews": [
         "reviews/applied-hole.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "An applied argument at an isolated sort",
+      "status": "established",
+      "owner": "Codex TLCA-23 fresh applied",
+      "path": "research/claims/C099.md",
+      "next_step": "Can a dependent product return force loss on the restricted identity test?",
+      "depends_on": [
+        "A125",
+        "C073",
+        "C089",
+        "C095",
+        "C097",
+        "C098"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "formal/FrontierResearch/FreshApplied.lean",
+        "formal/FrontierResearch/FreshAppliedApply.lean",
+        "formal/FrontierResearch/FreshAppliedBackward.lean",
+        "formal/FrontierResearch/FreshAppliedFinal.lean",
+        "formal/FrontierResearch/FreshAppliedFormation.lean",
+        "formal/FrontierResearch/FreshAppliedLink.lean",
+        "formal/FrontierResearch/FreshAppliedMark.lean",
+        "formal/FrontierResearch/FreshAppliedMask.lean",
+        "formal/FrontierResearch/FreshAppliedProject.lean",
+        "formal/FrontierResearch/FreshAppliedTrace.lean",
+        "formal/FrontierResearch/FreshAppliedTrim.lean",
+        "formal/FrontierResearch/FreshAppliedTyping.lean",
+        "formal/FrontierResearch/FreshAppliedUse.lean"
+      ],
+      "reviews": [
+        "reviews/fresh-applied.md"
       ]
     }
   ]

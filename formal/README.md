@@ -310,6 +310,12 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Applied arguments at an isolated sort
+
+[C099](../research/claims/C099.md) · [Incompatible assignments](FrontierResearch/FreshApplied.lean) · [Backwards projection](FrontierResearch/FreshAppliedBackward.lean) · [Formation](FrontierResearch/FreshAppliedFormation.lean) · [Transport](FrontierResearch/FreshAppliedUse.lean) · [Ω⁺ and controls](FrontierResearch/FreshAppliedFinal.lean) · [Review](../reviews/fresh-applied.md)
+
+At the fresh e of Ω⁺ this gives the same two conclusions for Πz:e → e.h (z e) as in ★ below. The two-sort control refutes an intermediate domain comparison when isolation is dropped.
+
 ## An applied argument in the dependent result
 
 [C098](../research/claims/C098.md) · [Cuts](FrontierResearch/AppliedHole.lean) · [Typing](FrontierResearch/AppliedHoleTyping.lean) · [Mark](FrontierResearch/AppliedHoleMark.lean) · [Unrestricted expansions](FrontierResearch/AppliedHoleTest.lean) · [Separation and reflection](FrontierResearch/AppliedHoleFinal.lean) · [Review](../reviews/applied-hole.md)
