@@ -419,3 +419,9 @@ DependentRead.universal and single use the two-identity sample of C100. An Event
 [C112](../research/claims/C112.md) · [Comparison](FrontierResearch/ResidualCallChallenge.lean) · [Conditional transport](FrontierResearch/ResidualCallCarry.lean) · [Failed call](FrontierResearch/ResidualCallFailure.lean) · [Delayed test](FrontierResearch/ResidualCallLate.lean) · [Review](../reviews/residual-call.md)
 
 ResidualCall.redex works in any PTS. ResidualCall.universal and single keep C100's exact sample. The path in Block.defeat ends at loss of the specified sort. The redex instance can use an ordinary substitution and further reductions. No unconditional example of Block on convertible assignments is known here.
+
+## An interior binder and single-step loss
+
+[C113](../research/claims/C113.md) · [Switch](FrontierResearch/DomainDescentStep.lean) · [Exclusion](FrontierResearch/DomainDescentClosed.lean) · [Interior slot](FrontierResearch/DomainDescentSplit.lean) · [Equivalences](FrontierResearch/DomainDescentFinal.lean) · [Review](../reviews/domain-descent.md)
+
+DomainDescent.universal and star retain the entire C096 Exact sample. The shorter universalTest and starTest require only a normal R-valid telescope sorting seven and the indicated Split. The failing instance uses an ordinary prefix substitution. The new loss is at the literal contractum. It need not be permanent.

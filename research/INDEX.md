@@ -558,6 +558,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 residual call
   - Next: Can a failed comparison descend at a single contraction of the domain?
 
+- [A139: Can the failed comparison descend to a smaller redex?](../research/approaches/A139.md) (completed)
+  - Owner: Codex TLCA-23 domain descent
+  - Next: Can the interior binder retain all later arguments and exclude later recovery?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -1007,6 +1011,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C112: Tracing a lost sort to the actual argument](../research/claims/C112.md) (established)
   - Owner: Codex TLCA-23 residual call
   - Next: Can a failed comparison descend at a single contraction of the domain?
+
+- [C113: An interior binder must lose every assignment in one contraction](../research/claims/C113.md) (established)
+  - Owner: Codex TLCA-23 domain descent
+  - Next: Can the interior binder retain all later arguments and exclude later recovery?
 
 ## Experiments
 
