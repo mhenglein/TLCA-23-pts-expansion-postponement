@@ -20,9 +20,11 @@
 
 An argument may need a beta step before its type matches. The proof allows earlier variables to stay open. Binding four of them gives a closed example where this method stops. [C075](research/claims/C075.md) · [Lean](formal/FrontierResearch/PrefixMatch.lean#L9-L44) · [Example](formal/FrontierResearch/PrefixControl.lean#L95-L124)
 
-**[Replaying an application to a variable](research/claims/C076.md).** We can change the type of x in λd:e.x d even in an example where the previous test fails. A [closed product argument](formal/FrontierResearch/VariableArgumentBoundary.lean#L32-L46) defeats the unrestricted version of this rule. [Lean](formal/FrontierResearch/VariableArgumentReplay.lean#L47-L111) · [Review](reviews/variable-arguments.md)
+**[Changing a function type under a binder (PDF)](output/pdf/tracked-applications.pdf)** · [Editable LaTeX](paper/tracked-applications.tex) · [Review](reviews/tracked-applications.md)
 
-**Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114), and [a fourth case](formal/FrontierResearch/VariableArgumentTest.lean#L70-L103) where the body proof can be reused after substitution. The prefix and W have no size bound.
+The new rule changes the type of x in λd:e.x d even in an example where the previous test fails. A [closed product argument](formal/FrontierResearch/VariableArgumentBoundary.lean#L32-L46) defeats the unrestricted version. [C076](research/claims/C076.md) · [Lean](formal/FrontierResearch/VariableArgumentReplay.lean#L47-L111)
+
+**Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114) and [a fourth case](formal/FrontierResearch/VariableArgumentTest.lean#L70-L103) where the body proof can be reused after substitution. The prefix and W have no size bound.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 
@@ -36,7 +38,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py retained-arguments` or `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -54,6 +56,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Changing a function type under a binder](output/pdf/tracked-applications.pdf) | [LaTeX](paper/tracked-applications.tex) |
 | [When a reduced argument has the required type](output/pdf/reduced-argument.pdf) | [LaTeX](paper/reduced-argument.tex) |
 | [Two contraction rules for reduction-only typing](output/pdf/retained-arguments.pdf) | [LaTeX](paper/retained-arguments.tex) |
 | [Substitution with one surviving argument](output/pdf/one-survivor.pdf) | [LaTeX](paper/one-survivor.tex) |

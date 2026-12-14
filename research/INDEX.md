@@ -406,6 +406,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 variable arguments
   - Next: Test sort arguments and non-lambda terms with no distinct reduct.
 
+- [A101: Publish the variable application test and the typed obstruction](../research/approaches/A101.md) (completed)
+  - Owner: Codex TLCA-23 application paper
+  - Next: Preserve both editions. Test a sort as the actual argument and check any stronger hypothesis separately.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

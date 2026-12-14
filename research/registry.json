@@ -4218,6 +4218,24 @@
       ]
     },
     {
+      "id": "A101",
+      "title": "Publish the variable application test and the typed obstruction",
+      "status": "completed",
+      "owner": "Codex TLCA-23 application paper",
+      "path": "research/approaches/A101.md",
+      "next_step": "Preserve both editions. Test a sort as the actual argument and check any stronger hypothesis separately.",
+      "depends_on": [
+        "C076"
+      ],
+      "evidence": [
+        "paper/tracked-applications.tex",
+        "output/pdf/tracked-applications.pdf"
+      ],
+      "reviews": [
+        "reviews/tracked-applications.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
