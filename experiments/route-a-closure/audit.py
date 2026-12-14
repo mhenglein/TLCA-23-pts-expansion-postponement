@@ -4,7 +4,7 @@ from itertools import product
 import json
 
 from challenge import check, raw, ref
-from checker import Batch, Decision, relations
+from checker import Batch, Decision, relations, relevant
 
 s, u, x, y = ('s', 0), ('s', 1), ('v', 0), ('v', 1)
 prod = ('pi', s, s)
@@ -109,11 +109,38 @@ def adversarial():
     assert Batch(2, [code], cap=1).ep(*q) == Decision(0, 0, 1)
     assert Batch(2, [code], cap=2).ep(*q) == Decision(1, 0, 0)
     assert Batch(2, [code], queries=1).ep(*q) == Decision(0, 0, 1)
+    # Reducing either side of Pi C.C unlocks a product formation.
+    # Neither resulting generator covers the other.
+    facts3 = relations(3)
+    rules = [(0,0), (0,1), (1,2), (0,0,0), (0,1,1), (1,0,1), (2,1,2)]
+    fork = sum(1 << facts3.index(f) for f in rules)
+    ctx = (('pi', call, call),)
+    t = ('lam', u, y)
+    batch = Batch(3, [fork])
+    assert batch.valid(ctx) == (1, 0)
+    answer = batch.infer(ctx, t)
+    expected = {('pi', u, ('pi', a, b)) for a, b in [(call, s), (s, call)]}
+    assert not answer.uncertain and set(answer.types) == expected
+    assert set().union(*(ref['closure'](ty) for ty in expected)) == Literal(3, fork).types(ctx, t)
+    # Keep dependencies and check even an unused, invalid declaration.
+    assert relevant((x, x, s, s), x) == (x, x, s)
+    assert Batch(2, [1]).ep((u,), s, s) == Decision(0, 1, 0)
     # No sort for the terminal target. An exact typing still suffices.
     assert Batch(2, [2]).ep((), s, u) == Decision(1, 0, 0)
     # Raw self-application is ill-typed here. Its loop proves nothing.
     dup = ('lam', s, ('@', x, x))
     assert Batch(1, [3]).ep((), ('@', dup, dup), s) == Decision(0, 1, 0)
+    # A verified common ancestor can witness agreement below a divergent
+    # head. Weak head reduction alone cannot discover this fork.
+    omega = ('@', dup, dup)
+    a, b = ('@', ('@', omega, s), call), ('@', ('@', omega, call), s)
+    root = ('@', ('@', omega, call), call)
+    assert {a, b} <= set(ref['steps'](root))
+    assert ref['closure'](a) & ref['closure'](b)
+    batch.clear()
+    for child in (a, b):
+        batch.record(root, child)
+    assert batch.agree(a, b)
     # Only the final expansion succeeds.
     assert call not in Literal(1, 3).types((s,), x)
     assert Batch(1, [3]).ep((s,), x, call) == Decision(1, 0, 0)

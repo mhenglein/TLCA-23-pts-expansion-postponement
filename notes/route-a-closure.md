@@ -20,4 +20,20 @@ Run `python3.12 -B experiments/route-a-closure/audit.py`. The direct checker enu
 
 A greedy algorithm fails already with axioms 0:0 and 0:1 and rules (0,0,1) and (1,1,1). Put A = Πx:0.0 and C = (λx:0.0) 0. In k:C consider λd:A.k. The only sort of A is 1 and the only sort of C is 0. The product at C is unavailable. Reducing k's type to 0 allows the second rule, since 0 also has sort 1. The test returns UNKNOWN at a one-node cap and finds the typing at two nodes. A raw untypable self-application and a loop with an exit check two other sources of false positives.
 
-This is an exploration script. It does not establish either answer to historical EP.
+## Typed loop search, 14 December 2026
+
+[loops.py](../experiments/route-a-closure/loops.py) builds the [C018](../research/claims/C018.md) family. A first transcription mis-shifted a binder. The typing check rejected it. The corrected default terms T₀, T₁ and T₂ have R sort 0 in ★ and unfold to frame(Tᵢ₊₁) in 6, 8 and 10 head steps using the second substitution implementation. Only the default operator inherits the C018 argument for non-normalization.
+
+[hunt.py](../experiments/route-a-closure/hunt.py) takes each T₀ with a witnessed R sort 0. Test all its one-step contractions including annotations, then the prefixes through the six-step unfolding U. Also try ten subjects with the declaration x:T₀ changed to x:U and vice versa. Require both declarations R valid, retaining witnessed generator types and exposed sorts. Each requested D typing follows from [C004](../research/claims/C004.md) by soundness and ordinary subject reduction, or by substituting the same variable converted to the old declaration. These arguments do not assume EP.
+
+Two optimizations matter. Under a valid context, discard only the oldest entries outside the transitive support of the subject and retained declarations. Lookup, substitution and reduction cannot introduce a dependency outside this set. Also try a head contraction first while retaining sibling branches. Two reducts of a recorded common ancestor join by confluence, even if neither has a head normal form. The first two-sort run left 4,261 of 181,948 requests open, all on λd:0.x after changing the declaration. Replaying those exact requests with the new comparison found an ending for each. A head-first run without the comparison was interrupted and gives no verdict.
+
+From the repository root with Python 3.12.5, run `python3.12 -B experiments/route-a-closure/loops.py` and `python3.12 -B experiments/route-a-closure/hunt.py --sorts 2 3 4 --cap 64`. Use all two-sort tables. For each larger size n, sample 1,024 distinct tables with seed 230136+n, a cyclic axiom chain, 0:0 and both (0,0,0) and (0,0,n−1). The search uses 60,000 typing queries per batch, a 96-step head budget and a 24,000-node guard on large intermediate reductions.
+
+| Sorts | Operators | Typed seeds × tables | Contraction tests | Context tests | EP endings found | Incomplete source queries |
+|---|---:|---:|---:|---:|---:|---:|
+| 2 | 9 | 8,948 | 162,269 | 20,921 | 183,190 | 39,351 |
+| 3 | 14 | 12,570 | 229,322 | 30,492 | 259,814 | 45,990 |
+| 4 | 19 | 16,505 | 301,116 | 40,118 | 341,234 | 54,666 |
+
+**UNKNOWN.** All 784,238 generated requests had EP endings. Counts include repetitions. The last column counts table, direction and subject queries where more source types could have been missed. It can overlap the tested cases. Neither the source search nor the operator grammar is exhaustive. The next test is to make a closed predicate depend on the identity contraction of [C107](../research/claims/C107.md) inside the loop.

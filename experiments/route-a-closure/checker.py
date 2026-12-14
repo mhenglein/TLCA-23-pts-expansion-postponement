@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from itertools import product
 
-from beta import Limit, bounded, head, inst, joins, lift, reaches, steps
+from beta import Limit, bounded, head, head_step, inst, joins, lift, reaches, steps
 
 
 @dataclass
@@ -53,6 +53,28 @@ def check_term(term, depth, n):
     raise ValueError((term, depth, n))
 
 
+@lru_cache(32768)
+def support(term):
+    """Length of the newest context prefix needed by the raw syntax."""
+    if term[0] == 'v':
+        return term[1] + 1
+    if term[0] == 's':
+        return 0
+    tag, a, b = term
+    return max(support(a), support(b) - (tag != '@'))
+
+
+def relevant(ctx, term):
+    # Keep every lookup used directly or via another kept declaration.
+    # Context validity is independently required for the full list.
+    k = support(term)
+    i = 0
+    while i < k:
+        k = max(k, i + 1 + support(ctx[i]))
+        i += 1
+    return ctx[:k]
+
+
 class Batch:
     def __init__(self, n, codes, cap=128, queries=20000):
         self.n, self.codes = n, tuple(codes)
@@ -70,9 +92,26 @@ class Batch:
     def clear(self):
         self.memo = {}
         self.pending = set()
+        self.ancestors = {}
+
+    def record(self, t, u):
+        # Called only on a witnessed raw beta step. Not a typing cache.
+        # One ancestor suffices as a positive hint. Losing a hint is safe.
+        if t != u and len(self.ancestors) < 4096:
+            self.ancestors.setdefault(u, self.ancestors.get(t, t))
+
+    def agree(self, t, u):
+        # Siblings below one term are convertible, even when both heads
+        # diverge. Congruence lifts those witnesses through a product.
+        if self.ancestors.get(t, t) == self.ancestors.get(u, u):
+            return True
+        if t[0] == u[0] == 'pi':
+            return self.agree(t[1], u[1]) and self.agree(t[2], u[2])
+        return joins(t, u)
 
     def infer(self, ctx, term):
         """Internal query. The context is newest first, assumed R valid."""
+        ctx = relevant(ctx, term)
         key = ctx, term
         if key in self.memo:
             return self.memo[key]
@@ -130,7 +169,7 @@ class Batch:
                     result = bounded(inst(f[2], b))
                     for aty, abits in arg.types.items():
                         use = remaining & abits
-                        if use and joins(aty, f[1]):
+                        if use and self.agree(aty, f[1]):
                             out.add(result, use)
                             remaining &= ~use
                 except Limit:
@@ -166,8 +205,16 @@ class Batch:
                 out.uncertain |= rest & form.uncertain
                 if rest:
                     try:
+                        # A weak-head path can be much shorter than its
+                        # level in the full graph. Still keep all siblings.
+                        preferred = head_step(ty)
+                        if preferred is not None:
+                            self.record(ty, preferred)
+                            todo.appendleft((preferred, rest))
                         for v in steps(ty):
-                            todo.append((bounded(v), rest))
+                            if v != preferred:
+                                self.record(ty, v)
+                                todo.append((bounded(v), rest))
                     except Limit:
                         out.uncertain |= rest
         else:
@@ -206,7 +253,7 @@ class Batch:
                     try:
                         if ty == target:
                             yes |= use
-                        elif joins(ty, target):
+                        elif self.agree(ty, target):
                             yes |= use & d.some()
                             if use & ~yes and reaches(ty, target, self.cap):
                                 yes |= use

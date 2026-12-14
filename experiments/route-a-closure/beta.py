@@ -74,6 +74,32 @@ def head(t):
     raise Limit("head")
 
 
+def head_step(t, beta=inst):
+    """Take exactly one weak-head contraction, if available."""
+    if t[0] != '@':
+        return None
+    _, f, a = t
+    if f[0] == 'lam':
+        return bounded(beta(f[2], a))
+    u = head_step(f, beta)
+    return bounded(('@', u, a)) if u is not None else None
+
+
+def finite_meet(a, b, fuel=16):
+    """A common prefix endpoint suffices even when neither head terminates."""
+    sides = [{a}, {b}]
+    cursors = [a, b]
+    for _ in range(fuel):
+        for i in range(2):
+            if cursors[i] is not None:
+                t = cursors[i] = head_step(cursors[i])
+                if t is not None:
+                    if t in sides[1-i]:
+                        return True
+                    sides[i].add(t)
+    return False
+
+
 @lru_cache(8192)
 def joins(a, b, depth=64):
     """Produce a finite comparison at rigid heads, or raise Limit."""
@@ -81,7 +107,12 @@ def joins(a, b, depth=64):
         return True
     if not depth:
         raise Limit("depth")
-    a, b = head(a), head(b)
+    try:
+        a, b = head(a), head(b)
+    except Limit:
+        if finite_meet(a, b):
+            return True
+        raise
     if a == b:
         return True
     if a[0] != b[0] or len(a) == 2:
