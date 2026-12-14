@@ -4,6 +4,8 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+[A normal predicate using its parameter at most once always passes](research/claims/C108.md). If the sixth-round test fails, two uses suffice for a counterexample. [Binder capture](notes/2026-12-14-binder-capture.md) gives a separate test equivalent to historical postponement. [Replay](supplements/binder-capture/replay-binder-capture.sh)
+
 [Deleting one identity](notes/2026-12-14-sole-redex.md) gives an equivalent test for historical postponement. Can removing the only redex from a sorted term in the specified one-variable context leave a normal term with no reduction-only type? [Replay](supplements/sole-redex/replay-sole-redex.sh)
 
 **Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. [C092](research/claims/C092.md) reduces the historical question to a test with one fixed identity argument. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. The [finite checker](experiments/compatible-screening/README.md) tests this condition and provides certificates. Historical expansion postponement remains open.
