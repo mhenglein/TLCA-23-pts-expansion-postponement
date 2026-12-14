@@ -182,7 +182,7 @@ For any pure type specification, the inference of Theorem~\ref{app} holds with a
 \]
 \end{theorem}
 
-For example, use \(A,N,B,C\) of page~2. In \(q\ty N\), variable inversion rules out \(q\ty A\), since \(N\) is normal. Yet \(q\ty[A]\), so the rule gives \(q\,e\ty[B[e/v]]\). The witness is \(C[e/v]\).
+Here \(e\) as a term means the sort constant (\(\mathtt{sort}\ e\) in Lean). For example, use \(A,N,B,C\) of page~2. In \(q\ty N\), variable inversion rules out \(q\ty A\), since \(N\) is normal. Yet \(q\ty[A]\), so the rule gives \(q\,e\ty[B[e/v]]\). Indeed \(q\ty N\) and \(e\ty e\) give the particular witness \(C[e/v]\) by application.
 
 The key is closure of \(\chg\) under simultaneous substitutions with inert images. The level of a binder matters. For example, if variable zero is \(z\), then \(z\,e\) is inert. At level one we may replace \(z\) by \(\lambda u\ty e.e\). Hence \(z\,e\) need not be stable at one.
 
@@ -204,7 +204,7 @@ Recall that \(T\) is stable at \(k\) when \(T\delta\) is stationary for every ma
      \text{variable }2i+1 & i\ge k .
  \end{cases}
 \]
-The first line doubles the free indices. Follow by the substitution sending \(2j\) to variable \(j\), and \(2i+1\) to \(\sigma i\) for \(i\ge k\). Leave unused odd indices alone. This second substitution has only inert images. It takes the stationary term \(T\delta\) to \(T\sigma\), so Lemma~\ref{stationary} applies.
+Here \(\operatorname{ren}_2\) replaces each free index \(j\) by \(2j\), avoiding capture. Follow by the substitution sending \(2j\) to variable \(j\), and \(2i+1\) to \(\sigma i\) for \(i\ge k\). Send unused odd indices to arbitrary variables. This second substitution has only inert images. It takes the stationary term \(T\delta\) to \(T\sigma\), so Lemma~\ref{stationary} applies.
 
 \newpage
 \begin{proof}[Proof of Theorem~\ref{inert}]
@@ -219,7 +219,7 @@ At zero to zero every substitution with inert images qualifies, since the later 
 
 \section{A closed normal lambda can fail}
 
-Assume \(e\ty e\) and all rules \((p,e,e)\). With fresh names define
+Assume \(e\ty e\) and a rule \((p,e,e)\) for every sort \(p\). Allow other rules as well. With fresh names define
 \begin{align*}
  G &= \Pi v\ty e.\Pi F\ty(v\to e).\Pi z\ty v.e,\\
  H &= \lambda v\ty e.\lambda F\ty(v\to e).\lambda z\ty v.F\,z,\\
