@@ -2819,3 +2819,12 @@ import FrontierResearch
 #print axioms FrontierResearch.NormalTelescope.singleSeven
 #print axioms FrontierResearch.NormalTelescope.universalFive
 #print axioms FrontierResearch.NormalTelescope.singleFive
+#print axioms FrontierResearch.NormalTelescope.restrictFive
+#print axioms FrontierResearch.NormalTelescope.closedShort
+#print axioms FrontierResearch.NormalTelescope.Control.success
+#print axioms FrontierResearch.NormalTelescope.passiveAt
+#print axioms FrontierResearch.NormalTelescope.Tel.normalLookup
+#print axioms FrontierResearch.NormalTelescope.olderUse
+#print axioms FrontierResearch.NormalTelescope.obstacle
+#print axioms FrontierResearch.NormalTelescope.Blocks.fixed
+#print axioms FrontierResearch.NormalTelescope.closedParameter
