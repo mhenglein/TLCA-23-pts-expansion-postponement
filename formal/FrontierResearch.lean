@@ -75,6 +75,7 @@ import FrontierResearch.FailedReturnControl
 import FrontierResearch.LambdaInputControl
 import FrontierResearch.LiteralIdentityControl
 import FrontierResearch.NormalReturnChainControl
+import FrontierResearch.NormalTelescopeCriterion
 namespace FrontierResearch
 open Tm
 
