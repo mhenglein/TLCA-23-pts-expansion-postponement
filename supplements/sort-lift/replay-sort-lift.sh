@@ -10,7 +10,7 @@ trap 'rm -rf "$tmp"' EXIT
 lake env lean --version
 lake build FrontierResearch.LambdaInputCriterion FrontierResearch.SortPaths FrontierResearch.ContextForce FrontierResearch.Barrier
 export LEAN_PATH="$tmp"
-for name in LiftCofinal LiftProduct LiftAudit; do
+for name in LiftCofinal LiftProduct LiftEdge LiftFormation LiftCompare LiftCycle LiftTransfer LiftAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v LiftProduct
+lake env leanchecker --fresh -v LiftTransfer
