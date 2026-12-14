@@ -538,6 +538,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 predicate binder
   - Next: Can a failed comparison always be witnessed by a normal predicate?
 
+- [A134: Where can the extra identity matter?](../research/approaches/A134.md) (completed)
+  - Owner: Codex TLCA-23 predicate use
+  - Next: Can the inner call be handled using its actual preceding arguments?
+
+- [A135: Closing the lower tail in an upper application](../research/approaches/A135.md) (completed)
+  - Owner: Codex TLCA-23 upper call
+  - Next: Can the original dependent application already fail before its lower list?
+
+- [A136: Following the head of a direct predicate](../research/approaches/A136.md) (completed)
+  - Owner: Codex TLCA-23 predicate head
+  - Next: Can the common assignment of the delayed identity be carried through the dependent list?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -967,6 +979,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C107: One predicate tests both the sixth round and historical postponement](../research/claims/C107.md) (established)
   - Owner: Codex TLCA-23 predicate binder
   - Next: Can a failed comparison always be witnessed by a normal predicate?
+
+- [C108: A normal failing predicate would need exactly two uses at minimum](../research/claims/C108.md) (established)
+  - Owner: Codex TLCA-23 predicate use
+  - Next: Can the inner call be handled using its actual preceding arguments?
+
+- [C109: Two upper lambdas suffice without later arguments in mixed systems](../research/claims/C109.md) (established)
+  - Owner: Codex TLCA-23 upper call
+  - Next: Can the original dependent application already fail before its lower list?
+
+- [C110: A single annotation change with the same normal type throughout](../research/claims/C110.md) (established)
+  - Owner: Codex TLCA-23 predicate head
+  - Next: Can the common assignment of the delayed identity be carried through the dependent list?
 
 ## Experiments
 
