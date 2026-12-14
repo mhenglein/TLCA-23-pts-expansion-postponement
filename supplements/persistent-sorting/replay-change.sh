@@ -10,8 +10,8 @@ trap 'rm -rf "$tmp"' EXIT
 lake env lean --version
 lake build FrontierResearch.NormalPairTest FrontierResearch.LambdaInputCriterion
 export LEAN_PATH="$tmp"
-for name in SingleChange SingleChangeFixed SingleChangeControl; do
+for name in FixedRegularity FixedRegularityFixed FixedRegularityControl; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env lean "$src/SingleChangeAudit.lean"
-lake env leanchecker --fresh -v SingleChangeControl
+lake env lean "$src/FixedRegularityAudit.lean"
+lake env leanchecker --fresh -v FixedRegularityControl

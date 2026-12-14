@@ -1,8 +1,8 @@
-import SingleChange
+import FixedRegularity
 
 /-! All positions of the fixed subject and its fixed assigned type are
     prescribed. No assumption about the shape of the context is needed. -/
-namespace FrontierResearch.SingleChange
+namespace FrontierResearch.FixedRegularity
 open Tm Regular
 open ContextStep (sh)
 open SortArgument (five call)
@@ -177,7 +177,7 @@ theorem missingSingle (n : Nat) : ¬ EP Delay.P ↔ Witness Delay.P () n :=
 def bareCall (e : S) (I : Tm S) := app (lam I (site e (var 0))) (arg e)
 
 theorem Input.simpleCall (w : Input P e lo Γ I) (r : ContextInput.Rules P e) :
-    SortWitness.NoPi I ∧ SortWitness.NoSort I ∧ NF (arg e) ∧ NF (SingleChange.site e (var 0)) ∧
+    SortWitness.NoPi I ∧ SortWitness.NoSort I ∧ NF (arg e) ∧ NF (FixedRegularity.site e (var 0)) ∧
     NF (sh (target e)) ∧ One I (sh (target e)) ∧
     R P Γ (bareCall e I) (sort e) ∧ One (bareCall e I) (seven e) ∧
     dev (bareCall e I) = seven e := by
@@ -199,7 +199,7 @@ theorem Input.simpleCall (w : Input P e lo Γ I) (r : ContextInput.Rules P e) :
     .app .var (.lam .sort .var) (by intro _ _ u; cases u),
     (fixedTerms e).2.2.2.1.ren _,t.step,
     .app (B := sort e) (.reduce rfl k (.pi t.step.red .refl)) t.feed,
-    .beta (b := SingleChange.site e (var 0)) (a := arg e),rfl⟩
+    .beta (b := FixedRegularity.site e (var 0)) (a := arg e),rfl⟩
 
 section Sharp
 open PairWitness (nodes)
@@ -252,4 +252,4 @@ theorem sharp (n : Nat) : ¬ EP Delay.P ↔
     · exact b ⟨_,Repair.exactSort (Repair.drop (ep _ _ _ s))⟩
 
 end Sharp
-end FrontierResearch.SingleChange
+end FrontierResearch.FixedRegularity

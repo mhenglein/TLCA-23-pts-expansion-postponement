@@ -4,7 +4,7 @@ import FrontierResearch.LambdaInputCriterion
 /-! A single contraction on a bound variable. Both declarations are
     sorted, both have the same one-development normal form, and the
     seven nodes being tested never change. -/
-namespace FrontierResearch.SingleChange
+namespace FrontierResearch.FixedRegularity
 open Tm Regular
 open ContextStep (sh)
 open NormalIdentity (family checker wrap seven)
@@ -473,4 +473,4 @@ theorem single (lo : Nat) : EP Delay.P ↔ BodyTest Delay.P () lo :=
   ⟨ofEP ⟨trivial,fun _ => trivial⟩,fun h =>
     SortArgument.singleSmall.mpr (sufficient ⟨trivial,fun _ => trivial⟩ h)⟩
 
-end FrontierResearch.SingleChange
+end FrontierResearch.FixedRegularity

@@ -1,6 +1,6 @@
-import SingleChangeFixed
+import FixedRegularityFixed
 
-namespace FrontierResearch.SingleChange
+namespace FrontierResearch.FixedRegularity
 open Tm Regular
 open ContextStep (sh)
 open NormalIdentity (checker family wrap seven)
@@ -168,4 +168,4 @@ theorem strictSingle (lo : Nat) : EP Delay.P ↔ Strict Delay.P () lo :=
   ⟨fun h _ _ i _ => (single lo).mp h i,
     fun g => SortArgument.singleSmall.mpr (strictSmall ⟨trivial,fun _ => trivial⟩ g)⟩
 
-end FrontierResearch.SingleChange
+end FrontierResearch.FixedRegularity
