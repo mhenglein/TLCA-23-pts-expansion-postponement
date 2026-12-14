@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. Both possibilities remain open. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
+
 **[Several dependent calls](research/claims/C102.md)** preserve cofinal sorting at identities such as the one at Πx:e.Πy:e.x. The final type can depend on any earlier sort argument. [Lean](formal/FrontierResearch/SortInputsCofinal.lean) · [Checks](reviews/sort-inputs.md)
 
 **[An identity at a dependent product](research/claims/C101.md)** preserves cofinal sorting at Πz:e.z. Even when z becomes a product, the translated call can accept further arguments. [Lean](formal/FrontierResearch/LastCallCofinal.lean) · [Checks](reviews/last-call.md)

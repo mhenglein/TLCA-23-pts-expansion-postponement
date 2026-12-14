@@ -518,6 +518,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 sort inputs
   - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
 
+- [A129: Exposing products after a closed specialization](../research/approaches/A129.md) (completed)
+  - Owner: Codex TLCA-23 principal supply
+  - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -927,6 +931,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C102: Several sort arguments before a dependent result](../research/claims/C102.md) (established)
   - Owner: Codex TLCA-23 sort inputs
   - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
+
+- [C103: Round six is equivalent to exact typing of normal judgments](../research/claims/C103.md) (established)
+  - Owner: Codex TLCA-23 principal supply
+  - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
 
 ## Experiments
 

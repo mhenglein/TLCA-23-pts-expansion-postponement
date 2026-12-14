@@ -4852,6 +4852,32 @@
       ]
     },
     {
+      "id": "A129",
+      "title": "Exposing products after a closed specialization",
+      "status": "completed",
+      "owner": "Codex TLCA-23 principal supply",
+      "path": "research/approaches/A129.md",
+      "next_step": "Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?",
+      "depends_on": [
+        "C068",
+        "C075",
+        "C088",
+        "C089",
+        "C092",
+        "C096",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C103.md",
+        "formal/FrontierResearch/PrincipalSupplyCriterion.lean",
+        "formal/FrontierResearch/PrincipalSupplyFinal.lean",
+        "formal/FrontierResearch/PrincipalSupplyRecover.lean"
+      ],
+      "reviews": [
+        "reviews/principal-supply.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6338,6 +6364,42 @@
       ],
       "reviews": [
         "reviews/sort-inputs.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "Round six is equivalent to exact typing of normal judgments",
+      "status": "established",
+      "owner": "Codex TLCA-23 principal supply",
+      "path": "research/claims/C103.md",
+      "next_step": "Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?",
+      "depends_on": [
+        "A129",
+        "C068",
+        "C075",
+        "C088",
+        "C089",
+        "C092",
+        "C096",
+        "C100"
+      ],
+      "evidence": [
+        "research/claims/C103.md",
+        "formal/FrontierResearch/PrincipalSupply.lean",
+        "formal/FrontierResearch/PrincipalSupplyClosed.lean",
+        "formal/FrontierResearch/PrincipalSupplyContext.lean",
+        "formal/FrontierResearch/PrincipalSupplyCriterion.lean",
+        "formal/FrontierResearch/PrincipalSupplyFinal.lean",
+        "formal/FrontierResearch/PrincipalSupplyInput.lean",
+        "formal/FrontierResearch/PrincipalSupplyLocal.lean",
+        "formal/FrontierResearch/PrincipalSupplyNormal.lean",
+        "formal/FrontierResearch/PrincipalSupplyRecover.lean",
+        "formal/FrontierResearch/PrincipalSupplySelect.lean",
+        "formal/FrontierResearch/PrincipalSupplySpine.lean",
+        "formal/FrontierResearch/PrincipalSupplyTag.lean"
+      ],
+      "reviews": [
+        "reviews/principal-supply.md"
       ]
     }
   ]
