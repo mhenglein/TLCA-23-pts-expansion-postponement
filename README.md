@@ -8,6 +8,8 @@
 
 **New result.** At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
 
+**[Appendix B](output/pdf/finite-plans.pdf)** shows that the [five- and seven-node tests](research/claims/C082.md) alone cannot sustain such a family. However far the contexts grow, there must be a request with no reduct of either shape. Whether a single test can fail remains open. [Lean](formal/FrontierResearch/RequestSupportTest.lean#L9-L51) · [Checks](reviews/request-support.md)
+
 **[Testing substitution with five nodes (PDF)](output/pdf/sorted-body.pdf)** · [Editable LaTeX](paper/sorted-body.tex) · [Lean](formal/FrontierResearch/SortedBodyProbe.lean#L12-L102) · [Independent review](reviews/sorted-body.md) · [Reproduce](#reproduce-the-checks)
 
 **What changed in [Appendix A](output/pdf/sorted-body.pdf).** Replace one variable F by the identity function. This can expose a product type and allow a new body to be typed. For the fixed body λd:e.x e, proving that substitution works for **every permitted input** would settle the [historical question](research/claims/C080.md). In this test no earlier typed body can yield that term, even up to conversion. [Lean](formal/FrontierResearch/IdentityMapTest.lean#L62-L78) · [Review](reviews/identity-map.md)

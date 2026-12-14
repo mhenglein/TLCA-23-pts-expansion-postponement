@@ -4367,6 +4367,27 @@
       ]
     },
     {
+      "id": "A108",
+      "title": "Follow the declarations used by a sorting request",
+      "status": "completed",
+      "owner": "Codex TLCA-23 request support",
+      "path": "research/approaches/A108.md",
+      "next_step": "Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?",
+      "depends_on": [
+        "C047",
+        "C070",
+        "C081"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/RequestSupportMin.lean"
+      ],
+      "reviews": [
+        "reviews/request-support.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5135,6 +5156,28 @@
       ],
       "reviews": [
         "reviews/finite-plans.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "A trap cannot end with just the two short assignments",
+      "status": "established",
+      "owner": "Codex TLCA-23 request support",
+      "path": "research/claims/C082.md",
+      "next_step": "Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?",
+      "depends_on": [
+        "A108",
+        "C081"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RequestSupport.lean",
+        "formal/FrontierResearch/RequestSupportMin.lean",
+        "formal/FrontierResearch/RequestSupportTest.lean",
+        "formal/FrontierResearch/RequestSupportControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/request-support.md"
       ]
     }
   ]

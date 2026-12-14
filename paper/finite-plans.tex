@@ -200,4 +200,59 @@ For \(h\ty J\,p\), reduce the type \(\Pi x\ty U.\sigma(d\,x)\,p\to p\,(d\,x)\) o
 Thus \(c\,\Delta\,y\) can take \(S\,c\) since its type reduces to \(E\,(d\,x)\to\st\). The result sorts the argument of \(f_0\). Therefore \(h_0\) has the type obtained from \(J\,\Delta\) by reducing \(\Delta\,x\) to \(E\,x\to\st\).
 
 Reduce the domain of \(c_0\,\Delta\) to this type before applying it to \(h_0\). Thus \(c_0\,\Delta\,h_0\) has type \(\Delta\,\Omega\red E\,\Omega\to\st\). The type of \(S\,c_0\) and \(E\,\Omega\) reduce to \(\Pi p\ty P U.J\,p^+\to p\,(d\,\Omega)\). This proves \(\R T_0\ty\st\). The \Lean{Certify}{173-L179}{checked certificate} concerns this one input. We use \(R\) only for the start. Later stages supply raw reductions. At each visit the ordinary sorting is inherited from the current request, and ordinary subject reduction supplies the next sorting. No all-stage \(R\) typing is used or claimed.
+\newcommand{\Support}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/6a8b77169238b56b2d049ade55ab64e10cb237d9/formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newpage
+\section{How much of the context must survive?}\label{support}
+
+Each entry of a plan has a longer context than the term being checked. A much smaller part can suffice for the entry itself. In this appendix we measure only the free variables of the requested term, including those in its annotations. We keep the actual context throughout.
+
+Fix a split of a context into its first \(n\) declarations \(G\) in declaration order and a remaining suffix \(D_0\). Write \(G^-\) for \(G\) without its last declaration, empty when \(n=0\). A term \emph{uses only} \(G\) if all its free variables are declared there. For binders below the root put the new declarations in the suffix. Call a term \emph{simple for the split} if each lambda occurrence, including in annotations, has immediate body of one of these forms.
+\begin{enumerate}
+\item a sort or a product,
+\item \(f\,a_1\cdots a_j\), where \(j\ge0\), \(f\) is declared in \(G\), and each \(a_i\) has some reduct using only \(G^-\).
+\end{enumerate}
+In the second test view \(a_i\) in the full context at the occurrence. In particular, a variable bound on the way to the call is outside \(G\). No condition on how quickly the arguments reduce is imposed.
+
+\begin{theorem}\label{depth}
+For any trap and any \(l\), there is a member \(\req{\Gamma}{m}{s}\) with \(|\Gamma|>l\) and a split such that \(m\) uses only \(G\). For every \(m\red v\), the triple \(\req{\Gamma}{v}{s}\) belongs to the trap and \(v\) is not simple for this split.
+\end{theorem}
+
+\begin{proof}
+Call a member persistent if all its reducts, with the same context and sort, are members. Lemma~\ref{cover} gave persistent members beyond each bound. Among all such members beyond \(l\) and all splits covering their free variables, minimize \(n\). Any reduct is again persistent and uses only the same \(G\). Suppose some such reduct is simple for this split.
+
+Choose a plan there as in Lemma~\ref{cover}. It must list a persistent member. The generating lambda cannot have a sort or product body. Its assignment could then only be a sort, even after assignment reductions, and a sort has no lambda.
+
+For a call as in case 2, every plan assignment has a reduct using only \(G^-\). Indeed the declared type of \(f\) uses only earlier variables. This property of assignments survives reduction by joining with the chosen reduct, since reduction adds no free variables. At application suppose the function has assignment \(\Pi x\ty A.B\). Its chosen reduct is \(\Pi x\ty A'.B'\) using only \(G^-\). Choose \(a_i\red a_i'\) as in case 2. Then \(B[a_i/x]\red B'[a_i'/x]\), which uses only \(G^-\). This inductive argument permits dependent products and arbitrarily many arguments.
+
+Consequently the selected entry has a reduct using only \(G^-\). This gives another persistent member, still beyond \(l\), since entry contexts strictly extend the input. The occurrence of \(f\) ensures \(n>0\). Thus this member admits a prefix of size \(n-1\), a contradiction.
+\end{proof}
+
+\begin{proposition}
+At arbitrarily large context lengths a trap has persistent members with no reduct of either form
+\[
+             k\,(\lambda d\ty r.x)
+       \qquad\text{or}\qquad
+             k\,(\lambda d\ty r.g\,s),
+\]
+where \(k,x,g\) are variables of the starting context and \(r,s\) are literal sorts.
+\end{proposition}
+\begin{proof}
+Take the member from Theorem~\ref{depth}. Each reduct uses only \(G\). In the first shape \(x\) is therefore in \(G\), and in the second shape \(g\) is in \(G\) and \(s\) is closed. Both pass case 2. There are no other lambdas.
+\end{proof}
+
+These include the five- and seven-node assignments of \Cite{047} and \Cite{070}. Even failure of EP would not allow the associated family \(M\) on page~3 to consist eventually of just these shapes. A failure at an individual occurrence could still lead to a different shape. The proposition does not prove either individual test. In Proposition~4 it is the bound \(x\) itself that occurs in the identity body. That head does not belong to \(G\).
+
+\begin{example}[Why check arguments?]
+Take two sorts, all axioms and all triples, and write \(e\) for the first sort. In particular the same sort has two different types. Put \(H=\Pi z\ty e.z\). In the context \(f\ty H,k\ty H\to e\),
+\[
+             k\,(\lambda d\ty e.f\,d)
+\]
+has \(R\) sort \(e\). Indeed \(d\ty e\), so \(f\,d\ty d\) and the lambda has type \(H\). Use this unreduced assignment in a plan. Its only entry requests \(d\ty e\) in the three-declaration context. No reduct of \(d\) uses just the first declaration. The external head alone cannot guarantee the decrease.
+
+Keep \(f\ty H\), change the declaration of \(k\) to \((e\to e)\to e\), and take \(u=(\lambda z\ty e.e)\,d\). Now \(f\,u\ty u\) and \(u\red e\), so reducing the assignment gives \(k\,(\lambda d\ty e.f\,u)\ty e\) in \(R\). The argument mentions \(d\) and has a closed reduct. The inner lambda has a sort body. This term passes the test with the full two-declaration prefix.
+\end{example}
+
+\subsection{Lean verification}
+
+Use the command on page~4 at the \Support{RequestSupport}{1}{appendix revision}. With de Bruijn indices, \(\mathsf{Old}(j,m)\) says any two renamings agreeing on indices at least \(j\) have identical images of \(m\). Here \(j\) counts the suffix, newest first. This says exactly that the first \(j\) indices are absent as free variables. One direction follows by recursion, lifting both renamings under binders. For the other, changing just a free index changes the variable at its occurrence. \(\mathsf{Drops}\) allows reduction first. See the \Support{RequestSupport}{11-L76}{call argument}, \Support{RequestSupportMin}{19-L101}{minimum and failure theorem}, \Support{RequestSupportTest}{10-L58}{two shapes and domain check} and \Support{RequestSupportControl}{8-L73}{examples}. The use of reduction on assignments never assumes subject reduction in \(R\).
 \end{document}

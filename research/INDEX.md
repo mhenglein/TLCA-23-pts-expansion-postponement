@@ -434,6 +434,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 finite plans
   - Next: Can a family force repeated visits to a product with a bound head and identity argument?
 
+- [A108: Follow the declarations used by a sorting request](../research/approaches/A108.md) (completed)
+  - Owner: Codex TLCA-23 request support
+  - Next: Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -759,6 +763,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C081: Which lambda requests are unavoidable?](../research/claims/C081.md) (established)
   - Owner: Codex TLCA-23 finite plans
   - Next: Can a family force repeated visits to a product with a bound head and identity argument?
+
+- [C082: A trap cannot end with just the two short assignments](../research/claims/C082.md) (established)
+  - Owner: Codex TLCA-23 request support
+  - Next: Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?
 
 ## Experiments
 
