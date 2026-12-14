@@ -82,6 +82,7 @@ import FrontierResearch.DependentTransportCriterion
 import FrontierResearch.DependentTransportReturn
 import FrontierResearch.ClosedReturnLong
 import FrontierResearch.DependentDomainControl
+import FrontierResearch.DependentSpineIdentity
 namespace FrontierResearch
 open Tm
 
