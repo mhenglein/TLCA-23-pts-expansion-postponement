@@ -38,7 +38,7 @@ Suppose a declaration reduces to \(\ourfamily\), with \(h\) a variable. We prove
 \end{abstract}
 
 \section{A change of declaration}
-A pure type system specifies sorts, axioms \(s\ty t\) and product rules \((p,q,r)\). Write \(\one\) for one compatible beta contraction (including in annotations), \(\red\) for zero or more and \(\equiv\) for conversion. Substitution avoids capture. Ordinary typing \(D\) may change \(m\ty B\) to \(m\ty A\) given \(B\equiv A\) and \(A\ty s\). In \(R\) the only change allowed is \(B\red A\), with no sorting premise. See Appendix A for the six common rules and both final steps. In particular, abstraction requires formation of its entire assigned product.
+A pure type system \(P\) specifies sorts, axioms \(s\ty t\) and product rules \((p,q,r)\). Write \(\one\) for one compatible beta contraction (including in annotations), \(\red\) for zero or more and \(\equiv\) for conversion. Substitution avoids capture. Ordinary typing \(D\) may change \(m\ty B\) to \(m\ty A\) given \(B\equiv A\) and \(A\ty s\). In \(R\) the only change allowed is \(B\red A\), with no sorting premise. See Appendix A for the six common rules and both final steps. In particular, abstraction requires formation of its entire assigned product.
 
 Pollack's conjecture \cite{pollack,poll} asks whether \(R\) and at most one final expansion suffice. This final step requires both \(m\ty B\) and \(A\ty s\) in \(R\), with \(A\red B\). Poll treats normalising systems. The display in \cite{adams} checks \(B\ty s\) and \(B\red A\), which repeats reduction \cite{rules}. We study the historical question. It remains open in general here.
 
@@ -50,7 +50,7 @@ Call \(C\) \emph{bare} if it contains no lambda. Call it \emph{rigid} if, whenev
 Functional systems and those with a product rule for each pair satisfy Reforms \cite{reflect}.
 
 \begin{theorem}\label{main}
-Let \(\mathrm{FV}(C)\cup\{h\}\subseteq\mathrm{dom}(\Gamma)\), with \(h\) a variable. Choose \(x\) fresh for \(\Gamma,A,X,a\) and \(z\) fresh throughout. Let \(A\red\ourfamily\) and \(A\equiv X\). Suppose \(\Gamma,x\ty A\R b\ty B\). Under the assumptions on \(C\) above,
+Let \(\mathrm{FV}(C)\cup\{h\}\subseteq\mathrm{dom}(\Gamma)\), with \(h\) a variable. Choose \(x\) fresh for \(\Gamma,A,X,a\) and \(z\) fresh for \(\Gamma,A,X,a,x,b,B\). Let \(A\red\ourfamily\) and \(A\equiv X\). Suppose \(\Gamma,x\ty A\R b\ty B\). Under the assumptions on \(C\) above,
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item if \(\Gamma\R a\ty X\), then \(\Gamma\R b[a/x]\ty U\) for some \(B[a/x]\red U\),
 \item if \(\Gamma\R X\ty t\), then \(\Gamma,x\ty X\R b\ty U\) for some \(B\red U\).
@@ -61,7 +61,7 @@ For example, in \(\ourstar\ty\ourstar\) with rule \((\ourstar,\ourstar,\ourstar)
 
 \newpage
 \section{A projection for raw terms}
-The initial declaration can contain arbitrary redexes before reaching \(\ourfamily\). After one call, the result can still contain lambdas. We need to find an actual occurrence inside this result before taking any further step.
+After one call the result can still contain lambdas. We need an occurrence inside this result before taking any further step.
 
 \begin{lemma}\label{raw}
 Write \(Z(a)\) for \(Z[a/z]\) with \(z\) fresh for \(a\) and distinct from \(h\). If \(Z(z)\red h\,z\) and \(Z(a)\red V\), then there are \(a'\) and \(G\) with
@@ -73,17 +73,21 @@ Write \(Z(a)\) for \(Z[a/z]\) with \(z\) fresh for \(a\) and distinct from \(h\)
 \begin{proof}
 Start with \(G=Z\) and \(a'=a\). Suppose the current representation is \(G(b)\) and take one compatible contraction. Choose all local binders fresh. There are three cases, by following the contracted position down the syntax tree.
 
-\emph{A redex in the generic term.} Contract it in \(G\). Substitution commutes with that contraction. The new generic term reduces to \(h\,z\) by confluence and normality.
+\emph{A redex in the generic term.} Contract it in \(G\). Substitution commutes with that contraction. Use confluence and normality of \(h\,z\).
 
 \emph{A step inside one copy of \(b\).} Let \(b\one c\). Give this occurrence of \(z\) a fresh name \(w\) in \(G\), obtaining \(F(z,w)\). Thus \(F(z,z)=G(z)\), and the actual new term is \(F(b,c)\). We claim that \(F(z,w)\) reduces either to \(h\,z\) or to \(h\,w\).
 
-A full development reduces subterms recursively and contracts each original beta redex with its developed body and argument. A parallel round may leave any such redex intact. If \(m\) reaches \(n\) in one round, then \(n\) reaches the full development of \(m\) in one round. This triangle property follows by structural induction using parallel substitution in the beta case. It gives the diamond property, hence confluence. Applying the triangle twice gives monotonicity of development for \(\red\).
+One full development \(m^\ast\) recurses on children, including annotations, with fresh binders. It preserves constructors except at an original redex, where
+\[
+ ((\lambda x\ty A.t)\,u)^\ast=t^\ast[u^\ast/x].
+\]
+Both recursive calls use strict subterms. There is no recursion on the result. For \(D=\lambda v\ty L.v\,v\) with \(L\) a variable, \((D\,D)^\ast=D\,D\) in one finite round, and \(((\lambda q\ty L.h\,z)\,(D\,D))^\ast=h\,z\). A parallel round fixes variables and sorts, allows congruence (including annotations, with fresh binders), and may contract \((\lambda x\ty A.t)\,u\) to \(t'[u'/x]\) for rounds \(t\) to \(t'\) and \(u\) to \(u'\). If \(m\) reaches \(n\) in one round, then \(n\) reaches the full development of \(m\) in one round. This triangle property follows by structural induction using parallel substitution in the beta case. It gives the diamond property, hence confluence. Applying the triangle twice gives monotonicity of development for \(\red\).
 
-Now write the path from \(F(z,z)\) to \(h\,z\) in \(k\) parallel rounds. After \(k\) full developments the result is a reduct of \(h\,z\) by induction using the triangle property and monotonicity \cite{dev}, hence equals it. Full development commutes with the renaming identifying \(w\) with \(z\). Renaming preserves every constructor and fixes \(h\). Thus the developed separated term has exactly one of the two claimed forms. In the first case use \(F(z,c)\) with argument \(b\). In the second use \(F(b,z)\) with argument \(c\). The unchosen copies are fixed syntax in the new generic term. This is why we do not require \(Z\red G\).
+Now write the path from \(F(z,z)\) to \(h\,z\) in \(k\) parallel rounds. After \(k\) full developments the result is a reduct of \(h\,z\) by induction using the triangle property and monotonicity \cite{dev}, hence equals it. Full development commutes with the renaming identifying \(w\) with \(z\). Renaming preserves every constructor and fixes \(h\). Thus the developed separated term has exactly one of the two claimed forms. In the first case use \(F(z,c)\) with argument \(b\). In the second use \(F(b,z)\) with argument \(c\).
 
 \emph{A redex created at the boundary.} Here an occurrence \(z\,u\) has acquired a lambda as its head. Replace this whole site in \(G\) by the actual contractum, keeping the surrounding bound variables in scope and avoiding the fresh \(z\). Instantiating the resulting term at \(b\) gives exactly the required term.
 
-To see why the generic path survives, relate terms by permitting arbitrary replacements of sites \(z\,u\), with congruence elsewhere. Precisely, relate variables and sorts to themselves, close under both children of application, product and lambda, and relate \(z\,u\) to every term in its local scope. Choose the same \(b\) as the next argument. It is stable under substitution of related terms for a different variable. This follows by structural induction, since the head \(z\) of a replaced site is fixed. Simulate each parallel round on the left by reductions on the right. Congruence is immediate. At a generic root beta step the lambda is preserved and the substitution property applies. At a replaced site the left head is still \(z\), so the only possible changes are inside \(u\). The right side can stand still. At \(h\,z\) the relation allows only equality. For instance, in \((\lambda r\ty L.h\,z)\,(z\,u)\) the second occurrence can create a redex, yet the entire argument of the outer redex will disappear. This completes the induction.
+To simulate the path, relate variables and sorts to themselves, close under both children of application, product and lambda, and relate \(z\,u\) to every term in its local scope. Choose the same \(b\) as the next argument. This relation respects substitution for other variables by Appendix C. Simulate each parallel round on the left by reductions on the right. Congruence is immediate. At a generic root beta step the lambda is preserved and the substitution property applies. At a replaced site the left head is still \(z\), so the only possible changes are inside \(u\). The right side can stand still. At \(h\,z\) the relation allows only equality. For instance, in \((\lambda r\ty L.h\,z)\,(z\,u)\) the second occurrence can create a redex, yet the entire argument of the outer redex will disappear. This completes the induction.
 \end{proof}
 
 \newpage
@@ -139,7 +143,7 @@ The \Lean{MarkedStopSubst}{104-L126}{theorem} (any raw head index), \Lean{Marked
 \bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
 \bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001}, \Cite{024}, \Lean{Subject}{127-L140}{subject reduction}.
 \bibitem{reflect} TLCA 23 research notes. \Cite{015} and \Lean{Reflection}{196-L209}{reflection}.
-\bibitem{dev} TLCA 23 research notes. \Lean{Beta}{166-L184}{Triangle}, \Lean{Development}{8-L24}{renaming}, \Lean{Delay}{11-L20}{bound}, \Lean{Budget}{15-L20}{iteration}.
+\bibitem{dev} TLCA 23 research notes. \Lean{Beta}{158-L184}{Development and triangle}, \Lean{Development}{8-L24}{renaming}, \Lean{Delay}{11-L20}{bound}, \Lean{Budget}{15-L20}{iteration}.
 \bibitem{tools} TLCA 23 research notes. \Lean{Thin}{116-L131}{Strengthening}, \Lean{BareResult}{41-L76}{bare inference}, \Lean{MarkedStopDomain}{20-L74}{rigidity}.
 \end{thebibliography}\endgroup
 \newpage
