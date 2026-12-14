@@ -506,7 +506,7 @@ There is no assumption \(e\ty e\) or rule \((e,e,e)\).
 In any specification suppose \(\G\R I\ty A\) and \(\Pi x\ty A.B\) is cofinally sorted in \(\G\). Then \(B[I/x]\) is cofinally sorted there. Thus Theorem~\ref{inputs} remains true with \(a\ne\lambda z\ty e.z\) for every sort \(e\) in case 3.
 \end{theorem}
 
-Inverting abstraction gives a product with domain \(e\). Its codomain is an assignment to \(z\), hence \(e\), since variable assignments reduce from their declaration. The resulting product \(F\) is normal. Thus \(A=F\). Formation of \(F\) supplies axioms \(e\ty p\), \(e\ty q\) and a rule \((p,q,t)\). These give \(I\ty F\) in every \(R\)-valid context.
+The identity typing makes \(\G\) \(R\)-valid. Invert it to get body and product premises with the introduced product reducing to \(A\). Indeed the introduction gives these directly, a final assignment reduction composes the paths, and across weakening one weakens both premises, inserting the new declaration below \(z\) for the body. The variable \(z\) can be assigned only a reduct of its declaration \(e\), hence exactly \(e\). The product is therefore \(F\), itself normal, so \(A=F\). Formation gives \(e\ty p\) in \(\G\), \(e\ty q\) in \(\G,z\ty e\), and a rule \((p,q,t)\). Ordinary generation on these literal sorts, using soundness of \(R\) and inconvertibility of distinct sorts, gives the two axiom entries independently of context. They reintroduce \(I\ty F\) in every \(R\)-valid context.
 
 \subsection{Typing all the contractions at marked heads}
 
@@ -540,15 +540,15 @@ Lift one beta step. Steps in children lift recursively by ordinary generation, a
 \begin{itemize}
 \item A source lambda contracts in the source too. Apply image substitution.
 \item A bare mark contributes \(I\). Leave the source unchanged and take the omitted option at this call.
-\item An omitted call \(x\,u\) cannot occur as the function. Generation and product injectivity give \(x\,u\) only types convertible to \(e\). No such type is a product.
+\item An omitted call \(x\,u\) cannot occur as the function. Generation assigns \(x\) a product convertible to its declaration \(F\). The codomain is thus convertible to \(e\) by product injectivity. After substitution the result still converts to \(e\), excluding every product.
 \end{itemize}
 These exhaust the possibilities. Iterate by ordinary subject reduction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{idtheorem}]
-First reduce to an \(R\)-sorted product. Its domain stays \(F\). This suffices by invariance of cofinal sorting under conversion, also for the codomain instances. Thus assume \(\G,x\ty F\R B\ty s\) and mark just \(x\).
+Pick an \(R\)-sorted product reduct \(\Pi x\ty F.B_0\). Its domain stays \(F\) by normality. This product remains cofinally sorted as a reduct. It suffices to treat \(B_0[I/x]\) since \(B[I/x]\red B_0[I/x]\) and cofinal sorting passes back by confluence. Invert formation and use soundness to get \(\G,x\ty F\D B_0\ty s\). Mark just \(x\).
 
-Given \(B[I/x]\red V\), work for a moment in \(\G,x\ty F\). The instance \(B[I/x]\) is an image of \(B\) which takes the uncontracted option everywhere. By Lemma~\ref{imageid} obtain \(B\red M\) and \(V\red E(M)\). Request cofinal sorting at \(\Pi x\ty F.M\). This gives \(M\red U\) and \(\G,x\ty F\R U\ty t\) by product inversion. Thus \(V\red E(M)\red E(U)\). Lemma~\ref{eraseid} sorts \(E(U)\) at \(t\) in the unchanged context. The variable \(x\) does not occur in \(V\), hence neither in its reduct. Drop it by Lemma~\ref{inputdrop}. At a normal \(V\) this gives a sort for \(V\) itself, excluding case 3 with this input.
+Given \(B_0[I/x]\red V\), work for a moment in \(\G,x\ty F\). The instance \(B_0[I/x]\) is an image of \(B_0\) which takes the uncontracted option everywhere. By Lemma~\ref{imageid} obtain \(B_0\red M\) and \(V\red E(M)\). Request cofinal sorting at \(\Pi x\ty F.M\). This gives \(M\red U\) and \(\G,x\ty F\R U\ty t\) by product inversion. Thus \(V\red E(M)\red E(U)\). Lemma~\ref{eraseid} sorts \(E(U)\) at \(t\) in \(E(\G,x\ty F)=\G,x\ty F\) since \(x\) is fresh for \(\G\) and \(F\) is closed. There is no free \(x\) in \(V\), hence none in its reduct \(E(U)\). Drop the declaration by Lemma~\ref{inputdrop}. At a normal \(V\) this gives a sort for \(V\) itself, excluding case 3 with this input.
 \end{proof}
 
 \begin{example}
