@@ -5100,6 +5100,32 @@
       ]
     },
     {
+      "id": "A138",
+      "title": "Is there a failed supply from the selected redex itself?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 residual call",
+      "path": "research/approaches/A138.md",
+      "next_step": "Can a failed comparison descend at a single contraction of the domain?",
+      "depends_on": [
+        "C089",
+        "C092",
+        "C100",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "formal/FrontierResearch/ResidualCallCarry.lean",
+        "formal/FrontierResearch/ResidualCallChallenge.lean",
+        "formal/FrontierResearch/ResidualCallFailure.lean",
+        "formal/FrontierResearch/ResidualCallHandles.lean",
+        "formal/FrontierResearch/ResidualCallLate.lean",
+        "formal/FrontierResearch/ResidualCallPath.lean"
+      ],
+      "reviews": [
+        "reviews/residual-call.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6942,6 +6968,48 @@
       ],
       "reviews": [
         "reviews/dependent-read.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Tracing a lost sort to the actual argument",
+      "status": "established",
+      "owner": "Codex TLCA-23 residual call",
+      "path": "research/claims/C112.md",
+      "next_step": "Can a failed comparison descend at a single contraction of the domain?",
+      "depends_on": [
+        "A138",
+        "C089",
+        "C092",
+        "C100",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "formal/FrontierResearch/ResidualCall.lean",
+        "formal/FrontierResearch/ResidualCallCarry.lean",
+        "formal/FrontierResearch/ResidualCallChallenge.lean",
+        "formal/FrontierResearch/ResidualCallCod.lean",
+        "formal/FrontierResearch/ResidualCallCriterion.lean",
+        "formal/FrontierResearch/ResidualCallCross.lean",
+        "formal/FrontierResearch/ResidualCallEnv.lean",
+        "formal/FrontierResearch/ResidualCallFailure.lean",
+        "formal/FrontierResearch/ResidualCallHandles.lean",
+        "formal/FrontierResearch/ResidualCallLate.lean",
+        "formal/FrontierResearch/ResidualCallLaws.lean",
+        "formal/FrontierResearch/ResidualCallLive.lean",
+        "formal/FrontierResearch/ResidualCallLoss.lean",
+        "formal/FrontierResearch/ResidualCallMark.lean",
+        "formal/FrontierResearch/ResidualCallPath.lean",
+        "formal/FrontierResearch/ResidualCallResponse.lean",
+        "formal/FrontierResearch/ResidualCallRound.lean",
+        "formal/FrontierResearch/ResidualCallSite.lean",
+        "formal/FrontierResearch/ResidualCallSplit.lean",
+        "formal/FrontierResearch/ResidualCallSub.lean",
+        "formal/FrontierResearch/ResidualCallSupply.lean"
+      ],
+      "reviews": [
+        "reviews/residual-call.md"
       ]
     }
   ]

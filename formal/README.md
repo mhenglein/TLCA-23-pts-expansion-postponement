@@ -413,3 +413,9 @@ PredicateHead.full and star compare each of ShiftTest and BeforeTest separately 
 [C111](../research/claims/C111.md) · [Families](FrontierResearch/DependentReadRecord.lean) · [Parallel preservation](FrontierResearch/DependentReadPreserve.lean) · [All rounds](FrontierResearch/DependentReadHandles.lean) · [First losses](FrontierResearch/DependentReadLate.lean) · [Review](../reviews/dependent-read.md)
 
 DependentRead.universal and single use the two-identity sample of C100. An Event records a contraction with the given annotation under its actual binders. Allows ranges over arbitrary substitutions. Neither a failure of Allows nor an isolated redex establishes loss.
+
+## Failed comparisons at actual arguments
+
+[C112](../research/claims/C112.md) · [Comparison](FrontierResearch/ResidualCallChallenge.lean) · [Conditional transport](FrontierResearch/ResidualCallCarry.lean) · [Failed call](FrontierResearch/ResidualCallFailure.lean) · [Delayed test](FrontierResearch/ResidualCallLate.lean) · [Review](../reviews/residual-call.md)
+
+ResidualCall.redex works in any PTS. ResidualCall.universal and single keep C100's exact sample. The path in Block.defeat ends at loss of the specified sort. The redex instance can use an ordinary substitution and further reductions. No unconditional example of Block on convertible assignments is known here.
