@@ -67,7 +67,7 @@ private theorem declared {i} (v : Valid O .only Δ) (l : Lookup Δ i U) :
     obtain ⟨_,x⟩ := ProductHead.previous (v.vars .zero)
     exact .wk (ih (valid x)) x
 
-private theorem sorted (n : nonApp t) (d : R O Δ t U) :
+theorem sorted (n : nonApp t) (d : R O Δ t U) :
     ∃ V, R O Δ t V ∧ R O Δ V star := by
   cases view (Subject.sound d) with
   | varAt l _ => exact ⟨_,(valid d).vars l,declared (valid d) l⟩

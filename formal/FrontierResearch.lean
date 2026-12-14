@@ -70,6 +70,7 @@ import FrontierResearch.FinitePlanControl
 import FrontierResearch.IdentityMapControl
 import FrontierResearch.IdentityMapReflect
 import FrontierResearch.RequestSupportControl
+import FrontierResearch.LocalBodiesControl
 namespace FrontierResearch
 open Tm
 
