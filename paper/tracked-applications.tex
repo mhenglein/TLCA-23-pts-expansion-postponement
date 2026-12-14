@@ -174,13 +174,15 @@ At \GH{reviews/variable-arguments.md}{the reviewed revision} run \texttt{python3
 Call a term \emph{stationary} if it has no distinct beta reduct. A step returning to the same term is allowed. Call it \emph{inert} here if it is stationary and its outer constructor is not a lambda. The latter condition allows lambdas inside the term. Every variable and every sort is inert.
 
 \begin{theorem}\label{inert}
-For any pure type specification, Theorem~\ref{app} holds with any inert term \(a\) in place of \(z\). In particular,
+For any pure type specification, the inference of Theorem~\ref{app} holds with any inert term \(a\) in place of \(z\). In particular,
 \[
  \frac{\Gamma\R f\ty [\Pi x\ty A.B]\qquad A\red L\qquad \Gamma\R e\ty L}
       {\Gamma\R f\,e\ty [B[e/x]]}
  \qquad(e\text{ a sort}).
 \]
 \end{theorem}
+
+For example, use \(A,N,B,C\) of page~2. In \(q\ty N\), variable inversion rules out \(q\ty A\), since \(N\) is normal. Yet \(q\ty[A]\), so the rule gives \(q\,e\ty[B[e/v]]\). The witness is \(C[e/v]\).
 
 The key is closure of \(\chg\) under simultaneous substitutions with inert images. The level of a binder matters. For example, if variable zero is \(z\), then \(z\,e\) is inert. At level one we may replace \(z\) by \(\lambda u\ty e.e\). Hence \(z\,e\) need not be stable at one.
 
@@ -198,7 +200,7 @@ Recall that \(T\) is stable at \(k\) when \(T\delta\) is stationary for every ma
 \[
  \delta i =
  \begin{cases}
-     (\sigma i)[j\mapsto 2j] & i<k,\\
+     \operatorname{ren}_{2}(\sigma i) & i<k,\\
      \text{variable }2i+1 & i\ge k .
  \end{cases}
 \]
@@ -210,7 +212,7 @@ Allow \(\sigma\) from \(k\) to \(l\) if \((\sigma i)\tau\) is inert for every \(
 
 The substitution induction of \cite{prior}, Lemma~2, uses its output map condition only to lift the map at structural binders and transport stability at a retained call. The conversion and variable hypotheses of that lemma stay unchanged. Thus its conclusion holds for the new maps. Apply it with identity image lists and all variables available, substituting \(\sigma\) on both sides. The variable hypotheses hold by reflexivity of a round. Iterate to obtain
 \[
-                     m\W{k}n\quad\Longrightarrow\quad m\sigma\W{l}n\sigma .
+                     m\W{k}n\quad\text{implies}\quad m\sigma\W{l}n\sigma .
 \]
 At zero to zero every substitution with inert images qualifies, since the later maps are renamings. Hence \(B\chg Y\) implies \(B\sigma\chg Y\sigma\). Use the path case just proved or lift the inert images and descend through a product, again at zero. Now repeat the proof of Theorem~\ref{app}, substituting \(a\) in the final step.
 \end{proof}
@@ -230,8 +232,8 @@ Take \(q\ty Q\). Then \(q\ty[P]\) and \(q\,H\ty C(H)\). As \(Q\) is normal, ever
 \[
                    (\lambda y\ty T(H).f\,y)\,a\chg f\,a.
 \]
-Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This gives exactly \(A\) of page~2. Project the alleged change by Lemma~\ref{paths}. The normal right side stays put, so the result is the impossible change of page~2 up to renaming. Normality alone is insufficient. Yet \(B(H)\red C(H)\) by the final call. Product inversion at \(P\) and exact substitution of \(H\ty G\) sort \(B(H)\). Thus the historical final step works here.
+Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This gives exactly \(A\) of page~2. Project the alleged change by Lemma~\ref{paths}. The normal right side stays put, so the result is the impossible change of page~2 up to renaming. Normality alone is insufficient. Yet \(B(H)\red C(H)\) by the final call. \NewProof{Pair}{54-L73}{Product inversion} at \(P\) and \NewProof{Regular}{91-L97}{exact substitution} of \(H\ty G\) sort \(B(H)\). Weaken this sorting past \(q\). Together with \(q\,H\ty C(H)\) it gives the historical final step at \(B(H)\).
 
 \paragraph{Lean verification of the appendices.}
-See \NewProof{StationaryArgument}{10-L81}{pullback}, \NewProof{StationaryArgumentMap}{8-L79}{maps}, \NewProof{DelayedTreeProjection}{95-L119}{the induction}, \NewProof{StationaryArgumentApply}{22-L63}{application}, \NewProof{StationaryArgumentLambda}{9-L73}{projection} and \NewProof{StationaryArgumentTyping}{13-L70}{typing}. The formal decoration on page~3 retains its original variable test.
+See \NewProof{StationaryArgument}{10-L81}{pullback}, \NewProof{StationaryArgumentMap}{8-L79}{maps}, \NewProof{DelayedTreeProjection}{95-L119}{the induction}, \NewProof{StationaryArgumentApply}{22-L63}{application}, \NewProof{StationaryArgumentLambda}{9-L73}{projection} and \NewProof{StationaryArgumentTyping}{13-L70}{typing}. The final step above is an ordinary corollary. The formal decoration on page~3 retains its original variable test.
 \end{document}
