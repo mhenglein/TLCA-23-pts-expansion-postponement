@@ -65,6 +65,7 @@ import FrontierResearch.NormalPairControl
 import FrontierResearch.BareStopTest
 import FrontierResearch.MarkedStopControl
 import FrontierResearch.ArgumentCriterionControl
+import FrontierResearch.SortedBodyControl
 namespace FrontierResearch
 open Tm
 
