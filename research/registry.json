@@ -5046,6 +5046,32 @@
       ]
     },
     {
+      "id": "A136",
+      "title": "Following the head of a direct predicate",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate head",
+      "path": "research/approaches/A136.md",
+      "next_step": "Can the common assignment of the delayed identity be carried through the dependent list?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C096",
+        "C107",
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C110.md",
+        "formal/FrontierResearch/PredicateHeadDemand.lean",
+        "formal/FrontierResearch/PredicateHeadDuplicate.lean",
+        "formal/FrontierResearch/PredicateHeadFinal.lean",
+        "formal/FrontierResearch/PredicateHeadTests.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-head.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6799,6 +6825,47 @@
       ],
       "reviews": [
         "reviews/upper-call.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "A single annotation change with the same normal type throughout",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate head",
+      "path": "research/claims/C110.md",
+      "next_step": "Can the common assignment of the delayed identity be carried through the dependent list?",
+      "depends_on": [
+        "A136",
+        "C075",
+        "C089",
+        "C096",
+        "C107",
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C110.md",
+        "formal/FrontierResearch/PredicateHead.lean",
+        "formal/FrontierResearch/PredicateHeadArity.lean",
+        "formal/FrontierResearch/PredicateHeadArms.lean",
+        "formal/FrontierResearch/PredicateHeadDemand.lean",
+        "formal/FrontierResearch/PredicateHeadDuplicate.lean",
+        "formal/FrontierResearch/PredicateHeadFinal.lean",
+        "formal/FrontierResearch/PredicateHeadFork.lean",
+        "formal/FrontierResearch/PredicateHeadFrame.lean",
+        "formal/FrontierResearch/PredicateHeadFree.lean",
+        "formal/FrontierResearch/PredicateHeadIdentity.lean",
+        "formal/FrontierResearch/PredicateHeadProduct.lean",
+        "formal/FrontierResearch/PredicateHeadReturn.lean",
+        "formal/FrontierResearch/PredicateHeadShift.lean",
+        "formal/FrontierResearch/PredicateHeadSplit.lean",
+        "formal/FrontierResearch/PredicateHeadStep.lean",
+        "formal/FrontierResearch/PredicateHeadTests.lean",
+        "formal/FrontierResearch/PredicateHeadTop.lean",
+        "formal/FrontierResearch/PredicateHeadUse.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-head.md"
       ]
     }
   ]

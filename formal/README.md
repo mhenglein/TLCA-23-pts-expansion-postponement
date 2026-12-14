@@ -401,3 +401,9 @@ PredicateUse.oneUse handles normal predicates. PredicateUse.necessary instead ex
 [C109](../research/claims/C109.md) · [Expansion](FrontierResearch/UpperCallExpansion.lean) · [Application induction](FrontierResearch/UpperCallFront.lean) · [Tester](FrontierResearch/UpperCallTester.lean) · [Exact typing](FrontierResearch/UpperCallReady.lean) · [Projection](FrontierResearch/UpperCallLoss.lean) · [Tests](FrontierResearch/UpperCallFinal.lean) · [Review](../reviews/upper-call.md)
 
 UpperCall.criterion assumes mixed rules. Its three fields compare failure of EP with the specific tester, a direct literal result and the general empty test of Q035. Use UpperCall.universal for Ω⁺ and UpperCall.single for ★.
+
+## Predicate head evaluation and a single annotation change
+
+[C110](../research/claims/C110.md) · [Head alternatives](FrontierResearch/PredicateHeadDemand.lean) · [Duplication](FrontierResearch/PredicateHeadDuplicate.lean) · [Two positions](FrontierResearch/PredicateHeadFork.lean) · [Delayed loss](FrontierResearch/PredicateHeadShift.lean) · [Tests](FrontierResearch/PredicateHeadTests.lean) · [Review](../reviews/predicate-head.md)
+
+PredicateHead.full and star compare each of ShiftTest and BeforeTest separately with EP. Use universal and single for the exact C096 shape at an arbitrary lower bound on local length. SoundBelow allows any assignment at a further reduct of each predicate reduct.
