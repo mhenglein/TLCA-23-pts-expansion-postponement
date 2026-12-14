@@ -1,0 +1,141 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 five-nodes.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A five-node test for expansion postponement | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\emptyctx}{\varnothing}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/8ecd967bec7101610a15c010143cc0816977487b/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\five}{\lambda d\ty e.\,g\,e}
+\title{A five-node test for expansion postponement}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a context valid by reductions alone, can one type \(\five\) by reductions alone if it has an ordinary typing? In a fixed countable system this is equivalent to expansion postponement for every pure type specification. The analogous test with \(e=\star\) characterizes the one-sort problem. If the latter fails, five is the least size of an ordinarily typable subject with no reduction-only type in such a context. We give a sufficient condition on the declaration of \(g\). Whether the test always succeeds remains open.
+\end{abstract}
+
+\section{One fixed subject}
+A pure type specification gives sorts, axioms \(s\ty t\), and product rules \((p,q,r)\). A domain of sort \(p\) and a body of sort \(q\) under that declaration form a product of sort \(r\). Abstraction requires a typing of the body and a sorting of the entire assigned product. Use the usual variable, weakening and application rules \cite{rules}. Write \(\red\) for zero or more compatible \(\beta\)-contractions, including in annotations, and \(\equiv\) for conversion.
+
+Ordinary typing \(D\) can change \(m\ty B\) to \(m\ty T\) given \(B\equiv T\) and \(T\ty s\). Reduction-only typing \(R\) permits the change when \(B\red T\), without a sort premise. Historical expansion postponement (EP) \cite{pollack,poll} asks for each \(\Gamma\D m\ty T\) either the same judgment in \(R\) or
+\[
+ \frac{\Gamma\R m\ty B\qquad\Gamma\R T\ty s\qquad T\red B}{\Gamma\vdash m\ty T}.
+\]
+Both premises use \(R\) throughout. The display in \cite{adams} instead checks \(B\ty s\) and \(B\red T\). This duplicates reduction and loses ordinary judgments \cite{rules}.
+
+Let \(\Omega\) contain a separate tagged copy of every finite specification on natural number labels. Add a fresh \(e\), the axiom \(e\ty e\) and all rules \((p,e,e)\), including \(p=e\). In the one-sort case keep just \(e=\star\), \(\star\ty\star\) and \((\star,\star,\star)\). A context is \(R\)-valid if each declaration has an \(R\) sort in its preceding context.
+
+\begin{theorem}\label{main}
+In \(\Omega\), consider all \(R\)-valid contexts ending in \(g\ty W\). Whenever \(\five\) has an ordinary type, must it have some \(R\) type in that context? An affirmative answer is equivalent to EP in all specifications. In the one-sort system the same test is equivalent to EP in that system.
+\end{theorem}
+The normal subject has five nodes, counting the lambda, annotation, application, variable and argument. Declarations and assigned types are unbounded. We use the earlier fixed system and direct-call criterion \cite{calls} to prove the \GH{notes/parallel-readings.md\#five-nodes-and-a-dependent-change}{diagonal proposal} and its universal version.
+
+\newpage
+\section{Why the test suffices}
+We recall the direct-call criterion \cite{calls} without proof. Universal EP is equivalent to this assertion in \(\Omega\). Given \(\Delta\R(\lambda x\ty A.b)\,a\ty T\), some reduct of \(b[a/x]\) has an \(R\) type in \(\Delta\). The same equivalence holds within the one-sort system.
+
+\begin{lemma}\label{extract}
+Suppose \(\Gamma\R W\ty e\) and \(W\) contracts at its root to \(\Pi u\ty e.J\) with \(u\) unused. If \(\five\) has an \(R\) type under \(\Gamma,g\ty W\), some reduct of \(J\) has an \(R\) type in \(\Gamma\).
+\end{lemma}
+\begin{proof}
+Invert abstraction, ignoring later reductions of its assignment. The introduction product supplies a sorting of the type assigned to \(g\,e\) under \(d\ty e\). Substitute \(e\ty e\) for \(d\) in both proofs. Thus \(g\,e\ty L\) and \(L\ty s\) in \(R\) under \(g\ty W\).
+
+Inversion of application and the variable rule gives
+\[
+ W\red \Pi u\ty X.Y,\qquad Y[e/u]\red L .
+\]
+The root must fire to expose a product. Write \(W=(\lambda z\ty C.t)\,a\). If \(t\red t'\) and \(a\red a'\) before that step, then \(t[a/z]\red t'[a/z]\red t'[a'/z]\), reducing each remaining copy of \(a\). Changes to \(C\) disappear. Hence \(\Pi u\ty e.J\red\Pi u\ty X.Y\) by replaying the suffix \cite{tools}. Thus \(J\red Y\) under \(u\), so \(J\red L\) since \(u\) is unused in \(J\). Reduction introduces no free \(g\). Strengthening drops \(g\) from \(L\ty s\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+EP gives an \(R\) assignment by discarding the optional last step. Conversely, invert the given direct call. For some \(B,L,p\) we have
+\[
+ \Delta,x\ty A\R b\ty B,\quad \Delta\R\Pi x\ty A.B\ty p,\quad
+ \Delta\R a\ty L,\quad A\red L .
+\]
+Product inversion sorts \(A\) in \(\Delta\) and \(B\) under \(x\ty A\). Thus \(h\ty\Pi x\ty A.\Pi y\ty B.e\) validly extends \(\Delta\) to \(\Gamma\), using \(e\ty e\) and twice a rule with second input \(e\). To insert \(h\) before \(x\), weaken the sorting of \(A\) past \(h\), then lift that weakening under \(x\) in the proofs for \(b,B\) \cite{tools}. Set
+\[
+ W=(\lambda x\ty A.\Pi u\ty e.h\,x\,b)\,a,\qquad J=h\,a\,(b[a/x]).
+\]
+Under \(x\ty A\), \(h\,x\,b\) has sort \(e\), so the lambda in \(W\) has type \(\Pi x\ty A.e\). Reduce its assigned domain to \(L\) to get \(\Gamma\R W\ty e\). Now \(W\one\Pi u\ty e.J\). By soundness of \(R\) in \(D\) and ordinary subject reduction, this product has ordinary sort \(e\). Every rule producing \(e\) has second input \(e\). Invert and substitute \(e\) for the unused \(u\) to get \(\Gamma\D J\ty e\). Under \(g\ty W\), \(R\) gives \(g\,e\ty J\), so \(D\) forms \(\five\) at \(\Pi d\ty e.J\).
+
+Apply the test and Lemma~\ref{extract}. The head \(h\) persists. Invert the last application to type a reduct of \(b[a/x]\). By \Lean{Thin}{116-L131}{strengthening for \(R\)} \cite{tools}, if the prefix is \(R\)-valid and the subject reduces from a term in that prefix, some typing survives there. No condition on the assigned type is required. Apply this with prefix \(\Delta\), dropping \(h\).
+\end{proof}
+
+The term \(I=h\,a\,((\lambda x\ty A.b)\,a)\) has \(R\) sort \(e\) and \(I\one J\). Reduce the assigned domains of \(h\) and the lambda to \(L\). Their applications agree on \(B[a/x]\) without sorting it. Whether \(J\) must have an \(R\)-typable reduct is open.
+
+\newpage
+\section{When the declaration suffices}
+In \(\Omega\), if \(\Gamma\R W\ty e\), \(W\red Z\) and \(Z\) has any \(R\) type, then \(\Gamma\R Z\ty e\). Indeed ordinary subject reduction gives \(Z\) sort \(e\). The sort-recovery lemma \cite{sorts} gives an \(R\) sort. Ordinary comparison puts these two sorts in the least relation containing diagonal pairs, pairs of axiom outputs at one input, and product outputs with related corresponding inputs. Every such pair contains \(e\) twice or never. This follows by induction since a product rule outputs \(e\) exactly when its second input is \(e\).
+
+\begin{proposition}\label{pos}
+In \(\Omega\), let \(\Gamma\R W\ty e\) and let \(g\,e\) have an \(R\) type in \(\Gamma,g\ty W\). If any product reduct of \(W\) has any \(R\) type in \(\Gamma\), then \(\five\) has an \(R\) type in the same extension.
+\end{proposition}
+\begin{proof}
+Inverting \(g\,e\) gives a product below \(W\) whose domain reduces to \(e\), the only possible sort assigned to \(e\). The domain is independent of \(g\) because it comes from the weakened \(W\). Take the given typable product \(\Pi u\ty X.Y\). It has \(R\) sort \(e\) by the preceding observation. Confluence joins the domains of the two products, so \(X\red e\). Invert formation to get \(Y\ty e\) under \(u\ty X\).
+
+We use the following substitution lemma \cite{neutral}. If the new type is \(R\)-sorted, convertible to the old declaration, and cannot reduce to a product, substituting an argument of the new type gives an \(R\) assignment below the substituted old assignment. Take both new type and argument to be \(e\). Thus \(Y[e/u]\ty e\) in \(R\). Reduce the assignment of \(g\) to \(\Pi u\ty e.Y\) and apply to \(e\). The sorted result now allows abstraction over \(d\ty e\).
+\end{proof}
+
+\begin{example}
+Take \(A=(\lambda z\ty e.e)\,e\) and \(W=\Pi u\ty A.u\). In the body use \(u\ty A\) and \(A\red e\) to obtain \(u\ty e\). Although \(e\) cannot receive type \(A\) in \(R\), \(g\,e\) has type \(e\) after reducing the assigned domain. The product depends on \(u\), and the lambda has type \(\Pi d\ty e.e\).
+\end{example}
+
+\section{The lower bound}
+Call an expression admissible here if no abstraction anywhere in it has an application as its immediate body. Inspect annotations too. A system is functional when axiom outputs and product outputs are unique at fixed inputs. It has total product rules when every pair of input sorts has an output.
+
+\begin{theorem}\label{bound}
+In either class of systems, if \(\Gamma\) is \(R\)-valid, \(\Gamma\D m\ty T\) and \(m\) is admissible, then \(\Gamma\R m\ty V\) for some \(T\red V\). If \(\Gamma\) is \(D\)-valid, \(\Gamma\D m\ty T\), and \(m\), \(T\) and every declaration type are admissible, the exact historical conclusion holds.
+\end{theorem}
+
+\newpage
+\begin{proof}
+First work in the one-sort system. Induct on the subject. Variables use lookup and the sort uses its axiom. Products use induction first on the domain, then on the body under the resulting sorted declaration. A reduct of a sort is that sort. For an application the two inductions give a product assignment below \(\Pi x\ty A.B\) and an argument assignment below \(A\). Join their domains and apply. The result is below \(B[a/x]\).
+
+For a lambda, recover the domain sorting by induction and use induction on the body. Since the body is not an application, it has a choice of \(R\) assignment that is itself \(R\)-sorted. A variable uses its declared type, weakened from the valid prefix. A sort or product uses \(\star\). A lambda uses its own introduction product, recovered by inversion. These choices allow abstraction by \((\star,\star,\star)\). In every case the resulting assignment is convertible to the requested one by ordinary uniqueness up to conversion. Join the two and reduce the assignment.
+
+For either class in the theorem, erase sort names to \(\star\). This preserves ordinary typing, context validity and the syntax test. Apply the preceding proof. The reflection theorem \cite{reflection} lifts the resulting \(R\) typing of the erased subject, using its original ordinary typing, to an \(R\) typing at a convertible assignment. Join again. If all declarations are admissible, apply the first assertion along the context from left to right. For a sort \(T\) we have \(V=T\). Otherwise type correctness gives \(\Gamma\D T\ty s\). Apply the first assertion to \(T\). Since \(s\) cannot reduce, \(\Gamma\R T\ty s\), exactly the second premise of the final step.
+\end{proof}
+
+An abstraction with an application body needs at least five nodes. Thus, if one-sort EP fails, Theorem~\ref{main} supplies a smallest subject with no \(R\) type in an \(R\)-valid context. No such example is known here. The lower bound is not asserted for \(\Omega\).
+
+\section{Lean verification}
+The proof uses the \Lean{PairWitness/Calls}{12-L29}{earlier construction} before any sort extension. See the \Lean{SortArgumentFixed}{32-L66}{two criteria and sharp bound}, \Lean{SortArgumentProduct}{70-L115}{product tests}, \Lean{SortArgumentSize}{131-L169}{restricted theorem} and \Lean{SortArgumentControl}{16-L52}{controls}. Use Lean 4.33.1 and run \texttt{python3.12 scripts/check\_formal.py} from the \GH{formal/README.md}{repository root}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules} and \Cite{001}, the printed direction.
+\bibitem{calls} TLCA 23 research notes. \Cite{024}, the system \(\Omega\). \Cite{029} and \Lean{HeadCall}{13-L20}{direct calls}, \Lean{HeadCall}{70-L75}{both criteria}.
+\bibitem{tools} TLCA 23 research notes. \Lean{Regular}{50-L124}{Substitution and insertion}, \Lean{Thin}{116-L131}{strengthening}, \Lean{TwinStream}{42-L49}{factorization}.
+\bibitem{sorts} TLCA 23 research notes. \Lean{ProductHead}{51-L59}{Sort recovery}, \Lean{SortPaths}{103-L106}{comparison}, \Lean{DisjointProductPoint}{5-L20}{the fresh sort}.
+\bibitem{neutral} TLCA 23 research notes. \Cite{031}, \Lean{NeutralSubst}{88-L96}{substitution at a type with no product reduct}.
+\bibitem{reflection} TLCA 23 research notes. \Cite{015}, \Lean{Reflection}{196-L209}{reflection in the two classes}.
+\end{thebibliography}\endgroup
+\end{document}
