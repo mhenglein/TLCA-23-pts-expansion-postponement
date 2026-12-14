@@ -478,6 +478,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 closed returns
   - Next: Can later dependent arguments block every sorting after the first five developments?
 
+- [A119: Move changes through both sides of a dependent product](../research/approaches/A119.md) (completed)
+  - Owner: Codex TLCA-23 dependent domains
+  - Next: Can an exposed dependent result force permanent loss after further applications?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -847,6 +851,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C092: One fixed closed argument suffices](../research/claims/C092.md) (established)
   - Owner: Codex TLCA-23 closed returns
   - Next: Can later dependent arguments block every sorting after the first five developments?
+
+- [C093: Changing a dependent assignment through later applications](../research/claims/C093.md) (established)
+  - Owner: Codex TLCA-23 dependent domains
+  - Next: Can an exposed dependent result force permanent loss after further applications?
 
 ## Experiments
 

@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[What could fail at round six?](research/claims/C093.md)** In the restricted identity test below, losing the original sort at that round requires two initial lambda arguments. The second must fail a compatibility test at a dependent declaration. The test allows infinitely many successive returns along independent arrows. [Lean](formal/FrontierResearch/DependentDomainSix.lean) · [Checks](reviews/dependent-domains.md)
+
 **[One fixed closed argument](research/claims/C092.md)** suffices to test the historical question. Take H = ΠX:e.X → X and I = λX:e.λx:X.x. For normal m with x:H ⊢R m:e, does every reduct of (λx:H.m) I have a further reduct with some reduction-only sort? In a restricted family that still tests the whole question, the first five complete developments preserve sort e. [Lean](formal/FrontierResearch/ClosedReturnLong.lean) · [Checks](reviews/closed-returns.md)
 
 **[What must go wrong inside a declaration?](research/claims/C091.md)** Convertible assignments survive dependent applications. A failure of the fixed tests requires a call in a source declaration with normal operands at a sorted normal product. Its argument must be a lambda outside the earlier sufficient classes. Losing a normal form alone cannot decide the question. [Lean](formal/FrontierResearch/DependentTransportCriterion.lean) · [Checks](reviews/dependent-transport.md)
