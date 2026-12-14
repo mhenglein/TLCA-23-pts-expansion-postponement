@@ -12,6 +12,10 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Which argument fails?](research/claims/C112.md)** A loss would require a typed instance of the redex with a failed comparison between its domain and its actual argument's assignment. A path on that pair ends in permanent loss of one sort. [Lean](formal/FrontierResearch/ResidualCallLate.lean) · [Checks](reviews/residual-call.md)
+
+**[Where a development could first lose a sort](research/claims/C111.md)** identifies a redex in the subject at each of two boundaries. It also excludes a class of dependent domains with arbitrarily many arguments. [Lean](formal/FrontierResearch/DependentReadLate.lean) · [Checks](reviews/dependent-read.md)
+
 **[One annotation step](research/claims/C110.md)** suffices to test EP even when every reduct of the supplied expression has the same normal type. For predicates that retain typings, the proof also identifies where an extra use must survive. [Lean](formal/FrontierResearch/PredicateHeadTests.lean) · [Checks](reviews/predicate-head.md)
 
 **[Two upper lambdas](research/claims/C109.md)** suffice to test historical EP in Ω⁺ and separately in ★. Their immediate contractum has a reduction-only sort. Could it later lose every typing permanently? [Lean](formal/FrontierResearch/UpperCallFinal.lean) · [Checks](reviews/upper-call.md)
