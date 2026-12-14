@@ -4776,6 +4776,31 @@
       ]
     },
     {
+      "id": "A126",
+      "title": "Two identities at the sixth development",
+      "status": "completed",
+      "owner": "Codex TLCA-23 two identities",
+      "path": "research/approaches/A126.md",
+      "next_step": "Does failure after the sixth round force some closed normal specialization with no sorted reduct?",
+      "depends_on": [
+        "C088",
+        "C089",
+        "C092",
+        "C093",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C100.md",
+        "formal/FrontierResearch/TwoActualFinal.lean",
+        "formal/FrontierResearch/TwoActualGap.lean",
+        "formal/FrontierResearch/TwoActualIterate.lean",
+        "formal/FrontierResearch/TwoActualWrite.lean"
+      ],
+      "reviews": [
+        "reviews/two-actuals.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6153,6 +6178,43 @@
       ],
       "reviews": [
         "reviews/fresh-applied.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "Two supplied identities and arbitrarily late loss",
+      "status": "established",
+      "owner": "Codex TLCA-23 two identities",
+      "path": "research/claims/C100.md",
+      "next_step": "Does failure after the sixth round force some closed normal specialization with no sorted reduct?",
+      "depends_on": [
+        "A126",
+        "C088",
+        "C089",
+        "C092",
+        "C093",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C100.md",
+        "formal/FrontierResearch/TwoActual.lean",
+        "formal/FrontierResearch/TwoActualBody.lean",
+        "formal/FrontierResearch/TwoActualDelay.lean",
+        "formal/FrontierResearch/TwoActualFinal.lean",
+        "formal/FrontierResearch/TwoActualFrame.lean",
+        "formal/FrontierResearch/TwoActualGap.lean",
+        "formal/FrontierResearch/TwoActualIterate.lean",
+        "formal/FrontierResearch/TwoActualLoss.lean",
+        "formal/FrontierResearch/TwoActualPair.lean",
+        "formal/FrontierResearch/TwoActualRead.lean",
+        "formal/FrontierResearch/TwoActualShift.lean",
+        "formal/FrontierResearch/TwoActualSix.lean",
+        "formal/FrontierResearch/TwoActualSpine.lean",
+        "formal/FrontierResearch/TwoActualSuffix.lean",
+        "formal/FrontierResearch/TwoActualWrite.lean"
+      ],
+      "reviews": [
+        "reviews/two-actuals.md"
       ]
     }
   ]

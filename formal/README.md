@@ -310,6 +310,12 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Two supplied identities
+
+[C100](../research/claims/C100.md) · [Normal input](FrontierResearch/TwoActualSuffix.lean) · [Sixth round](FrontierResearch/TwoActualSix.lean) · [Inversion](FrontierResearch/TwoActualRead.lean) · [Restoration](FrontierResearch/TwoActualWrite.lean) · [Shift](FrontierResearch/TwoActualGap.lean) · [Equivalences](FrontierResearch/TwoActualFinal.lean) · [Iteration](FrontierResearch/TwoActualIterate.lean) · [Review](../reviews/two-actuals.md)
+
+On this family round six tests ClosedSpecializes. All later rounds together still test historical EP. Failure of EP would allow an arbitrarily long prescribed initial segment of successes followed by permanent loss, with a variable witness.
+
 ## Applied arguments at an isolated sort
 
 [C099](../research/claims/C099.md) · [Incompatible assignments](FrontierResearch/FreshApplied.lean) · [Backwards projection](FrontierResearch/FreshAppliedBackward.lean) · [Formation](FrontierResearch/FreshAppliedFormation.lean) · [Transport](FrontierResearch/FreshAppliedUse.lean) · [Ω⁺ and controls](FrontierResearch/FreshAppliedFinal.lean) · [Review](../reviews/fresh-applied.md)
