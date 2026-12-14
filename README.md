@@ -2,6 +2,8 @@
 
 **Can every use of conversion be replaced by reductions and at most one final expansion, keeping the exact context, term and type?**
 
+[A test with one erasing call](notes/2026-12-14-sort-marker.md) and [a characterization for polymorphic identity calls](notes/2026-12-14-identity-head.md) narrow the possible failures. The [domain replay](supplements/domain-lists/DomainLocate.lean) locates the relevant change. General expansion postponement remains open.
+
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
 [A normal predicate using its parameter at most once always passes](research/claims/C108.md). If the sixth-round test fails, two uses suffice for a counterexample. [Binder capture](notes/2026-12-14-binder-capture.md) gives a separate test equivalent to historical postponement. [Replay](supplements/binder-capture/replay-binder-capture.sh)
