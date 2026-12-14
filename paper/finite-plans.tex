@@ -492,4 +492,69 @@ Use page~7's system, \(I=\lambda z\ty e.z\) and \(f\ty\Pi x\ty(e\to e).x\,e\). T
 
 \subsection{Lean verification}
 Use page~4's command at the \InputProof{LambdaInput}{1}{new revision}. See \InputProof{LambdaInput}{12-L113}{the minimum and substitution}, \InputProof{Thin}{74-L131}{strengthening}, \InputProof{SortWitness}{11-L92}{sort comparison}, \InputProof{LambdaInputSite}{11-L96}{the first loss}, \InputProof{LambdaInputCriterion}{12-L122}{both equivalences} and \InputProof{LambdaInputControl}{12-L43}{the example}.
+\newcommand{\IdProof}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/800b8f2f9972c419758cf29bc31cdd8e84b43c1b/formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newpage
+\section{The identity at a sort cannot be the first loss}\label{identity}
+
+In Example~5 the extra contraction does no harm. This holds for the identity at any literal sort, even when the resulting type has no normal form. Fix a sort \(e\) and put
+\[
+ I=\lambda z\ty e.z,\qquad F=\Pi z\ty e.e .
+\]
+There is no assumption \(e\ty e\) or rule \((e,e,e)\).
+
+\begin{theorem}\label{idtheorem}
+In any specification suppose \(\G\R I\ty A\) and \(\Pi x\ty A.B\) is cofinally sorted in \(\G\). Then \(B[I/x]\) is cofinally sorted there. Thus Theorem~\ref{inputs} remains true with \(a\ne\lambda z\ty e.z\) for every sort \(e\) in case 3.
+\end{theorem}
+
+Inverting abstraction gives a product with domain \(e\). Its codomain is an assignment to \(z\), hence \(e\), since variable assignments reduce from their declaration. The resulting product \(F\) is normal. Thus \(A=F\). Formation of \(F\) supplies axioms \(e\ty p\), \(e\ty q\) and a rule \((p,q,t)\). These give \(I\ty F\) in every \(R\)-valid context.
+
+\subsection{Typing all the contractions at marked heads}
+
+Use fresh names. Choose any set of variables declared at exactly \(F\). Mark them but keep their declarations. Define \(E\) on subjects, assignments and each declaration type, with the same marks on earlier variables. A bare marked variable becomes \(I\), and a literal call \(x\,u\) with marked \(x\) becomes \(E(u)\). Otherwise act on all children, including binder annotations. Newly bound variables are unmarked.
+
+\begin{lemma}\label{eraseid}
+Suppose \(I\ty F\) holds in \(R\) in every \(R\)-valid context. If \(\G\R m\ty T\), then \(E(\G)\R E(m)\ty E(T)\).
+\end{lemma}
+\begin{proof}
+For unmarked \(y\), capture-free substitution satisfies
+\[
+ E(U)[E(v)/y]\red E(U[v/y]).
+\]
+Induct on \(U\). A marked head stays marked. In an ordinary application use induction on both parts. If substitution supplies a bare mark at the head, contract the additional identity call. All other cases follow immediately, choosing fresh binders. This need not be equality. With \(U=y\,e\) and \(v=x\) marked we get \(I\,e\red e\). The reverse reduction is impossible.
+
+It follows that \(U\red V\) implies \(E(U)\red E(V)\). At a beta step contract the translated lambda and apply the displayed law. For compatibility at an application, an existing marked head is fixed. Otherwise reduce the two parts and contract once more if the new head is marked.
+
+Induct now on the \(R\) typing. Axioms are unchanged. At a marked start the translated formation premise gives a valid context extended by \(F\). Use \(I\ty F\) there, and an unmarked start uses the translated declaration. Weakening uses the earlier marks on both premises and appends the translated declaration. Formation and abstraction use the same rules with the new variable unmarked. At a marked application \(x\,u\), inversion gives the exact product \(F\), so the translated argument has the required type \(e\). In any other application reduce the resulting assignment by the displayed law. Assignment reduction uses its preservation just proved.
+\end{proof}
+
+\newpage
+\subsection{Following a requested reduction}
+
+Call \(v\) an \emph{image} of \(m\) if it is built as for \(E(m)\), except that at each marked call \(x\,u\) with image \(w\) of \(u\), we may choose \(I\,w\) or \(w\) independently. Every image reduces to \(E(m)\) by induction. Also images are stable under substitution for an unmarked variable. For images \(v,w\) of \(m,a\) respectively, \(v[w/y]\) is an image of \(m[a/y]\). Induct on the image construction, using the uncontracted option at a newly supplied mark.
+
+\begin{lemma}\label{imageid}
+Let \(m\) have an ordinary type with marked declarations at \(F\). From an image \(v\) of \(m\) and \(v\red V\) we obtain \(m\red M\) with \(V\) an image of \(M\).
+\end{lemma}
+\begin{proof}
+Lift one beta step. Steps in children lift recursively by ordinary generation, also inside annotations and under binders. An omitted call transmits the step in its argument. A bare inserted identity is normal. At the root of a visible application consider the source of its lambda head.
+\begin{itemize}
+\item A source lambda contracts in the source too. Apply image substitution.
+\item A bare mark contributes \(I\). Leave the source unchanged and take the omitted option at this call.
+\item An omitted call \(x\,u\) cannot occur as the function. Generation and product injectivity give \(x\,u\) only types convertible to \(e\). No such type is a product.
+\end{itemize}
+These exhaust the possibilities. Iterate by ordinary subject reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{idtheorem}]
+First reduce to an \(R\)-sorted product. Its domain stays \(F\). This suffices by invariance of cofinal sorting under conversion, also for the codomain instances. Thus assume \(\G,x\ty F\R B\ty s\) and mark just \(x\).
+
+Given \(B[I/x]\red V\), work for a moment in \(\G,x\ty F\). The instance \(B[I/x]\) is an image of \(B\) which takes the uncontracted option everywhere. By Lemma~\ref{imageid} obtain \(B\red M\) and \(V\red E(M)\). Request cofinal sorting at \(\Pi x\ty F.M\). This gives \(M\red U\) and \(\G,x\ty F\R U\ty t\) by product inversion. Thus \(V\red E(M)\red E(U)\). Lemma~\ref{eraseid} sorts \(E(U)\) at \(t\) in the unchanged context. The variable \(x\) does not occur in \(V\), hence neither in its reduct. Drop it by Lemma~\ref{inputdrop}. At a normal \(V\) this gives a sort for \(V\) itself, excluding case 3 with this input.
+\end{proof}
+
+\begin{example}
+In page~7's system let \(J=\lambda z\ty F.z\). Under \(x\ty F\to F\), the term \(x\,I\,e\) is normal and has type \(e\). Erasing the head of \(x\,I\) leaves \(I\,e\), which contracts again. This defeats the lifting proof for a product annotation. The result \(e\) still has a sort.
+\end{example}
+
+\subsection{Lean verification}
+See \IdProof{LiteralIdentity}{19-L131}{erasure}, \IdProof{LiteralIdentityTyping}{18-L85}{typing}, \IdProof{LiteralIdentityImage}{12-L102}{images}, \IdProof{LiteralIdentityLift}{12-L84}{parallel lifting}, \IdProof{LiteralIdentityCofinal}{47-L104}{cofinality}, \IdProof{LiteralIdentityCriterion}{12-L45}{both criteria} and the \IdProof{LiteralIdentityControl}{10-L49}{controls}. Use page~4's command at this revision.
 \end{document}
