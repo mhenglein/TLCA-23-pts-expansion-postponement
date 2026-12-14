@@ -4236,6 +4236,27 @@
       ]
     },
     {
+      "id": "A102",
+      "title": "Stationary arguments in a changed application",
+      "status": "completed",
+      "owner": "Codex TLCA-23 stationary arguments",
+      "path": "research/approaches/A102.md",
+      "next_step": "Test a path from the actual argument to a stationary non-lambda and a sequence of assignment changes.",
+      "depends_on": [
+        "C075",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/StationaryArgument.lean",
+        "formal/FrontierResearch/StationaryArgumentMap.lean",
+        "formal/FrontierResearch/StationaryArgumentApply.lean"
+      ],
+      "reviews": [
+        "reviews/stationary-arguments.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4872,6 +4893,31 @@
       ],
       "reviews": [
         "reviews/variable-arguments.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "Applying a changed function to a term with no distinct reduct",
+      "status": "established",
+      "owner": "Codex TLCA-23 stationary arguments",
+      "path": "research/claims/C077.md",
+      "next_step": "Determine how to replay a surrounding lambda when the assigned type cannot follow a single tracked change.",
+      "depends_on": [
+        "A102",
+        "C075",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/StationaryArgument.lean",
+        "formal/FrontierResearch/StationaryArgumentMap.lean",
+        "formal/FrontierResearch/StationaryArgumentApply.lean",
+        "formal/FrontierResearch/StationaryArgumentLambda.lean",
+        "formal/FrontierResearch/StationaryArgumentTyping.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/stationary-arguments.md"
       ]
     }
   ]

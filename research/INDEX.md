@@ -410,6 +410,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 application paper
   - Next: Preserve both editions. Test a sort as the actual argument and check any stronger hypothesis separately.
 
+- [A102: Stationary arguments in a changed application](../research/approaches/A102.md) (completed)
+  - Owner: Codex TLCA-23 stationary arguments
+  - Next: Test a path from the actual argument to a stationary non-lambda and a sequence of assignment changes.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -715,6 +719,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C076: Replaying an application to a variable](../research/claims/C076.md) (established)
   - Owner: Codex TLCA-23 variable arguments
   - Next: Recover an R-typed reduct when no prepared proof or path applies, or exhibit an instance with none.
+
+- [C077: Applying a changed function to a term with no distinct reduct](../research/claims/C077.md) (established)
+  - Owner: Codex TLCA-23 stationary arguments
+  - Next: Determine how to replay a surrounding lambda when the assigned type cannot follow a single tracked change.
 
 ## Experiments
 
