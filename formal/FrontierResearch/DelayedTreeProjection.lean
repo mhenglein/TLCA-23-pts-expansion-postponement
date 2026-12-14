@@ -92,20 +92,31 @@ private theorem acrossTree (r : Red (m.sub σ) n) (t : Tree n)
   cases t.normal q
   exact .tree p t
 
-private theorem subst (c : Scoped d₀ σ K m n) (x : Square d₁ σ τ δ ε K L)
-    (z : Admits d₀ d₁ ε) :
+/-- The square only needs closure under lifting and transport of
+    stability. The image assumptions on the source side stay unchanged. -/
+structure MapRule (S : Type u) where
+  rel : Option Nat → Option Nat → (Nat → Tm S) → Prop
+  up : ∀ {d e σ}, rel d e σ → rel (deeper d) (deeper e) (lift σ)
+  keep : ∀ {d e σ T}, rel d e σ → Stable d T → Stable e (T.sub σ)
+
+private theorem substOf (M : MapRule S) (c : Scoped d₀ σ K m n) (x : Square d₁ σ τ δ ε K L)
+    (z : M.rel d₀ d₁ ε) :
     Scoped d₁ τ L (m.sub δ) (n.sub ε) := by
   induction c generalizing d₁ τ δ ε L with
   | keep p => exact x.kept _ p
   | sort => exact .sort
   | app _ _ i j => exact .app (i x z) (j x z)
-  | lam _ _ i j => exact .lam (i x z) (j x.up z.lifted)
-  | pi _ _ i j => exact .pi (i x z) (j x.up z.lifted)
+  | lam _ _ i j => exact .lam (i x z) (j x.up (M.up z))
+  | pi _ _ i j => exact .pi (i x z) (j x.up (M.up z))
   | atVar r t => exact acrossTree r t x
   | atApp r t => exact acrossTree r t x
   | call _ i => exact .call (i (x.skipper _) z)
   | useArg _ t _ _ i j k =>
-    exact .useArg (i x z) (t.sub z) (j x z) (k (x.pushing _) z)
+    exact .useArg (i x z) (M.keep z t) (j x z) (k (x.pushing _) z)
+
+private theorem subst (c : Scoped d₀ σ K m n) (x : Square d₁ σ τ δ ε K L)
+    (z : Admits d₀ d₁ ε) : Scoped d₁ τ L (m.sub δ) (n.sub ε) :=
+  substOf ⟨Admits,fun h => Admits.lifted h,fun h t => Stable.sub t h⟩ c x z
 
 theorem Scoped.inst (c : Scoped (deeper d₀) (lift σ) (more K) m n) (h : Scoped d₀ σ K a b) :
     Scoped d₀ σ K (m.inst a) (n.inst b) := by
@@ -306,5 +317,12 @@ theorem Cover.includes (c : Change m n) : Cover m n := by
   | hit r t => exact .tree (by rw [sub_id]; exact r) t
 
 theorem Fits.fill (c : Fits σ K m n) : Cover (m.sub σ) n := Scoped.fill c
+
+theorem AtLevel.subOf (c : AtLevel d₀ m n) (M : MapRule S) (h : M.rel d₀ d₁ σ) :
+    AtLevel d₁ (m.sub σ) (n.sub σ) := by
+  apply substOf M c _ h
+  constructor
+  · intro i; rw [sub_id]; exact .red .refl
+  · intro i _; exact AtLevel.refl _ _
 
 end FrontierResearch.DelayedTree
