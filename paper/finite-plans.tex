@@ -138,9 +138,9 @@ There is a closed \(T_0\) with \(\R T_0\ty\st\) and an indexed family with \(T_i
 \]
 with \(Y'\) live. Indeed join \(Y\) with the next displayed frame. The product, bound head, lambda and variable body persist, and the new annotation is a reduct of the shifted next stage.
 
-Take requests whose term has this product shape with a live annotation \(Y\). They include the sorting of \(F(T_0)\) under \(w\ty F(T_0)\), inhabited by \(w\). The closed product has sort \(\st\) in \(R\) by forming \(T_0\to T_0\), typing the identity and applying \(h\). Weaken to get the starting sorting.
+Use requests of this shape with live \(Y\). They include \(F(T_0)\) under \(w\ty F(T_0)\), inhabited by \(w\). The closed product has sort \(\st\) in \(R\) by forming \(T_0\to T_0\), typing the identity and applying \(h\). Weaken to get the starting sorting.
 
-Given any member, plan the product domain and the identity annotation by Lemma~\ref{cover}. In \(\Delta,h\ty A,x\ty Y\), reduce the lookup assignment of \(x\) to the displayed reduct \(V\) of \(Y\). It has ordinary sort \(\st\) by weakening and subject reduction. The child is \(\req{\Delta,h\ty A,x\ty Y}{V}{\st}\), with inhabitant \(x\) by ordinary conversion. To apply \(h\), its declaration is convertible to a product whose domain is convertible to \(Y\to Y\), by generation at the application and the identity. Join the declaration with that product, then join the exposed domain with the identity's new assignment. Reduce both assignments accordingly. As in Lemma~\ref{cover}, the result reduces to the required sort. Product formation preserves the new request, which belongs to the family. Lemma~\ref{escape} excludes this family as a trap.
+For each request ordinary generation at its product, application and identity gives \(Y\ty\st\) under \(h\ty A\). Plan the domain and annotation by Lemma~\ref{cover}. In \(\Delta,h\ty A,x\ty Y\), reduce the lookup assignment of \(x\) to the displayed reduct \(V\) of \(Y\). It has ordinary sort \(\st\) by weakening and subject reduction. The child is \(\req{\Delta,h\ty A,x\ty Y}{V}{\st}\), with inhabitant \(x\) by ordinary conversion. To apply \(h\), its declaration is convertible to a product whose domain is convertible to \(Y\to Y\), by generation at the application and the identity. Join the declaration with that product, then join the exposed domain with the identity's new assignment. Reduce both assignments accordingly. As in Lemma~\ref{cover}, the result reduces to the required sort. Product formation preserves the new request, which belongs to the family. Lemma~\ref{escape} excludes this family as a trap.
 \end{proof}
 
 \section{Lean verification}
@@ -148,6 +148,7 @@ Run \texttt{LEAN\_NUM\_THREADS=1 python3.12 scripts/check\_formal.py} at the \GH
 
 \begingroup\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{pollack} R. Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
 \bibitem{poll} E. Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), Problem~5.
 \bibitem{adams} R. Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
@@ -159,7 +160,7 @@ Run \texttt{LEAN\_NUM\_THREADS=1 python3.12 scripts/check\_formal.py} at the \GH
 \appendix
 \section{The indexed loop}\label{app}
 
-Here are the terms behind Proposition~4. We use the answer type \(\st\) and the step \(f_0=\lambda X\ty\st.F(X)\) with \(F\) as on page~4. This is the specialization of \cite[Fig.~3]{loop} checked in \Cite{018}. All abbreviations expand as terms. Bound names are fresh and \(P X=X\to\st\), \(P P X=P(P X)\).
+Here are the terms behind Proposition~4. We use the answer type \(\st\) and the step \(f_0=\lambda X\ty\st.F(X)\) with \(F\) as on page~4. This is the specialization of \cite[Fig.~3]{loop} checked in \Cite{018}. For any term \(b\), the notation \(b^+\) means \(\lambda x\ty U.b\,(d\,x)\), including when \(b=h\). Bound names are fresh and \(P X=X\to\st\), \(P P X=P(P X)\).
 \begin{align*}
  U &= \Pi X\ty\st.(P P X\to X)\to P P X,\\
  \tau &= \lambda t\ty P P U.\lambda X\ty\st.\lambda f\ty P P X\to X.\lambda p\ty P X.
@@ -186,7 +187,7 @@ At zero contract the indicated lambdas. At a successor the first expression repl
 \[
  T_i\red h_i\,\Omega\,h_i^+\,(S\,c_i)\red f_0\,T_{i+1}\one F(T_{i+1}).
 \]
-The \Lean{Loop}{42-L81}{Lean construction} allows any pair \(c,h\) satisfying those two computations. Updating the pair to \(S\,c,h^+\) preserves them. Liveness allows conversion to any renamed \(c\,\Delta\,h\,(S\,c)\) for such a pair. Renaming composes and preserves conversion, so weakening the annotation before the next request preserves liveness.
+The \Lean{Loop}{42-L81}{Lean construction} and its \Lean{Loop}{82-L85}{unfolding} allow any pair \(c,h\) satisfying those two computations. Updating the pair to \(S\,c,h^+\) preserves them. Liveness allows conversion to any renamed \(c\,\Delta\,h\,(S\,c)\) for such a pair. Renaming composes and preserves conversion, so weakening the annotation before the next request preserves liveness.
 
 \paragraph{Typing the start.}
 Here are the domain checks that matter for \(R\). We have \(\tau\ty P P U\to U\), since \(x\,X\,f\ty P P X\) and the argument of \(t\) has type \(P U\). Thus \(\sigma x\ty P P U\) for \(x\ty U\), \(d\,x\ty U\), \(\Omega\ty U\) and \(\Delta\ty P U\). The basic computations are
@@ -194,9 +195,9 @@ Here are the domain checks that matter for \(R\). We have \(\tau\ty P P U\to U\)
  \sigma(d\,x)\,p\red\sigma x\,p^+,\qquad
  \sigma\Omega\,p\red J\,p^+ .
 \]
-For \(h\ty J\,p\), reduce the type of \(h^+\) to \(J\,p^+\), which is also a reduct of the domain of \(h\,\Omega\). Hence \(c_0\ty\Pi p\ty P U.J\,p\to p\,\Omega\). For \(c\ty E\,x\), the type of \(S\,c\) and \(E\,(d\,x)\) both reduce to
+For \(h\ty J\,p\), reduce the type \(\Pi x\ty U.\sigma(d\,x)\,p\to p\,(d\,x)\) of \(h^+\) to \(J\,p^+\), which is also a reduct of the domain of \(h\,\Omega\). Hence \(c_0\ty\Pi p\ty P U.J\,p\to p\,\Omega\). For \(c\ty E\,x\), the type of \(S\,c\) and \(E\,(d\,x)\) both reduce to
 \(\Pi p\ty P U.\sigma x\,p^+\to p\,(d\,(d\,x))\).
 Thus \(c\,\Delta\,y\) can take \(S\,c\) since its type reduces to \(E\,(d\,x)\to\st\). The result sorts the argument of \(f_0\). Therefore \(h_0\) has the type obtained from \(J\,\Delta\) by reducing \(\Delta\,x\) to \(E\,x\to\st\).
 
-Now \(c_0\,\Delta\,h_0\) has type \(\Delta\,\Omega\red E\,\Omega\to\st\). The type of \(S\,c_0\) and \(E\,\Omega\) reduce to \(\Pi p\ty P U.J\,p^+\to p\,(d\,\Omega)\). This proves \(\R T_0\ty\st\). The \Lean{Certify}{173-L179}{checked certificate} concerns this one input.
+Reduce the domain of \(c_0\,\Delta\) to this type before applying it to \(h_0\). Thus \(c_0\,\Delta\,h_0\) has type \(\Delta\,\Omega\red E\,\Omega\to\st\). The type of \(S\,c_0\) and \(E\,\Omega\) reduce to \(\Pi p\ty P U.J\,p^+\to p\,(d\,\Omega)\). This proves \(\R T_0\ty\st\). The \Lean{Certify}{173-L179}{checked certificate} concerns this one input. We use \(R\) only for the start. Later stages supply raw reductions. At each visit the ordinary sorting is inherited from the current request, and ordinary subject reduction supplies the next sorting. No all-stage \(R\) typing is used or claimed.
 \end{document}
