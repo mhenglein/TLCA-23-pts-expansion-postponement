@@ -215,7 +215,7 @@ A weak-head step contracts at the root or in function position. By \MapProof{Twi
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{identity}, converse]
-Use the \MapProof{HeadCall}{62-L75}{direct-call criterion} of page~3. Take an \(R\)-typable \((\lambda y\ty A.m)\,u\). As there, let \(\Gamma\) include the fresh \(h\), put \(t=h\,y\,m\), and take
+Use the \MapProof{HeadCall}{62-L75}{direct-call criterion} of page~3. Take an \(R\)-typable \((\lambda y\ty A.m)\,u\). As there, extend the prefix by \(h\ty\Pi y\ty A.\Pi z\ty B.e\) to get \(\Gamma\), where \(m\ty B\) under \(y\ty A\). Put \(t=h\,y\,m\) and take
 \[
  I_0=(\lambda y\ty A.t)\,u,\quad
  J=t[u/y],\quad W=(\lambda y\ty A.\Pi w\ty e.t)\,u,\quad V=e\to I_0 .
@@ -239,7 +239,7 @@ Suppose \(e\ty e\), \(F\) has declaration \(e\to e\), \(\sigma=[H/F]\) fixes the
 \end{lemma}
 
 \begin{proof}
-Prove by induction on \(m\) that either the step lifts to an old contraction, or \(n\) has type \(e\) and the assigned type of \(m\) is convertible to \(e\). A variable image cannot step. Only an application can step. At the root an old redex lifts since substitution commutes with contraction. A new redex can only come from \(F\,u\). Generation gives \(F\ty\Pi y\ty A.B\), \(u\ty A\) and a result convertible to \(B[u/y]\). Variable inversion and product injectivity give \(A\equiv e\) and \(B\equiv e\). Thus the result is convertible to \(e\). Convert \(u\) to \(e\) using \(e\ty e\). Its image is exactly the contractum.
+Prove by induction on \(m\) that either the step lifts to an old contraction, or \(n\) has type \(e\) and the assigned type of \(m\) is convertible to \(e\). A variable image cannot step. Only an application can step. At the root an old redex lifts since substitution commutes with contraction. A new root redex is \(H\,(u\sigma)\), the image of \(F\,u\). Generation gives \(F\ty\Pi y\ty A.B\), \(u\ty A\) and a result convertible to \(B[u/y]\). Variable inversion and product injectivity give \(A\equiv e\) and \(B\equiv e\). Thus the result is convertible to \(e\). Convert \(u\) to \(e\) using \(e\ty e\). Its image is exactly the contractum.
 
 For a step in function position use the induction hypothesis on the function at its product assignment. A sort cannot be convertible to a product, so only an old contraction can occur there. In either old case ordinary subject reduction supplies the typing.
 \end{proof}
