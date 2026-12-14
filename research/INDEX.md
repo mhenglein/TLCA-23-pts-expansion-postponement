@@ -426,6 +426,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 sorted bodies
   - Next: Test the map condition when a fresh function variable is replaced by the closed identity.
 
+- [A106: Sending a function variable to the identity](../research/approaches/A106.md) (completed)
+  - Owner: Codex TLCA-23 identity map
+  - Next: Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -743,6 +747,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C079: One test for all substitutions at a domain with no product reduct](../research/claims/C079.md) (established)
   - Owner: Codex TLCA-23 sorted bodies
   - Next: Test the map condition when a fresh function variable is replaced by the closed identity.
+
+- [C080: When the identity exposes a product](../research/claims/C080.md) (established)
+  - Owner: Codex TLCA-23 identity map
+  - Next: Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.
 
 ## Experiments
 

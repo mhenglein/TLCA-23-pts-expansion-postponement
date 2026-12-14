@@ -26,9 +26,9 @@ Edit the LaTeX and publish the matching PDF for every paper update. The older Re
 
 ## Testing substitution with five nodes
 
-[Four pages](../output/pdf/sorted-body.pdf) · [LaTeX](sorted-body.tex) · [Review](../reviews/sorted-body.md) · [C079](../research/claims/C079.md)
+[Four pages and Appendix A](../output/pdf/sorted-body.pdf) · [LaTeX](sorted-body.tex) · [Review](../reviews/sorted-body.md) · [C079](../research/claims/C079.md)
 
-One test characterizes substitution for every body when the domain cannot reduce to a product. Each permitted change of context must keep that restriction. The universal question already arises with a fixed normal argument and one root contraction. Rebuild with `python3.12 paper/compile.py sorted-body`.
+One test characterizes substitution for every body when the domain cannot reduce to a product. Each permitted change of context must keep that restriction. The universal question already arises with a fixed normal argument and one root contraction. [Appendix A](../research/claims/C080.md) shows what happens when the identity function exposes a product. See the [appendix review](../reviews/identity-map.md). Rebuild with `python3.12 paper/compile.py sorted-body`.
 
 ## Changing a function type under a binder
 

@@ -6,6 +6,8 @@
 
 **[Testing substitution with five nodes (PDF)](output/pdf/sorted-body.pdf)** · [Editable LaTeX](paper/sorted-body.tex) · [Lean](formal/FrontierResearch/SortedBodyProbe.lean#L12-L102) · [Independent review](reviews/sorted-body.md) · [Reproduce](#reproduce-the-checks)
 
+**What changed in [Appendix A](output/pdf/sorted-body.pdf).** Replace one variable F by the identity function. This can expose a product type and allow a new body to be typed. For the fixed body λd:e.x e, proving that substitution works for **every permitted input** would settle the [historical question](research/claims/C080.md). In this test no earlier typed body can yield that term, even up to conversion. [Lean](formal/FrontierResearch/IdentityMapTest.lean#L62-L78) · [Review](reviews/identity-map.md)
+
 **What remains.** Use reductions alone in [Ω](research/claims/C024.md). Suppose I has a sort, a has type J and I reduces to J. Assume I cannot reduce to a product or a sort. Must there be a reduct v of a with both v : Y and Y : T for some Y and T? [This question alone is equivalent to historical EP for every specification](research/claims/C079.md). The test can use the normal argument g e in the five-node body k (λd:e.x). Even a single contraction at the root of I suffices.
 
 **[When does one application test every function?](output/pdf/tracked-applications.pdf)** If a has sort e by reductions alone, a single application q a detects whether a stronger typing rule works uniformly. Assume e:e and the rule (e,e,e). This [exact local test](research/claims/C078.md) still works if we repeat the permitted changes to the assigned type. [LaTeX](paper/tracked-applications.tex) · [Lean](formal/FrontierResearch/ArgumentCriterionSort.lean#L78-L104) · [Review](reviews/argument-criterion.md)

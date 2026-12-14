@@ -4323,6 +4323,28 @@
       ]
     },
     {
+      "id": "A106",
+      "title": "Sending a function variable to the identity",
+      "status": "completed",
+      "owner": "Codex TLCA-23 identity map",
+      "path": "research/approaches/A106.md",
+      "next_step": "Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.",
+      "depends_on": [
+        "A105",
+        "C031",
+        "C068",
+        "C079"
+      ],
+      "evidence": [
+        "paper/sorted-body.tex",
+        "output/pdf/sorted-body.pdf",
+        "formal/FrontierResearch/IdentityMapTest.lean"
+      ],
+      "reviews": [
+        "reviews/identity-map.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5039,6 +5061,33 @@
       ],
       "reviews": [
         "reviews/sorted-body.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "When the identity exposes a product",
+      "status": "established",
+      "owner": "Codex TLCA-23 identity map",
+      "path": "research/claims/C080.md",
+      "next_step": "Find a typed reduct of the codomain exposed by the identity map, or exclude every such reduct.",
+      "depends_on": [
+        "A106",
+        "C031",
+        "C067",
+        "C068",
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/IdentityMap.lean",
+        "formal/FrontierResearch/IdentityMapFrame.lean",
+        "formal/FrontierResearch/IdentityMapTest.lean",
+        "formal/FrontierResearch/IdentityMapReflect.lean",
+        "formal/FrontierResearch/IdentityMapControl.lean",
+        "formal/FrontierResearch/WeakHead.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/identity-map.md"
       ]
     }
   ]
