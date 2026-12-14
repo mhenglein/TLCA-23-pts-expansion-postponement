@@ -86,6 +86,7 @@ import FrontierResearch.DependentSpineIdentity
 import FrontierResearch.SingleChangeFinal
 import FrontierResearch.ActualIdentityFinal
 import FrontierResearch.VisibleArgumentFinal
+import FrontierResearch.AppliedHoleFinal
 namespace FrontierResearch
 open Tm
 
