@@ -2,6 +2,8 @@
 
 **Historical EP remains open in general.** [Latest PDF](output/pdf/three-corners.pdf) · [LaTeX](paper/three-corners.tex) · [Review](reviews/three-corners.md) · [Previous paper](output/pdf/closed-identity.pdf)
 
+[C068](research/claims/C068.md) verifies the five-node proposal in [issue 74](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/74) and establishes a separate Ω criterion. The positive product test allows different product reducts for the call and the sorting. The exact final rule holds for functional or product-total systems if no lambda has an application as its immediate body anywhere in the declarations, subject or assigned type. The remaining test has a single literal sort as argument. [Lean](formal/FrontierResearch/SortArgumentFixed.lean) · [Scope and review](reviews/sort-argument.md)
+
 [C067](research/claims/C067.md) moves the two steps to separate components of a dependent product. The chosen arguments are bound variables with exact domains. A typed common reduct forces the original fourth product to have sort e, even with just the two side typings. Existence still requires a typed reduct of h a b[a/x] when a may have only a reduct of A as its type. [Lean](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Review](reviews/disjoint-products.md)
 
 [C066](research/claims/C066.md) asks for a common R-typable reduct of two one-step reducts of a single closed term. All three inputs have the very same sort e in Ω. One may restrict to incomparable sides with a fourth corner that reduces to every common reduct. Does any reduct of the fourth corner have an R typing? [Lean](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Review](reviews/typed-diamond.md)

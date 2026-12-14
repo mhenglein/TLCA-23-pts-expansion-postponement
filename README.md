@@ -4,11 +4,13 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[The five-node test](research/claims/C068.md).** In the fixed system Ω, does **λd:e.g e** always have some reduction-only type when it has an ordinary type and the context is valid by reductions alone? This is equivalent to the historical question for all systems. In the one-sort system the same test characterizes that system alone. Five is the smallest possible subject size for such a failure there, if one exists. [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Checks](reviews/sort-argument.md)
+
 **[Three typed corners and expansion postponement (PDF)](output/pdf/three-corners.pdf)** · [Editable LaTeX](paper/three-corners.tex) · [Lean theorem](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Paper review](reviews/three-corners.md)
 
 **[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question.
 
-**[New since the paper](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
+**[Disjoint contractions](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
 
 **Remaining gap.** In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Both contract once more to W, which reduces to every common reduct. Does any reduct of W have a reduction-only type? [Proof and controls](reviews/typed-diamond.md) · [Reproduce](#reproduce-the-checks)
 

@@ -251,3 +251,9 @@ Q adds just (a,a,a) to P. It checks a closed application to the identity, with n
 [Square and exact variable typings](FrontierResearch/DisjointProduct.lean#L21-L65) · [Universal test](FrontierResearch/DisjointProductTest.lean#L49-L91) · [Extraction and reconstruction](FrontierResearch/DisjointProductPoint.lean#L31-L70) · [Only the two side typings](FrontierResearch/DisjointProductSides.lean#L49-L63) · [Inhabited example and mismatch](FrontierResearch/DisjointProductControl.lean) · [Review](../reviews/disjoint-products.md)
 
 The universal criterion uses the direct-call theorem. The local reconstruction uses only the particular form of the products and the sort rules of Ω. The proof gives no corresponding result for arbitrary squares.
+
+## Five nodes
+
+[Call and formation](FrontierResearch/SortArgument.lean) · [Principal assignment and dependent criterion](FrontierResearch/SortArgumentProduct.lean#L14-L81) · [Product sufficiency and nondependent converse](FrontierResearch/SortArgumentProduct.lean#L82-L115) · [Restricted calls](FrontierResearch/SortArgumentTest.lean) · [Syntax and exact final step](FrontierResearch/SortArgumentSize.lean#L131-L169) · [Two fixed tests and sharp bound](FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Controls](FrontierResearch/SortArgumentControl.lean) · [Review](../reviews/sort-argument.md)
+
+The result for Ω uses the fresh sort. The result for the one-sort system does not imply the universal criterion by itself. The lower bound counts the subject in an R-valid context and asks for any R type.

@@ -3914,6 +3914,33 @@
       ]
     },
     {
+      "id": "A087",
+      "title": "A literal sort as the only argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23 sort argument",
+      "path": "research/approaches/A087.md",
+      "next_step": "Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.",
+      "depends_on": [
+        "C015",
+        "C024",
+        "C029",
+        "C031",
+        "C047",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortArgument.lean",
+        "formal/FrontierResearch/SortArgumentProduct.lean",
+        "formal/FrontierResearch/SortArgumentTest.lean",
+        "formal/FrontierResearch/SortArgumentSize.lean",
+        "formal/FrontierResearch/SortArgumentFixed.lean",
+        "formal/FrontierResearch/SortArgumentControl.lean"
+      ],
+      "reviews": [
+        "reviews/sort-argument.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4313,6 +4340,35 @@
       ],
       "reviews": [
         "reviews/disjoint-products.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "A five-node test and a conditional lower bound",
+      "status": "established",
+      "owner": "Codex TLCA-23 sort argument",
+      "path": "research/claims/C068.md",
+      "next_step": "Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.",
+      "depends_on": [
+        "A087",
+        "C015",
+        "C024",
+        "C029",
+        "C031",
+        "C047",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortArgument.lean",
+        "formal/FrontierResearch/SortArgumentProduct.lean",
+        "formal/FrontierResearch/SortArgumentTest.lean",
+        "formal/FrontierResearch/SortArgumentSize.lean",
+        "formal/FrontierResearch/SortArgumentFixed.lean",
+        "formal/FrontierResearch/SortArgumentControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sort-argument.md"
       ]
     }
   ]

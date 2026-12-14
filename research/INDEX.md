@@ -350,6 +350,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 disjoint products
   - Next: Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.
 
+- [A087: A literal sort as the only argument](../research/approaches/A087.md) (completed)
+  - Owner: Codex TLCA-23 sort argument
+  - Next: Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -619,6 +623,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C067: Two disjoint contractions on bound variables](../research/claims/C067.md) (established)
   - Owner: Codex TLCA-23 disjoint products
   - Next: Find an R-typable reduct of the substituted result in C067 or exclude all such reducts on one legal input.
+
+- [C068: A five-node test and a conditional lower bound](../research/claims/C068.md) (established)
+  - Owner: Codex TLCA-23 sort argument
+  - Next: Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.
 
 ## Experiments
 

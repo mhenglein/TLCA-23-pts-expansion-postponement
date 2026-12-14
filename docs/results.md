@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[A five-node test](../research/claims/C068.md).** The normal subject λd:e.g e in Ω tests EP for all systems. The same expression with ★ tests one-sort EP. In the second case a negative answer would give a smallest subject lacking any R type in an R-valid context. [Conditional minimum](../formal/FrontierResearch/SortArgumentFixed.lean#L48-L66) · [Positive class and checks](../reviews/sort-argument.md)
+
 **[Disjoint contractions](../research/claims/C067.md).** One step changes the domain, the other the body. For this family, an R typing anywhere below their common fourth product suffices to type that product itself at e. The two side typings are required. [Review and control](../reviews/disjoint-products.md)
 
 **[Three typed corners](../research/claims/C066.md).** The two one-step reducts have the same R sort as the original term. Finding any common reduct with an R typing tests historical postponement. A strict mismatch passes and an untyped diamond fails. [Proof and checks](../reviews/typed-diamond.md)
