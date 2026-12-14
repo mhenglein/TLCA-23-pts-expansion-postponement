@@ -4727,6 +4727,32 @@
       ]
     },
     {
+      "id": "A124",
+      "title": "After the applied argument contracts",
+      "status": "completed",
+      "owner": "Codex TLCA-23 applied arguments",
+      "path": "research/approaches/A124.md",
+      "next_step": "Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?",
+      "depends_on": [
+        "C015",
+        "C073",
+        "C074",
+        "C089",
+        "C093",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "formal/FrontierResearch/AppliedHoleFinal.lean",
+        "formal/FrontierResearch/AppliedHoleTest.lean",
+        "formal/FrontierResearch/AppliedHoleTyping.lean"
+      ],
+      "reviews": [
+        "reviews/applied-hole.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6034,6 +6060,41 @@
       ],
       "reviews": [
         "reviews/visible-argument.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Transport when the only surviving occurrence is applied",
+      "status": "established",
+      "owner": "Codex TLCA-23 applied arguments",
+      "path": "research/claims/C098.md",
+      "next_step": "Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?",
+      "depends_on": [
+        "A124",
+        "C015",
+        "C073",
+        "C074",
+        "C089",
+        "C093",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "formal/FrontierResearch/AppliedHole.lean",
+        "formal/FrontierResearch/AppliedHoleApply.lean",
+        "formal/FrontierResearch/AppliedHoleControl.lean",
+        "formal/FrontierResearch/AppliedHoleFinal.lean",
+        "formal/FrontierResearch/AppliedHoleLink.lean",
+        "formal/FrontierResearch/AppliedHoleMark.lean",
+        "formal/FrontierResearch/AppliedHoleProject.lean",
+        "formal/FrontierResearch/AppliedHoleTest.lean",
+        "formal/FrontierResearch/AppliedHoleTrace.lean",
+        "formal/FrontierResearch/AppliedHoleTyping.lean",
+        "formal/FrontierResearch/AppliedHoleUse.lean"
+      ],
+      "reviews": [
+        "reviews/applied-hole.md"
       ]
     }
   ]

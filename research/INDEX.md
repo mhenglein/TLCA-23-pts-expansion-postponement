@@ -498,6 +498,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 visible argument
   - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
 
+- [A124: After the applied argument contracts](../research/approaches/A124.md) (completed)
+  - Owner: Codex TLCA-23 applied arguments
+  - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -887,6 +891,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C097: A visible argument carries a dependent result through substitution](../research/claims/C097.md) (established)
   - Owner: Codex TLCA-23 visible argument
   - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
+
+- [C098: Transport when the only surviving occurrence is applied](../research/claims/C098.md) (established)
+  - Owner: Codex TLCA-23 applied arguments
+  - Next: Can an applied argument at the fresh sort force disagreement of old sorts in Ω⁺?
 
 ## Experiments
 
