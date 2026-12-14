@@ -1,23 +1,45 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/ea6ef3fa6c24fd7a97c5da94fd03d8e18a344ac5) · [Coordination issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/1ada36faf83d64712d1e18bcbdc6050ce8ecf197)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/fdbe9c2b93e328f01f819db24cb8c1fcd7d70568) · [Coordination issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/fe42afa93e10ac39e97673d1fb525b20df239bc1)
 
-Main is at `ea6ef3fa6c24fd7a97c5da94fd03d8e18a344ac5`. The research checkout was at `3a39ca39809e56748e66d3d1748da434a17d4cfb` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `134f9388d7aad134087db27e0406775b1df8e78f` and supersedes the earlier snapshot for that work. This draft uses source revision `46d4c322aeb421e9984cb848fd2f90b2c604cc67` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-C092 supersedes the last draft. Test the restricted fixed identity application after five complete developments. A counterexample must lose all further reduction-only sorts, not just a particular sort at one stage.
+Review C094 and the open-codomain descent following C093. Check the distinction between a missed sort in ★ and a conflict in a general specification. Compare the exact formal tree with the fresh replay and test whether the descent can terminate. The finite checker on main screens just one sufficient condition.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-The files match main. The previous draft is superseded. Only this resumption note is additional.
+- `README.md`
+- `STATE.md`
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch.lean`
+- `formal/FrontierResearch/DependentSpine.lean`
+- `formal/FrontierResearch/DependentSpineBuild.lean`
+- `formal/FrontierResearch/DependentSpineChain.lean`
+- `formal/FrontierResearch/DependentSpineFork.lean`
+- `formal/FrontierResearch/DependentSpineIdentity.lean`
+- `formal/FrontierResearch/DependentSpineInfer.lean`
+- `formal/FrontierResearch/DependentSpineLoss.lean`
+- `formal/FrontierResearch/DependentSpineRecord.lean`
+- `formal/FrontierResearch/DependentSpineRoute.lean`
+- `formal/FrontierResearch/DependentSpineSite.lean`
+- `formal/FrontierResearch/DependentSpineStock.lean`
+- `formal/FrontierResearch/DependentSpineSub.lean`
+- `formal/README.md`
+- `formal/audit.json`
+- `research/INDEX.md`
+- `research/approaches/A120.md`
+- `research/claims/C094.md`
+- `research/registry.json`
+- `reviews/dependent-spines.md`

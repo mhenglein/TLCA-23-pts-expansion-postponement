@@ -1,0 +1,135 @@
+{
+  "boundary_tables_checked": 5,
+  "checks": "PASS",
+  "controls": {
+    "bool-fork": {
+      "compatible": true,
+      "functional": false,
+      "separated": false
+    },
+    "mixed-choice": {
+      "compatible": true,
+      "functional": false,
+      "separated": false
+    },
+    "nontransitive": {
+      "compatible": true,
+      "functional": false,
+      "separated": true
+    },
+    "three-sort": {
+      "compatible": true,
+      "functional": false,
+      "separated": true
+    }
+  },
+  "counts": {
+    "compatible": 2454,
+    "compatible_nonseparated": 231,
+    "functional": 729,
+    "outside_compatible": 1642,
+    "separated": 2223,
+    "separated_nonfunctional": 1494,
+    "tables": 4096
+  },
+  "historical_ep": "UNKNOWN",
+  "isomorphism_classes": 2080,
+  "minimal_obstructions": {
+    "minimal-outside": {
+      "entry_count": 5,
+      "failed_ordered_pairs": 1,
+      "historical_ep": "UNKNOWN",
+      "specification": {
+        "axioms": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "rules": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "sorts": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "minimal-self-typed": {
+      "entry_count": 5,
+      "failed_ordered_pairs": 1,
+      "historical_ep": "UNKNOWN",
+      "specification": {
+        "axioms": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "rules": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "sorts": [
+          "0",
+          "1"
+        ]
+      }
+    }
+  },
+  "oracles": [
+    "acyclic certificates plus closure",
+    "intersection of all closed relations",
+    "two-sort cell characterization"
+  ],
+  "schema_version": 1,
+  "scope": "All 4096 labelled two-sort axiom/rule tables; finite criterion only, no term search.",
+  "source_sha256": {
+    "experiments/compatible-screening/enumerate.py": "6e092f00d349116f4d7d306a230c2380382e1d1e06194cae0cc0aed4a0f07bad",
+    "experiments/compatible-screening/examples/bool-fork.json": "fb083e27469ada3f54461cc2e92f84b5fce566af71e798a85f3f26772f8f2444",
+    "experiments/compatible-screening/examples/mixed-choice.json": "b8af55c1e9fb2e96a88cc974024fdb14b5dee73d2a9bd31ef66667e69ffc8c14",
+    "experiments/compatible-screening/examples/nontransitive.json": "06008cf940b85c2cf14743de017a567eade37da8ab951711948df95f305af991",
+    "experiments/compatible-screening/examples/three-sort.json": "8985039d77939659dfbc83f5b3de8a115b914c34e4aa222183801e45de4b0241",
+    "experiments/compatible-screening/reference.py": "b5e4cf6b1e0eb9fb009ae8492461dc823309344dc45d7c14f1899dbc1b3bd552",
+    "experiments/compatible-screening/screen.py": "311afd01ec90caabc47720f50dd2c3db09034b0d55c8ab57c99576648e35e15c",
+    "experiments/compatible-screening/test_screen.py": "01b30af97fd0b781f4a5b5501c0d6316f56fb34ca82c4dfebd5d42ada1dbaa31",
+    "experiments/compatible-screening/verifier.py": "55443643b81b2e3e6aed1f2a3453c8cf7ce072eb08ede45c7ee4abfcb82a66e8",
+    "formal/FrontierResearch/SortPaths.lean": "ac51eef5cc13a1d0bc451926d0d07d77be32e4c4fbe8275e9d8e8927ed0a0c5a",
+    "supplements/CloudPilot23.lean": "9bcbfe722b83f0d3be79460c5d730161946a75910f0f74970047698db14e01bc"
+  }
+}

@@ -303,3 +303,15 @@ The new restriction excludes [the last C090 control](FrontierResearch/DependentT
 [C092](../research/claims/C092.md) · [Reopen products](FrontierResearch/ClosedReturn.lean) · [Closed application](FrontierResearch/ClosedReturnCall.lean) · [One fixed identity](FrontierResearch/ClosedReturnFixed.lean) · [Seven nodes](FrontierResearch/ClosedReturnSuffix.lean) · [Unbounded suffix](FrontierResearch/ClosedReturnLong.lean) · [Review](../reviews/closed-returns.md)
 
 The closed test uses the same normal polymorphic identity in every application. The more restrictive form preserves the original sort through five complete developments. Requiring some R sort after every later development is equivalent to universal EP in Ω⁺ and separately to EP in ★.
+
+## Changing assignments
+
+[C093](../research/claims/C093.md) · [Substitution](FrontierResearch/DependentDomainTransfer.lean) · [First gap](FrontierResearch/DependentDomainGap.lean) · [Alternatives](FrontierResearch/DependentDomainFrontier.lean) · [Round six](FrontierResearch/DependentDomainSix.lean) · [Nonnormalizing example](FrontierResearch/DependentDomainControl.lean) · [Review](../reviews/dependent-domains.md)
+
+A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
+
+## Following open codomains
+
+[C094](../research/claims/C094.md) · [Generic loss](FrontierResearch/DependentSpineLoss.lean) · [Extended finite record](FrontierResearch/DependentSpineBuild.lean) · [Inference](FrontierResearch/DependentSpineInfer.lean) · [Iteration](FrontierResearch/DependentSpineChain.lean) · [Identity test](FrontierResearch/DependentSpineIdentity.lean) · [Review](../reviews/dependent-spines.md)
+
+No normal form is needed to follow a failure through further requests. An application step gives permanent loss of every sort in the generic codomain. A rule step gives permanent loss at a specified sort. Functionality or total product availability excludes the latter.

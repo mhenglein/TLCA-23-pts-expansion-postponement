@@ -4599,6 +4599,58 @@
       ]
     },
     {
+      "id": "A119",
+      "title": "Move changes through both sides of a dependent product",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent domains",
+      "path": "research/approaches/A119.md",
+      "next_step": "Can an exposed dependent result force permanent loss after further applications?",
+      "depends_on": [
+        "C018",
+        "C030",
+        "C031",
+        "C089",
+        "C090",
+        "C091",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C093.md",
+        "formal/FrontierResearch/DependentDomainControl.lean",
+        "formal/FrontierResearch/DependentDomainSix.lean",
+        "formal/FrontierResearch/DependentDomainTransfer.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-domains.md"
+      ]
+    },
+    {
+      "id": "A120",
+      "title": "Follow failure into the generic codomain of an actual function",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent spines",
+      "path": "research/approaches/A120.md",
+      "next_step": "Can the failure be forced at a single change of a sorted declaration?",
+      "depends_on": [
+        "C019",
+        "C027",
+        "C040",
+        "C055",
+        "C084",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "formal/FrontierResearch/DependentSpineFork.lean",
+        "formal/FrontierResearch/DependentSpineIdentity.lean",
+        "formal/FrontierResearch/DependentSpineLoss.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-spines.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5716,6 +5768,87 @@
       ],
       "reviews": [
         "reviews/closed-returns.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "Changing a dependent assignment through later applications",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent domains",
+      "path": "research/claims/C093.md",
+      "next_step": "Can an exposed dependent result force permanent loss after further applications?",
+      "depends_on": [
+        "A119",
+        "C018",
+        "C030",
+        "C031",
+        "C089",
+        "C090",
+        "C091",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C093.md",
+        "formal/FrontierResearch/DependentDomain.lean",
+        "formal/FrontierResearch/DependentDomainAction.lean",
+        "formal/FrontierResearch/DependentDomainAdvance.lean",
+        "formal/FrontierResearch/DependentDomainControl.lean",
+        "formal/FrontierResearch/DependentDomainCriterion.lean",
+        "formal/FrontierResearch/DependentDomainFirm.lean",
+        "formal/FrontierResearch/DependentDomainFrontier.lean",
+        "formal/FrontierResearch/DependentDomainGap.lean",
+        "formal/FrontierResearch/DependentDomainInfinite.lean",
+        "formal/FrontierResearch/DependentDomainLookup.lean",
+        "formal/FrontierResearch/DependentDomainLoop.lean",
+        "formal/FrontierResearch/DependentDomainProject.lean",
+        "formal/FrontierResearch/DependentDomainRange.lean",
+        "formal/FrontierResearch/DependentDomainRead.lean",
+        "formal/FrontierResearch/DependentDomainRename.lean",
+        "formal/FrontierResearch/DependentDomainSix.lean",
+        "formal/FrontierResearch/DependentDomainSpine.lean",
+        "formal/FrontierResearch/DependentDomainSupply.lean",
+        "formal/FrontierResearch/DependentDomainTransfer.lean",
+        "formal/FrontierResearch/DependentDomainTwice.lean",
+        "formal/FrontierResearch/DependentDomainWalk.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-domains.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Infinite descent through open codomains, even without normal forms",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent spines",
+      "path": "research/claims/C094.md",
+      "next_step": "Can the failure be forced at a single change of a sorted declaration?",
+      "depends_on": [
+        "A120",
+        "C019",
+        "C027",
+        "C040",
+        "C055",
+        "C084",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "formal/FrontierResearch/DependentSpine.lean",
+        "formal/FrontierResearch/DependentSpineBuild.lean",
+        "formal/FrontierResearch/DependentSpineChain.lean",
+        "formal/FrontierResearch/DependentSpineFork.lean",
+        "formal/FrontierResearch/DependentSpineIdentity.lean",
+        "formal/FrontierResearch/DependentSpineInfer.lean",
+        "formal/FrontierResearch/DependentSpineLoss.lean",
+        "formal/FrontierResearch/DependentSpineRecord.lean",
+        "formal/FrontierResearch/DependentSpineRoute.lean",
+        "formal/FrontierResearch/DependentSpineSite.lean",
+        "formal/FrontierResearch/DependentSpineStock.lean",
+        "formal/FrontierResearch/DependentSpineSub.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-spines.md"
       ]
     }
   ]

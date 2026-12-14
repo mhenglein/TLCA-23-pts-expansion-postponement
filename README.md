@@ -4,9 +4,13 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. [C092](research/claims/C092.md) reduces the historical question to a test with one fixed identity argument. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. Historical expansion postponement remains open.
+**Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. [C092](research/claims/C092.md) reduces the historical question to a test with one fixed identity argument. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. The [finite checker](experiments/compatible-screening/README.md) tests this condition and provides certificates. Historical expansion postponement remains open.
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
+
+**[A failure must keep going](research/claims/C094.md)** even when no normal form exists. In ★ each step leads from an application to a failure in the open codomain under a fresh variable. The argument has yet to be substituted. [Lean](formal/FrontierResearch/DependentSpineIdentity.lean) · [Checks](reviews/dependent-spines.md)
+
+**[What could fail at round six?](research/claims/C093.md)** In the restricted identity test below, losing the original sort at that round requires two initial lambda arguments. The second must fail a compatibility test at a dependent declaration. The test allows infinitely many successive returns along independent arrows. [Lean](formal/FrontierResearch/DependentDomainSix.lean) · [Checks](reviews/dependent-domains.md)
 
 **[One fixed closed argument](research/claims/C092.md)** suffices to test the historical question. Take H = ΠX:e.X → X and I = λX:e.λx:X.x. For normal m with x:H ⊢R m:e, does every reduct of (λx:H.m) I have a further reduct with some reduction-only sort? In a restricted family that still tests the whole question, the first five complete developments preserve sort e. [Lean](formal/FrontierResearch/ClosedReturnLong.lean) · [Checks](reviews/closed-returns.md)
 
