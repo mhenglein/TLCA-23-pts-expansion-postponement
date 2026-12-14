@@ -93,6 +93,7 @@ import FrontierResearch.LastCallFinal
 import FrontierResearch.SortInputsFinal
 import FrontierResearch.PrincipalSupplyFinal
 import FrontierResearch.NormalLossFinal
+import FrontierResearch.PolyReturnFinal
 namespace FrontierResearch
 open Tm
 
