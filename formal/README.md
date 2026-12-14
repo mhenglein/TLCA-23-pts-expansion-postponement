@@ -309,3 +309,9 @@ The closed test uses the same normal polymorphic identity in every application. 
 [C093](../research/claims/C093.md) · [Substitution](FrontierResearch/DependentDomainTransfer.lean) · [First gap](FrontierResearch/DependentDomainGap.lean) · [Alternatives](FrontierResearch/DependentDomainFrontier.lean) · [Round six](FrontierResearch/DependentDomainSix.lean) · [Nonnormalizing example](FrontierResearch/DependentDomainControl.lean) · [Review](../reviews/dependent-domains.md)
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
+
+## Following open codomains
+
+[C094](../research/claims/C094.md) · [Generic loss](FrontierResearch/DependentSpineLoss.lean) · [Extended finite record](FrontierResearch/DependentSpineBuild.lean) · [Inference](FrontierResearch/DependentSpineInfer.lean) · [Iteration](FrontierResearch/DependentSpineChain.lean) · [Identity test](FrontierResearch/DependentSpineIdentity.lean) · [Review](../reviews/dependent-spines.md)
+
+No normal form is needed to follow a failure through further requests. An application step gives permanent loss of every sort in the generic codomain. A rule step gives permanent loss at a specified sort. Functionality or total product availability excludes the latter.
