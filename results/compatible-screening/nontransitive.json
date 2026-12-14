@@ -1,0 +1,101 @@
+{
+  "at_domain": [],
+  "flags": {
+    "compatible": true,
+    "functional": false,
+    "separated": true
+  },
+  "joint": [
+    {
+      "pair": [
+        "0",
+        "0"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "1",
+        "1"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "2",
+        "2"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "0",
+        "1"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "1",
+        "0"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "1",
+        "2"
+      ],
+      "reason": "axiom",
+      "source": "2"
+    },
+    {
+      "pair": [
+        "2",
+        "1"
+      ],
+      "reason": "axiom",
+      "source": "2"
+    }
+  ],
+  "model_sha256": {
+    "formal/FrontierResearch/SortPaths.lean": "ac51eef5cc13a1d0bc451926d0d07d77be32e4c4fbe8275e9d8e8927ed0a0c5a",
+    "supplements/CloudPilot23.lean": "9bcbfe722b83f0d3be79460c5d730161946a75910f0f74970047698db14e01bc"
+  },
+  "rule_pairs": [],
+  "schema_version": 1,
+  "specification": {
+    "axioms": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "2",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "rules": [],
+    "sorts": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "twin": [],
+  "verdict": {
+    "conflict": "EXCLUDED_BY_COMPATIBLE",
+    "criterion": "PASS",
+    "historical_ep": "UNKNOWN"
+  }
+}
