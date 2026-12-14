@@ -1,0 +1,221 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 retained-arguments.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Two contraction rules for reduction-only typing | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/e04aa3225bee9344e29e4b3ea2a16372892e5227/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\st}{\mathord{\star}}
+\newcommand{\step}{\mathrel{\triangleright_1}}
+\newcommand{\pathrel}{\mathrel{\triangleright}}
+\newcommand{\fit}[2]{\mathrel{\Rightarrow_{#1,#2}}}
+\newcommand{\ff}{\fit{\sigma}{K}}
+\title{Two contraction rules for reduction-only typing}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a function is applied, its argument may have a type strictly below the written domain. We give two ways to contract the call. One recovers the required type for the argument. The other uses the argument without needing that assignment. Both work inside annotations and preserve each assigned sort in an arbitrary pure type system.
+\end{abstract}
+
+\section{Substitution at a common reduct}
+Write \(\red\) for compatible beta reduction in zero or more steps, including under binders. Work up to renaming bound variables. In ordinary typing \(D\), conversion from \(B\) to \(A\) requires \(A\) to have a sort. In \(R\), a change of type requires only \(B\red A\). Both systems require a sorting of the entire product to introduce a lambda. Appendix~A gives the rules. Appendix~B relates the result to Pollack's conjecture \cite{pollack,poll}.
+
+What if \(x\) is declared at \(A\) but its replacement has type \(X\)? A common reduct does not by itself give the product premise needed after substitution. We construct a relation \(\pathrel\) inside \(\red\) for which the following holds.
+
+\begin{theorem}\label{main}
+For every specification, let \(A\pathrel Y\) and \(\Gamma,x\ty A\R b\ty B\).
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item We have \(\Gamma,x\ty Y\R b\ty V\) for some \(B\pathrel V\).
+\item If \(\Gamma\R a\ty X\) and \(X\red Y\), then
+\(\Gamma\R b[a/x]\ty U\) for some \(B[a/x]\pathrel U\).
+\end{enumerate}
+\end{theorem}
+
+Choose \(x\) fresh for \(\Gamma,A,X,a\). No sorting of \(X\) is required. The result keeps the subject literally, even if its old assignment has to change. We assume no normalisation, functionality or injectivity.
+
+\paragraph{Example.}
+Use \(\st\ty\st\) and the sole product rule \((\st,\st,\st)\). Put \(F=\st\to\st\) and take \(v\ty\st,\ u\ty v,\ h\ty F\). An arrow binds an unused variable. Set
+\[
+\begin{aligned}
+ A&=\Pi z\ty F.(\lambda w\ty F.(\lambda y\ty(v\to\st).h\,(w\,(y\,u)))\,(\lambda r\ty v.\st))\,z,\\
+ Y&=\Pi z\ty F.h\,(z\,\st).
+\end{aligned}
+\]
+Both have sort \(\st\) in \(R\). We retain \(w\) at \(F\) but skip \(y\). Only after inserting its argument does \(y\,u\) reduce to \(\st\). This gives \(A\pathrel Y\). As \(Y\) is normal, every \(X\) convertible to \(A\) reduces to \(Y\). Already for \(b=x\) the new variable cannot have type \(A\), since its assignments all reduce from \(Y\).
+
+\newpage
+\section{The permitted reductions}
+A \emph{tree} is a sort or a product of two trees. Even bound variables cannot occur in a tree. Call \(T\) \emph{fixed} if every substitution leaves it unchanged and \(T\red U\) implies \(U=T\). Every closed beta normal term qualifies. Even a self-loop is allowed. For instance, with \(D_0=\lambda x\ty s.x\,x\), the only redex in \(D_0\,D_0\) returns that very term. This is a raw example. Take a simultaneous capture-free substitution \(\sigma\) and a set \(K\) of variables whose images we may use directly. Define \(m\ff n\) by the following rules.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item For \(x\in K\), return \(\sigma x\) at \(x\). Return each sort unchanged. Transform both children of an application, product or lambda. Under a binder lift \(\sigma\) and add the fresh variable to \(K\).
+\item If \(m\sigma\red T\) for a tree \(T\), return \(T\). It suffices to give this rule at variables and applications. Products decompose, sorts stay fixed and a lambda has no tree reduct.
+\item At a call we may \emph{skip} the parameter or \emph{retain} it, respectively by
+\[
+ \frac{b\fit{\sigma[x\mapsto a\sigma]}{K} n}
+      {(\lambda x\ty A.b)\,a\ff n}
+ \qquad
+ \frac{A\ff T\quad T\text{ fixed}\quad a\ff v\quad
+       b\fit{\sigma[x\mapsto v]}{K\cup\{x\}} n}
+      {(\lambda x\ty A.b)\,a\ff n}.
+\]
+Here \(x\) is fresh for the outer expressions and maps. We use finite variable scopes and rename binders before extending a map. Skipping never licenses a direct lookup of \(x\). In particular it cannot return the argument for the body \(x\) by the variable rule.
+\end{enumerate}
+Write \(m\step n\) for the identity substitution with all variables available. Write \(\pathrel\) for finite chains of these steps. In the example, retaining \(w\) maps it to \(z\). Skipping \(y\) leaves \(h,w\) available, and rule 2 replaces \(y\,u\). The shorter expansion \(\Pi z\ty F.(\lambda w\ty F.h\,(w\,\st))\,z\) uses retention alone. Replacing only disjoint subterms by trees \cite{earlier} cannot give the first transformation. It would have to replace the entire outer call by the application \(h\,(z\,\st)\).
+
+\paragraph{A substitution.}
+Extend the example's prefix by \(q\ty Y\). Under \(x\ty A\), the term \(\lambda d\ty\st.x\) has type \(\st\to A\). Use Theorem~\ref{main} with \(a=q\) and \(X=Y\). The term \(\lambda d\ty\st.q\) has type \(\st\to Y\). It cannot have the old type. Inversion would give a type of \(q\) reducing to \(A\), but its only type is the normal \(Y\).
+
+\begin{lemma}\label{square}
+If \(m\ff n\), then \(m\sigma\red n\). Given \(\delta,\varepsilon,\tau,L\), assume for each \(i\) that
+\[
+ (\delta i)\tau\equiv(\sigma i)\varepsilon,\qquad
+ i\in K\ \Longrightarrow\ \delta i\fit{\tau}{L}(\sigma i)\varepsilon .
+\]
+Then \(m\delta\fit{\tau}{L}n\varepsilon\). Here \(\equiv\) denotes beta conversion.
+\end{lemma}
+\begin{proof}
+Induct on the rules. For the first assertion reduce the argument to \(v\) before contracting a retained call. For the second, the first hypothesis lifts to all terms by congruence. A tree is unchanged by substitution, so confluence gives reduction to that same normal tree. Under a binder lift the maps, using the new variable for itself. Old witnesses weaken since renaming preserves trees, fixed terms and reduction. At a retained call \(T\varepsilon=T\). Extend \(\tau\) by \(v\varepsilon\) and lift \(\delta\) in the body. The new position meets both requirements by lookup. At a skipped call use \((a\delta)\tau\), convertible to \((a\sigma)\varepsilon\). This time only the first requirement applies. All other cases use the second hypothesis or congruence.
+\end{proof}
+
+\newpage
+\section{Projection and typing}
+We use three instances of Lemma~\ref{square}. From \(b\fit{\sigma^\uparrow}{K\cup\{x\}}c\) and \(a\ff v\) obtain \(b[a/x]\ff c[v/x]\), by substituting \(a,v\) on the two sides. In either call rule its body premise gives \(b[a/x]\ff n\). Substitute \(a\) on the left and leave the right unchanged. Retention uses \(a\ff v\) for the new position. All these statements hold with any body, including a type.
+
+\begin{lemma}\label{cross}
+Let \(m\ff n\), \(m\red p\), and \(\sigma i\red\tau i\) for each \(i\). Then \(p\fit{\tau}{K}q\) and \(n\red q\) for some \(q\).
+\end{lemma}
+\begin{proof}
+First let \(m\) take one parallel step, possibly the identity. It acts by congruence or reduces a lambda body and argument in parallel and contracts the call. Induct on \(m\ff n\). At variables use the image reductions. At trees use confluence since \(m\sigma\red p\tau\) and the tree is normal. Lift the reductions at binders. For a structural application meeting a root contraction, the transformed function must still be a lambda. Project the function against the parallel step that keeps the annotation and develops the body. Invert the resulting lambda transformation. Project the argument, use the first substitution instance above and contract on the output side.
+
+At a skipped call, update the image of \(x\) along the argument and map reductions. Induct on the body. At a retained call the argument induction first gives \(v\red v'\). Use this reduction for \(x\) in the body induction. If the call remains, reapply its rule. In the retained case the domain induction still ends at \(T\) since \(T\) has no distinct reduct. If it contracts, use the corresponding body instance above. The other cases are congruences. Every compatible reduction is a sequence of parallel steps. Use a first identity step if necessary to change the images, then iterate with the images fixed.
+\end{proof}
+
+A context is \(R\)-valid when each declaration has an \(R\) sort in its prefix. Assume \(\Delta\) is \(R\)-valid and for each \(i\ty A\) in \(\Gamma\) require
+\[
+ \Delta\D\sigma i\ty A\sigma,\qquad
+ i\in K\ \Longrightarrow\ \exists X,\quad A\ff X\ \land\ \Delta\R\sigma i\ty X .
+\]
+Here \(A\) is read in the full source context.
+\begin{lemma}\label{typing}
+If \(\Gamma\R m\ty B\) and \(m\ff n\), then for some \(U\),
+\(B\ff U\) and \(\Delta\R n\ty U\). Sorts remain exact.
+\end{lemma}
+\begin{proof}
+Induct on the typing for all such maps. Keep two additional conclusions. For a product subject we can sort a transformed domain before transforming the codomain. For \(\lambda x\ty A.b\) at \(B\), retain a sorting of \(A\), a path \(\Pi x\ty A.E\red B\) and the induction assertion for \(b\ty E\) under \(x\ty A\). Formation and abstraction supply these, respectively. Weakening shifts them and a final type reduction extends the path. Appendix~A details the structural facts.
+
+\newpage
+At a selected tree, ordinary substitution and ordinary subject reduction give \(\Delta\D n\ty B\sigma\). Invert this typing. At a sort use the same axiom. At a product recursively reconstruct both input sortings in the target, extending it by the domain, then reuse the product rule. At each node the assigned type is convertible to the resulting sort and hence reduces to it. Thus \(B\sigma\red s\) and \(\Delta\R n\ty s\). The tree rule gives \(B\ff s\).
+
+Use validity for axioms, the image assumption for lookup and restrict the map for weakening. At a product, the domain induction gives \(A\ff X\) with \(X\) sorted at the original sort. Lift the map under \(x\ty X\). Lookup supplies the new \(R\) image and ordinary conversion supplies its old type \(A\sigma\). The codomain induction now gives its original sort. Reuse the rule.
+
+At abstraction use the product premise's domain conclusion for \(X\). Under the extended map the body receives type \(V\) from \(E\). Apply the \emph{same product induction hypothesis} to the entire transformation from \(\Pi x\ty A.E\) to \(\Pi x\ty X.V\). It yields precisely the sorting needed for abstraction.
+
+At structural application, a product transforms componentwise. The transformed domain and the argument's new assignment reduce from the same substituted domain. Join them by confluence, reduce both assignments and apply. The first substitution instance gives the required change of codomain. For a final type reduction apply Lemma~\ref{cross} with unchanged images and reduce the new assignment along its output path.
+
+At a selected call the function premise assigns \(\Pi x\ty L.H\) and the argument has type \(L\). The lambda conclusion gives \(A\red L\) and \(E\red H\) by product inversion. If we skip \(x\), ordinary conversion assigns \(a\) type \(A\), so extend just the source, mapping \(x\) to \(a\sigma\). If we retain \(x\), argument induction gives \(\Delta\R v\ty U\) with
+\[
+ A\sigma\red L\sigma\red U,\qquad A\sigma\red T .
+\]
+Confluence gives \(U\red T\) since \(T\) has no distinct reduct. Thus \(v\) has \(R\) type \(T\), and ordinary conversion gives it type \(A\sigma\). This supplies both image conditions. In either case apply the body induction, project its assignment change across \(E\red H\) by Lemma~\ref{cross} and reduce the assignment. The corresponding body instance yields the required change from \(H[a/x]\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write \(A=A_0\step\cdots\step A_k=Y\). By Lemma~\ref{typing} with identity images every \(A_i\) inherits the original sort. At step \(i\) map \(x\) to itself under \(x\ty A_{i+1}\). Lookup gives that type and ordinary conversion gives \(A_i\). Keep earlier variables unchanged. Apply Lemma~\ref{typing} with the identity transformation on \(b\). Its successive assignments form the required chain. Only now reduce \(X\) to \(Y\) and use exact \(R\) substitution. Lemma~\ref{square} with the same substitution on both sides preserves each assignment step.
+\end{proof}
+
+\newpage
+\appendix
+\section{Judgements and structural details}
+A specification is a set of sorts with any axiom and product relations. Use fresh variables, contexts in declaration order and the same judgement \(J\) throughout the six rules below.
+\[
+\begin{gathered}
+ \frac{s\ty t\text{ an axiom}}{\varnothing\vdash_J s\ty t}
+ \qquad \frac{\Gamma\vdash_J A\ty s}{\Gamma,x\ty A\vdash_J x\ty A}
+ \qquad \frac{\Gamma\vdash_J m\ty B\quad\Gamma\vdash_J A\ty s}
+ {\Gamma,x\ty A\vdash_J m\ty B}\\[6pt]
+ \frac{\Gamma\vdash_J A\ty p\quad\Gamma,x\ty A\vdash_J B\ty q
+ \quad (p,q,r)\text{ a rule}}{\Gamma\vdash_J\Pi x\ty A.B\ty r}\\[6pt]
+ \frac{\Gamma,x\ty A\vdash_J b\ty B\quad\Gamma\vdash_J\Pi x\ty A.B\ty s}
+ {\Gamma\vdash_J\lambda x\ty A.b\ty\Pi x\ty A.B}
+ \qquad
+ \frac{\Gamma\vdash_J f\ty\Pi x\ty A.B\quad\Gamma\vdash_J a\ty A}
+ {\Gamma\vdash_J f\,a\ty B[a/x]} .
+\end{gathered}
+\]
+The two systems add their respective rules
+\[
+ \frac{\Gamma\D m\ty B\quad\Gamma\D A\ty s\quad B\equiv A}
+ {\Gamma\D m\ty A}
+ \qquad
+ \frac{\Gamma\R m\ty B\quad B\red A}{\Gamma\R m\ty A}.
+\]
+We use the standard substitution, confluence and ordinary subject reduction theorems \cite{tools}. Every \(R\) judgement gives an ordinary one. At a reduction of an assignment, ordinary correctness of types either gives a sort for the old type, preserved under reduction, or the old type is itself an irreducible sort. Context validity follows by induction on derivations.
+
+\paragraph{Weakening in Lemma~\ref{typing}.}
+Under fresh names a weakened term has no occurrence of the added variable. Restricting the source map and \(K\) does not affect its transformation. Induct on the rules, observing that the image of every subterm is unchanged. Conversely one can reinsert the unused entry by the same induction. For a lambda use that argument on its body with the local parameter still last. Weaken its domain sorting and keep the path of products. A product's domain conclusion follows by the same restriction. Under a newly introduced target binder weaken all old images and assignments. The transformation lifts because renaming the target preserves reductions, trees and fixed terms. No strengthening of a target typing is required.
+
+\paragraph{Compatibility and iteration.}
+A structural transformation with all variables available can always return \(m\sigma\), by induction. Thus \(\step\) is reflexive. By transforming one child at a time we can lift chains under every constructor. If \(A\pathrel T\) with \(T\) fixed, first change the annotation and then retain the argument using its identity transformation. This gives
+\[
+             (\lambda x\ty A.b)\,a\pathrel b[a/x]
+\]
+without a restriction on occurrences in \(b\). Iterate Lemma~\ref{typing} to preserve the sort of any subject along a chain. Likewise if \(m\pathrel n\) and \(m\red p\), project the latter path across successive links by Lemma~\ref{cross}. Concatenate the resulting links from \(p\) to reach a reduct of \(n\).
+
+\newpage
+\section{What remains of expansion postponement}
+Pollack's conjecture \cite{pollack,poll} asks whether each \(\Gamma\D m\ty A\) admits \(\Gamma\R m\ty A\) or one final step with premises
+\[
+             \Gamma\R m\ty B,\qquad \Gamma\R A\ty s,\qquad A\red B .
+\]
+Poll treats normalising systems. The printed TLCA display \cite{adams} checks \(B\ty s\) and \(B\red A\), which repeats reduction \cite{earlier}. The historical question remains open here.
+
+For the universal test use \(\Omega\) with sorts \(e\) and \((t,i)\) for each finite table \(t\) of axioms and rules on natural numbers and each natural number \(i\). Include all entries within each tag, \(e\ty e\) and all rules \((p,e,e)\), and nothing else. For the one-sort test use only \(e\ty e\) and \((e,e,e)\).
+
+\begin{proposition}
+In \(\Omega\) the following restricted test is equivalent to historical postponement for all specifications. In the one-sort system it is equivalent to postponement for that system alone. Put
+\[
+ W=(\lambda x\ty A.(e\to t))\,a,\qquad J=t[a/x].
+\]
+Suppose \(\Gamma\R W\ty e\), \(\Gamma\R I\ty e\) and \(I\one J\) in one compatible contraction. Suppose no \(W\pathrel P\) ends in a product, and no \(I\pathrel V\) ends at a reduct of \(J\). Must \(\lambda d\ty e.g\,e\) have some \(R\) type in \(\Gamma,g\ty W\)?
+\end{proposition}
+\begin{proof}
+Start with the five-node equivalences without the two exclusions \cite{five}. A product reached from \(W\) by a chain retains its sort. The two-product lemma \cite{five} applies since \(W\red e\to J\). If \(I\pathrel V\) and \(J\red V\), then \(V\) has sort \(e\). Assign \(g\,e\) type \(J\), reduce to \(V\), weaken and abstract using \(e\to V\). So both omitted cases succeed. The converse is restriction.
+\end{proof}
+
+Take \(v\ty e,\ f\ty v\to e,\ z\ty v,\ d_0\ty e\), \(A=v\), \(a=z\), \(t=f\,x\) and \(I=(\lambda x\ty v.f\,x)\,z\). Both exclusions hold. The open \(v\) cannot become fixed, the occurrence of \(x\) in \(f\,x\) cannot be skipped, and neither call reduces to a tree. All proper subterms are normal. Yet \(J=f\,z\) itself has sort \(e\). The prefix is unbounded. The examples on pages 1--2 leave arbitrary expansions of \(\Pi z\ty F.h\,(z\,\st)\) open. The earlier \Cite{073} concerns \(h\,z\).
+
+\section*{Lean verification}
+See \Lean{DelayedTree}{33-L81}{the rules}, \Lean{DelayedTreeProjection}{9-L232}{substitution and projection}, \Lean{DelayedTreeTyping}{11-L259}{typing}, \Lean{DelayedTreeChain}{10-L157}{chains and both tests} and \Lean{DelayedTreeControl}{8-L223}{the examples}. At the \GH{reviews/delayed-trees.md}{audited revision}, run \texttt{python3.12 scripts/check\_formal.py}.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{tools} TLCA 23 research notes. \Lean{Regular}{77-L97}{Substitution}, \Lean{Beta}{231-L245}{confluence}, \Lean{Subject}{127-L140}{subject reduction}.
+\bibitem{earlier} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001}, \Cite{030}, \Lean{TypeChange}{32-L52}{tree restoration}.
+\bibitem{five} TLCA 23 research notes. \Cite{024}, \Cite{068}, \Lean{SortArgument}{55-L68}{two-product lemma}.
+\end{thebibliography}\endgroup
+\end{document}
