@@ -2,32 +2,11 @@ import FrontierResearch.PredicateUseLinear
 
 namespace FrontierResearch.PredicateUse
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh underOne)
-open NormalTelescope (Rules Tel Supply prod feed dummy wrap closedRen closed anywhere check system)
-open NormalReturn (arr arrRen)
-open SingleChange (SomeSort)
-open TwoActual (Input)
-open ClosedReturn (H identity Lost)
-open SingleChange (Change Trial tag packClosed arrow longer concat)
-open HeadCall (CanType Recover)
-open ActualIdentity (ident)
-open TwinStream (Head)
-open NormalTelescope (applyConv dummySort)
-open MarkedStop (Hide)
-open Delay (advance)
-open FixedPredicate (Track still varStill variableAt openLam present)
-open NormalTelescope (abs tail closeAbs closeProd)
-open TwoActual (Six)
-open PredicateBinder (PairData Failure before after base testTy delay predTy normal use applyTo)
-open PrefixCalls (Walk)
-open DelayedTree (Stable Fixed)
-open NormalTelescope (scope)
+open NormalTelescope (Rules Tel abs scope)
+open PredicateBinder (applyTo)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N f g b c a d m n z : Tm S}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {R₀ D₀ p₀ r z₀ H₀ J K O y h u w : Tm S}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p q t : S}
+  {A C Y T F c a d m z : Tm S} {ρ ψ : Nat → Nat} {i j k l : Nat} {r y h : Tm S}
 
 theorem distinct (p : ρ k ≠ ψ k) (v : m.ren ρ = m.ren ψ) : count k m = 0 := by
   have q {k} {ρ ψ : Nat → Nat} (p : ρ k ≠ ψ k) : under ρ (k+1) ≠ under ψ (k+1) :=

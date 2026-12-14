@@ -4,11 +4,19 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+[A normal predicate using its parameter at most once always passes](research/claims/C108.md). If the sixth-round test fails, two uses suffice for a counterexample. [Binder capture](notes/2026-12-14-binder-capture.md) gives a separate test equivalent to historical postponement. [Replay](supplements/binder-capture/replay-binder-capture.sh)
+
 [Deleting one identity](notes/2026-12-14-sole-redex.md) gives an equivalent test for historical postponement. Can removing the only redex from a sorted term in the specified one-variable context leave a normal term with no reduction-only type? [Replay](supplements/sole-redex/replay-sole-redex.sh)
 
 **Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. [C092](research/claims/C092.md) reduces the historical question to a test with one fixed identity argument. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. The [finite checker](experiments/compatible-screening/README.md) tests this condition and provides certificates. Historical expansion postponement remains open.
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
+
+**[One annotation step](research/claims/C110.md)** suffices to test EP even when every reduct of the supplied expression has the same normal type. For predicates that retain typings, the proof also identifies where an extra use must survive. [Lean](formal/FrontierResearch/PredicateHeadTests.lean) · [Checks](reviews/predicate-head.md)
+
+**[Two upper lambdas](research/claims/C109.md)** suffice to test historical EP in Ω⁺ and separately in ★. Their immediate contractum has a reduction-only sort. Could it later lose every typing permanently? [Lean](formal/FrontierResearch/UpperCallFinal.lean) · [Checks](reviews/upper-call.md)
+
+**[How often must a predicate use its parameter?](research/claims/C108.md)** A normal predicate with at most one occurrence always passes the comparison below. A failure of the sixth round would need just two. [Lean](formal/FrontierResearch/PredicateUseSharp.lean) · [Checks](reviews/predicate-use.md)
 
 **[One predicate](research/claims/C107.md)** now tests both historical postponement and the sixth round. The whole problem allows arbitrary closed predicates. The sixth round allows precisely the same test on normal predicates. [Lean](formal/FrontierResearch/PredicateBinderFinal.lean) · [Checks](reviews/predicate-binder.md)
 

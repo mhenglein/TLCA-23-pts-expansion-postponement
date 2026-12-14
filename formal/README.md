@@ -389,3 +389,21 @@ The fields of FixedPredicate.universal and FixedPredicate.single are individual 
 [C107](../research/claims/C107.md) · [Pair](FrontierResearch/PredicateBinderCompare.lean) · [Normal input](FrontierResearch/PredicateBinderBoundary.lean) · [Pointwise result](FrontierResearch/PredicateBinderExact.lean) · [Tests](FrontierResearch/PredicateBinderTests.lean) · [Restrictions](FrontierResearch/PredicateBinderFinal.lean) · [Review](../reviews/predicate-binder.md)
 
 Use PredicateBinder.universal or single for all predicates, normalTests or weakTests for Six. In PairData the second path must be weak-head. The comparison asks for some sorted reduct of the exposed return.
+
+## Occurrences in the comparison
+
+[C108](../research/claims/C108.md) · [Projection](FrontierResearch/PredicateUse.lean) · [Structural check](FrontierResearch/PredicateUseCover.lean) · [One occurrence](FrontierResearch/PredicateUseLinear.lean) · [Two occurrences](FrontierResearch/PredicateUseSharp.lean) · [One redex](FrontierResearch/PredicateUseShare.lean) · [Review](../reviews/predicate-use.md)
+
+PredicateUse.oneUse handles normal predicates. PredicateUse.necessary instead exposes the outer lambda of an arbitrary failing predicate. Its count is on that body before supplying the operator.
+
+## Upper lambdas without later arguments
+
+[C109](../research/claims/C109.md) · [Expansion](FrontierResearch/UpperCallExpansion.lean) · [Application induction](FrontierResearch/UpperCallFront.lean) · [Tester](FrontierResearch/UpperCallTester.lean) · [Exact typing](FrontierResearch/UpperCallReady.lean) · [Projection](FrontierResearch/UpperCallLoss.lean) · [Tests](FrontierResearch/UpperCallFinal.lean) · [Review](../reviews/upper-call.md)
+
+UpperCall.criterion assumes mixed rules. Its three fields compare failure of EP with the specific tester, a direct literal result and the general empty test of Q035. Use UpperCall.universal for Ω⁺ and UpperCall.single for ★.
+
+## Predicate head evaluation and a single annotation change
+
+[C110](../research/claims/C110.md) · [Head alternatives](FrontierResearch/PredicateHeadDemand.lean) · [Duplication](FrontierResearch/PredicateHeadDuplicate.lean) · [Two positions](FrontierResearch/PredicateHeadFork.lean) · [Delayed loss](FrontierResearch/PredicateHeadShift.lean) · [Tests](FrontierResearch/PredicateHeadTests.lean) · [Review](../reviews/predicate-head.md)
+
+PredicateHead.full and star compare each of ShiftTest and BeforeTest separately with EP. Use universal and single for the exact C096 shape at an arbitrary lower bound on local length. SoundBelow allows any assignment at a further reduct of each predicate reduct.

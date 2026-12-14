@@ -4992,6 +4992,86 @@
       ]
     },
     {
+      "id": "A134",
+      "title": "Where can the extra identity matter?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate use",
+      "path": "research/approaches/A134.md",
+      "next_step": "Can the inner call be handled using its actual preceding arguments?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C096",
+        "C104",
+        "C107"
+      ],
+      "evidence": [
+        "research/claims/C108.md",
+        "formal/FrontierResearch/PredicateUse.lean",
+        "formal/FrontierResearch/PredicateUseApplication.lean",
+        "formal/FrontierResearch/PredicateUseCover.lean",
+        "formal/FrontierResearch/PredicateUseFinal.lean",
+        "formal/FrontierResearch/PredicateUseLinear.lean",
+        "formal/FrontierResearch/PredicateUseSharp.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-use.md"
+      ]
+    },
+    {
+      "id": "A135",
+      "title": "Closing the lower tail in an upper application",
+      "status": "completed",
+      "owner": "Codex TLCA-23 upper call",
+      "path": "research/approaches/A135.md",
+      "next_step": "Can the original dependent application already fail before its lower list?",
+      "depends_on": [
+        "C013",
+        "C014",
+        "C033",
+        "C037",
+        "C088",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C109.md",
+        "formal/FrontierResearch/UpperCallExpansion.lean",
+        "formal/FrontierResearch/UpperCallFinal.lean",
+        "formal/FrontierResearch/UpperCallFront.lean",
+        "formal/FrontierResearch/UpperCallLoss.lean",
+        "formal/FrontierResearch/UpperCallReady.lean"
+      ],
+      "reviews": [
+        "reviews/upper-call.md"
+      ]
+    },
+    {
+      "id": "A136",
+      "title": "Following the head of a direct predicate",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate head",
+      "path": "research/approaches/A136.md",
+      "next_step": "Can the common assignment of the delayed identity be carried through the dependent list?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C096",
+        "C107",
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C110.md",
+        "formal/FrontierResearch/PredicateHeadDemand.lean",
+        "formal/FrontierResearch/PredicateHeadDuplicate.lean",
+        "formal/FrontierResearch/PredicateHeadFinal.lean",
+        "formal/FrontierResearch/PredicateHeadTests.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-head.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6675,6 +6755,117 @@
       ],
       "reviews": [
         "reviews/predicate-binder.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "A normal failing predicate would need exactly two uses at minimum",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate use",
+      "path": "research/claims/C108.md",
+      "next_step": "Can the inner call be handled using its actual preceding arguments?",
+      "depends_on": [
+        "A134",
+        "C075",
+        "C089",
+        "C096",
+        "C104",
+        "C107"
+      ],
+      "evidence": [
+        "research/claims/C108.md",
+        "formal/FrontierResearch/PredicateUse.lean",
+        "formal/FrontierResearch/PredicateUseApplication.lean",
+        "formal/FrontierResearch/PredicateUseBoundary.lean",
+        "formal/FrontierResearch/PredicateUseCount.lean",
+        "formal/FrontierResearch/PredicateUseCover.lean",
+        "formal/FrontierResearch/PredicateUseFinal.lean",
+        "formal/FrontierResearch/PredicateUseLinear.lean",
+        "formal/FrontierResearch/PredicateUsePacked.lean",
+        "formal/FrontierResearch/PredicateUseScope.lean",
+        "formal/FrontierResearch/PredicateUseShare.lean",
+        "formal/FrontierResearch/PredicateUseSharp.lean",
+        "formal/FrontierResearch/PredicateUseType.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-use.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Two upper lambdas suffice without later arguments in mixed systems",
+      "status": "established",
+      "owner": "Codex TLCA-23 upper call",
+      "path": "research/claims/C109.md",
+      "next_step": "Can the original dependent application already fail before its lower list?",
+      "depends_on": [
+        "A135",
+        "C013",
+        "C014",
+        "C033",
+        "C037",
+        "C088",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C109.md",
+        "formal/FrontierResearch/UpperCall.lean",
+        "formal/FrontierResearch/UpperCallBody.lean",
+        "formal/FrontierResearch/UpperCallEnv.lean",
+        "formal/FrontierResearch/UpperCallExpansion.lean",
+        "formal/FrontierResearch/UpperCallExtract.lean",
+        "formal/FrontierResearch/UpperCallFinal.lean",
+        "formal/FrontierResearch/UpperCallFront.lean",
+        "formal/FrontierResearch/UpperCallLoss.lean",
+        "formal/FrontierResearch/UpperCallReady.lean",
+        "formal/FrontierResearch/UpperCallShape.lean",
+        "formal/FrontierResearch/UpperCallSlot.lean",
+        "formal/FrontierResearch/UpperCallSpine.lean",
+        "formal/FrontierResearch/UpperCallTester.lean"
+      ],
+      "reviews": [
+        "reviews/upper-call.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "A single annotation change with the same normal type throughout",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate head",
+      "path": "research/claims/C110.md",
+      "next_step": "Can the common assignment of the delayed identity be carried through the dependent list?",
+      "depends_on": [
+        "A136",
+        "C075",
+        "C089",
+        "C096",
+        "C107",
+        "C108",
+        "C109"
+      ],
+      "evidence": [
+        "research/claims/C110.md",
+        "formal/FrontierResearch/PredicateHead.lean",
+        "formal/FrontierResearch/PredicateHeadArity.lean",
+        "formal/FrontierResearch/PredicateHeadArms.lean",
+        "formal/FrontierResearch/PredicateHeadDemand.lean",
+        "formal/FrontierResearch/PredicateHeadDuplicate.lean",
+        "formal/FrontierResearch/PredicateHeadFinal.lean",
+        "formal/FrontierResearch/PredicateHeadFork.lean",
+        "formal/FrontierResearch/PredicateHeadFrame.lean",
+        "formal/FrontierResearch/PredicateHeadFree.lean",
+        "formal/FrontierResearch/PredicateHeadIdentity.lean",
+        "formal/FrontierResearch/PredicateHeadProduct.lean",
+        "formal/FrontierResearch/PredicateHeadReturn.lean",
+        "formal/FrontierResearch/PredicateHeadShift.lean",
+        "formal/FrontierResearch/PredicateHeadSplit.lean",
+        "formal/FrontierResearch/PredicateHeadStep.lean",
+        "formal/FrontierResearch/PredicateHeadTests.lean",
+        "formal/FrontierResearch/PredicateHeadTop.lean",
+        "formal/FrontierResearch/PredicateHeadUse.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-head.md"
       ]
     }
   ]

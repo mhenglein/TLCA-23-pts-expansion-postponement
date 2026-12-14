@@ -1,12 +1,12 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/d99912d5b150ffbeb2b9a09e82594479561e55af) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/3d13838c96e0b5209efea71988951d424572a9b3)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/d1704d39da52a4e20bf44ffcd5f4c02a5a76221a) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/43de14b6214c89f99948d21cf745f67e6020b923)
 
-Main includes the verified work through `73ee8b307f8526f1df3d5101dfeb5ab94b25997a` and supersedes the earlier draft for those results. This snapshot uses research revision `73ee8b307f8526f1df3d5101dfeb5ab94b25997a`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `2b0a4ffe2d67b74862069f9bc8be6ab9597ef11f` and supersedes the earlier draft for those results. This snapshot uses research revision `2b0a4ffe2d67b74862069f9bc8be6ab9597ef11f`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-The single predicate and sole redex criteria are on main. Check whether a normal counterexample needs multiple uses at unstable types. Audit the PredicateUse files before relying on this route. Historical postponement remains open.
+Verify the readback of several dependent actuals after a domain change. Check the assumptions on each substitution and rerun the central audit and the separate binder-capture replay. Historical postponement remains open.
 
 ## Verification
 
@@ -20,15 +20,18 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/PredicateUse.lean`
-- `formal/FrontierResearch/PredicateUseApplication.lean`
-- `formal/FrontierResearch/PredicateUseBoundary.lean`
-- `formal/FrontierResearch/PredicateUseCount.lean`
-- `formal/FrontierResearch/PredicateUseCover.lean`
-- `formal/FrontierResearch/PredicateUseLinear.lean`
-- `formal/FrontierResearch/PredicateUsePacked.lean`
-- `formal/FrontierResearch/PredicateUseScope.lean`
-- `formal/FrontierResearch/PredicateUseShare.lean`
-- `formal/FrontierResearch/PredicateUseSharp.lean`
-- `formal/FrontierResearch/PredicateUseType.lean`
-- `research/approaches/A134.md`
+- `formal/FrontierResearch/DependentRead.lean`
+- `formal/FrontierResearch/DependentReadApply.lean`
+- `formal/FrontierResearch/DependentReadChain.lean`
+- `formal/FrontierResearch/DependentReadInputs.lean`
+- `formal/FrontierResearch/DependentReadMap.lean`
+- `formal/FrontierResearch/DependentReadPack.lean`
+- `formal/FrontierResearch/DependentReadPass.lean`
+- `formal/FrontierResearch/DependentReadProject.lean`
+- `formal/FrontierResearch/DependentReadRecord.lean`
+- `formal/FrontierResearch/DependentReadReturn.lean`
+- `formal/FrontierResearch/DependentReadShift.lean`
+- `formal/FrontierResearch/DependentReadTrace.lean`
+- `formal/FrontierResearch/DependentReadUse.lean`
+- `formal/FrontierResearch/DependentReadWatch.lean`
+- `research/approaches/A137.md`

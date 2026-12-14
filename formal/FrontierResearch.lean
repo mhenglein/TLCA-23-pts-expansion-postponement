@@ -96,6 +96,9 @@ import FrontierResearch.NormalLossFinal
 import FrontierResearch.PolyReturnFinal
 import FrontierResearch.FixedPredicateFinal
 import FrontierResearch.PredicateBinderFinal
+import FrontierResearch.PredicateUseFinal
+import FrontierResearch.UpperCallFinal
+import FrontierResearch.PredicateHeadTests
 namespace FrontierResearch
 open Tm
 

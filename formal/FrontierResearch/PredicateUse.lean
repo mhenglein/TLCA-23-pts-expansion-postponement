@@ -2,32 +2,14 @@ import FrontierResearch.PredicateBinderFinal
 
 namespace FrontierResearch.PredicateUse
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh underOne)
-open NormalTelescope (Rules Tel Supply prod feed dummy wrap closedRen closed anywhere check system)
-open NormalReturn (arr arrRen)
+open NormalTelescope (Rules Tel dummySort)
 open SingleChange (SomeSort)
-open TwoActual (Input)
-open ClosedReturn (H identity Lost)
-open SingleChange (Change Trial tag packClosed arrow longer concat)
-open HeadCall (CanType Recover)
-open ActualIdentity (ident)
 open TwinStream (Head)
-open NormalTelescope (applyConv dummySort)
-open MarkedStop (Hide)
-open Delay (advance)
-open FixedPredicate (Track still varStill variableAt openLam present)
-open NormalTelescope (abs tail closeAbs closeProd)
-open TwoActual (Six)
-open PredicateBinder (PairData Failure before after base testTy delay predTy normal use applyTo)
+open PredicateBinder (PairData before after)
 open PrefixCalls (Walk)
-open DelayedTree (Stable Fixed)
-open NormalTelescope (scope)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N f g b c a d m n z : Tm S}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {R₀ D₀ p₀ r z₀ H₀ J K O y h u w : Tm S}
+variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {e p s t : S}
+  {A B L X Y T U I f g b c a d m n : Tm S} {j k l : Nat} {p₀ r y h u w : Tm S}
 
 /-- A common reduct. Only the path from the left must preserve sorting. -/
 def Link (k : Nat) (u w : Tm S) :=
