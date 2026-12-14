@@ -264,7 +264,7 @@ A bare variable introduced by a lambda can return the entire annotation of that 
 Keep the split \(G,D_0\) and put new binders in the suffix. An \emph{external call} is case~2 on page~6. Say a term \emph{passes} if each lambda with an application as immediate body has an external call there. Inspect every occurrence, including arguments and annotations. There is no test on an application simply because it occurs in the term.
 
 \begin{theorem}\label{bodies-thm}
-Suppose historical EP fails. Beyond each context length \(l\), choose a persistent member of \(M\) with minimum covering prefix \(G\) as in Theorem~\ref{depth}. Every reduct \(v\) of its requested term satisfies both implications.
+Suppose historical EP fails. Fix any natural number \(l\). Among all persistent members of \(M\) in contexts of length greater than \(l\) and all their covering prefixes, choose any pair minimizing \(|G|\). Every reduct \(v\) of its requested term satisfies both implications.
 \begin{enumerate}
 \item For any specification, if every lambda and product domain written in \(v\) is beta-normal, then \(v\) fails the test.
 \item If the specification has the reflection property below, \(v\) fails the test without the domain condition.
@@ -272,7 +272,7 @@ Suppose historical EP fails. Beyond each context length \(l\), choose a persiste
 \end{theorem}
 
 \paragraph{Proof common to both parts.}
-Work in the chosen context or a further extension, always \(R\)-valid. Say we can \emph{infer} \(m\) if, whenever \(m\ty T\) in \(D\), we get \(m\ty U\) in \(R\) for some \(T\red U\). This suffices at the root since a sort is fixed and \(v\) still belongs to \(M\). For conversions, join the inferred assignment with the target and reduce the assignment. For variables and sorts use validity and ordinary generation. At a product infer the two sorts exactly, extending validity after the domain. At application join the reduced function domain and argument assignment as in Lemma~\ref{cover}. Then instantiate with the original argument.
+By page~3, failure makes \(M\) a nonempty trap. Theorem~\ref{depth} gives a persistent member beyond \(l\), so a minimum exists in \(\mathbb N\). Its context is \(R\)-valid by the body witness. Work there or under fresh \(R\)-valid suffix extensions. Say we can \emph{infer} \(m\) if, whenever \(m\ty T\) in \(D\), we get \(m\ty U\) in \(R\) for some \(T\red U\). This suffices at the root since a sort is fixed and \(v\) still belongs to \(M\). For conversions, join the inferred assignment with the target and reduce the assignment. For variables and sorts use validity and ordinary generation. At a product infer the two sorts exactly, extending validity after the domain. At application join the reduced function domain and argument assignment as in Lemma~\ref{cover}. Then instantiate with the original argument.
 
 At \(\lambda x\ty A.b\), generation gives the ordinary premises before conversion. Inferring \(A\) and \(b\) gives
 \[
@@ -281,7 +281,7 @@ At \(\lambda x\ty A.b\), generation gives the ordinary premises before conversio
 \]
 Here \(C\) is a reduct of the ordinary body type, so its sorting follows by ordinary subject reduction. Call the following task \emph{returning} the sort. For any such data find \(C\red F\) with \(\Ga\R F\ty q\). Then reduce the assignment of \(b\) to \(F\), form the product and abstract.
 
-If \(b\) is an external call, extract a plan from this very \(R\) typing by Lemma~\ref{escape}. The estimate on page~6 gives \(C\red V\) using only \(G^-\), with \(G\) nonempty. If no reduct of \(V\) has the required \(R\) sort, each reduct belongs to \(M\). Indeed reduce the assignment of \(b\), keep \(A\ty p\) and the rule, and use ordinary subject reduction. This contradicts minimality. We have made no choice of which entry a trap must meet.
+If \(b\) is an external call, extract a plan from this very \(R\) typing by Lemma~\ref{escape}. The estimate on page~6 gives \(C\red V\) using only \(G^-\), with \(G\) nonempty. Return the sort if any \(V\red W\) admits it in \(R\). Otherwise each such \(W\) belongs to \(M\). Reduce the assignment of \(b\) to \(W\), keep \(A\ty p\) and the rule, and get \(W\ty q\) by ordinary subject reduction. Thus \(V\) is persistent in a context still longer than \(l\), covered by the shorter \(G^-\). This contradicts minimality. We have made no choice of which entry a trap must meet.
 
 \newpage
 \subsection{Returning a sort in arbitrary specifications}
@@ -303,7 +303,7 @@ Induct on the certificate. Page~8 gives the first two rules except for returning
 
 For rule~3 the trace endpoint is convertible to every actual \(R\) assignment \(C\). This holds at lookup. At an application invert the \(R\) typing and use the induction on the trace. Convertible products have convertible codomains by confluence, and substitution preserves conversion. Join \(C\) and \(T\) at \(V\). Ordinary subject reduction now sorts \(W_V\) at \(q\), so its plain certificate gives exactly that \(R\) sorting.
 
-For rule~4 the reflexive case gives inference. For return, inversion of the \(R\) assignment gives \(C=\Pi y\ty X.B\) with \(L\red X\). Generate the ordinary sorting of \(C\). It gives \(X\ty p'\), \(B\ty q'\) under \(y\ty X\), and a rule \((p',q',q)\). Infer \(X\ty p'\) exactly. In \(D\) reduce the subject \(\lambda y\ty L.c\) to \(\lambda y\ty X.c\) at the unchanged type \(C\). Generation and conversion to the sorted \(B\) give \(c\ty B\) under \(y\ty X\). Infer \(c\ty B'\) for \(B\red B'\). Ordinary subject reduction sorts \(B'\) at \(q'\). Return its sort using the body certificate under \(y\ty X\), obtaining \(B'\red F\). Form \(\Pi y\ty X.F\) at \(q\) in \(R\). The new rule comes from the sorting of \(C\), independently of the first introduction.
+For rule~4 the reflexive case gives inference. For return, inversion of the \(R\) assignment gives \(C=\Pi y\ty X.B\) with \(L\red X\). Generate the ordinary sorting of \(C\). It gives \(X\ty p'\), \(B\ty q'\) under \(y\ty X\), and a rule \((p',q',q)\). Infer \(X\ty p'\) exactly, validating the new extension. In \(D\) reduce the subject \(\lambda y\ty L.c\) to \(\lambda y\ty X.c\) at the unchanged type \(C\). Generation and conversion to the sorted \(B\) give \(c\ty B\) under \(y\ty X\). Infer \(c\ty B'\) for \(B\red B'\). Ordinary subject reduction sorts \(B'\) at \(q'\). Return its sort using the body certificate under \(y\ty X\), obtaining \(B'\red F\). Form \(\Pi y\ty X.F\) at \(q\) in \(R\). The new rule comes from the sorting of \(C\), independently of the first introduction.
 \end{proof}
 
 \newpage
@@ -320,10 +320,10 @@ Erase every sort name to \(\st\) in the one-sort system of page~4. Reflection me
 For a passing term use structural induction and page~8. Only non-application bodies remain. Erase the inferred typings of the domain and body. In the one-sort system the latter body admits some \(R\) assignment sorted by \(\st\) in \(R\). For a variable use its declaration with the weakened sorting, for a sort or product use \(\st\) itself, and for a lambda take its introduction product before assignment reduction. Thus the erased outer lambda is typable in \(R\). Reflect using the original ordinary lambda and join the types. This proves inference and gives the same contradiction. \(\square\)
 
 \begin{example}
-In \(k\,(\lambda d\ty e.f\,d)\) on page~7, \(d\) cannot forget its binder. Yet the trace ends at \(d\), which has a plain certificate and no other reduct. Rule~3 works here even though the term fails the application test. For a changed domain, take \(L=(\lambda z\ty e.e)\,e\). The identity on \(L\) has assignment \(e\to e\) by reduction. Rule~4 checks the body under both \(L\) and \(e\).
+In \(k\,(\lambda d\ty e.f\,d)\) on page~7, \(d\) depends on its binder. Yet the trace ends at \(d\), which has a plain certificate and no other reduct. Rule~3 works here even though the term fails the application test. For a changed domain, take \(L=(\lambda z\ty e.e)\,e\). The identity on \(L\) has assignment \(e\to e\) by reduction. Rule~4 checks the body under both \(L\) and \(e\).
 \end{example}
 
 \subsection{Lean verification}
 
-Use page~4's command at the \LocalProof{LocalBodies}{1}{new revision}. See the \LocalProof{LocalBodies}{23-L114}{minimum argument}, \LocalProof{LocalBodiesCheck}{10-L100}{traces and certificates}, \LocalProof{LocalBodiesDomains}{14-L146}{weakening invariant}, \LocalProof{LocalBodiesReflection}{13-L56}{reflection case}, \LocalProof{SortArgumentSize}{60-L80}{erased assignments} and \LocalProof{LocalBodiesControl}{11-L93}{two-sort controls}. No assumption that every term has a certificate is made.
+Use page~4's command at the \LocalProof{LocalBodies}{1}{new revision}. See the \LocalProof{LocalBodies}{23-L114}{minimum argument}, \LocalProof{LocalBodiesCheck}{10-L100}{traces and certificates}, \LocalProof{LocalBodiesDomains}{14-L146}{weakening invariant}, \LocalProof{LocalBodiesReflection}{13-L56}{reflection case}, \LocalProof{SortArgumentSize}{60-L80}{erased assignments} and \LocalProof{LocalBodiesControl}{11-L93}{two-sort controls}. The first implication does not assert that a reduct with normal domains exists.
 \end{document}
