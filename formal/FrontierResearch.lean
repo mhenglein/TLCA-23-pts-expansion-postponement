@@ -80,6 +80,7 @@ import FrontierResearch.SupplyReturnSorted
 import FrontierResearch.SupplyReturnResidual
 import FrontierResearch.DependentTransportCriterion
 import FrontierResearch.DependentTransportReturn
+import FrontierResearch.ClosedReturnCriterion
 namespace FrontierResearch
 open Tm
 
