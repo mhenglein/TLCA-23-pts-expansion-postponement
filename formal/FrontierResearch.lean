@@ -66,6 +66,8 @@ import FrontierResearch.BareStopTest
 import FrontierResearch.MarkedStopControl
 import FrontierResearch.ArgumentCriterionControl
 import FrontierResearch.SortedBodyControl
+import FrontierResearch.IdentityMapControl
+import FrontierResearch.IdentityMapReflect
 namespace FrontierResearch
 open Tm
 

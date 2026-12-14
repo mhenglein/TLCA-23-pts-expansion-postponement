@@ -156,3 +156,44 @@ theorem finish {G : Tm S → Prop} (h : ToPi m)
       exact ⟨_, _, j.red.trans (k.trans l), e⟩
 
 end FrontierResearch.WeakHead
+
+namespace FrontierResearch.WeakHead
+open Tm
+universe u
+variable {S : Type u} {m a A : Tm S} {i : Nat}
+
+/-- Weak-head evaluation to a call of variable i, ignoring its argument. -/
+inductive Sees (i : Nat) : Tm S → Prop
+  | here {x : Tm S} : Sees i (app (Tm.var i) x)
+  | next {m n : Tm S} : Step m n → Sees i n → Sees i m
+
+/-- Expose one lambda, then inspect its body under the new binder. -/
+inductive Under (i : Nat) : Tm S → Prop
+  | found {X b : Tm S} : Sees (i+1) b → Under i (lam X b)
+  | next {m n : Tm S} : Step m n → Under i n → Under i m
+
+private theorem Sim.headVar (h : Sim m (Tm.var i)) (x : Tm S) : Sees i (app m x) := by
+  generalize e : Tm.var i = v at h
+  induction h with
+  | var => cases e; exact .here
+  | head s _ j => exact .next (.left s) (j e)
+  | _ => cases e
+
+private theorem Sim.callVar (h : Sim m (app (Tm.var i) a)) : Sees i m := by
+  generalize e : app (Tm.var i) a = v at h
+  induction h with
+  | arg f _ => cases e; exact f.headVar _
+  | head s _ j => exact .next s (j e)
+  | _ => cases e
+
+theorem observes (r : Red m (lam A (app (var (i+1)) a))) : Under i m := by
+  have h : Sim m (lam A (app (var (i+1)) a)) :=
+    r.preserve (Q := Sim m) (fun d t => d.after t) (.id _)
+  clear r
+  generalize e : lam A (app (var (i+1)) a) = v at h
+  induction h with
+  | fn b => cases e; exact .found b.callVar
+  | head s _ j => exact .next s (j e)
+  | _ => cases e
+
+end FrontierResearch.WeakHead
