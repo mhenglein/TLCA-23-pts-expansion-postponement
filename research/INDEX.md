@@ -386,6 +386,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 one survivor
   - Next: Keep the standalone article and PDF together. Track the first applied occurrence and check whether it can be recovered at a product premise.
 
+- [A096: Trees seen only after ordinary substitution](../research/approaches/A096.md) (completed)
+  - Owner: Codex TLCA-23 delayed trees
+  - Next: Test a retained argument using its actual typing when the written domain is open.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -679,6 +683,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C073: Substitution when one argument survives](../research/claims/C073.md) (established)
   - Owner: Codex TLCA-23 marked stop
   - Next: Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.
+
+- [C074: Which calls can be contracted inside a typing?](../research/claims/C074.md) (established)
+  - Owner: Codex TLCA-23 delayed trees
+  - Next: Recover a typed reduct of J when both path restrictions hold, or exclude all typed reducts on one input.
 
 ## Experiments
 

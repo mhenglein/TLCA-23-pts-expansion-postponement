@@ -4115,6 +4115,27 @@
       ]
     },
     {
+      "id": "A096",
+      "title": "Trees seen only after ordinary substitution",
+      "status": "completed",
+      "owner": "Codex TLCA-23 delayed trees",
+      "path": "research/approaches/A096.md",
+      "next_step": "Test a retained argument using its actual typing when the written domain is open.",
+      "depends_on": [
+        "C030",
+        "C073",
+        "Q041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayedTree.lean",
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/DelayedTreeTyping.lean"
+      ],
+      "reviews": [
+        "reviews/delayed-trees.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4669,6 +4690,32 @@
       ],
       "reviews": [
         "reviews/marked-stop.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "Which calls can be contracted inside a typing?",
+      "status": "established",
+      "owner": "Codex TLCA-23 delayed trees",
+      "path": "research/claims/C074.md",
+      "next_step": "Recover a typed reduct of J when both path restrictions hold, or exclude all typed reducts on one input.",
+      "depends_on": [
+        "A096",
+        "C011",
+        "C030",
+        "C068"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayedTree.lean",
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/DelayedTreeTyping.lean",
+        "formal/FrontierResearch/DelayedTreeCall.lean",
+        "formal/FrontierResearch/DelayedTreeChain.lean",
+        "formal/FrontierResearch/DelayedTreeControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/delayed-trees.md"
       ]
     }
   ]
