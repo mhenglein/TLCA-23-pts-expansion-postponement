@@ -64,7 +64,8 @@ import FrontierResearch.NormalIdentityControl
 import FrontierResearch.NormalPairControl
 import FrontierResearch.BareStopTest
 import FrontierResearch.MarkedStopControl
-import FrontierResearch.PrefixControl
+import FrontierResearch.VariableArgumentTest
+import FrontierResearch.VariableArgumentBoundary
 namespace FrontierResearch
 open Tm
 
