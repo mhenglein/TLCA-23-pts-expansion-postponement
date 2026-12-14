@@ -4532,6 +4532,27 @@
       ]
     },
     {
+      "id": "A116",
+      "title": "Remove the first parameter of a candidate failure",
+      "status": "completed",
+      "owner": "Codex TLCA-23 supply returns",
+      "path": "research/approaches/A116.md",
+      "next_step": "At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?",
+      "depends_on": [
+        "C087",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/claims/C090.md",
+        "formal/FrontierResearch/SupplyReturnSorted.lean",
+        "formal/FrontierResearch/SupplyReturnResidual.lean"
+      ],
+      "reviews": [
+        "reviews/supply-returns.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5526,6 +5547,58 @@
       ],
       "reviews": [
         "reviews/normal-specialization.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Which arguments can be removed from a failed substitution?",
+      "status": "established",
+      "owner": "Codex TLCA-23 supply returns",
+      "path": "research/claims/C090.md",
+      "next_step": "At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?",
+      "depends_on": [
+        "A116",
+        "C087",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/claims/C090.md",
+        "formal/FrontierResearch/SupplyReturn.lean",
+        "formal/FrontierResearch/SupplyReturnAfter.lean",
+        "formal/FrontierResearch/SupplyReturnBoundary.lean",
+        "formal/FrontierResearch/SupplyReturnChain.lean",
+        "formal/FrontierResearch/SupplyReturnChange.lean",
+        "formal/FrontierResearch/SupplyReturnCofinal.lean",
+        "formal/FrontierResearch/SupplyReturnControl.lean",
+        "formal/FrontierResearch/SupplyReturnCriterion.lean",
+        "formal/FrontierResearch/SupplyReturnCritical.lean",
+        "formal/FrontierResearch/SupplyReturnCut.lean",
+        "formal/FrontierResearch/SupplyReturnDevelop.lean",
+        "formal/FrontierResearch/SupplyReturnEngine.lean",
+        "formal/FrontierResearch/SupplyReturnFixed.lean",
+        "formal/FrontierResearch/SupplyReturnGap.lean",
+        "formal/FrontierResearch/SupplyReturnLaws.lean",
+        "formal/FrontierResearch/SupplyReturnLayer.lean",
+        "formal/FrontierResearch/SupplyReturnLayerTyping.lean",
+        "formal/FrontierResearch/SupplyReturnMixed.lean",
+        "formal/FrontierResearch/SupplyReturnMixedTyping.lean",
+        "formal/FrontierResearch/SupplyReturnMode.lean",
+        "formal/FrontierResearch/SupplyReturnNormal.lean",
+        "formal/FrontierResearch/SupplyReturnNormalize.lean",
+        "formal/FrontierResearch/SupplyReturnOrdinary.lean",
+        "formal/FrontierResearch/SupplyReturnPeel.lean",
+        "formal/FrontierResearch/SupplyReturnReduction.lean",
+        "formal/FrontierResearch/SupplyReturnResidual.lean",
+        "formal/FrontierResearch/SupplyReturnRight.lean",
+        "formal/FrontierResearch/SupplyReturnSorted.lean",
+        "formal/FrontierResearch/SupplyReturnTelescope.lean",
+        "formal/FrontierResearch/SupplyReturnTranslate.lean",
+        "formal/FrontierResearch/SupplyReturnTyping.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/supply-returns.md"
       ]
     }
   ]

@@ -466,6 +466,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 normal returns
   - Next: Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?
 
+- [A116: Remove the first parameter of a candidate failure](../research/approaches/A116.md) (completed)
+  - Owner: Codex TLCA-23 supply returns
+  - Next: At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -823,6 +827,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C089: Change the declarations and keep the same five or seven nodes](../research/claims/C089.md) (established)
   - Owner: Codex TLCA-23 normal returns
   - Next: Can a normal R-sorted type supplied with closed normal arguments at convertible assignments lack any R-sorted reduct?
+
+- [C090: Which arguments can be removed from a failed substitution?](../research/claims/C090.md) (established)
+  - Owner: Codex TLCA-23 supply returns
+  - Next: At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?
 
 ## Experiments
 

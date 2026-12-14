@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Two substitution cases ruled out](research/claims/C090.md).** A normal sorted expression keeps its sort after one complete β-development if every supplied argument can use the developed declaration or a convertible, sorted chain of independent arrows with normal domains. A second proof covers higher-order functions even when one development leaves redexes. [Remaining test](formal/FrontierResearch/SupplyReturnSorted.lean) · [Checks](reviews/supply-returns.md)
+
 **[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. The [Lean proof](formal/FrontierResearch/NormalTelescopeCriterion.lean) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**
 
 [The same five or seven nodes](research/claims/C089.md) can be kept on both sides of a substitution. The source declarations must all be normal. Supply closed normal terms for the older parameters and keep the remaining variables in order at convertible declarations. Can λd:e.g e lose every reduction-only typing? [Lean](formal/FrontierResearch/NormalTelescopeSubstitution.lean) · [Checks](reviews/normal-specialization.md)
