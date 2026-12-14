@@ -59,6 +59,7 @@ import FrontierResearch.SameSubjectControl
 import FrontierResearch.TypedDiamondControl
 import FrontierResearch.DisjointProductControl
 import FrontierResearch.SortArgumentControl
+import FrontierResearch.DeferredSortControl
 namespace FrontierResearch
 open Tm
 
