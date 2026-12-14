@@ -1,0 +1,422 @@
+{
+  "at_domain": [
+    {
+      "axiom": [
+        "e",
+        "e"
+      ],
+      "pair": [
+        "e",
+        "e"
+      ],
+      "rule": [
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "axiom": [
+        "e",
+        "e"
+      ],
+      "pair": [
+        "e",
+        "q"
+      ],
+      "rule": [
+        "q",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "axiom": [
+        "q",
+        "q"
+      ],
+      "pair": [
+        "q",
+        "r"
+      ],
+      "rule": [
+        "r",
+        "q",
+        "q"
+      ]
+    }
+  ],
+  "flags": {
+    "compatible": true,
+    "functional": false,
+    "separated": true
+  },
+  "joint": [
+    {
+      "pair": [
+        "e",
+        "e"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "q",
+        "q"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "r",
+        "r"
+      ],
+      "reason": "diag"
+    },
+    {
+      "left": [
+        "e",
+        "e",
+        "e"
+      ],
+      "pair": [
+        "e",
+        "q"
+      ],
+      "reason": "product",
+      "right": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "left": [
+        "e",
+        "e",
+        "q"
+      ],
+      "pair": [
+        "q",
+        "e"
+      ],
+      "reason": "product",
+      "right": [
+        "e",
+        "e",
+        "e"
+      ]
+    }
+  ],
+  "model_sha256": {
+    "formal/FrontierResearch/SortPaths.lean": "ac51eef5cc13a1d0bc451926d0d07d77be32e4c4fbe8275e9d8e8927ed0a0c5a",
+    "supplements/CloudPilot23.lean": "9bcbfe722b83f0d3be79460c5d730161946a75910f0f74970047698db14e01bc"
+  },
+  "rule_pairs": [
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e"
+      ],
+      "left": [
+        "e",
+        "e",
+        "e"
+      ],
+      "right": [
+        "e",
+        "e",
+        "e"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e"
+      ],
+      "left": [
+        "e",
+        "e",
+        "e"
+      ],
+      "right": [
+        "e",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e",
+        "q"
+      ],
+      "left": [
+        "e",
+        "e",
+        "e"
+      ],
+      "right": [
+        "q",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e"
+      ],
+      "left": [
+        "e",
+        "e",
+        "q"
+      ],
+      "right": [
+        "e",
+        "e",
+        "e"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e"
+      ],
+      "left": [
+        "e",
+        "e",
+        "q"
+      ],
+      "right": [
+        "e",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e",
+        "q"
+      ],
+      "left": [
+        "e",
+        "e",
+        "q"
+      ],
+      "right": [
+        "q",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e",
+        "q"
+      ],
+      "left": [
+        "q",
+        "e",
+        "q"
+      ],
+      "right": [
+        "e",
+        "e",
+        "e"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "e",
+        "q"
+      ],
+      "left": [
+        "q",
+        "e",
+        "q"
+      ],
+      "right": [
+        "e",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "e",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "e"
+      ],
+      "domain_choices": [
+        "q"
+      ],
+      "left": [
+        "q",
+        "e",
+        "q"
+      ],
+      "right": [
+        "q",
+        "e",
+        "q"
+      ],
+      "witness": [
+        "q",
+        "e",
+        "q"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "q"
+      ],
+      "domain_choices": [
+        "r"
+      ],
+      "left": [
+        "r",
+        "q",
+        "q"
+      ],
+      "right": [
+        "r",
+        "q",
+        "q"
+      ],
+      "witness": [
+        "r",
+        "q",
+        "q"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "specification": {
+    "axioms": [
+      [
+        "e",
+        "e"
+      ],
+      [
+        "q",
+        "q"
+      ],
+      [
+        "r",
+        "r"
+      ]
+    ],
+    "rules": [
+      [
+        "e",
+        "e",
+        "e"
+      ],
+      [
+        "e",
+        "e",
+        "q"
+      ],
+      [
+        "q",
+        "e",
+        "q"
+      ],
+      [
+        "r",
+        "q",
+        "q"
+      ]
+    ],
+    "sorts": [
+      "e",
+      "q",
+      "r"
+    ]
+  },
+  "twin": [
+    {
+      "domains": [
+        "e",
+        "e"
+      ],
+      "pair": [
+        "e",
+        "e"
+      ]
+    },
+    {
+      "domains": [
+        "r",
+        "r"
+      ],
+      "pair": [
+        "q",
+        "q"
+      ]
+    }
+  ],
+  "verdict": {
+    "conflict": "EXCLUDED_BY_COMPATIBLE",
+    "criterion": "PASS",
+    "historical_ep": "UNKNOWN"
+  }
+}
