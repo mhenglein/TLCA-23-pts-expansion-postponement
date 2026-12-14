@@ -1,0 +1,141 @@
+% Standalone source including the references. Use Tectonic 0.17.0.
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 current-results.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\definecolor{link}{HTML}{006257}
+\usepackage[colorlinks,urlcolor=link,linkcolor=link,pdftitle={Expansion postponement: what would failure require?},pdfauthor={TLCA 23 research notes}]{hyperref}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement}
+\newcommand{\src}[2]{\href{\repo/blob/78772cb94d21630e42655d34d85afe6e6b3f7715/#1}{#2}}
+\newcommand{\claim}[2]{\src{research/claims/C#1.md}{#2}}
+\newcommand{\prooflink}[2]{\src{formal/FrontierResearch/#1.lean}{#2}}
+\newcommand{\rr}{\twoheadrightarrow}
+\newcommand{\jR}{\mathrel{\vdash_{\!R}}}
+\newcommand{\jD}{\mathrel{\vdash_{\!D}}}
+\newcommand{\st}{\mathord{\bigstar}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\small\sffamily\bfseries TLCA 23 \quad RESEARCH GUIDE \hfill 14 December 2026\par}
+{\LARGE\bfseries Expansion postponement in pure type systems\par}
+{\large What would failure require?\par}
+
+\textbf{The historical question is open.} Can every ordinary typing be
+derived using reductions and at most one final expansion, with the
+same context, subject and type? Two versions differ in the direction of the
+last arrow. The negative answer below applies only to the printed rule.
+
+\section*{Which type must reduce?}
+Take any pure type specification, with arbitrary axioms and product
+rules. Write $M\rr N$ for zero or more compatible $\beta$ contractions,
+including in annotations and under binders. Ordinary typing $D$ may
+convert an assigned type to any convertible, sorted type. In $R$ one
+may only reduce the assigned type. The other rules are unchanged,
+including the product premise at abstraction.
+
+For each $\Gamma\jD m:A$, \src{sources/README.md}{Pollack and Poll's historical
+question} asks for $\Gamma\jR m:A$ or a last inference
+\[
+ \frac{\Gamma\jR m:B\qquad \Gamma\jR A:s\qquad A\rr B}
+      {\Gamma\vdash m:A}.
+\]
+Both premises must be free of expansion throughout. The
+\href{https://tlca.di.unito.it/opltlca/problem23.pdf}{printed rule}
+instead checks $B:s$ and $B\rr A$, so it can only repeat a reduction.
+
+\textbf{A separating example.}
+In the one-sort system $\st$ with $e:e$ and product rule $(e,e,e)$,
+take $\Gamma=x:e$ and $A=(\lambda y:e.y)\,e$. Then $\Gamma\jR A:e$
+and $A\rr e$. The historical final step gives $x:A$ from $x:e$.
+In $R$ every type of $x$ must be a reduct of $e$, hence $e$ itself.
+This rules out the printed replacement. The
+\src{formal/FrontierResearch.lean}{Lean separation} instantiates
+\claim{001}{Poll's variable example}.
+
+\textbf{Why an infinite sequence is insufficient.}
+A proof plan can defer the task of sorting the type of a lambda body.
+The \src{output/pdf/finite-plans.pdf}{finite plans paper} records these
+tasks as requests. For each specification, failure is equivalent to
+a nonempty family of requests such that, for each member, \emph{every}
+plan for it lists some member of the family. The next member may depend
+on the plan. Following just one choice forever is possible even from a
+solved judgment. See the \claim{081}{plan rules} and
+\prooflink{FinitePlanTrap}{Lean equivalence}.
+
+The \src{output/pdf/active-results.pdf}{earlier result on active sorts}
+gives a sufficient condition on product rules. It leaves general
+historical postponement undecided.
+
+\textbf{Long finite checks can miss a failure.}
+The \claim{100}{two-identity theorem} is conditional. If historical
+postponement fails, then for any chosen number of complete developments
+there is a test of the stated form that keeps its original sort through
+all those rounds and later loses all possible sorts permanently.
+The witness may depend on the bound. This is a
+\prooflink{TwoActualIterate}{Lean implication}, with no actual failure
+exhibited.
+
+\newpage
+{\small\sffamily\bfseries TLCA 23 \quad RESEARCH GUIDE \hfill \href{\repo}{Current results and sources}\par}
+{\LARGE\bfseries How much can one contraction change?\par}
+
+For universal postponement the following tests use $\Omega^+$,
+the \claim{024}{fixed countable system $\Omega$} extended by a fresh sort
+$e$ with $e:e$ and rules $(s,e,e)$ and $(e,s,e)$ for every sort $s$.
+Using $\st$ instead tests postponement in $\st$ alone.
+Write $A\to B$ for a nondependent product.
+
+\textbf{A closed comparison.}
+Consider the following operators of type $B$ in $R$.
+\begin{align*}
+ B&=\Pi X:e.(X\to e)\to X\to e,\\
+ r'&=\lambda X:e.\lambda F:X\to e.\lambda y:X.F\,((\lambda v:X.v)\,y),\\
+ r&=\lambda X:e.\lambda F:X\to e.\lambda y:X.F\,y.
+\end{align*}
+For every closed $p$ with $\varnothing\jR p:B\to e$, suppose that
+\[
+ p\,r'\rr(e\to I),\qquad p\,r\rr_{\rm wh}(e\to L),
+\]
+where $I$ has an $R$ sort in the empty context. The second reduction
+stops at the first product by weak-head reduction. Must some reduct of
+$L$ have \emph{any} $R$ sort in the empty context? The
+\prooflink{PredicateBinderFinal}{Lean theorem} makes this
+\claim{107}{comparison} equivalent to the corresponding historical
+question. A \claim{108}{normal predicate} using its parameter at most
+once, counting annotations, always passes. The
+\prooflink{PredicateUseFinal}{single-use result} does not extend by this
+argument to arbitrary predicates.
+
+\textbf{A necessary failure at one binder.}
+Suppose historical postponement fails. For any prescribed bound,
+\claim{114}{the permanent loss theorem} produces a target context
+$\Gamma$ longer than that bound and a normal source telescope, a list of
+declarations sorted in $R$ in their respective prefixes.
+The source expression $E=y\,(\lambda d:e.x\,e)$ has $R$ sort $e$.
+Supply closed normal terms for an older block and preserve the remaining
+variables in order. Each supplied term has an $R$ type convertible to
+its specialized declaration. See the \claim{089}{precise supply conditions}.
+
+At an interior declaration $z:A$, let $\tau$ supply its predecessors,
+$a$ be the argument for $z$, and $q$ the list of younger arguments.
+Abstract $E$ over the younger declarations, then specialize the older
+ones by $\tau$ to obtain $b$ under $z$. Write
+\[
+ f=(\lambda z:A\tau.b)\,a,\qquad g=b[a/z].
+\]
+Some reduct of $f\,q$ has $R$ sort $e$ and retains the redex, possibly
+with reduced domain and body. Yet for \emph{every} prefix $u$ of $q$,
+including the empty one, no reduct of $g\,u$ has any $R$ type.
+The \prooflink{InteriorSupplyFrontier}{same-slot statement} uses the
+original arguments throughout. It does not require $f$ itself to be
+$R$-typable. The \prooflink{InteriorSupplyFinal}{equivalence} gives no
+unconditional example of such a loss.
+
+{\small\src{reviews/interior-supply.md}{Proof review}
+\enspace$\cdot$\enspace \src{research/problem.md}{Exact rules}
+\enspace$\cdot$\enspace \href{\repo/tree/78772cb94d21630e42655d34d85afe6e6b3f7715}{Evidence at 78772cb}
+\enspace$\cdot$\enspace \href{\repo}{Updates}\par}
+\end{document}

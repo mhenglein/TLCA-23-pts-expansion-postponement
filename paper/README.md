@@ -1,8 +1,8 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/finite-plans.pdf) · [Edit the LaTeX](finite-plans.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/finite-plans.md)
+[Start with the two-page research guide](../output/pdf/current-results.pdf) · [Edit the guide](current-results.tex) · [All papers](../README.md#working-papers) · [Latest proof discussed in the guide](../research/claims/C114.md)
 
-**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
+**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The current results link in each specialist paper leads to the repository overview. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
 ## Build the papers
 

@@ -1,5 +1,9 @@
 # TLCA 23 · Expansion postponement in pure type systems
 
+**[Start here · Expansion postponement in pure type systems (two-page PDF)](output/pdf/current-results.pdf)** · [Standalone LaTeX](paper/current-results.tex) · [Build instructions](#reproduce-the-checks)
+
+The guide explains the printed counterexample, the closed predicate comparison and the loss of typing that a historical counterexample would require. [All specialist papers](#working-papers) retain their original scope.
+
 **Can every use of conversion be replaced by reductions and at most one final expansion, keeping the exact context, term and type?**
 
 [A test with one erasing call](notes/2026-12-14-sort-marker.md) and [a characterization for polymorphic identity calls](notes/2026-12-14-identity-head.md) narrow the possible failures. The [domain replay](supplements/domain-lists/DomainLocate.lean) locates the relevant change. General expansion postponement remains open.
@@ -132,7 +136,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the latest paper use `python3.12 paper/compile.py finite-plans`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the two-page guide use `python3.12 paper/compile.py current-results`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -150,6 +154,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Research guide · What would failure require?](output/pdf/current-results.pdf) | [LaTeX](paper/current-results.tex) |
 | [Which lambda requests are unavoidable?](output/pdf/finite-plans.pdf) | [LaTeX](paper/finite-plans.tex) |
 | [Testing substitution with five nodes](output/pdf/sorted-body.pdf) | [LaTeX](paper/sorted-body.tex) |
 | [Changing a function type under a binder](output/pdf/tracked-applications.pdf) | [LaTeX](paper/tracked-applications.tex) |

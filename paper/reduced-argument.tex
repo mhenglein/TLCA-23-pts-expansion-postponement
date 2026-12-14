@@ -30,7 +30,7 @@
 \newcommand{\rel}[1]{\mathrel{\Rightarrow_{#1}}}
 \title{When a reduced argument has the required type}
 \author{TLCA 23 research notes}
-\date{Working paper, 14 December 2026}
+\date{Working paper, 14 December 2026 \quad \href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement}{\underline{Current results}}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -192,7 +192,7 @@ Poll treats normalising systems. The printed TLCA display \cite{adams} instead c
 Use \(F\ty A\to e,\ z\ty N,\ d_0\ty e\), with \(D=A,\ a=z,\ b=F\,x\) and \(I=(\lambda x\ty A.F\,x)\,z\). In each call reduce the assigned domain to \(N\). The variable \(z\) cannot match \(A\), since all its types reduce from \(N\). Neither call can change by a round. Its domain is fixed for rounds but has a distinct reduct, skipping loses \(x\), and no tree is reachable. Yet \(F\,z\) has sort \(e\) by reducing the domain of \(F\). Taking \(z\ty A\) instead restores a match with neither path.
 
 \section*{Lean verification}
-See \Lean{Pair}{33-L53}{application}, \Lean{Repair}{64-L81}{generation}, \Lean{PrefixBounds}{19-L117}{levels}, \Lean{DelayedTreeProjection}{95-L235}{projection}, \Lean{DelayedTreeTyping}{164-L257}{typing}, \Lean{PrefixCalls}{57-L141}{chains}, \Lean{PrefixMatch}{9-L114}{the theorem and both tests}, \Lean{PrefixRigid}{50-L130}{the cutoff} and \Lean{PrefixControl}{9-L124}{both controls}. At \GH{reviews/prefix-calls.md}{the reviewed revision} run \texttt{python3.12 scripts/check\_formal.py}.
+For the proof, see \Lean{Pair}{33-L53}{application}, \Lean{Repair}{64-L81}{generation}, \Lean{PrefixBounds}{19-L117}{levels}, \Lean{DelayedTreeProjection}{95-L235}{projection}, \Lean{DelayedTreeTyping}{164-L257}{typing}, \Lean{PrefixCalls}{57-L141}{chains}, \Lean{PrefixMatch}{9-L114}{the theorem and both tests}, \Lean{PrefixRigid}{50-L130}{the cutoff} and \Lean{PrefixControl}{9-L124}{both controls}. At \GH{reviews/prefix-calls.md}{the reviewed revision} run \texttt{python3.12 scripts/check\_formal.py}.
 
 \begingroup\small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}
