@@ -25,3 +25,20 @@ In a clean committed local clone with a copy of the Lake build cache, `LEAN_NUM_
 ## Independent Lean reading
 
 A separate Codex reader checked all four modules against the definition of Trap. The reader reconstructed the common reduct proof for [Drops.red](../formal/FrontierResearch/RequestSupport.lean#L23-L26), the substitution of a separately reduced argument in a reduced codomain and the strict lookup bound. The reader checked the empty suffix and empty prefix separately, the shift of the cutoff under products and lambdas and both applications in Example 2. They found no error in the necessary condition and emphasized that it does not exclude later returns to the displayed shapes along a selected path. Each plan may lead to a different member. No claim about every path is part of the theorem.
+
+## Independent paper reading
+
+A fresh reader started from [Adams](https://tlca.di.unito.it/opltlca/opltlcasu30.html) and [Poll](https://kar.kent.ac.uk/21695/), then read the [article with Appendix B](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/cb49769a8ea6336890847e9a690642843b7b528e) before any Lean or project notes. The reader checked the suffix convention, newly bound indices, lambdas in annotations, both short assignments and both two-sort examples. The historical use here is exactly as on page 1. The type to be obtained in the conclusion must reduce to the existing assignment. The printed rule takes the reverse direction.
+
+The reader requested three clarifications. Appendix B now recalls that the family contains ordinary requests and labels the application with both terms. On the proposal to select the plan according to the argument reductions, we retained the stronger statement. [Result](../formal/FrontierResearch/RequestSupport.lean#L60-L76) is by induction on **any** call plan. Its application uses the original argument. Only afterwards do we reduce the instantiated type, using the independent argument reduct. [Drops.instantiate](../formal/FrontierResearch/RequestSupport.lean#L32-L37) proves the point. The plan selection in Lemma 2 serves another purpose, to keep a whole cone inside the trap. We made these steps explicit and rechecked the changed proof against the formal argument. No objection to the theorem statement was raised.
+
+## Publication checks
+
+The [appendix revision](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/5ee47fb7d77a64739fd6d75e92ba1f525caadb52) preserves the previous TeX prefix exactly through Appendix A. All five earlier pages rendered identically at 1110 pixels on the long side. We inspected the two new pages. All 20 prior PDF URI targets remain, with seven additional ones. Of 27 distinct targets, 23 are checked paths and ranges in two ancestor revisions. The three DOI targets resolved with HTTP 200 and the TLCA PDF range returned HTTP 206. Page sizes are A4, fonts are embedded and all link rectangles are on the page.
+
+Both the clean-clone build `python3.12 paper/compile.py finite-plans` and the standalone Tectonic 0.17.0 command in the source header matched the committed PDF byte for byte.
+
+* LaTeX SHA-256 `3c84ff2f96df97658b2df8babdf9c11db39d60222616f958e9b03e5e8f347df1`
+* PDF SHA-256 `c527493a5078b7a21594992956bedf446fc065837d7e9898a43fc6741ff720b9`
+
+See [issue 117](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/117) for the final revision, clean reproduction, public readback and CI.
