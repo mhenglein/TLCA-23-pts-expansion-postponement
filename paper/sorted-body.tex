@@ -161,4 +161,63 @@ Run \texttt{python3 scripts/check\_formal.py} with Lean 4.33.1 in the \GH{README
 \bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), Problem~5.
 \bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
 \end{thebibliography}\endgroup
+\newpage
+\appendix
+\newcommand{\MapProof}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/bcf1bd065ea580625d24602fb795e7c106d98099/formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\section{When the identity exposes a product}
+
+Can we drop the requirement \(\nf(I\sigma)\) in Theorem~\ref{point}? Even one particular substitution would suffice to settle the historical question. The order matters. An earlier proof always transports, but a new product can make a different body available.
+
+\begin{theorem}\label{identity}
+The following are equivalent.
+\begin{enumerate}
+\item Historical EP holds for all specifications.
+\item In \(\Omega\), whenever the hypotheses of Theorem~\ref{point} hold and \(P(a)\) has an \(R\) type, \(\unif(I,a)\) holds with \(\nf(I\sigma)\) omitted.
+\item The following single test holds in \(\Omega\). Put \(H=\lambda z\ty e.z\) and let \(V,W\) range over expressions in \(\Gamma\). Take
+\[
+\begin{aligned}
+ \Xi&=\Gamma,F\ty e\to e,g\ty F\,W, & I&=F\,V,\\
+ \Delta&=\Gamma,g\ty H\,W, & \sigma&=[H/F].
+\end{aligned}
+\]
+Assume \(\Xi\R I\ty e\), \(\nf(I)\), \(P(g)\) has an \(R\) type in \(\Xi,k\ty\K\), and \(\sigma\) is exact from \(\Xi\) to \(\Delta\). If \(\lambda d\ty e.x\,e\) has an \(R\) type in \(\Delta,x\ty H\,V\), then \(\lambda d\ty e.g\,e\) recovers in \(\Delta\).
+\end{enumerate}
+The three statements are also equivalent with EP restricted to \(\st\) and both tests run in \(\st\).
+\end{theorem}
+
+\begin{proof}
+From the probe read off \(a\ty Y\) with \(Y\equiv I\) by Theorem~\ref{point}. Transport to the target. Ordinary conversion to \(I\sigma\) permits ordinary substitution in the new body. EP then gives the required \(R\) typing at a reduct of the assigned type. This proves 2. Take \(a=g\) and the displayed body to get 3.
+
+For the converse use \(I_0,J,W\) from the construction on page~3, writing \(I_0\) for its \(I\). Set \(V=e\to I_0\). Both \(V,W\) have \(R\) sort \(e\) and reduce to \(e\to J\). Thus \(F\,V\) and \(F\,W\) have sort \(e\) and are convertible. Their variable heads persist. Theorem~\ref{point} gives the probe typing from \(g\ty F\,W\). The map is exact since \(H\ty e\to e\) and \(g\) has precisely the substituted declaration.
+
+Reduce the assignment of \(x\) from \(H\,V\) to \(V\). Then \(x\,e\ty I_0\), and \(I_0\ty e\) gives the abstraction. By 3 the resulting normal term \(\lambda d\ty e.g\,e\) is \(R\)-typable. The first product of \(H\,W\) is \(e\to J\), after two head steps. Invert the abstraction and substitute \(e\) for \(d\). This gives some \(g\,e\ty Y\) with \(Y\) sorted. As on page~3 every such assignment lies below \(J\). Thus a reduct of \(J\) is typable. Invert at \(h\) and strengthen as before to recover the original contractum. Apply the direct-call criterion.
+\end{proof}
+
+In particular, the map introduces no new free variable. It sends one variable to a closed normal term and leaves \(g\) untouched. The new step is in its declaration. Replacing \(g\ty H\,W\) by \(g\ty W\) in an existing \(R\) derivation would itself require justification. The proof above reads the result in \(\Delta\) directly.
+
+\newpage
+\subsection{Why the time of the body proof matters}
+
+Under the hypotheses in clause 2 on \(I,a,P(a)\), suppose instead we are given \(\Gamma,x\ty I\R b\ty T\) \emph{before} the map. Theorem~\ref{point} at the identity map gives \(b[a/x]\) an \(R\) type below \(T[a/x]\). Now apply the exact map. This proves the desired conclusion for the transported derivation, even if \(I\sigma\) reduces to a product. No EP assumption is needed.
+
+\begin{proposition}
+With the premises of test 3 no ordinarily typed body in \(\Xi,x\ty I\) specializes to a term convertible to \(\lambda d\ty e.x\,e\).
+\end{proposition}
+
+\begin{proof}
+The target is normal, so confluence would give a reduction to it. Expose a lambda by weak-head steps, then expose a call of \(x\) in its body by weak-head steps. Here a step contracts at the root or in function position. This use of standardization follows from the same simulation as for products. A parallel reduction is simulated by matching variables and application nodes, descending into lambda bodies and allowing head steps before each match. In the beta case, first expose the lambda, contract, then use closure of the simulation under substitution. Iterating preserves this simulation. A match against the indicated normal form gives the two exposures.
+
+Each head step after specialization lifts to an ordinarily typed term before specialization. An old step lifts by commutation of substitution with contraction and by subject reduction. The only new root redex comes from \(F\,u\). Generation and product injectivity give \(u\) a type convertible to \(e\) and give the call a result convertible to \(e\). Convert \(u\) to \(e\) using \(e\ty e\). Its image is the contractum. This new step cannot occur in function position, since a sort cannot be convertible to a product.
+
+The exposed lambda therefore comes from an earlier lambda or from \(F\) itself. The latter gives body \(z\), with no call. In the former case generation gives an ordinary typing inside the earlier binder. Repeat the lifting there. The call of \(x\) can only come from a call of that very variable. Its typing would make \(I\) convertible to a product after weakening. Confluence and lowering the fresh indices contradict \(\nf(I)\).
+\end{proof}
+
+\begin{example}
+In \(\Omega\) take the empty prefix and
+\(V=e\to((\lambda z\ty e.e)\,e)\), \(W=(\lambda y\ty e.e\to e)\,e\).
+Neither reduces to the other. Both reduce to \(e\to e\), and the test succeeds with result type \(e\to e\). The obstruction concerns reuse of an earlier proof.
+\end{example}
+
+\subsection{Lean verification}
+Run the command on page~4 at the \MapProof{IdentityMap}{1}{appendix revision}. See the \MapProof{IdentityMap}{19-L66}{tests and transport}, \MapProof{IdentityMapFrame}{28-L45}{exact map}, \MapProof{IdentityMapTest}{37-L78}{equivalences}, \MapProof{WeakHead}{162-L199}{standardization}, \MapProof{IdentityMapReflect}{16-L136}{lifting argument} and \MapProof{IdentityMapControl}{13-L55}{example}. Lean proves sufficiency via the more general \Cite{068} criterion. It extracts a typed reduct under the actual declaration \(g\ty H\,W\) before rebuilding under \(g\ty W\). Neither open EP assertion is assumed in that direction.
 \end{document}
