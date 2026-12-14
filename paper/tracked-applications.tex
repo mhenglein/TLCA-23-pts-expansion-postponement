@@ -1,0 +1,163 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 tracked-applications.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Changing a function type under a binder | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/a29cd5912da0445f0854bbc99b03f19a7e20ca68/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\st}{\mathord{\star}}
+\newcommand{\chg}{\mathrel{\blacktriangleright}}
+\newcommand{\W}[1]{\mathrel{W_{#1}}}
+\newcommand{\tm}[1]{\mathsf{#1}}
+\title{Changing a function type under a binder}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If the type of \(x\) changes, can we still type \(\lambda d\ty e.x\,d\) using reductions alone? We give a sufficient condition on the change. The key is that substituting a variable in the result type is a renaming. A closed, well-typed argument can defeat the same rule. These results narrow two tests for expansion postponement. The general historical question remains open.
+\end{abstract}
+
+\section{The role of the argument}
+
+Fix any pure type specification. Write \(\red\) for zero or more beta reductions, including in annotations and under binders. Use capture-free substitution and identify bound renamings. In reduction-only typing \(R\), an assignment \(m\ty T\) gives \(m\ty U\) when \(T\red U\). All premises use \(R\), including the one requiring the full product at a lambda to have a sort. Section~4 relates this to the original question.
+
+In particular, the abstraction rule is
+\[
+  \frac{\Gamma,x\ty A\R b\ty B\qquad\Gamma\R\Pi x\ty A.B\ty s}
+       {\Gamma\R\lambda x\ty A.b\ty\Pi x\ty A.B}.
+\]
+Here and below \(\Pi x\ty A.B\) forms at sort \(s\) from \(A\ty p\) and \(B\ty q\) under \(x\ty A\) when \((p,q,s)\) is a rule. We write \(T\chg U\) for a restricted change proved to preserve any known \(R\) sort of \(T\). The definition is on page~2. Write \(\Gamma\R m\ty [T]\) when some \(U\) satisfies \(T\chg U\) and \(\Gamma\R m\ty U\). We call this a \emph{tracked} assignment.
+
+\begin{theorem}\label{app}
+Let \(z\) be a variable. Then
+\[
+ \frac{\Gamma\R f\ty [\Pi x\ty A.B]\qquad A\red L\qquad \Gamma\R z\ty L}
+      {\Gamma\R f\,z\ty [B[z/x]]}.
+\]
+Allowing an arbitrary argument here is false, even for closed arguments of a declared sort.
+\end{theorem}
+\begin{proof}[Proof of the rule]
+The actual type of \(f\) is \(\Pi x\ty D.Y\) with \(A\red D\) and \(B\chg Y\), by Lemma~\ref{paths}. Join \(D,L\) by confluence. Reduce both assignments to agree on that domain, keeping \(Y\) unchanged. Application gives \(Y[z/x]\). This still tracks \(B[z/x]\) because replacing \(x\) by \(z\) is a renaming. The example on page~2 proves the negative statement.
+\end{proof}
+
+\paragraph{Why track a type?}
+Given \(\Gamma,x\ty A\R b\ty[B]\) and \(\Gamma\R\Pi x\ty A.B\ty s\), choose the witness \(Y\) for \(b\). Then \(\Pi x\ty A.B\chg\Pi x\ty A.Y\) preserves sort \(s\). We can form the lambda. A mere common reduct of two codomains provides no such sorting.
+
+\newpage
+\section{Which changes preserve a sort?}
+
+We use the paths \(W_k\) of \cite{prior}, Sections 2--4. The newest variable has index zero. In a map from \(k\) to \(l\), each \(i\ge k\) must go to a variable \(j\ge l\). Other images are arbitrary. Under a structural binder the level rises by one. For example, a call may contract when its domain has no distinct reduct after any map from the current level to zero. This allows a variable at index \(i\ge k\). We recall the precise facts needed from \cite{prior}.
+
+Each \(W_k\) is a reflexive reduction path preserving \(R\) sorts. It is preserved by the indicated maps, at the new level. From \(T\W{k}U\) and \(T\red X\) one obtains \(X\W{k}V\) and \(U\red V\). A path from a product acts componentwise, at level \(k+1\) on its body. Define \(\chg\) by just two rules
+\[
+       \frac{T\W{0}U}{T\chg U}\qquad
+       \frac{B\chg Y}{(\Pi x\ty A.B)\chg(\Pi x\ty A.Y)}.
+\]
+The second rule lets us start at level zero \emph{inside} the product.
+
+\begin{lemma}\label{paths}
+The relation \(\chg\) implies reduction, preserves \(R\) sorts and admits all renamings. If \(T\chg U\) and \(T\red X\), then \(X\chg V\) and \(U\red V\) for some \(V\). If \(T=\Pi x\ty A.B\), then \(U=\Pi x\ty D.Y\) with \(A\red D\) and \(B\chg Y\).
+\end{lemma}
+\begin{proof}
+Induct on the two rules. For a path, use the facts just recalled. In extracting the codomain path, use the identity map from one to zero. For the second rule, invert a product sorting and rebuild it with the same formation rule. Lift renamings under the binder. For projection, \(X\) is a product. Keep its domain on both sides and project recursively in its body. The last assertion is immediate in this case.
+\end{proof}
+
+\paragraph{One function, two arguments.}
+Assume \(e\ty e\) and all rules \((p,e,e)\). Put \(L=(\lambda y\ty v.F\,y)\,z\). With \(v\) free let
+\[
+ B=\Pi F\ty(v\to e).\Pi z\ty v.\Pi u\ty e.L,\qquad
+ C=\Pi F\ty(v\to e).\Pi z\ty v.\Pi u\ty e.F\,z.
+\]
+Here \(v\to e\) is a product with unused binder. Set \(A=\Pi v\ty e.B\) and \(N=\Pi v\ty e.C\). Both have sort \(e\). By \cite{prior}, \(A\one N\), \(N\) is normal and every \(W_0\) path from \(A\) stays there. Yet \(A\chg N\) by descending four times, then using \(L\W{0}F\,z\).
+
+In \(q\ty N\) we have \(q\ty[A]\). Under \(d\ty e\), Theorem~\ref{app} gives \(q\,d\ty[B[d/v]]\). Thus \(\lambda d\ty e.q\,d\ty[A]\). In fact its only type is \(N\). Invert the lambda and application. Any product assigned to \(q\) reduces from its normal declaration \(N\), so the body can only have a reduct of \(C[d/v]\). This term is normal too. Forming the lambda and reducing its assignment can therefore give only \(N\).
+
+Now \(q\,A\ty C[A/v]\). Every type of \(q\,A\) reduces from this one, by inversion at \(q\) and normality of \(N\). Suppose such a type tracks \(B[A/v]\). Strip three products by Lemma~\ref{paths} and product inversion for reduction. The domains may reduce, but \(F\,z\) stays put. We need \((\lambda y\ty A.F\,y)\,z\chg F\,z\). Only the path rule could apply, and this call is fixed for \(W_0\) by \cite{prior}. Indeed its domain cannot change along a path, yet it has a distinct reduct. This prevents retaining the argument. Skipping the argument loses the required occurrence in \(F\,y\), and no tree of sorts and products is reachable. These are the only possible nonstructural rules. Structural steps leave the variable argument and body unchanged. This proves the obstruction without denying the typing of \(q\,A\).
+
+\newpage
+\section{A test on a finite proof}
+
+Take an \(R\) proof of \(\Gamma\R m\ty T\), a substitution \(\sigma\) and an \(R\)-valid target context \(\Delta\). Validity means each declaration has a sort in its preceding context. Choose the strength of the conclusion at each node. We seek \(\Delta\R m\sigma\ty U\) with
+\[
+   \tm{same}:~ T\sigma=U,\qquad
+   \tm{tracked}:~ T\sigma\chg U,\qquad
+   \tm{loose}:~ T\sigma\red U,
+\]
+respectively. Assign a strength to each source variable. Require this conclusion for every image using its declaration in the full source context. These are the image hypotheses. A finite decoration uses the following rules. We may always weaken a conclusion along the displayed order.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item An axiom gives same. A starting variable gets its specified strength. Weakening checks the previous proof with the newest image omitted. Keep the original declaration sorting at start and weakening. For each binder lift \(\sigma\) and give the new variable strength same.
+\item Formation needs both premises loose and gives same. Abstraction needs the full product proof loose. Check the body at same or tracked. Give the lambda that strength.
+\item Application needs a loose argument. Give it the strength of the function. For tracked require the argument \emph{after} \(\sigma\) to be a variable.
+\item A reduction of the assignment preserves the strength.
+\end{enumerate}
+
+\begin{theorem}\label{replay}
+Under the image hypotheses every such decoration gives the stated conclusion.
+\end{theorem}
+\begin{proof}
+Induct on the decoration. Use validity for an axiom, the image hypothesis at start, and the restricted list of images for weakening. When extending the target by a sorted domain, the new variable has its exact assignment. Weaken the older typings and rename the corresponding relations.
+
+At formation a loose sort is exact since a sort cannot reduce. Check the domain first, extend and check the codomain. Apply the original rule. At abstraction recover the exact product sorting first. Invert it for the domain, extend and apply induction to the body. Use the original substituted product for same and the argument on page~1 for tracked.
+
+At application use Theorem~\ref{app} for tracked. For same, reduce only the assigned domain of the function to the new type of the argument. For loose, invert the product reduction, join the two domain reducts and substitute the actual argument in the codomain reduction. Finally, project a trailing assignment reduction by equality, Lemma~\ref{paths} or confluence according to the strength. This also proves the weakening of conclusions since the three relations are nested.
+\end{proof}
+
+With all images exact, every proof admits a same decoration. Induct on its last rule, weakening to loose for an argument or sort premise as needed. The earlier marked-variable test in \Cite{055} gives a loose decoration when all marked images are exact. Simultaneously prove same for a passing head by following the function child at application.
+
+For example, \((\lambda x\ty A.\lambda d\ty e.x\,d)\,q\) has type \(A\) by reducing the assigned outer domain to \(N\). Substitute \(q\) for \(x\) with tracked strength. The application in the inner lambda uses the variable \(d\). Its product premise \(A\ty e\) is closed and has a same decoration. This works although \(q\) cannot have the earlier type \(A\).
+
+\newpage
+\section{Expansion postponement}
+
+Ordinary \(D\) adds conversion from \(m\ty B\) to \(m\ty T\) given \(T\ty s\) and beta conversion of \(B,T\). Pollack's question \cite{pollack,poll} asks whether \(\Gamma\D m\ty T\) always gives \(\Gamma\R m\ty T\) or
+\[
+                  \Gamma\R m\ty B,\qquad \Gamma\R T\ty s,\qquad T\red B .
+\]
+Poll treats normalising systems. The printed replacement \cite{adams} checks \(B\ty s\) and \(B\red T\), repeating reduction. In the one-sort system \(\st\ty\st\) with rule \((\st,\st,\st)\), ordinary conversion gives \(x\ty(\lambda y\ty\st.y)\,\st\) under \(x\ty\st\). The printed rules can only assign \(x\) the sort \(\st\).
+
+\paragraph{Two sufficient tests.}
+For \((\lambda x\ty A.b)\,a\) put \(J=b[a/x]\). Call a proof prepared at \(B\) if for some \(b',c,D,X\) and strength \(r\)
+\[
+ b\red b',\quad a\red c,\quad A\W{0}D,\quad D\mathrel{r}X,\quad\Gamma\R c\ty X
+\]
+and \(\Gamma,x\ty D\R b'\ty B\) has a loose decoration for substitution of \(c\). Here \(r\) denotes the corresponding relation on page~3. Give \(x\) strength \(r\) and earlier variables same. Theorem~\ref{replay} types \(b'[c/x]\), a reduct of \(J\), at a reduct of \(B[c/x]\).
+
+In the direct-call test \cite{tests}, an \(R\)-typed call must give some \(R\)-typable reduct of \(J\). Any prepared proof suffices. So does a \(W_0\) path from the call to a reduct of \(J\) by typing preservation up to a reduced assignment \cite{prior}. Thus it suffices to treat calls lacking both. No relation between \(B[c/x]\) and the original call's assignment is assumed.
+
+In the five-node test \cite{tests}, let \(W=(\lambda x\ty A.\Pi u\ty e.b)\,a\), with \(u\) unused. Suppose \(W,I\) have \(R\) sort \(e\) and \(I\one J\) in one compatible step. Can we type \(\lambda d\ty e.g\,e\) by \(R\) under \(g\ty W\)? A proof prepared at \(e\) for \(b\) gives \(b'[c/x]\) of sort \(e\) since a sort cannot reduce. Reduce the assignment of \(g\,e\) from \(J\) to this term. Its sorting gives the full product premise. Thus in addition to the three exclusions of \cite{prior} we can exclude prepared proofs at \(e\). The earlier exclusions rule out an \(a\red c\) with \(\Gamma\R c\ty D\) and \(A\W{0}D\), a path \(W\W{0}\Pi x\ty X.Y\), and any \(I\W{0}Z\) with \(J\red Z\).
+
+Each residual question in the fixed system \(\Omega\) of \cite{tests} is equivalent to historical postponement for all specifications. In \(\st\) it tests only that system. Indeed, a solution for all inputs covers the restricted inputs. The preceding arguments give the converse by handling every omitted case. Both systems have \(e\ty e\) and all rules \((p,e,e)\) with \(e=\st\) in the latter.
+
+\section*{Lean verification}
+At \GH{reviews/variable-arguments.md}{the reviewed revision} run \texttt{python3.12 scripts/check\_formal.py}. See \Lean{VariableArgument}{12-L89}{changes}, \Lean{VariableArgumentDemand}{62-L89}{application}, \Lean{VariableArgumentBoundary}{13-L46}{the obstruction}, \Lean{VariableArgumentControl}{33-L90}{the variable example}, \Lean{VariableArgumentReplay}{11-L111}{replay}, \Lean{VariableArgumentPlan}{12-L65}{exact images} and \Lean{VariableArgumentTest}{15-L110}{the two tests}.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{prior} TLCA 23 research notes. \GH{output/pdf/reduced-argument.pdf}{When a reduced argument has the required type}, \Cite{075}.
+\bibitem{tests} TLCA 23 research notes. \Cite{001}, \Cite{024}, \Cite{029}, \Cite{055}, \Cite{068}, \Cite{076}.
+\end{thebibliography}\endgroup
+\end{document}
