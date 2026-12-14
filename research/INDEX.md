@@ -526,6 +526,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 normal loss
   - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
 
+- [A131: Follow the final type variable](../research/approaches/A131.md) (completed)
+  - Owner: Codex TLCA-23 polymorphic returns
+  - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
+
+- [A132: One prescribed predicate application](../research/approaches/A132.md) (completed)
+  - Owner: Codex TLCA-23 fixed predicate
+  - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
+
+- [A133: A single predicate in a fixed context](../research/approaches/A133.md) (completed)
+  - Owner: Codex TLCA-23 predicate binder
+  - Next: Can a failed comparison always be witnessed by a normal predicate?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -943,6 +955,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C104: Normal forms at the first permanent loss](../research/claims/C104.md) (established)
   - Owner: Codex TLCA-23 normal loss
   - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
+
+- [C105: Substitution at polymorphic arrow trees](../research/claims/C105.md) (established)
+  - Owner: Codex TLCA-23 polymorphic returns
+  - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
+
+- [C106: One fixed declaration and a fixed unary identity](../research/claims/C106.md) (established)
+  - Owner: Codex TLCA-23 fixed predicate
+  - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
+
+- [C107: One predicate tests both the sixth round and historical postponement](../research/claims/C107.md) (established)
+  - Owner: Codex TLCA-23 predicate binder
+  - Next: Can a failed comparison always be witnessed by a normal predicate?
 
 ## Experiments
 

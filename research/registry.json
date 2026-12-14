@@ -4905,6 +4905,93 @@
       ]
     },
     {
+      "id": "A131",
+      "title": "Follow the final type variable",
+      "status": "completed",
+      "owner": "Codex TLCA-23 polymorphic returns",
+      "path": "research/approaches/A131.md",
+      "next_step": "Can transport follow a term argument whose type is itself a supplied type parameter?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C097",
+        "C099",
+        "C100",
+        "C104"
+      ],
+      "evidence": [
+        "research/claims/C105.md",
+        "formal/FrontierResearch/PolyReturnBoundary.lean",
+        "formal/FrontierResearch/PolyReturnControl.lean",
+        "formal/FrontierResearch/PolyReturnFinal.lean",
+        "formal/FrontierResearch/PolyReturnProject.lean",
+        "formal/FrontierResearch/PolyReturnSix.lean",
+        "formal/FrontierResearch/PolyReturnTrees.lean",
+        "formal/FrontierResearch/PolyReturnUse.lean",
+        "formal/FrontierResearch/PolyReturnWatch.lean"
+      ],
+      "reviews": [
+        "reviews/poly-return.md"
+      ]
+    },
+    {
+      "id": "A132",
+      "title": "One prescribed predicate application",
+      "status": "completed",
+      "owner": "Codex TLCA-23 fixed predicate",
+      "path": "research/approaches/A132.md",
+      "next_step": "Can a fixed declaration capture Six on normal subjects and full EP without that restriction?",
+      "depends_on": [
+        "C095",
+        "C096",
+        "C103",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "research/claims/C106.md",
+        "formal/FrontierResearch/FixedPredicate.lean",
+        "formal/FrontierResearch/FixedPredicateFinal.lean",
+        "formal/FrontierResearch/FixedPredicateIdentity.lean",
+        "formal/FrontierResearch/FixedPredicateOnce.lean",
+        "formal/FrontierResearch/FixedPredicateTests.lean",
+        "formal/FrontierResearch/FixedPredicateTrack.lean"
+      ],
+      "reviews": [
+        "reviews/fixed-predicate.md"
+      ]
+    },
+    {
+      "id": "A133",
+      "title": "A single predicate in a fixed context",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate binder",
+      "path": "research/approaches/A133.md",
+      "next_step": "Can a failed comparison always be witnessed by a normal predicate?",
+      "depends_on": [
+        "C089",
+        "C096",
+        "C103",
+        "C104",
+        "C105",
+        "C106"
+      ],
+      "evidence": [
+        "research/claims/C107.md",
+        "formal/FrontierResearch/PredicateBinderBoundary.lean",
+        "formal/FrontierResearch/PredicateBinderCompare.lean",
+        "formal/FrontierResearch/PredicateBinderDirect.lean",
+        "formal/FrontierResearch/PredicateBinderFinal.lean",
+        "formal/FrontierResearch/PredicateBinderTests.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-binder.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6467,6 +6554,127 @@
       ],
       "reviews": [
         "reviews/normal-loss.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "Substitution at polymorphic arrow trees",
+      "status": "established",
+      "owner": "Codex TLCA-23 polymorphic returns",
+      "path": "research/claims/C105.md",
+      "next_step": "Can transport follow a term argument whose type is itself a supplied type parameter?",
+      "depends_on": [
+        "A131",
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C097",
+        "C099",
+        "C100",
+        "C104"
+      ],
+      "evidence": [
+        "research/claims/C105.md",
+        "formal/FrontierResearch/PolyReturn.lean",
+        "formal/FrontierResearch/PolyReturnAddress.lean",
+        "formal/FrontierResearch/PolyReturnApply.lean",
+        "formal/FrontierResearch/PolyReturnBoundary.lean",
+        "formal/FrontierResearch/PolyReturnChain.lean",
+        "formal/FrontierResearch/PolyReturnConsume.lean",
+        "formal/FrontierResearch/PolyReturnControl.lean",
+        "formal/FrontierResearch/PolyReturnFinal.lean",
+        "formal/FrontierResearch/PolyReturnProject.lean",
+        "formal/FrontierResearch/PolyReturnScheme.lean",
+        "formal/FrontierResearch/PolyReturnSeparate.lean",
+        "formal/FrontierResearch/PolyReturnSix.lean",
+        "formal/FrontierResearch/PolyReturnSpine.lean",
+        "formal/FrontierResearch/PolyReturnSupply.lean",
+        "formal/FrontierResearch/PolyReturnTrace.lean",
+        "formal/FrontierResearch/PolyReturnTrees.lean",
+        "formal/FrontierResearch/PolyReturnUse.lean",
+        "formal/FrontierResearch/PolyReturnWatch.lean"
+      ],
+      "reviews": [
+        "reviews/poly-return.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "One fixed declaration and a fixed unary identity",
+      "status": "established",
+      "owner": "Codex TLCA-23 fixed predicate",
+      "path": "research/claims/C106.md",
+      "next_step": "Can a fixed declaration capture Six on normal subjects and full EP without that restriction?",
+      "depends_on": [
+        "A132",
+        "C095",
+        "C096",
+        "C103",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "research/claims/C106.md",
+        "formal/FrontierResearch/FixedPredicate.lean",
+        "formal/FrontierResearch/FixedPredicateActual.lean",
+        "formal/FrontierResearch/FixedPredicateAfter.lean",
+        "formal/FrontierResearch/FixedPredicateCriterion.lean",
+        "formal/FrontierResearch/FixedPredicateEquivalence.lean",
+        "formal/FrontierResearch/FixedPredicateExact.lean",
+        "formal/FrontierResearch/FixedPredicateFinal.lean",
+        "formal/FrontierResearch/FixedPredicateFrame.lean",
+        "formal/FrontierResearch/FixedPredicateIdentity.lean",
+        "formal/FrontierResearch/FixedPredicateLoss.lean",
+        "formal/FrontierResearch/FixedPredicateOnce.lean",
+        "formal/FrontierResearch/FixedPredicateParameters.lean",
+        "formal/FrontierResearch/FixedPredicateRecover.lean",
+        "formal/FrontierResearch/FixedPredicateShort.lean",
+        "formal/FrontierResearch/FixedPredicateSpine.lean",
+        "formal/FrontierResearch/FixedPredicateTest.lean",
+        "formal/FrontierResearch/FixedPredicateTests.lean",
+        "formal/FrontierResearch/FixedPredicateTrack.lean",
+        "formal/FrontierResearch/FixedPredicateTyping.lean",
+        "formal/FrontierResearch/FixedPredicateUnary.lean"
+      ],
+      "reviews": [
+        "reviews/fixed-predicate.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "One predicate tests both the sixth round and historical postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate binder",
+      "path": "research/claims/C107.md",
+      "next_step": "Can a failed comparison always be witnessed by a normal predicate?",
+      "depends_on": [
+        "A133",
+        "C089",
+        "C096",
+        "C103",
+        "C104",
+        "C105",
+        "C106"
+      ],
+      "evidence": [
+        "research/claims/C107.md",
+        "formal/FrontierResearch/PredicateBinder.lean",
+        "formal/FrontierResearch/PredicateBinderBoundary.lean",
+        "formal/FrontierResearch/PredicateBinderCompare.lean",
+        "formal/FrontierResearch/PredicateBinderDirect.lean",
+        "formal/FrontierResearch/PredicateBinderExact.lean",
+        "formal/FrontierResearch/PredicateBinderFeed.lean",
+        "formal/FrontierResearch/PredicateBinderFinal.lean",
+        "formal/FrontierResearch/PredicateBinderHead.lean",
+        "formal/FrontierResearch/PredicateBinderIdentity.lean",
+        "formal/FrontierResearch/PredicateBinderNormal.lean",
+        "formal/FrontierResearch/PredicateBinderTests.lean",
+        "formal/FrontierResearch/PredicateBinderTyping.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-binder.md"
       ]
     }
   ]
