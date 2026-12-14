@@ -101,8 +101,9 @@ def ProductsOnly (P : Spec S) (Γ : List (Tm S)) (A : Tm S) :=
   ∀ ⦃Δ σ⦄, MapTo P .ordinary Γ Δ σ → Keeps 0 0 σ →
     ∀ ⦃U X Y⦄, ListAt P Δ (A.sub σ) U → Red U (pi X Y) → ∃ V, Red U V ∧ Bare V
 
-/-- If Q041 fails, a nonempty list leads to an inhabited endpoint.
-    Every reduct is an application at an active sort and contains a lambda. -/
+/-- Suppose the Q041 product test holds but Safe fails. In a positive
+    extension of the same prefix, a nonempty list reaches an inhabited
+    endpoint. Each reduct is an application containing a lambda. -/
 theorem terminal (prod : Red A (pi L Y)) (test : ProductsOnly P Γ A)
     (bad : Miss P Γ A) :
     ∃ Δ k σ X B a U q, MapTo P .ordinary Γ Δ σ ∧ Over 0 k Γ Δ σ ∧ 0 < k ∧
