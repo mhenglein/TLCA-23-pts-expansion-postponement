@@ -1,11 +1,11 @@
 import Lean
-import FrozenChain
+import FrozenStart
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch, `FrozenMark, `FrozenProject, `FrozenEnv, `FrozenCarry, `FrozenChain] do
+  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch, `FrozenMark, `FrozenProject, `FrozenEnv, `FrozenCarry, `FrozenChain, `FrozenLocal, `FrozenRepeat, `FrozenPack, `FrozenStart] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -80,3 +80,22 @@ open Lean
 #print axioms FrontierResearch.Frozen.infinite
 #print axioms FrontierResearch.Frozen.chain
 #print axioms FrontierResearch.Frozen.kept
+#print axioms FrontierResearch.Frozen.Shift.put
+#print axioms FrontierResearch.Frozen.outside
+#print axioms FrontierResearch.Frozen.reentry
+#print axioms FrontierResearch.Frozen.noLocalAnswer
+#print axioms FrontierResearch.Frozen.Witness.context
+#print axioms FrontierResearch.Frozen.fromLocal
+#print axioms FrontierResearch.Frozen.rebound
+#print axioms FrontierResearch.Frozen.stationary
+#print axioms FrontierResearch.Frozen.packed
+#print axioms FrontierResearch.Frozen.packedSite
+#print axioms FrontierResearch.Frozen.result
+#print axioms FrontierResearch.Frozen.after
+#print axioms FrontierResearch.Frozen.before
+#print axioms FrontierResearch.Frozen.extendWitness
+#print axioms FrontierResearch.Frozen.packUnique
+#print axioms FrontierResearch.Frozen.packTerminal
+#print axioms FrontierResearch.Frozen.alone
+#print axioms FrontierResearch.Frozen.onlyFirst
+#print axioms FrontierResearch.Frozen.enter
