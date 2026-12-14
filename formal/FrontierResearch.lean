@@ -90,6 +90,7 @@ import FrontierResearch.AppliedHoleFinal
 import FrontierResearch.FreshAppliedFinal
 import FrontierResearch.TwoActualIterate
 import FrontierResearch.LastCallFinal
+import FrontierResearch.SortInputsFinal
 namespace FrontierResearch
 open Tm
 
