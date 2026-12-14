@@ -291,3 +291,9 @@ Both sufficient tests preserve cofinal sorting after substitution in an arbitrar
 [C090](../research/claims/C090.md) · [Higher-order arguments](FrontierResearch/SupplyReturnCofinal.lean) · [Last argument unrestricted](FrontierResearch/SupplyReturnTelescope.lean) · [Mixed assignments](FrontierResearch/SupplyReturnMixedTyping.lean) · [First missed lookup](FrontierResearch/SupplyReturnGap.lean) · [Closed case](FrontierResearch/SupplyReturnCriterion.lean) · [Five and Seven](FrontierResearch/SupplyReturnReduction.lean) · [Sorted instance](FrontierResearch/SupplyReturnSorted.lean) · [Review](../reviews/supply-returns.md)
 
 The independent-arrow argument gives a normal reduct at the original sort when all arguments are allowed and the two sort rules of C088 hold with e:e. The mixed assignment argument works in any specification and preserves the sort after one complete development. The remaining tests in Ω⁺ and ★ retain every lower bound on the length of the target. [A checked success](FrontierResearch/SupplyReturnResidual.lean) meets all the remaining hypotheses of Five at lower bound zero.
+
+## Dependent applications
+
+[C091](../research/claims/C091.md) · [Convertible assignments](FrontierResearch/DependentTransport.lean) · [Derivation paths](FrontierResearch/DependentTransportTyping.lean) · [Syntax induction](FrontierResearch/DependentTransportNormalize.lean) · [First declaration](FrontierResearch/DependentTransportFirst.lean) · [Returned type](FrontierResearch/DependentTransportReturn.lean) · [Equivalences](FrontierResearch/DependentTransportCriterion.lean) · [Review](../reviews/dependent-transport.md)
+
+The new restriction excludes [the last C090 control](FrontierResearch/DependentTransportControl.lean). A blocked abstraction on a derivation path refutes historical EP. Failure to normalize at a call in the syntax walk is only necessary for the fixed tests to fail. The raw return is R-sorted and might lack a normal form.

@@ -4553,6 +4553,29 @@
       ]
     },
     {
+      "id": "A117",
+      "title": "Carry a changed assignment through dependent applications",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent transport",
+      "path": "research/approaches/A117.md",
+      "next_step": "Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?",
+      "depends_on": [
+        "C087",
+        "C088",
+        "C089",
+        "C090"
+      ],
+      "evidence": [
+        "research/claims/C091.md",
+        "formal/FrontierResearch/DependentTransportControl.lean",
+        "formal/FrontierResearch/DependentTransportCriterion.lean",
+        "formal/FrontierResearch/DependentTransportNormalize.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-transport.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5599,6 +5622,44 @@
       ],
       "reviews": [
         "reviews/supply-returns.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "What must go wrong inside a declaration?",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent transport",
+      "path": "research/claims/C091.md",
+      "next_step": "Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?",
+      "depends_on": [
+        "A117",
+        "C087",
+        "C088",
+        "C089",
+        "C090"
+      ],
+      "evidence": [
+        "research/claims/C091.md",
+        "formal/FrontierResearch/DependentTransport.lean",
+        "formal/FrontierResearch/DependentTransportBinder.lean",
+        "formal/FrontierResearch/DependentTransportCall.lean",
+        "formal/FrontierResearch/DependentTransportCheck.lean",
+        "formal/FrontierResearch/DependentTransportControl.lean",
+        "formal/FrontierResearch/DependentTransportCriterion.lean",
+        "formal/FrontierResearch/DependentTransportFirst.lean",
+        "formal/FrontierResearch/DependentTransportFixed.lean",
+        "formal/FrontierResearch/DependentTransportLoss.lean",
+        "formal/FrontierResearch/DependentTransportNormalize.lean",
+        "formal/FrontierResearch/DependentTransportPath.lean",
+        "formal/FrontierResearch/DependentTransportRealize.lean",
+        "formal/FrontierResearch/DependentTransportReturn.lean",
+        "formal/FrontierResearch/DependentTransportSpine.lean",
+        "formal/FrontierResearch/DependentTransportSupply.lean",
+        "formal/FrontierResearch/DependentTransportTrace.lean",
+        "formal/FrontierResearch/DependentTransportTyping.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-transport.md"
       ]
     }
   ]

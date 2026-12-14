@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[What must go wrong inside a declaration?](research/claims/C091.md)** Convertible assignments survive dependent applications. A failure of the fixed tests requires a call in a source declaration with normal operands at a sorted normal product. Its argument must be a lambda outside the earlier sufficient classes. Losing a normal form alone cannot decide the question. [Lean](formal/FrontierResearch/DependentTransportCriterion.lean) · [Checks](reviews/dependent-transport.md)
+
 **[Two substitution cases ruled out](research/claims/C090.md).** A normal sorted expression keeps its sort after one complete β-development if every supplied argument can use the developed declaration or a convertible, sorted chain of independent arrows with normal domains. A second proof covers higher-order functions even when one development leaves redexes. [Remaining test](formal/FrontierResearch/SupplyReturnSorted.lean) · [Checks](reviews/supply-returns.md)
 
 **[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. The [Lean proof](formal/FrontierResearch/NormalTelescopeCriterion.lean) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**

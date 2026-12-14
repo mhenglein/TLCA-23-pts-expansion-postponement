@@ -470,6 +470,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 supply returns
   - Next: At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?
 
+- [A117: Carry a changed assignment through dependent applications](../research/approaches/A117.md) (completed)
+  - Owner: Codex TLCA-23 dependent transport
+  - Next: Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -831,6 +835,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C090: Which arguments can be removed from a failed substitution?](../research/claims/C090.md) (established)
   - Owner: Codex TLCA-23 supply returns
   - Next: At the first missed lookup, can the actual and its application spine be assigned compatible reducts through the dependent codomain?
+
+- [C091: What must go wrong inside a declaration?](../research/claims/C091.md) (established)
+  - Owner: Codex TLCA-23 dependent transport
+  - Next: Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?
 
 ## Experiments
 
