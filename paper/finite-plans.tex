@@ -381,4 +381,91 @@ Use the two-sort system of page~7 and declare \(f\ty\Pi z\ty e.(\lambda y\ty e.y
 
 \subsection{Lean verification}
 Use page~4's command at the \ReturnProof{FailedReturn}{1}{new revision}. See \ReturnProof{FailedReturn}{10-L77}{inference}, \ReturnProof{FailedReturnSite}{12-L100}{sites and witnesses}, \ReturnProof{FailedReturnApplied}{18-L75}{normal calls}, \ReturnProof{FailedReturnChain}{14-L79}{bounded segments}, \ReturnProof{FailedReturnPolicy}{17-L89}{policies and paths} and \ReturnProof{FailedReturnControl}{14-L69}{the two traces and a sorted term without a normal form}.
+\newcommand{\InputProof}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/c6e90246a0ee635ca37bed0cd72f2b755815d4bb/formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newpage
+\section{A normal lambda input or a type without a normal form}\label{lambda-input}
+
+Suppose an application returns a type we cannot sort. Where along the chain of applications did we lose the last chance to find a sort? In a fixed context call \(W\) \emph{cofinally sorted} if
+\[
+  W\red V\quad\Longrightarrow\quad
+  \exists U,s \quad V\red U,\qquad \G\R U\ty s .
+\]
+The sort can vary. This property passes to reducts and back to predecessors. For the latter direction join any prescribed reduction with the given reduct and apply the property at the join. In particular reducing an assigned type never changes this property. A term is \emph{unsorted} here if it has no \(R\) sort in the given context.
+
+\begin{theorem}\label{inputs}
+Fix a specification and any natural number \(l\). Historical EP fails if and only if at least one of the following situations occurs in some context \(\G\) of length greater than \(l\).
+\begin{enumerate}
+\item \emph{Loss of all sorts.} \(\G\R W\ty q\), \(W\red C\), \(\G\R b\ty C\), and \(C\) has no normal form. Every reduct of \(C\) is unsorted.
+\item \emph{Different sorts.} A cofinally sorted product \(H\) has no normal form. We have \(\G\R b\ty H\), \(\G\R H\ty t\), \(\G\D H\ty q\) with \(t\ne q\), and no reduct of \(H\) has \(R\) sort \(q\).
+\item \emph{Normal application.} \(f\,a\) is normal and \(a\) is a lambda. For a cofinally sorted product \(H=\Pi x\ty A.B\) we have
+\[
+  \G\R f\ty H,\qquad \G\R a\ty A,\qquad \G\R H\ty s.
+\]
+The instance \(B[a/x]\) has an unsorted normal form \(N\).
+\end{enumerate}
+In a functional specification only cases 1 and 3 are needed.
+\end{theorem}
+
+Only the application and the final \(N\) must be normal in case 3. The product, the instance and the declarations can contain redexes. We impose no bound on the number of arguments in \(f\). We do not assert that the three cases are disjoint.
+
+\begin{proof}[Proof of sufficiency]
+In case 3 invert product formation and substitute to obtain an \(R\) sort for \(B[a/x]\). In cases 1 and 3 soundness of \(R\) and ordinary subject reduction give ordinary sorts for \(C\) and \(N\), respectively. In case 2 we are given the ordinary sorting at the missing sort. EP would give each exact \(R\) sorting since sorts cannot reduce. Functionality means unique axiom outputs and unique rule outputs for fixed inputs. Induction on a subject gives uniqueness of ordinary types up to conversion. Use generation and functionality for sorts and products, lookup for variables, the body comparison at lambdas and product injectivity at applications. Thus case 2 is impossible under functionality.
+\end{proof}
+
+\paragraph{Starting the converse.}
+Try to infer an \(R\) type below each ordinary assignment by induction on its proof. Success gives EP by ordinary type correctness and exactness at sorts, as on page~3. Use the usual rules at sorts, declarations, weakening and formation. In conversion join the target with the inferred type and reduce the latter. In application the inferred product has a reduced domain. Join it with the inferred argument type, reduce both assignments and apply. The instantiated codomain still reduces as required. Only abstraction remains.
+
+\newpage
+\subsection{Two ways a sort can be lost}
+
+At abstraction the inductions give an \(R\)-sorted product \(\Pi x\ty A.W\) and a body typing \(b\ty C\) in \(R\) with \(W\red C\). Invert formation to get \(W\ty q\) in \(R\). If \(C\red U\) and \(U\) has \(R\) sort \(q\), reduce the body's assignment to \(U\), reuse the rule and abstract. Thus failure of EP supplies such data with no such \(U\). Ordinary subject reduction still gives \(C\ty q\).
+
+Call \(C\) \emph{blocked} at \(q\) if \(\G\D C\ty q\) but no reduct of \(C\) has \(R\) sort \(q\).
+
+\begin{lemma}\label{mismatch}
+Suppose \(\G\R b\ty C\) and \(C\) is blocked at \(q\) but cofinally sorted. Then case 2 of Theorem~\ref{inputs} occurs in this context.
+\end{lemma}
+\begin{proof}
+A normal form of \(C\) would have some \(R\) sort by cofinality and hence \(R\) sort \(q\) by ordinary subject reduction and Lemma~\ref{normalsort}. Thus \(C\) has no normal form. Choose any reduct with an \(R\) sort. It has two different ordinary sorts.
+
+We recall why this forces a sort or product reduct. Compare any two ordinary typings of one subject. Either the assignments are convertible, or the subject reduces to a string of lambdas ending in a sort or product. In the latter case the assignments are convertible to corresponding strings of products over those domains ending in sorts. The string can be empty. This conclusion is stable under substitution, by compatibility of reduction and conversion.
+
+Induct on the subject, using generation. Variables have unique declarations. Sorts and products give the empty string. At a lambda prefix its binder to the comparison of the two body typings. At an application compare the typings of the function. Convertible product types give convertible results. In the other case the string must be nonempty since products cannot convert to sorts. Expose the first lambda and contract it. Substitute the actual argument in the comparison after its first binder. This gives the required result since convertible products have convertible codomains. Finally, for two distinct sort assignments the resulting string must be empty.
+
+A sort reduct of \(C\) would have \(R\) sort \(q\) by ordinary subject reduction and axiom generation in the \(R\)-valid context. Hence we reach a product. Apply cofinality again. The further \(R\)-sorted product is still blocked, has no normal form and still types \(b\) by reduction of its assignment.
+\end{proof}
+
+\begin{lemma}\label{neutralinput}
+Let \(\Pi x\ty A.B\) be cofinally sorted and let \(\G\R a\ty A\). If \(a\) is normal and is not a lambda, then \(B[a/x]\) is cofinally sorted.
+\end{lemma}
+\begin{proof}
+Every reduct of \(B[a/x]\) is \(B'[a/x]\) for some \(B\red B'\). Indeed substituted copies, also under binders, cannot reduce. A redex spanning a copy would require the copy itself to be a lambda. Thus each step lifts, with the contractum given by composition of substitutions. Now choose an \(R\)-sorted reduct \(\Pi x\ty A'.B''\) of \(\Pi x\ty A.B'\). Invert formation. Reduce the assignment of \(a\) to \(A'\) and instantiate the codomain typing. This gives an \(R\) sort for \(B''[a/x]\) as required.
+\end{proof}
+
+\newpage
+\subsection{The first loss in a normal call}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{inputs}]
+The \InputProof{Repair}{94-L117}{abstraction argument} above gives
+\[
+  \G\R W\ty q,\qquad W\red C,\qquad \G\R b\ty C,\qquad
+  C\text{ blocked at }q .
+\]
+Extend by a fresh variable of type \(W\) as often as needed. A sorting below the weakened \(C\) strengthens back. Reduction introduces no new free variables. To see strengthening, retain the old declarations and any binders introduced inside the term. Induct on the \(R\) typing of a subject using only these declarations. Its assignment uses only retained variables too, and both transport to the smaller context. Lookup uses closure of retained declarations. Reduction preserves support, and application uses substitution. At abstraction first restrict the product proof to license the retained binder, then the body proof. Formation is similar. At weakening discard the added declaration if omitted, and otherwise restrict both premises. The target context is valid throughout.
+
+Beyond \(l\) minimize the length of a covering prefix \(G\) of \(C\) over all displayed data. There is no last-binder condition. If \(C\) has no normal form, cofinal sorting gives case 2 by Lemma~\ref{mismatch}. Failing that, choose a reduct below which all sorts are lost, giving case 1.
+
+Suppose \(C\) has normal form \(m\). It is still blocked. The occurrence argument on page~11 uses only ordinary sorting of \(m\), failure of its exact \(R\) sorting and context validity. It gives a normal variable spine with a blocked assignment at a lambda body in a longer context. If this assignment is cofinally sorted use Lemma~\ref{mismatch}.
+
+Otherwise follow the actual \(R\) typings from head to result as on page~12. The head's declaration is cofinally sorted. A local declaration is normal since it is in the normal syntax. Each lookup has an \(R\) sort by validity. The original suffix cannot occur since reduction preserves support. For a head in \(G\) the declaration uses only \(G^-\). Loss of all sorts below it would violate minimality, taking the variable as inhabitant and its declaration as sorted precursor.
+
+Take the first application \(f\,a\) at which cofinal sorting is lost. The product assignment was cofinally sorted, so Lemma~\ref{neutralinput} forces \(a\) to be a lambda. Choose an \(R\)-sorted product reduct, still cofinally sorted. Reduce the assignments of \(f\) and \(a\) to this product and its domain. Its codomain instance \(W'\) has an \(R\) sort by substitution. It is a reduct of the original instance and still lacks cofinal sorting. Choose \(W'\red V\) below which every sort is lost. If \(V\) has no normal form, case 1 holds with inhabitant \(f\,a\). Otherwise its normal form gives case 3.
+\end{proof}
+
+\begin{example}
+Use page~7's system, \(I=\lambda z\ty e.z\) and \(f\ty\Pi x\ty(e\to e).x\,e\). The normal call \(f\,I\) returns \(I\,e\red e\). This contraction cannot lift to \(x\,e\), which is normal. Yet \(e\) has both sorts, so this is no witness for case 3.
+\end{example}
+
+\subsection{Lean verification}
+Use page~4's command at the \InputProof{LambdaInput}{1}{new revision}. See \InputProof{LambdaInput}{12-L113}{the minimum and substitution}, \InputProof{Thin}{74-L131}{strengthening}, \InputProof{SortWitness}{11-L92}{sort comparison}, \InputProof{LambdaInputSite}{11-L96}{the first loss}, \InputProof{LambdaInputCriterion}{12-L122}{both equivalences} and \InputProof{LambdaInputControl}{12-L43}{the example}.
 \end{document}
