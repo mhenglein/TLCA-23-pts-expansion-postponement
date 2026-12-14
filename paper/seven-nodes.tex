@@ -1,0 +1,161 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 seven-nodes.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A seven-node assignment and expansion postponement | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/66ae0bcad4e110bf0cf8c26499c973101f44e2f4/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\five}{\lambda d\ty e.\,g\,e}
+\newcommand{\out}{k\,(\five)}
+\newcommand{\arr}{\mathbin{\to}}
+\title{A seven-node assignment and expansion postponement}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One contraction of an identity produces the normal term \(\out\). The same term can be the only type assignable to \(f\,g\) by reductions alone. In a fixed countable system, each construction gives an equivalent test for expansion postponement in all pure type systems. If postponement fails in the one-sort system, seven nodes are necessary and sufficient for an application assignment there to lack a sort. Whether either test always succeeds remains open.
+\end{abstract}
+
+\section{Two tests with one expression}
+A pure type specification gives sorts, axioms \(s\ty t\), and product rules \((p,q,r)\). A domain of sort \(p\) and a body of sort \(q\) under that declaration form a product of sort \(r\). To introduce a lambda one must type its body and sort the assigned product. Use the usual variable, weakening and application rules \cite{rules}. Write \(\one\) for one compatible contraction, including under binders and in annotations, \(\red\) for zero or more and \(\equiv\) for conversion. Write \(A\arr B\) for a product with unused binder.
+
+Ordinary typing \(D\) changes \(m\ty B\) to \(m\ty A\) given \(A\equiv B\) and \(A\ty s\). Reduction-only typing \(R\) admits \(B\red A\) without a sort premise. Historical expansion postponement (EP) \cite{pollack,poll} requires each \(\Gamma\D m\ty A\) to hold in \(R\), or to end with
+\[
+ \frac{\Gamma\R m\ty B\qquad \Gamma\R A\ty s\qquad A\red B}
+      {\Gamma\vdash m\ty A}.
+\]
+Both premises use \(R\) throughout. The printed rule in \cite{adams} instead checks \(B\ty s\) and \(B\red A\). It duplicates reduction and fails to replace conversion \cite{rules}.
+
+Let \(\Omega\) contain a disjoint tagged copy of every finite specification on natural number labels. Add a fresh \(e\), the axiom \(e\ty e\) and all rules \((p,e,e)\). In the one-sort system retain only \(e=\star\), \(\star\ty\star\) and \((\star,\star,\star)\).
+
+\begin{theorem}\label{main}
+Each test on page~\pageref{tests} in \(\Omega\) is equivalent to historical EP for all specifications. In the one-sort system each is equivalent to EP for that system alone. Both ask for some \(R\) type of \(U=\out\).
+\end{theorem}
+
+\newpage
+\noindent\textbf{Test 1. One identity.}\label{tests}
+In any context ending in \(g,k\), let \(I\) be written before adding \(k\) and \(d\). If \(T\) has \(R\) sort \(e\), must \(U\) have an \(R\) type in the same context?
+\[
+ T=k\,(\lambda d\ty e.(\lambda x\ty I.x)\,(g\,e))
+ \quad\one\quad U=\out .
+\]
+The argument \(g\,e\) is normal. No bound is imposed on \(I\) or the declarations.
+
+\medskip
+\noindent\textbf{Test 2. Two variables.}
+Take any prefix \(\Delta\) ending in \(k\). Suppose
+\[
+ \Delta\R W\ty e,\qquad \Delta\R F\ty e,\qquad
+ F=\Pi z\ty V.k\,(\lambda d\ty e.z\,e),\qquad
+ V\one C,\quad W\one C .
+\]
+In \(\Delta,g\ty W,f\ty F\), must \(U\) have an \(R\) type? Here \(F\) is weakened past \(g\). There is no premise about a sort for \(C\).
+
+\section{Recovering a lambda}
+We recall the restricted five-node test \cite{five}. The following argument explains why only one sort occurs in the displayed expressions even when the prefix has arbitrary sorts.
+
+\begin{lemma}\label{small}
+In the respective system, it suffices to obtain some \(R\) type for \(\five\) in \(\Gamma,g\ty W\) whenever
+\[
+ \Gamma\R I\ty e,\quad\Gamma\R W\ty e,\quad
+ I\one J,\qquad W=(\lambda x\ty A.(e\arr t))\,a
+   \one (e\arr J),\qquad J=t[a/x].
+\]
+The step of \(W\) is at the root.
+\end{lemma}
+\begin{proof}
+Use the direct-call criterion \cite{calls}. For every \(R\)-typed \((\lambda x\ty A.b)\,a\) in a prefix \(\Xi\), we need some \(R\)-typable reduct of \(b[a/x]\) in \(\Xi\). Inversion gives \(b\ty B\) under \(x\ty A\), a sorting of \(\Pi x\ty A.B\), and \(a\ty L\) with \(A\red L\), all in \(R\). Extend \(\Xi\) by \(h\ty\Pi x\ty A.\Pi y\ty B.e\) to obtain \(\Gamma\). Both formations use rules with second input \(e\). Weaken the old derivations, lifting under \(x\). Set
+\[
+ t=h\,x\,b,\qquad J=h\,a\,(b[a/x]),\qquad
+ I=h\,a\,((\lambda x\ty A.b)\,a).
+\]
+In \(I\) reduce the assigned input domains of \(h\) and the lambda to \(L\). The types agree at \(B[a/x]\), without sorting it. For \(W\), sort \(t\) under \(x\), form \(e\arr t\), introduce the lambda and reduce its assigned domain to \(L\). Thus both required sortings hold.
+
+A typing of \(\five\) supplies a sorted assignment to \(g\,e\) under \(d\). Every such assignment reduces from \(J\). Indeed every product reached from \(W\) reduces from its root contractum. Steps in \(t,a\) before the root can be repeated after substitution in all remaining copies. Steps in \(A\) disappear. Product reduction and instantiation at \(e\) now give the claim. Remove unused \(d,g\) by strengthening \cite{tools}. The head \(h\) persists in every reduct of \(J\). Invert application to type a reduct of \(b[a/x]\), then drop \(h\).
+\end{proof}
+
+\newpage
+\section{Proof of the two tests}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For Test~1, ordinary subject reduction gives \(U\) sort \(e\) in \(D\). EP recovers that exact sort since it cannot reduce. For Test~2, reduce the assignment of \(f\) to the same product with domain \(C\), and the assignment of \(g\) to \(C\). Application gives \(f\,g\ty U\). In fact this is its \emph{only} \(R\) assignment. By inversion, every function assignment reduces from \(F\), and every result reduces from its instantiated codomain \cite{tools}. That codomain is normal after replacing \(z\) by the variable \(g\). Ordinary correctness of application assignments gives \(U\) a sort. EP recovers it. For the universal statement we use EP in \(\Omega\).
+
+Conversely start in the situation of Lemma~\ref{small}. Put \(P=e\arr I\) and \(K=P\arr e\). Both have \(R\) sort \(e\). In \(\Gamma,g\ty W\), reducing the assigned type of \(g\) to \(e\arr J\) gives \(g\,e\ty J\).
+
+\emph{From Test~1.} The identity has type \(I\arr I\). Reduce just the input to \(J\) and apply it to \(g\,e\). The result has type \(I\). Weaken under \(d\ty e\) and introduce the abstraction at \(P\). Adding \(k\ty K\) gives the required \(T\ty e\). A typing of \(U\) supplies a typing of \(\five\) by inversion. Drop the final \(k\) by strengthening.
+
+\emph{From Test~2.} This time put \(k\ty K\) \emph{before} \(g\), so \(\Delta=\Gamma,k\ty K\). Choose \(V=P\) and weaken \(W\) to \(\Delta\). They meet at \(C=e\arr J\) in one step each. Under \(z\ty P\) the call \(z\,e\) has type \(I\), so the abstraction in \(F\) has type \(P\). Applying \(k\) gives sort \(e\), hence \(F\ty e\). From a typing of \(U\) drop \(f\), then invert application. We must remove \(k\) across \(g\). Substitute \(\lambda p\ty P.e\) for \(k\), an exact inhabitant of \(K\). Lift this substitution under \(g\). Its declaration came from \(\Gamma\) and the extracted lambda mentions no \(k\). We recover \(\five\) as required.
+\end{proof}
+
+\begin{example}
+Take \(I=(\lambda x\ty e.e)\,e\), \(W=(\lambda x\ty e.(e\arr e))\,e\) and \(V=e\arr I\). Both \(V\) and \(W\) contract to \(e\arr e\). Thus \(g\,e\ty e\). Reduce the input of \(k\) from \(e\arr I\) to \(e\arr e\). This gives \(U\ty e\), although \(f\,g\) cannot receive \(e\) in \(R\). Its sole assignment is \(U\).
+\end{example}
+
+\begin{proposition}\label{min}
+If one-sort EP fails, seven is the least possible size of an \(R\) application assignment with no \(R\) sort. Count each variable, sort and constructor once, including annotations.
+\end{proposition}
+\begin{proof}
+By Test~2 a failure gives such a \(U\), with no \(R\) type at all. Conversely each application assignment has an ordinary sort in an \(R\)-valid context. Its root cannot be a lambda. Below seven nodes, both children of a binary constructor have fewer than five nodes. Thus no lambda anywhere has an application as immediate body. The syntax lemma of \cite{five} recovers the exact sort.
+\end{proof}
+
+\newpage
+\section{A limit of testing all arguments}
+The lower bound concerns the assignment alone. The earlier five-node subject in Lemma~\ref{small} need not itself have a sort. Five nodes can also suffice for a failing assignment, conditional on universal failure, in a different system with additional rules \cite{pair}.
+
+Consider a sufficient condition used in a substitution argument \cite{defer}. At a stopping type \(B\) in \(\Xi,y\ty L\), require that whenever
+\[
+ \Xi\R L\ty p,\quad (p,q,r)\text{ is a rule},\quad
+ \Xi,y\ty L\R S\ty q,\quad S\red B,\quad \Xi,y\ty L\R m\ty B,
+\]
+some reduct of \(B\) has \(R\) sort \(q\) there. Start at a declaration \(A\) weakened into any nonempty ordinary valid extension of its prefix. Stop at any convertible term, or choose a convertible product, supply any ordinarily typed argument of its domain, and continue at the instantiated codomain.
+
+\begin{proposition}
+Requiring this condition for \(A=\Pi z\ty e.h\,z\) after every \(R\)-valid prefix extended by \(h\ty e\arr e\) is equivalent to the respective EP assertion of Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+EP sorts \(B\) by ordinary subject reduction. Conversely take \(T,U\) in Test~1. Add \(h\) and then \(y\ty h\,T\). The ordinary argument \(U\ty e\) gives the stop \(h\,U\). Take \(S=L=h\,T\), \(m=y\), and the rule \((e,e,e)\). Reduce the assignment of \(y\) to \(h\,U\). This stop is normal, so the condition types \(h\,U\). Invert and remove \(y,h\) to type \(U\).
+\end{proof}
+For this very \(A\), substitution itself is immediate. If \(a\) has \(R\) type \(X\equiv A\), confluence gives a common reduct. As \(A\) contains no lambda, it is normal. Thus \(X\red A\). Reduce before exact substitution. The harder condition quantifies over ordinary arguments that the substitution proof may never use. The unrestricted problem remains open.
+
+\section{Lean verification}
+The \GH{formal/README.md}{Lean guide} gives the command for Lean 4.33.1. See
+\Lean{NormalIdentity}{25-L87}{the contraction and equivalences},
+\Lean{NormalPair}{40-L90}{the unique assignment and construction},
+\Lean{NormalPairTest}{24-L86}{removal and sharpness},
+\Lean{NormalPairControl}{14-L31}{the example},
+\Lean{NormalIdentitySharp}{19-L36}{the size bound} and
+\Lean{BareStopTest}{13-L53}{the last proposition}. The links pin the combined proof revision.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001} and \Cite{024}.
+\bibitem{five} TLCA 23 research notes. \GH{output/pdf/five-nodes.pdf}{A five-node test}, \Cite{068} and \Lean{SortArgumentTest}{14-L68}{restricted criterion}.
+\bibitem{calls} TLCA 23 research notes. \Cite{029}, \Lean{HeadCall}{70-L75}{direct-call criteria}.
+\bibitem{tools} TLCA 23 research notes. \Lean{Thin}{116-L131}{Strengthening}, \Lean{PairWitness/Principal}{45-L70}{principal assignment}.
+\bibitem{pair} TLCA 23 research notes. \Cite{047}, the distinct five-node assignment test.
+\bibitem{defer} TLCA 23 research notes. \Lean{DeferredSort}{10-L35}{The condition}, \Lean{DeferredSortSubst}{117-L139}{substitution} and \Lean{BareResult}{38-L40}{the bare case}.
+\end{thebibliography}\endgroup
+\end{document}
