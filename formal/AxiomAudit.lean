@@ -2079,3 +2079,12 @@ import FrontierResearch
 #print axioms FrontierResearch.NormalPair.shorter
 #print axioms FrontierResearch.NormalPair.sharp
 #print axioms FrontierResearch.NormalPair.Control.inhabited
+#print axioms FrontierResearch.BareStop.bare
+#print axioms FrontierResearch.BareStop.typed
+#print axioms FrontierResearch.BareStop.products
+#print axioms FrontierResearch.BareStop.substitute
+#print axioms FrontierResearch.BareStop.ofEP
+#print axioms FrontierResearch.BareStop.recover
+#print axioms FrontierResearch.BareStop.contract
+#print axioms FrontierResearch.BareStop.universal
+#print axioms FrontierResearch.BareStop.single

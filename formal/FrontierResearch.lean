@@ -62,6 +62,7 @@ import FrontierResearch.SortArgumentControl
 import FrontierResearch.DeferredSortControl
 import FrontierResearch.NormalIdentityControl
 import FrontierResearch.NormalPairControl
+import FrontierResearch.BareStopTest
 namespace FrontierResearch
 open Tm
 
