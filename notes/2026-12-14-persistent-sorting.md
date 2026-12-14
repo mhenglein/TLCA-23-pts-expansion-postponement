@@ -70,3 +70,63 @@ In Ω⁺ or ★, take the fixed closed call M of [C092](../research/claims/C092.
 * The fixed head adds divergence independently of the obstruction. The original failed judgment need not diverge. An infinite path of requests as in [C081](../research/claims/C081.md) does not exclude other finite proofs. In particular the [indexed stages](../formal/FrontierResearch/PairWitness/Stages.lean) of the earlier loop already have R sortings. This alone does not settle arbitrary reductions from those stages.
 
 **Next question.** For a legal square, can the typing of Y and the one-step join force a b-sorted reduct of X? Confluence gives an ordinary sorting at the join. The argument here supplies no such R sorting without one of the three equivalent conditions.
+
+## The C018 loop recovers every ordinary sort
+
+**Separate positive theorem.** Consider any PTS with e:e and (e,e,e), any R-valid Γ, and a term M convertible to a stage of the [C018](../research/claims/C018.md) loop with ★ replaced by e. For **any** ordinary sorting Γ ⊢D M:q and **any** M ↠ V there is a further V ↠ Z with Γ ⊢R Z:q. The requested q can differ from e. [Lean statement](../supplements/persistent-sorting/LoopSorts.lean#L111-L130)
+
+Thus no type convertible to such a stage can witness Gone or Conflict in C085. In Gone use ordinary subject reduction from the given precursor. In Conflict the missing ordinary sort is given directly. This excludes an entire conversion class for each stage, even when the specification is not functional. It does not require a normal form of the stage. In fact [every reduct can grow more product nodes](../formal/FrontierResearch/PairWitness/Stream.lean).
+
+### Why the indexed paths alone were insufficient
+
+Write Wᵢ = cᵢ Δ hᵢ cᵢ₊₁ with cᵢ₊₁ = S cᵢ and hᵢ₊₁ = hᵢ⁺ as in C018. A stage reduces to
+
+    frame(Wᵢ₊₁) = Πk:((Wᵢ₊₁ → Wᵢ₊₁) → ★). k (λz:Wᵢ₊₁.z).
+
+Each Wᵢ has its own R sorting. Opening a finite number of these frames does not by itself address a request that has already reduced a different redex deep in an annotation. Arguing from cofinality of Wᵢ₊₁ back to Wᵢ gives no base case.
+
+Instead, normalize the **four operands separately**, before applying them. Denote the resulting call by Nᵢ. It is generally reducible. Write Dₖ for k complete parallel developments, distinct from the typing judgment D. The proof establishes
+
+    Wᵢ ↠ Nᵢ                ∅ ⊢R Nᵢ : ★
+    D₁ Nᵢ ↠ frame(Nᵢ₊₁)
+    Dₖ Nᵢ ↠ frameᵏ(Nᵢ₊ₖ).
+
+The induction is on k. At k = 0 use the R typing of the chosen call. One development commutes with frame, including the weakened copies. By monotonicity it also preserves finite reduction paths. This proves the last line, and forming a frame preserves R sorting. Formally the choices of Nᵢ are existential and [the induction records the resulting layers](../supplements/persistent-sorting/LoopCofinal.lean#L627-L677).
+
+Given Wᵢ ↠ V, join V and Nᵢ at J. Count the finite path Nᵢ ↠ J as k parallel rounds. The [triangle bound](../formal/FrontierResearch/Delay.lean#L7-L19) gives J ↠ Dₖ Nᵢ. Continue to the sorted layers. No restriction was placed on the initial path to V.
+
+### Normalizing the operands
+
+Use the abbreviations P X = X → ★, σ, τ, d, U and Ω from [C018](../research/claims/C018.md). In this section d is the shift x ↦ τ (σ x), separate from the closed inhabitant above. Write qᵢ(p) for i precompositions of p with d. Then
+
+    σ (dⁱ x) p ↠ σ x qᵢ(p)          qᵢ(p) x ↠ p (dⁱ x).
+
+For variables z:U, X:★, f:P(P X) → X, define
+
+    L₀(z,X,f)     = z X f
+    Lᵢ₊₁(z,X,f)  = λp:P X. σ z (λu:U. p (f (Lᵢ(u,X,f)))).
+
+These are normal with R type P(P X). By induction (dⁱ z) X f reduces to Lᵢ. At a successor, open τ, use the first equation to move the i shifts into the consumer and use the second under its lambda. The recursive occurrence has fresh u in place of z. Consequently d⁰ z stays z, while dⁱ⁺¹ z reduces to λX:★.λf:P(P X) → X.Lᵢ₊₁(z,X,f), with R type U. [Shift and spine proofs](../supplements/persistent-sorting/LoopCofinal.lean#L15-L229)
+
+For p:P U, the i-fold precomposition is p at zero and otherwise normalizes to λz:U.p (dⁱ z) with the shift normalized as above. The corresponding annotations, before normalizing the displayed subexpressions, are
+
+    Aᵢ(p) = Πx:U. σ x qᵢ(p) → p (dⁱ x)
+    Eᵢ(x) = Πp:P U. σ x qᵢ(p) → p (dⁱ⁺¹ x)
+    Bᵢ(x) = σ x (λz:U. Eᵢ(z) → ★).
+
+The [annotation lemmas](../supplements/persistent-sorting/LoopCofinal.lean#L230-L289) give normal reducts with their exact R sortings. The normalized cᵢ and hᵢ have the following forms. Stars on expressions below mean their indicated normal reducts.
+
+    cᵢ* = λp:P U. λh:Aᵢ(p)*. h Ω* (λu:U. h (d u)*)
+    hᵢ* = λx:U. λy:Bᵢ(x)*. λc:Eᵢ(x)*. frame(c Δ* y (λp:P U. c q₁(p)*)).
+
+There are two separate checks. The [raw paths](../supplements/persistent-sorting/LoopCofinal.lean#L454-L545) follow the definitions of S and precomposition. [Typing](../supplements/persistent-sorting/LoopCofinal.lean#L313-L452) uses exact substitution at U or P U for the inner lambdas. For the last application in cᵢ*, the remaining arrow is nondependent. Join the two domains using ordinary typing and one-sort uniqueness. Its result still has the sorting obtained by exact substitution at Ω*. In hᵢ* reconstruct the application from its R-typable parts by the [one-sort combination lemma](../formal/FrontierResearch/PairWitness/Stages.lean#L25-L40). The same reasoning types the whole Nᵢ. This does not infer R solely from ordinary normality.
+
+There is now only one redex in Nᵢ, the application cᵢ* Δ*. Its development and the next head steps expose a frame. The new operands include precomposition of the normalized handler and S applied to the normalized next c. Each is convertible to its required normal operand. Confluence gives the paths to those normal forms. This also identifies the separately normalized copies of cᵢ₊₁. [One development](../supplements/persistent-sorting/LoopCofinal.lean#L545-L637)
+
+### Recovering q, including q different from e
+
+Replace ★ by e in the R proof of the final layers and weaken to Γ. This supplies sort e. The image of a development is the development of the image. Hence the same join and round argument works from V whenever M is convertible to the indicated image. Ordinary subject reduction from M supplies q at the resulting layers.
+
+At these particular layers we can recover q in R. Trace the written syntax of an application through its function, and of a lambda through its body. If this path ends at a variable then **all ordinary types of that subject are convertible**, by lookup uniqueness, product injectivity and substitution. No property of other terms in the system is used. The path for Nᵢ ends at h inside cᵢ*. The application inside every frame ends at k. At products, apply the result recursively on the two formation premises, with the same written binder. At a sort, use its ordinary axiom. This proves [exact retyping of the layers](../supplements/persistent-sorting/LoopSorts.lean#L13-L90).
+
+This argument gives a further R sorting, with no promise that V itself is R-typable. The open issue is how to cover other applications where a component cannot be normalized separately or a new call requires a changed dependent domain.
