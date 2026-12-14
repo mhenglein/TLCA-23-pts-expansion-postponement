@@ -69,6 +69,7 @@ import FrontierResearch.SortedBodyControl
 import FrontierResearch.FinitePlanControl
 import FrontierResearch.IdentityMapControl
 import FrontierResearch.IdentityMapReflect
+import FrontierResearch.RequestSupportControl
 namespace FrontierResearch
 open Tm
 
