@@ -2,6 +2,8 @@
 
 **Can every use of conversion be replaced by reductions and at most one final expansion, keeping the exact context, term and type?**
 
+[A test with one erasing call](notes/2026-12-14-sort-marker.md) and [a characterization for polymorphic identity calls](notes/2026-12-14-identity-head.md) narrow the possible failures. The [domain replay](supplements/domain-lists/DomainLocate.lean) locates the relevant change. General expansion postponement remains open.
+
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
 [A normal predicate using its parameter at most once always passes](research/claims/C108.md). If the sixth-round test fails, two uses suffice for a counterexample. [Binder capture](notes/2026-12-14-binder-capture.md) gives a separate test equivalent to historical postponement. [Replay](supplements/binder-capture/replay-binder-capture.sh)
@@ -11,6 +13,12 @@
 **Interim results · 14 December 2026.** [C091](research/claims/C091.md) narrows where a sorted normal return could first fail. [C092](research/claims/C092.md) reduces the historical question to a test with one fixed identity argument. A [separate sufficient condition](supplements/proof.md) excludes the conflict case for compatible specifications. The [finite checker](experiments/compatible-screening/README.md) tests this condition and provides certificates. Historical expansion postponement remains open.
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
+
+**[An interior binder](research/claims/C113.md)** would give one R-typed call whose contractum has no R type. Closed lambda annotations at every depth exclude such a loss in any PTS. [Lean](formal/FrontierResearch/DomainDescentFinal.lean) · [Checks](reviews/domain-descent.md)
+
+**[Which argument fails?](research/claims/C112.md)** A loss would require a typed instance of the redex with a failed comparison between its domain and its actual argument's assignment. A path on that pair ends in permanent loss of one sort. [Lean](formal/FrontierResearch/ResidualCallLate.lean) · [Checks](reviews/residual-call.md)
+
+**[Where a development could first lose a sort](research/claims/C111.md)** identifies a redex in the subject at each of two boundaries. It also excludes a class of dependent domains with arbitrarily many arguments. [Lean](formal/FrontierResearch/DependentReadLate.lean) · [Checks](reviews/dependent-read.md)
 
 **[One annotation step](research/claims/C110.md)** suffices to test EP even when every reduct of the supplied expression has the same normal type. For predicates that retain typings, the proof also identifies where an extra use must survive. [Lean](formal/FrontierResearch/PredicateHeadTests.lean) · [Checks](reviews/predicate-head.md)
 

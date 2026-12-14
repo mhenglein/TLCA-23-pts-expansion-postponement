@@ -1,0 +1,22 @@
+# Review of failed comparisons at actual arguments
+
+14 December 2026 · [A138](../research/approaches/A138.md) · [C112](../research/claims/C112.md) · [Issue 122](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122)
+
+## Proof readback
+
+1. The [challenge](../formal/FrontierResearch/ResidualCallChallenge.lean) quantifies over every possible reply at tests and applications. The clauses for left reduction and ordinary substitution each commit to a single choice. Fits requires conversion separately. [Composition](../formal/FrontierResearch/ResidualCallLaws.lean) uses left reduction on the second comparison to catch up with a reply to the first. At a product, compatibility with both domains follows from conversion. The right need not expose a product until the actual is known.
+2. [Lifting under a common domain](../formal/FrontierResearch/ResidualCallCod.lean) requires ordinary sorting of that domain, also used to convert the actual before instantiating the codomain. [Supply](../formal/FrontierResearch/ResidualCallSupply.lean) does not assume subject reduction in R or take any reduction of the substituted subject. Its lambda case reduces the assignment at the body's typing and uses the same reply in the product.
+3. [Projection](../formal/FrontierResearch/ResidualCallCross.lean) starts with a D-typed subject. The ordinary context of each mark tracks its left binder. The simultaneous substitution uses a D map on the left and marked pairs for lookups. The maps change by ordinary conversion when projected under a new domain. The projected argument can be copied or erased. [Carry](../formal/FrontierResearch/ResidualCallCarry.lean) retains unused variables when crossing weakening. At application it checks the root after both children change. Each origin includes the lifted substitution in the body. At abstraction the separate product induction supplies the intermediate sort for the comparison.
+4. In [Failure](../formal/FrontierResearch/ResidualCallFailure.lean) generation gives A ↠ V and B[a/x] ↠ T. The no-answer condition is about the actual contractum with a compatible assignment. The stronger statement forbidding all assignments is not proved. [Defeat](../formal/FrontierResearch/ResidualCallPath.lean) retains the same substitutions and actuals on both sides of a path. It alone does not imply Block on that pair. A permanent loss of p permits other sorts.
+5. [Site](../formal/FrontierResearch/ResidualCallSite.lean) keeps the exact local binder list. A step from [Round](../formal/FrontierResearch/ResidualCallRound.lean) develops that list and the three local redex components. The relation records the terms and context, without unique occurrence identifiers. [The projected cut](../formal/FrontierResearch/ResidualCallSplit.lean) gives some exact miss for every preceding sorted reduct, with a join after the miss. The miss need not persist. The existential failure at this R-typed occurrence can involve a further ordinary instance.
+6. [LateFailures](../formal/FrontierResearch/ResidualCallLate.lean) copies the Seed, Long and eligible premises. The two changes occur at i+1 and j+1 with n ≤ i ≤ j. The converse uses success through n and the later lack of any sorted reduct. [The arbitrary-PTS criterion](../formal/FrontierResearch/ResidualCallHandles.lean) uses cofinality of complete developments and Root.sufficient. Neither it nor the sharper test decides EP.
+
+## Independent review
+
+Separate read-only review found no gap in the closure laws, finite path extraction, assignment versus subject distinction, origin conditions, projected cut or both directions of the delayed test. It proposed splitting the failed comparison by transitivity at one ordinarily sorted step. That refinement is outside this record.
+
+## Verification
+
+Proof commit `72597f1b42eb837f62728d34c6d56f026a44b81e`, formal tree `85b1453af2c64d02c20b69bb0462f478cf06f550`. Single-worker Lean 4.33.1 umbrella build passed. Of 96 new theorem audits, 12 require no axioms, seven require propext, 34 require propext and Quot.sound and 43 additionally require Classical.choice.
+
+`python3.12 scripts/check_formal.py` passed with 4,866 audited declarations and fresh kernel replay of 801 local modules. Registry build and check passed. All 38 infrastructure tests passed on Python 3.12.4 via `python3.12 scripts/check.py`. Clean reproduction of the committed revision is reported on issue 122.

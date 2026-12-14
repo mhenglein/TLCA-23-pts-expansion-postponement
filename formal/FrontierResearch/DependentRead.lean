@@ -2,21 +2,13 @@ import FrontierResearch.PolyReturnFinal
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv)
-open NormalReturn (arr)
 open HeadCall (CanType)
 open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
-open FreshApplied (Fresh)
 open VisibleArgument (Seen)
 open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
+variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {e s t : S} {A B T : Tm S}
+  {u v a b d g h m n r w x y z : Tm S} {σ : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l : Nat}
 
 /-- At a test binder, only its own variable is a protected head. -/
 inductive Address where
@@ -119,7 +111,5 @@ theorem Follows.hide (x : Follows path m) (u : Hide 0 m n) : Follows path n := b
 theorem Follows.read (x : Follows path m) (d : R P Γ (m.inst a) T) : CanType P Γ a := by
   obtain ⟨_, h, v⟩ := x
   exact MarkedStop.readOccurrence d (fun t => v.diff (by decide) (Thin.through h t))
-
-
 
 end FrontierResearch.DependentRead

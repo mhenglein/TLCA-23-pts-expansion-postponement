@@ -5072,6 +5072,84 @@
       ]
     },
     {
+      "id": "A137",
+      "title": "Can one recover a later argument whose type depends on an earlier one?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 dependent arguments",
+      "path": "research/approaches/A137.md",
+      "next_step": "Can the failed comparison be localized at the actual substitution used in the enclosing typing?",
+      "depends_on": [
+        "C075",
+        "C089",
+        "C092",
+        "C097",
+        "C099",
+        "C100",
+        "C105",
+        "C110"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "formal/FrontierResearch/DependentReadHandles.lean",
+        "formal/FrontierResearch/DependentReadLate.lean",
+        "formal/FrontierResearch/DependentReadPreserve.lean",
+        "formal/FrontierResearch/DependentReadRecord.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-read.md"
+      ]
+    },
+    {
+      "id": "A138",
+      "title": "Is there a failed supply from the selected redex itself?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 residual call",
+      "path": "research/approaches/A138.md",
+      "next_step": "Can a failed comparison descend at a single contraction of the domain?",
+      "depends_on": [
+        "C089",
+        "C092",
+        "C100",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "formal/FrontierResearch/ResidualCallCarry.lean",
+        "formal/FrontierResearch/ResidualCallChallenge.lean",
+        "formal/FrontierResearch/ResidualCallFailure.lean",
+        "formal/FrontierResearch/ResidualCallHandles.lean",
+        "formal/FrontierResearch/ResidualCallLate.lean",
+        "formal/FrontierResearch/ResidualCallPath.lean"
+      ],
+      "reviews": [
+        "reviews/residual-call.md"
+      ]
+    },
+    {
+      "id": "A139",
+      "title": "Can the failed comparison descend to a smaller redex?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 domain descent",
+      "path": "research/approaches/A139.md",
+      "next_step": "Can the interior binder retain all later arguments and exclude later recovery?",
+      "depends_on": [
+        "C089",
+        "C096",
+        "C099",
+        "C112"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "formal/FrontierResearch/DomainDescentClosed.lean",
+        "formal/FrontierResearch/DomainDescentFinal.lean",
+        "formal/FrontierResearch/DomainDescentSplit.lean",
+        "formal/FrontierResearch/DomainDescentStep.lean"
+      ],
+      "reviews": [
+        "reviews/domain-descent.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6866,6 +6944,134 @@
       ],
       "reviews": [
         "reviews/predicate-head.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Reading dependent arguments at the first loss of sorting",
+      "status": "established",
+      "owner": "Codex TLCA-23 dependent arguments",
+      "path": "research/claims/C111.md",
+      "next_step": "Can the failed comparison be localized at the actual substitution used in the enclosing typing?",
+      "depends_on": [
+        "A137",
+        "C075",
+        "C089",
+        "C092",
+        "C097",
+        "C099",
+        "C100",
+        "C105",
+        "C110"
+      ],
+      "evidence": [
+        "research/claims/C111.md",
+        "formal/FrontierResearch/DependentRead.lean",
+        "formal/FrontierResearch/DependentReadApply.lean",
+        "formal/FrontierResearch/DependentReadChain.lean",
+        "formal/FrontierResearch/DependentReadControl.lean",
+        "formal/FrontierResearch/DependentReadCross.lean",
+        "formal/FrontierResearch/DependentReadEvent.lean",
+        "formal/FrontierResearch/DependentReadExamples.lean",
+        "formal/FrontierResearch/DependentReadFactor.lean",
+        "formal/FrontierResearch/DependentReadHandles.lean",
+        "formal/FrontierResearch/DependentReadInputs.lean",
+        "formal/FrontierResearch/DependentReadLate.lean",
+        "formal/FrontierResearch/DependentReadLoss.lean",
+        "formal/FrontierResearch/DependentReadMap.lean",
+        "formal/FrontierResearch/DependentReadPack.lean",
+        "formal/FrontierResearch/DependentReadPass.lean",
+        "formal/FrontierResearch/DependentReadPreserve.lean",
+        "formal/FrontierResearch/DependentReadProject.lean",
+        "formal/FrontierResearch/DependentReadRecord.lean",
+        "formal/FrontierResearch/DependentReadReturn.lean",
+        "formal/FrontierResearch/DependentReadShift.lean",
+        "formal/FrontierResearch/DependentReadTrace.lean",
+        "formal/FrontierResearch/DependentReadUse.lean",
+        "formal/FrontierResearch/DependentReadWatch.lean"
+      ],
+      "reviews": [
+        "reviews/dependent-read.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Tracing a lost sort to the actual argument",
+      "status": "established",
+      "owner": "Codex TLCA-23 residual call",
+      "path": "research/claims/C112.md",
+      "next_step": "Can a failed comparison descend at a single contraction of the domain?",
+      "depends_on": [
+        "A138",
+        "C089",
+        "C092",
+        "C100",
+        "C111"
+      ],
+      "evidence": [
+        "research/claims/C112.md",
+        "formal/FrontierResearch/ResidualCall.lean",
+        "formal/FrontierResearch/ResidualCallCarry.lean",
+        "formal/FrontierResearch/ResidualCallChallenge.lean",
+        "formal/FrontierResearch/ResidualCallCod.lean",
+        "formal/FrontierResearch/ResidualCallCriterion.lean",
+        "formal/FrontierResearch/ResidualCallCross.lean",
+        "formal/FrontierResearch/ResidualCallEnv.lean",
+        "formal/FrontierResearch/ResidualCallFailure.lean",
+        "formal/FrontierResearch/ResidualCallHandles.lean",
+        "formal/FrontierResearch/ResidualCallLate.lean",
+        "formal/FrontierResearch/ResidualCallLaws.lean",
+        "formal/FrontierResearch/ResidualCallLive.lean",
+        "formal/FrontierResearch/ResidualCallLoss.lean",
+        "formal/FrontierResearch/ResidualCallMark.lean",
+        "formal/FrontierResearch/ResidualCallPath.lean",
+        "formal/FrontierResearch/ResidualCallResponse.lean",
+        "formal/FrontierResearch/ResidualCallRound.lean",
+        "formal/FrontierResearch/ResidualCallSite.lean",
+        "formal/FrontierResearch/ResidualCallSplit.lean",
+        "formal/FrontierResearch/ResidualCallSub.lean",
+        "formal/FrontierResearch/ResidualCallSupply.lean"
+      ],
+      "reviews": [
+        "reviews/residual-call.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "An interior binder must lose every assignment in one contraction",
+      "status": "established",
+      "owner": "Codex TLCA-23 domain descent",
+      "path": "research/claims/C113.md",
+      "next_step": "Can the interior binder retain all later arguments and exclude later recovery?",
+      "depends_on": [
+        "A139",
+        "C089",
+        "C096",
+        "C099",
+        "C112"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "formal/FrontierResearch/DomainDescent.lean",
+        "formal/FrontierResearch/DomainDescentCheck.lean",
+        "formal/FrontierResearch/DomainDescentClosed.lean",
+        "formal/FrontierResearch/DomainDescentCopy.lean",
+        "formal/FrontierResearch/DomainDescentCover.lean",
+        "formal/FrontierResearch/DomainDescentDemand.lean",
+        "formal/FrontierResearch/DomainDescentEdge.lean",
+        "formal/FrontierResearch/DomainDescentFinal.lean",
+        "formal/FrontierResearch/DomainDescentHead.lean",
+        "formal/FrontierResearch/DomainDescentLast.lean",
+        "formal/FrontierResearch/DomainDescentLine.lean",
+        "formal/FrontierResearch/DomainDescentOrigin.lean",
+        "formal/FrontierResearch/DomainDescentRigid.lean",
+        "formal/FrontierResearch/DomainDescentSafe.lean",
+        "formal/FrontierResearch/DomainDescentSplit.lean",
+        "formal/FrontierResearch/DomainDescentStep.lean",
+        "formal/FrontierResearch/DomainDescentSupply.lean"
+      ],
+      "reviews": [
+        "reviews/domain-descent.md"
       ]
     }
   ]

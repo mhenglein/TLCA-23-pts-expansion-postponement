@@ -3,31 +3,17 @@ import FrontierResearch.PredicateHeadFinal
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel Supply applyConv prod feed closed closedRen closeProd tail)
+open NormalTelescope (Tel Supply)
 open BareResult (Bare)
-open Uniqueness (Functional)
-open VisibleArgument (Matches AtHead)
 open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
-open FreshApplied (Fresh Chain)
-open VisibleArgument (Seen)
-open Delay (advance)
+open FreshApplied (Fresh)
 open SingleChange (SomeSort)
 open ActualIdentity (ident Crossing)
 open PredicateBinder (delay)
-open TwoActual (sample Input)
-open ClosedReturn (Lost)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S}
+  {A B C X Y T U V E : Tm S} {u v a b c d h m r w x y z : Tm S} {σ : Nat → Tm S}
+  {i j k l : Nat}
 
 /-- Keep the entire subject after replacing a variable, even if several
     applications later a product formation must match its inferred type. -/

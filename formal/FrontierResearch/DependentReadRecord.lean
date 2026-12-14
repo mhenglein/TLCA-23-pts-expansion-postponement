@@ -2,25 +2,14 @@ import FrontierResearch.DependentReadReturn
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel Supply applyConv prod feed closed closedRen closeProd tail)
+open NormalTelescope (Supply prod feed closedRen closeProd)
 open BareResult (Bare)
-open Uniqueness (Functional)
-open VisibleArgument (Matches AtHead)
+open VisibleArgument (AtHead Seen)
 open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
-open FreshApplied (Fresh Chain)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
+open FreshApplied (Fresh)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Z : List (Tm S)} {e p : S} {A T : Tm S}
+  {u v a b c d g h n w z : Tm S} {ρ : Nat → Nat} {i j l : Nat}
 
 def record (e : S) (Z : List (Tm S)) : Tm S :=
   pi (prod Z (sort e)) (feed Z (fun i => var (i+1)) (var 0))

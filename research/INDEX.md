@@ -550,6 +550,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 predicate head
   - Next: Can the common assignment of the delayed identity be carried through the dependent list?
 
+- [A137: Can one recover a later argument whose type depends on an earlier one?](../research/approaches/A137.md) (completed)
+  - Owner: Codex TLCA-23 dependent arguments
+  - Next: Can the failed comparison be localized at the actual substitution used in the enclosing typing?
+
+- [A138: Is there a failed supply from the selected redex itself?](../research/approaches/A138.md) (completed)
+  - Owner: Codex TLCA-23 residual call
+  - Next: Can a failed comparison descend at a single contraction of the domain?
+
+- [A139: Can the failed comparison descend to a smaller redex?](../research/approaches/A139.md) (completed)
+  - Owner: Codex TLCA-23 domain descent
+  - Next: Can the interior binder retain all later arguments and exclude later recovery?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -991,6 +1003,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C110: A single annotation change with the same normal type throughout](../research/claims/C110.md) (established)
   - Owner: Codex TLCA-23 predicate head
   - Next: Can the common assignment of the delayed identity be carried through the dependent list?
+
+- [C111: Reading dependent arguments at the first loss of sorting](../research/claims/C111.md) (established)
+  - Owner: Codex TLCA-23 dependent arguments
+  - Next: Can the failed comparison be localized at the actual substitution used in the enclosing typing?
+
+- [C112: Tracing a lost sort to the actual argument](../research/claims/C112.md) (established)
+  - Owner: Codex TLCA-23 residual call
+  - Next: Can a failed comparison descend at a single contraction of the domain?
+
+- [C113: An interior binder must lose every assignment in one contraction](../research/claims/C113.md) (established)
+  - Owner: Codex TLCA-23 domain descent
+  - Next: Can the interior binder retain all later arguments and exclude later recovery?
 
 ## Experiments
 

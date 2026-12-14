@@ -2,25 +2,13 @@ import FrontierResearch.DependentReadPack
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv prod feed closed closedRen closeProd tail)
 open BareResult (Bare)
-open Uniqueness (Functional)
-open VisibleArgument (Matches AtHead)
 open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
-open FreshApplied (Fresh Chain)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
+open FreshApplied (Fresh)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S} {A : Tm S}
+  {u v a b d f g h r w x y z : Tm S} {σ : Nat → Tm S} {i j k l : Nat} {path : Address}
+  {μ ν : Nat → Option Address}
 
 /-- The result can end in a parameter with a completely unknown
     product structure. All other slots may use distinct paths in A. -/

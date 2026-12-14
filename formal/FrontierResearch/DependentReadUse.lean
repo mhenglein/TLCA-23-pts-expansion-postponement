@@ -2,22 +2,11 @@ import FrontierResearch.DependentReadApply
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv)
-open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
+open NormalTelescope (Tel)
 open FreshApplied (Fresh)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S} {A B Y T U V : Tm S}
+  {u v a b c d g h m r w x y z : Tm S} {σ : Nat → Tm S} {j k l : Nat}
 
 def Output (P : Spec S) (e : S) (Γ : List (Tm S)) (m T : Tm S) :=
   ∃ V, Trace P e Γ T V ∧ R P Γ m V
@@ -122,7 +111,5 @@ theorem move (w : Fresh P e) (v : Family P e B) (c : Conv A B)
     | succ g => exact ⟨_, .same, .wk ((valid x).vars g) x⟩
   have g := (substitute w d z).finish
   rwa [sub_id, sub_id] at g
-
-
 
 end FrontierResearch.DependentRead

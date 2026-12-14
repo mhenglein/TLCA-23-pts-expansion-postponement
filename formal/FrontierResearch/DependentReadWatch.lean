@@ -2,22 +2,11 @@ import FrontierResearch.DependentReadMap
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv)
-open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
-open FreshApplied (Fresh)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
+open PolyReturn (push pushSucc)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {p : S} {A B Y T U G : Tm S}
+  {u v a b d g h r w x y : Tm S} {σ τ δ : Nat → Tm S} {i k l : Nat}
+  {μ ν : Nat → Option Address}
 
 def Watch (μ : Nat → Option Address) (T : Tm S) (σ : Nat → Tm S) :=
   ∀ {i p}, μ i = some p → ∃ G, Follows p G ∧ T = G.inst (σ i)

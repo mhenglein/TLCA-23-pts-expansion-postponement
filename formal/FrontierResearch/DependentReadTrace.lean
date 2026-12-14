@@ -3,21 +3,12 @@ import FrontierResearch.DependentReadWatch
 namespace FrontierResearch.DependentRead
 open Tm Regular
 open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv)
-open NormalReturn (arr)
-open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
 open FreshApplied (Fresh)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
+open PolyReturn (point restore)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ Δ Z : List (Tm S)} {e p s t : S} {A B X T U V W : Tm S}
+  {u v a b c d f g h r w x y z : Tm S} {σ : Nat → Tm S} {i j l : Nat}
+  {μ : Nat → Option Address}
 
 inductive Trace (P : Spec S) (e : S) : List (Tm S) → Tm S → Tm S → Prop
   | same {Γ T : _} : Trace P e Γ T T
@@ -81,7 +72,5 @@ theorem Trace.sorted (h : Trace P e Γ T U) (w : Fresh P e) (x : R P Γ T (sort 
   | cod _ _ j =>
     obtain ⟨_, _, a, b, rule⟩ := Pair.form x
     exact .prod a (j b) rule
-
-
 
 end FrontierResearch.DependentRead

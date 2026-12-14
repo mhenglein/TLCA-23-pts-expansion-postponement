@@ -2,22 +2,14 @@ import FrontierResearch.DependentReadProject
 
 namespace FrontierResearch.DependentRead
 open Tm Regular
-open ContextStep (sh)
-open NormalTelescope (Rules Tel applyConv)
 open NormalReturn (arr)
 open HeadCall (CanType)
-open ExtraArgument.Fixed (NF)
-open Uniqueness (view piParts)
 open FreshApplied (Fresh)
-open VisibleArgument (Seen)
-open MarkedStop (Hide)
-open PolyReturn (push pushSub pushSucc pushZero point restore)
+open PolyReturn (push point)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p q s t o : S}
-  {A B C L X Y T U V W I E F G M N D₀ J K O R₀ : Tm S}
-  {p₀ u v a b c d f g h m n r w x y z : Tm S} {args rest : List (Tm S)}
-  {σ τ δ ε : Nat → Tm S} {ρ ψ : Nat → Nat} {i j k l lo : Nat}
-  {path : Address} {μ ν : Nat → Option Address}
+variable {S : Type u} {P : Spec S} {Γ Δ Z : List (Tm S)} {e p s : S} {A B U : Tm S}
+  {v a d h w x y z : Tm S} {σ τ δ : Nat → Tm S} {i j k : Nat} {path : Address}
+  {μ ν : Nat → Option Address}
 
 theorem maps (d : MapTo P .ordinary Z Γ σ) (j : MapTo P .ordinary Γ Δ δ) :
     MapTo P .ordinary Z Δ (fun i => (σ i).sub δ) := by

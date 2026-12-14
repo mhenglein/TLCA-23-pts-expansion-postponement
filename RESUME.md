@@ -1,12 +1,12 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/d1704d39da52a4e20bf44ffcd5f4c02a5a76221a) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/43de14b6214c89f99948d21cf745f67e6020b923)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/c46f8a715c8ede0f1ce5a7bba9d574024cee8ac6) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/d15d9582e33fa4b939c48b8d5720389b8eb45ac6)
 
-Main includes the verified work through `2b0a4ffe2d67b74862069f9bc8be6ab9597ef11f` and supersedes the earlier draft for those results. This snapshot uses research revision `2b0a4ffe2d67b74862069f9bc8be6ab9597ef11f`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `559c3504ef0f1ff50857493bbbb4fff64f7e2a75` and supersedes the earlier draft for those results. This snapshot uses research revision `559c3504ef0f1ff50857493bbbb4fff64f7e2a75`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Verify the readback of several dependent actuals after a domain change. Check the assumptions on each substitution and rerun the central audit and the separate binder-capture replay. Historical postponement remains open.
+Test whether the literal loss in C113 and the permanent loss must occur at the same binder with the same argument. Check subsequent applications, then run the umbrella and fresh replay on InteriorSupply. Historical postponement remains open.
 
 ## Verification
 
@@ -16,22 +16,22 @@ Read the latest issue and check ownership before editing. Use the pinned tools f
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-Only file integrity was checked for the unfinished changes. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
+Only file integrity was checked for the unfinished changes. Shared inventories and release notes may still need updating. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/DependentRead.lean`
-- `formal/FrontierResearch/DependentReadApply.lean`
-- `formal/FrontierResearch/DependentReadChain.lean`
-- `formal/FrontierResearch/DependentReadInputs.lean`
-- `formal/FrontierResearch/DependentReadMap.lean`
-- `formal/FrontierResearch/DependentReadPack.lean`
-- `formal/FrontierResearch/DependentReadPass.lean`
-- `formal/FrontierResearch/DependentReadProject.lean`
-- `formal/FrontierResearch/DependentReadRecord.lean`
-- `formal/FrontierResearch/DependentReadReturn.lean`
-- `formal/FrontierResearch/DependentReadShift.lean`
-- `formal/FrontierResearch/DependentReadTrace.lean`
-- `formal/FrontierResearch/DependentReadUse.lean`
-- `formal/FrontierResearch/DependentReadWatch.lean`
-- `research/approaches/A137.md`
+- `formal/FrontierResearch/InteriorSupply.lean`
+- `formal/FrontierResearch/InteriorSupplyBare.lean`
+- `formal/FrontierResearch/InteriorSupplyCross.lean`
+- `formal/FrontierResearch/InteriorSupplyCut.lean`
+- `formal/FrontierResearch/InteriorSupplyFrontier.lean`
+- `formal/FrontierResearch/InteriorSupplyOrigin.lean`
+- `formal/FrontierResearch/InteriorSupplyPermanent.lean`
+- `formal/FrontierResearch/InteriorSupplyRetained.lean`
+- `formal/FrontierResearch/InteriorSupplyRoute.lean`
+- `formal/FrontierResearch/InteriorSupplySame.lean`
+- `formal/FrontierResearch/InteriorSupplyStage.lean`
+- `formal/FrontierResearch/InteriorSupplySupply.lean`
+- `formal/FrontierResearch/InteriorSupplySurvive.lean`
+- `formal/FrontierResearch/InteriorSupplyTransport.lean`
+- `research/approaches/A140.md`
