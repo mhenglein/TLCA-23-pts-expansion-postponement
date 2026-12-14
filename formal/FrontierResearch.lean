@@ -73,6 +73,7 @@ import FrontierResearch.RequestSupportControl
 import FrontierResearch.LocalBodiesControl
 import FrontierResearch.FailedReturnControl
 import FrontierResearch.LambdaInputControl
+import FrontierResearch.LiteralIdentityControl
 namespace FrontierResearch
 open Tm
 
