@@ -250,4 +250,27 @@ theorem project (h : Red Z (mark i))
     · obtain ⟨y,k,q⟩ := keepSecond d b m
       exact ⟨b,y,l,k,q⟩
 
+/-- Expose the single-step split before selecting which copy survives.
+    In the separation case either index can be retained as the hole. -/
+theorem separate (s : One (Z.inst a) U) :
+    (∃ V, (Red Z V ∨ Hide 0 Z V) ∧ U = V.inst a) ∨
+    ∃ b G : Tm S, Red a b ∧ G.ren Nat.pred = Z ∧
+      U = (G.sub (lift (single a))).inst b ∧ U = (G.inst (sh b)).inst a := by
+  rcases split (m := Z) (copies a) s with p | ⟨b,G,h,k,rfl⟩
+  · exact .inl p
+  refine .inr ⟨_, _, h, k, ?_, ?_⟩
+  · rw [inst, sub_sub]
+    apply congrArg (fun f => G.sub f)
+    funext n
+    match n with
+    | 0 => rfl
+    | 1 => exact (inst_ren_succ a b).symm
+    | n+2 => rfl
+  · rw [inst, inst, sub_sub]
+    apply congrArg (fun f => G.sub f)
+    funext n
+    cases n with
+    | zero => exact (inst_ren_succ b a).symm
+    | succ n => cases n <;> rfl
+
 end FrontierResearch.MarkedStop
