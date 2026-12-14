@@ -236,4 +236,62 @@ Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This
 
 \paragraph{Lean verification of the appendices.}
 See \NewProof{StationaryArgument}{10-L81}{pullback}, \NewProof{StationaryArgumentMap}{8-L79}{maps}, \NewProof{DelayedTreeProjection}{95-L119}{the induction}, \NewProof{StationaryArgumentApply}{22-L63}{application}, \NewProof{StationaryArgumentLambda}{9-L73}{projection} and \NewProof{StationaryArgumentTyping}{13-L70}{typing}. The final step above is an ordinary corollary. The formal decoration on page~3 retains its original variable test.
+\newcommand{\CriterionProof}[3]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/c6d915c425c4a05f5b9ca8417b1f6f6afc80c931/formal/FrontierResearch/ArgumentCriterion#1.lean\#L#2}{#3}}
+\newpage
+\section{One application tests every function}
+
+Use the notation \(A=\Pi v\ty e.B\) and \(N=\Pi v\ty e.C\) on page~2. Suppose now only that \(e\ty e\) and \((e,e,e)\) is a rule. Additional rules are allowed. Write \emph{uniform} for the following property of \(a\) in this specification. For every variable map \(\rho\), put \(c=a\rho\). For all contexts \(\Delta\) and all \(g,D,Y,L\), require
+\[
+ \frac{\Delta\R g\ty[\Pi x\ty D.Y]\qquad D\red L\qquad\Delta\R c\ty L}
+      {\Delta\R g\,c\ty[Y[c/x]]}.
+\]
+Only the displayed premises are assumed in \(\Delta\). In particular we can weaken \(a\) past a fresh \(q\). We use the same name for this weakened term.
+
+\begin{theorem}\label{criterion}
+If \(\Gamma\R a\ty e\), the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item There is a path \(a\W{0}b\) to a stationary term.
+\item For all raw \(T\chg U\) with a designated variable \(x\), some \(V\) satisfies
+\(T[a/x]\chg V\) and \(U[a/x]\red V\).
+\item The term \(a\) is uniform.
+\item For fresh \(q\), we have \(\Gamma,q\ty N\R q\,a\ty[B[a/v]]\).
+\end{enumerate}
+In items 3 and 4 we can also use finite sequences of changes throughout the brackets. The class of arguments is the same.
+\end{theorem}
+
+\begin{proof}
+For sufficiency suppose \(a\W{0}b\) with \(b\) inert. This covers item~1, since ordinary subject reduction preserves the sort of \(a\) and a lambda cannot have a sort. The argument below needs no typing of \(b\).
+
+More generally take simultaneous substitutions \(\sigma,\tau\) with \(\sigma i\W{0}\tau i\) and all \(\tau i\) inert. For every \(T\chg U\) we claim
+\[
+                 T\sigma\chg V,\qquad U\sigma\red V
+                 \qquad\text{for some }V .
+\]
+For paths use the structural fact that \(\sigma i\W{k}\tau i\) for all \(i\) implies \(M\sigma\W{k}M\tau\). Induct on \(M\), combining paths in each component. Under a binder the new variable stays fixed. Shift each old path from \(k\) to \(k+1\) by sending index \(i\) to \(i+1\).
+
+Induct on the change. For \(T\W{0}U\), take \(V=U\tau\). We have
+\[
+             T\sigma\W{0}T\tau\W{0}U\tau,\qquad U\sigma\W{0}U\tau .
+\]
+For the middle step use Appendix~A with the inert images of \(\tau\). The paths between images give only the first and last steps. For a change inside a product, keep the common domain at \(\sigma\) on both sides and recurse on the codomain. The lifted paths are available at one, hence at zero by the identity map. Lifted images of \(\tau\) are still inert. This proves the claim without composing changes. Replace \(x\) by \(a,b\) respectively and leave all other variables fixed to get item~2.
+
+\newpage
+\noindent\emph{Necessity.}
+Item~2 implies item~1. We first show that item~1 is equivalent to the path
+\[
+          (\lambda y\ty a.F\,y)\,z \W{0} F\,z
+\]
+with fresh variables as on page~2. Structural rounds before the root contraction can change only the annotation. The body and argument are normal. The tree rule cannot apply, since every reduct is an application, either the same call with reduced annotation or \(F\,z\). Skipping the argument would require checking \(F\,y\) with \(y\) unavailable. Neither \(z\) nor \(F\,z\) can reduce to a tree of products and sorts. Thus the first contraction must retain the argument. This requires a path from the current annotation to one stable at zero, precisely a stationary term. Conversely any such path permits the contraction by the retained argument rule.
+
+Apply item~2 to \(B\chg C\) from page~2, with \(v\) as the variable being replaced. Strip three products as there. The body on the right \(F\,z\) cannot reduce. The call on the left must therefore have the displayed path. Under the three binders \(a\) is shifted. Undo each shift on the resulting annotation path by a variable map sending \(i+1\) to \(i\) and zero to zero. This preserves both the path and stability at zero.
+
+For item~3, a path to an inert term survives any variable map by Appendix~A and the path rules. Apply the sufficiency argument to \(c\). Join the actual function domain with \(L\) as in Theorem~\ref{app}. If the actual codomain is \(U\), the application has type \(U[c/x]\). Reduce this assignment to the witness from item~2, leaving the subject \(g\,c\) unchanged.
+
+For item~4 form \(N\) at \(e\) using just the stated rules. Indeed \(F\,z\ty e\), and each successive domain has sort \(e\). Then \(q\ty[A]\) by page~2. Apply item~3. Conversely every assignment of \(q\,a\) reduces from \(C[a/v]\) by inversion and normality of \(N\). Strip the same three products and undo also the shift past \(q\). This proves item~1.
+
+Finally, product inversion and projection in Lemma~\ref{paths} iterate along a finite sequence. For two links \(T\chg U\chg Z\), abbreviate substitution by a subscript. By item~2, \(T_a\chg X\), \(U_a\red X\), \(U_a\chg Y\), \(Z_a\red Y\). Projection gives \(X\chg V\) and \(Y\red V\). Concatenate and iterate. This proves sufficiency for sequences. In the converse, a sequence ending at \(F\,z\) cannot contain a product, since products reduce only to products. Hence each link there is a path and they concatenate. The same argument applies at the last call of Appendix~B, so even a sequence fails there.
+\end{proof}
+
+\paragraph{Examples and Lean verification.}
+In \(z\ty e\), the argument \((\lambda x\ty e.x)\,z\) takes a proper step to \(z\) by the retained argument rule. It passes. The term \(A\) reduces to normal \(N\) but fails by page~2. Both applications to \(q\) have an \(R\) type. See \CriterionProof{}{22-L71}{substitution}, \CriterionProof{Probe}{13-L86}{the converse}, \CriterionProof{Run}{14-L97}{sequences}, \CriterionProof{Sort}{12-L104}{the criterion} and \CriterionProof{Control}{10-L60}{the examples}. This leaves the historical question open.
 \end{document}
