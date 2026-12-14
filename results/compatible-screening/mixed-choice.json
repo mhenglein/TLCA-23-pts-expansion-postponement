@@ -1,0 +1,617 @@
+{
+  "at_domain": [
+    {
+      "axiom": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "0",
+        "0"
+      ],
+      "rule": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "axiom": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "0",
+        "1"
+      ],
+      "rule": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "axiom": [
+        "1",
+        "0"
+      ],
+      "pair": [
+        "1",
+        "0"
+      ],
+      "rule": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "axiom": [
+        "1",
+        "0"
+      ],
+      "pair": [
+        "1",
+        "1"
+      ],
+      "rule": [
+        "1",
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "flags": {
+    "compatible": true,
+    "functional": false,
+    "separated": false
+  },
+  "joint": [
+    {
+      "pair": [
+        "0",
+        "0"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "1",
+        "1"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "2",
+        "2"
+      ],
+      "reason": "diag"
+    },
+    {
+      "pair": [
+        "0",
+        "1"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "0",
+        "2"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "1",
+        "0"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "1",
+        "2"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "2",
+        "0"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    },
+    {
+      "pair": [
+        "2",
+        "1"
+      ],
+      "reason": "axiom",
+      "source": "0"
+    }
+  ],
+  "model_sha256": {
+    "formal/FrontierResearch/SortPaths.lean": "ac51eef5cc13a1d0bc451926d0d07d77be32e4c4fbe8275e9d8e8927ed0a0c5a",
+    "supplements/CloudPilot23.lean": "9bcbfe722b83f0d3be79460c5d730161946a75910f0f74970047698db14e01bc"
+  },
+  "rule_pairs": [
+    {
+      "codomain_choices": [
+        "0"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "0",
+        "1"
+      ],
+      "right": [
+        "0",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "0",
+        "1"
+      ],
+      "right": [
+        "0",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "0",
+        "1"
+      ],
+      "right": [
+        "1",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "0",
+        "1"
+      ],
+      "right": [
+        "1",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "2",
+        "0"
+      ],
+      "right": [
+        "0",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "2",
+        "0"
+      ],
+      "right": [
+        "0",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "2",
+        "0"
+      ],
+      "right": [
+        "1",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "2"
+      ],
+      "domain_choices": [
+        "0"
+      ],
+      "left": [
+        "0",
+        "2",
+        "0"
+      ],
+      "right": [
+        "1",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "0",
+        "1"
+      ],
+      "right": [
+        "0",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "0",
+        "1"
+      ],
+      "right": [
+        "0",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "0",
+        "1"
+      ],
+      "right": [
+        "1",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "0",
+        "1"
+      ],
+      "right": [
+        "1",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "2",
+        "0"
+      ],
+      "right": [
+        "0",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "2",
+        "0"
+      ],
+      "right": [
+        "0",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "0",
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "2",
+        "0"
+      ],
+      "right": [
+        "1",
+        "0",
+        "1"
+      ],
+      "witness": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "codomain_choices": [
+        "2"
+      ],
+      "domain_choices": [
+        "1"
+      ],
+      "left": [
+        "1",
+        "2",
+        "0"
+      ],
+      "right": [
+        "1",
+        "2",
+        "0"
+      ],
+      "witness": [
+        "1",
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "specification": {
+    "axioms": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "2"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "rules": [
+      [
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "2",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "2",
+        "0"
+      ]
+    ],
+    "sorts": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "twin": [
+    {
+      "domains": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "domains": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "domains": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "domains": [
+        "0",
+        "0"
+      ],
+      "pair": [
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "verdict": {
+    "conflict": "EXCLUDED_BY_COMPATIBLE",
+    "criterion": "PASS",
+    "historical_ep": "UNKNOWN"
+  }
+}
