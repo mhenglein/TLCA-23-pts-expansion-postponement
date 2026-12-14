@@ -8,6 +8,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[One free variable suffices](notes/2026-12-14-short-context.md)** for the test on λd:e.g e. The type of g is unrestricted. The [fixed regularity proof](notes/2026-12-14-fixed-regularity.md) and [finite unfolding analysis](notes/2026-12-14-finite-unfolding.md) explain the remaining obstruction. [Lean replay](supplements/persistent-sorting/replay-short.sh)
+
 **[Recovery of assignments](notes/2026-12-14-sort-recovery.md)** holds when related sorts preserve outgoing axioms and the subject already has a reduction-only typing. The [separate Lean replay](supplements/sort-recovery/replay.sh) checks this criterion and its limits.
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
