@@ -78,6 +78,8 @@ import FrontierResearch.NormalReturnChainControl
 import FrontierResearch.NormalTelescopeControl
 import FrontierResearch.SupplyReturnSorted
 import FrontierResearch.SupplyReturnResidual
+import FrontierResearch.DependentTransportCriterion
+import FrontierResearch.DependentTransportReturn
 namespace FrontierResearch
 open Tm
 
