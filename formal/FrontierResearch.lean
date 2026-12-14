@@ -99,6 +99,7 @@ import FrontierResearch.PredicateBinderFinal
 import FrontierResearch.PredicateUseFinal
 import FrontierResearch.UpperCallFinal
 import FrontierResearch.PredicateHeadTests
+import FrontierResearch.DependentReadHandles
 namespace FrontierResearch
 open Tm
 
