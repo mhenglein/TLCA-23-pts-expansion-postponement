@@ -204,7 +204,7 @@ Recall that \(T\) is stable at \(k\) when \(T\delta\) is stationary for every ma
      \text{variable }2i+1 & i\ge k .
  \end{cases}
 \]
-Here \(\operatorname{ren}_2\) replaces each free index \(j\) by \(2j\), avoiding capture. Follow by the substitution sending \(2j\) to variable \(j\), and \(2i+1\) to \(\sigma i\) for \(i\ge k\). Send unused odd indices to arbitrary variables. This second substitution has only inert images. It takes the stationary term \(T\delta\) to \(T\sigma\), so Lemma~\ref{stationary} applies.
+Here \(\operatorname{ren}_2\) is the variable map taking each free index \(j\) to \(2j\), lifted under binders to avoid capture. Follow by the substitution sending \(2j\) to variable \(j\), and \(2i+1\) to \(\sigma i\) for \(i\ge k\). Send unused odd indices to arbitrary variables. This substitution is simultaneous. We do not substitute again inside an inserted image. All its images are inert. It takes the stationary term \(T\delta\) to \(T\sigma\), so Lemma~\ref{stationary} applies.
 
 \newpage
 \begin{proof}[Proof of Theorem~\ref{inert}]
@@ -219,20 +219,20 @@ At zero to zero every substitution with inert images qualifies, since the later 
 
 \section{A closed normal lambda can fail}
 
-Assume \(e\ty e\) and a rule \((p,e,e)\) for every sort \(p\). Allow other rules as well. With fresh names define
+Assume \(e\ty e\) and a rule \((p,e,e)\) for every sort \(p\). Other rules are allowed. Write \(X\to Y=\Pi z\ty X.Y\) with \(z\) fresh and unused in \(Y\). Define
 \begin{align*}
  G &= \Pi v\ty e.\Pi F\ty(v\to e).\Pi z\ty v.e,\\
  H &= \lambda v\ty e.\lambda F\ty(v\to e).\lambda z\ty v.F\,z,\\
  T(h) &= \Pi v\ty e.\Pi F\ty(v\to e).\Pi z\ty v.\Pi u\ty e.h\,v\,F\,z,\\
  B(h) &= \Pi f\ty(T(h)\to e).\Pi a\ty T(h).\Pi d\ty e.(\lambda y\ty T(h).f\,y)\,a .
 \end{align*}
-Let \(C(h)\) replace the final call by \(f\,a\). Set \(P=\Pi h\ty G.B(h)\) and \(Q=\Pi h\ty G.C(h)\). The closed normal \(H\) has type \(G\). Under \(h\ty G\), three applications type \(h\,v\,F\,z\) at \(e\). Formation gives \(T(h)\ty e\), so the inner lambda's type \(T(h)\to e\) has sort \(e\). This forms \(P\) at \(e\). For variable \(h\), \(T(h)\) is normal. Descend through four products and contract the call by \(W_0\). Thus \(P\chg Q\), giving \(Q\ty e\).
+Let \(C(h)\) replace the final call by \(f\,a\). Set \(P=\Pi h\ty G.B(h)\) and \(Q=\Pi h\ty G.C(h)\). The closed normal \(H\) has type \(G\). Under \(h\ty G\), three applications type \(h\,v\,F\,z\) at \(e\). Formation gives \(T(h)\ty e\), so the inner lambda's type \(T(h)\to e\) has sort \(e\). This forms \(P\) at \(e\). For variable \(h\), \(T(h)\) is normal, hence stable at zero under variable maps. Descend through \(h\) in \(P\), then through \(f,a,d\) in \(B(h)\). Contract the call by \(W_0\). Thus \(P\chg Q\), giving \(Q\ty e\).
 
-Take \(q\ty Q\). Then \(q\ty[P]\) and \(q\,H\ty C(H)\). As \(Q\) is normal, every assignment of \(q\,H\) reduces from \(C(H)\). As on page~2, tracking \(B(H)\) would force
+Take \(q\ty Q\). Then \(q\ty[P]\) and \(q\,H\ty C(H)\). As \(Q\) is normal, every assignment of \(q\,H\) reduces from \(C(H)\). Strip the three products in \(B(H)\) and \(C(H)\) as on page~2. Their domains may reduce, but \(f\,a\) cannot. Thus tracking \(B(H)\) would force
 \[
                    (\lambda y\ty T(H).f\,y)\,a\chg f\,a.
 \]
-Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This gives exactly \(A\) of page~2. Project the alleged change by Lemma~\ref{paths}. The normal right side stays put, so the result is the impossible change of page~2 up to renaming. Normality alone is insufficient. Yet \(B(H)\red C(H)\) by the final call. \NewProof{Pair}{54-L73}{Product inversion} at \(P\) and \NewProof{Regular}{91-L97}{exact substitution} of \(H\ty G\) sort \(B(H)\). Weaken this sorting past \(q\). Together with \(q\,H\ty C(H)\) it gives the historical final step at \(B(H)\).
+Contract just the first two applications in \(H\,v\,F\,z\) inside \(T(H)\). This gives exactly \(A\) of page~2. Project the displayed change across this reduction of its annotation by Lemma~\ref{paths}. The normal right side stays put, so the result is the impossible change of page~2 up to renaming. Normality alone is insufficient. Yet \(B(H)\red C(H)\) by the final call. \NewProof{Pair}{54-L73}{Product inversion} at \(P\) and \NewProof{Regular}{91-L97}{exact substitution} of \(H\ty G\) sort \(B(H)\). Weaken this sorting past \(q\). Together with \(q\,H\ty C(H)\) it gives the historical final step at \(B(H)\).
 
 \paragraph{Lean verification of the appendices.}
 See \NewProof{StationaryArgument}{10-L81}{pullback}, \NewProof{StationaryArgumentMap}{8-L79}{maps}, \NewProof{DelayedTreeProjection}{95-L119}{the induction}, \NewProof{StationaryArgumentApply}{22-L63}{application}, \NewProof{StationaryArgumentLambda}{9-L73}{projection} and \NewProof{StationaryArgumentTyping}{13-L70}{typing}. The final step above is an ordinary corollary. The formal decoration on page~3 retains its original variable test.
