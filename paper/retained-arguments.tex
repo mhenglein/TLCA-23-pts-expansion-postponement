@@ -107,7 +107,7 @@ We use three instances of Lemma~\ref{square}. Take the new map and set to be \(\
 Let \(m\ff n\), \(m\red p\), and \(\sigma i\red\tau i\) for each \(i\). Then \(p\fit{\tau}{K}q\) and \(n\red q\) for some \(q\).
 \end{lemma}
 \begin{proof}
-First let \(m\) take one parallel step, possibly the identity. It acts by congruence or reduces a lambda body and argument in parallel and contracts the call. Induct on \(m\ff n\). At variables use the image reductions. At trees use confluence since \(m\sigma\red p\tau\) and the tree is normal. Lift the reductions at binders. For a structural application meeting a root contraction, use the following inversion. Only the structural lambda rule accepts a lambda input. A tree cannot result from a lambda by reduction and both call rules require applications. Suppose \(m=(\lambda x\ty A.b)\,a\) and \(p=b'[a'/x]\) by parallel steps on \(b,a\). Project the function against the step keeping \(A\) and developing \(b\) to \(b'\), and project the argument. Inversion gives
+First let \(m\) take one parallel step, possibly the identity. It acts by congruence or reduces a lambda body and argument in parallel and contracts the call. Induct on \(m\ff n\), allowing any competing round and pointwise image reductions in each induction hypothesis. At variables use the image reductions. At trees use confluence since \(m\sigma\red p\tau\) and the tree is normal. Lift the reductions at binders. For a structural application meeting a root contraction, use the following inversion. Only the structural lambda rule accepts a lambda input. A tree cannot result from a lambda by reduction and both call rules require applications. Suppose \(m=(\lambda x\ty A.b)\,a\) and \(p=b'[a'/x]\) by parallel steps on \(b,a\). Project the function against the step keeping \(A\) and developing \(b\) to \(b'\), and project the argument. Inversion gives
 \[
  n\red(\lambda x\ty X.c)\,v,\qquad b'\fit{\tau^\uparrow}{K\cup\{x\}}c,\qquad a'\fit{\tau}{K}v .
 \]
@@ -185,18 +185,14 @@ We use the standard substitution, confluence and ordinary subject reduction theo
 If \(n\) is a tree, \(\Gamma\D n\ty V\) and \(\Delta\) is \(R\)-valid, then for some sort \(s\), \(V\red s\) and \(\Delta\R n\ty s\).
 \end{lemma}
 \begin{proof}
-Ordinary generation strips final conversions and weakenings. A conversion composes the comparison of assignments. A weakening transports the premises, under the binder for the codomain. Thus a sort has an axiom with target \(s\equiv V\). Use that axiom in \(\Delta\). A product has formation premises at \(p,q\) with a rule \((p,q,s)\) and \(s\equiv V\). Induct on both subtrees, first in \(\Delta\), then in \(\Delta\) extended by the domain. Since \(p,q\) are irreducible the recovered sorts are exactly \(p,q\). Reuse the rule. In both cases confluence gives \(V\red s\).
+Every tree is closed. We rebuild its sorting in an unrelated valid target. Strip final conversions and weakenings, composing comparisons of assignments and keeping the premises in their original contexts. At a sort this gives an axiom with target \(s\equiv V\). Weaken it from the empty context along the declarations of \(\Delta\). At a product it gives premises at \(p,q\) with rule \((p,q,s)\) and \(s\equiv V\). Induct with arbitrary source, targeting \(\Delta\) for the domain and \(\Delta\) extended by that domain for the body. Irreducibility recovers exactly \(p,q\). Reuse the rule. Both cases give \(V\red s\) by confluence.
 \end{proof}
 
 \paragraph{Weakening in Lemma~\ref{typing}.}
 Under fresh names a weakened term has no occurrence of the added variable. Restricting the source map and \(K\) does not affect its transformation. Induct on the rules in both directions. At lookup, membership in \(K\) agrees on old variables. Subterm images and fixed witnesses are unchanged. Each fresh binder extends both maps alike and adds its variable on both sides unless skipped. For a lambda use that argument on its body with the local parameter still last. Weaken its domain sorting and keep the path of products. A product's domain conclusion follows by the same restriction. Under a newly introduced target binder weaken all old images and assignments. The transformation lifts because renaming the target preserves reductions, trees and fixed terms. No strengthening of a target typing is required.
 
 \paragraph{Compatibility and iteration.}
-A structural transformation with all variables available can always return \(m\sigma\), by induction. Thus \(\step\) is reflexive. By transforming one child at a time we can lift chains under every constructor. If \(A\pathrel T\) with \(T\) fixed, first change the annotation and then retain the argument using its identity transformation. This gives
-\[
-             (\lambda x\ty A.b)\,a\pathrel b[a/x]
-\]
-without a restriction on occurrences in \(b\). Iterate Lemma~\ref{typing} to preserve the sort of any subject along a chain. Likewise if \(m\pathrel n\) and \(m\red p\), project the latter path across successive links by Lemma~\ref{cross}. Concatenate the resulting links from \(p\) to reach a reduct of \(n\).
+With all variables available, structural induction gives \(m\ff m\sigma\). Thus \(\step\) is reflexive. Lift chains under each constructor one child at a time. If \(A\pathrel T\) with \(T\) fixed, change the annotation and retain the argument unchanged. This gives \((\lambda x\ty A.b)\,a\pathrel b[a/x]\) for any \(b,a\). Iterate Lemma~\ref{typing} to preserve sorts. If \(m\pathrel n\) and \(m\red p\), project the reduction across successive links by Lemma~\ref{cross}. Concatenate the resulting links from \(p\) to reach a reduct of \(n\).
 
 \newpage
 \section{What remains of expansion postponement}
@@ -219,7 +215,7 @@ Suppose \(\Gamma\R W\ty e\), \(\Gamma\R I\ty e\) and \(I\one J\) in one compatib
 Start with the five-node equivalences without the two exclusions \cite{five}. A product reached from \(W\) by a chain retains its sort. The two-product lemma \cite{five} applies since \(W\red e\to J\). If \(I\pathrel V\) and \(J\red V\), then \(V\) has sort \(e\). Assign \(g\,e\) type \(J\), reduce to \(V\), weaken and abstract using \(e\to V\). So both omitted cases succeed. The converse is restriction.
 \end{proof}
 
-Take \(v\ty e,\ f\ty v\to e,\ z\ty v,\ d_0\ty e\), \(A=v\), \(a=z\), \(t=f\,x\) and \(I=(\lambda x\ty v.f\,x)\,z\). Both exclusions hold. The open \(v\) cannot become fixed, the occurrence of \(x\) in \(f\,x\) cannot be skipped, and neither call reduces to a tree. All proper subterms are normal. Yet \(J=f\,z\) itself has sort \(e\). The prefix is unbounded. The examples on pages 1--2 leave arbitrary expansions of \(\Pi z\ty F.h\,(z\,\st)\) open. The earlier \Cite{073} concerns \(h\,z\).
+Take \(v\ty e,\ f\ty v\to e,\ z\ty v,\ d_0\ty e\), \(A=v\), \(a=z\), \(t=f\,x\) and \(I=(\lambda x\ty v.f\,x)\,z\). Both exclusions hold. Raw contraction takes \(W\) to \(e\to f\,z\), a product but no tree, and \(I\) to \(f\,z\). Neither call has a tree reduct. The open \(v\) cannot become fixed and \(x\) in \(f\,x\) cannot be skipped. All proper subterms are normal, so neither call can change by \(\step\). Yet \(J=f\,z\) itself has sort \(e\). The test permits arbitrary finite prefixes. The examples on pages 1--2 leave arbitrary expansions of \(\Pi z\ty F.h\,(z\,\st)\) open. The earlier \Cite{073} concerns \(h\,z\).
 
 \section*{Lean verification}
 See \Lean{DelayedTree}{33-L81}{the rules}, \Lean{DelayedTreeProjection}{9-L232}{substitution and projection}, \Lean{DelayedTreeTyping}{11-L259}{typing}, \Lean{DelayedTreeChain}{10-L157}{chains and both tests} and \Lean{DelayedTreeControl}{8-L223}{the examples}. At the \GH{reviews/delayed-trees.md}{audited revision}, run \texttt{python3.12 scripts/check\_formal.py}.
