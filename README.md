@@ -10,6 +10,8 @@
 
 **[Appendix B](output/pdf/finite-plans.pdf)** shows that the [five- and seven-node tests](research/claims/C082.md) alone cannot sustain such a family. However far the contexts grow, there must be a request with no reduct of either shape. Whether a single test can fail remains open. [Lean](formal/FrontierResearch/RequestSupportTest.lean#L9-L51) · [Checks](reviews/request-support.md)
 
+**[Appendix C](output/pdf/finite-plans.pdf)** narrows the possible failures further. At a shortest covering prefix, a reduct with normal binder domains must contain a lambda whose immediate body is an application that [retains a dependency or uses a different head](research/claims/C083.md). Under reflection the same holds for every reduct. [Lean](formal/FrontierResearch/LocalBodiesDomains.lean#L132-L146) · [Checks](reviews/local-bodies.md)
+
 **[Testing substitution with five nodes (PDF)](output/pdf/sorted-body.pdf)** · [Editable LaTeX](paper/sorted-body.tex) · [Lean](formal/FrontierResearch/SortedBodyProbe.lean#L12-L102) · [Independent review](reviews/sorted-body.md) · [Reproduce](#reproduce-the-checks)
 
 **What changed in [Appendix A](output/pdf/sorted-body.pdf).** Replace one variable F by the identity function. This can expose a product type and allow a new body to be typed. For the fixed body λd:e.x e, proving that substitution works for **every permitted input** would settle the [historical question](research/claims/C080.md). In this test no earlier typed body can yield that term, even up to conversion. [Lean](formal/FrontierResearch/IdentityMapTest.lean#L62-L78) · [Review](reviews/identity-map.md)

@@ -4388,6 +4388,28 @@
       ]
     },
     {
+      "id": "A109",
+      "title": "Follow local variables and nested lambdas",
+      "status": "completed",
+      "owner": "Codex TLCA-23 local bodies",
+      "path": "research/approaches/A109.md",
+      "next_step": "Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?",
+      "depends_on": [
+        "C015",
+        "C068",
+        "C081",
+        "C082"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/LocalBodies.lean"
+      ],
+      "reviews": [
+        "reviews/local-bodies.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5178,6 +5200,32 @@
       ],
       "reviews": [
         "reviews/request-support.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "A necessary condition on applications inside lambdas",
+      "status": "established",
+      "owner": "Codex TLCA-23 local bodies",
+      "path": "research/claims/C083.md",
+      "next_step": "Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?",
+      "depends_on": [
+        "A109",
+        "C015",
+        "C082",
+        "C068"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LocalBodies.lean",
+        "formal/FrontierResearch/LocalBodiesCheck.lean",
+        "formal/FrontierResearch/LocalBodiesDomains.lean",
+        "formal/FrontierResearch/LocalBodiesReflection.lean",
+        "formal/FrontierResearch/LocalBodiesControl.lean",
+        "formal/FrontierResearch/SortArgumentSize.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/local-bodies.md"
       ]
     }
   ]

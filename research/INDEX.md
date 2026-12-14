@@ -438,6 +438,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 request support
   - Next: Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?
 
+- [A109: Follow local variables and nested lambdas](../research/approaches/A109.md) (completed)
+  - Owner: Codex TLCA-23 local bodies
+  - Next: Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -767,6 +771,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C082: A trap cannot end with just the two short assignments](../research/claims/C082.md) (established)
   - Owner: Codex TLCA-23 request support
   - Next: Can a local bare variable use the plan for its own declaration without assuming reduction preserves its sort?
+
+- [C083: A necessary condition on applications inside lambdas](../research/claims/C083.md) (established)
+  - Owner: Codex TLCA-23 local bodies
+  - Next: Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?
 
 ## Experiments
 

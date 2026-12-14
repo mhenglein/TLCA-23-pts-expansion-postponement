@@ -26,9 +26,9 @@ Edit the LaTeX and publish the matching PDF for every paper update. The older Re
 
 ## Which lambda requests are unavoidable?
 
-[Four pages and appendices A–B](../output/pdf/finite-plans.pdf) · [LaTeX](finite-plans.tex) · [Review](../reviews/finite-plans.md) · [C081](../research/claims/C081.md)
+[Four pages and appendices A–C](../output/pdf/finite-plans.pdf) · [LaTeX](finite-plans.tex) · [Review](../reviews/finite-plans.md) · [C081](../research/claims/C081.md)
 
-One request for each lambda gives a criterion for failure in each specification. Every possible plan must list a further member of the family. Page 4 tests the weaker condition of just one such plan. Appendix A gives the loop and [Appendix B](../research/claims/C082.md) follows variable dependencies. [Checks for Appendix B](../reviews/request-support.md). Rebuild with `python3.12 paper/compile.py finite-plans`.
+One request for each lambda gives a criterion for failure in each specification. Every possible plan must list a further member of the family. Page 4 tests the weaker condition of just one such plan. Appendix A gives the loop and [Appendix B](../research/claims/C082.md) follows variable dependencies. [Checks for Appendix B](../reviews/request-support.md). [Appendix C](../research/claims/C083.md) allows nested lambdas and local variables under explicit conditions. [Checks for Appendix C](../reviews/local-bodies.md). Rebuild with `python3.12 paper/compile.py finite-plans`.
 
 ## Testing substitution with five nodes
 
