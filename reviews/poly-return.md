@@ -1,0 +1,23 @@
+# Review of substitution at polymorphic arrow trees
+
+14 December 2026 · [A131](../research/approaches/A131.md) · [C105](../research/claims/C105.md) · [Issue 122](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122)
+
+## Readback
+
+* [Address](../formal/FrontierResearch/PolyReturnAddress.lean) selects at most one path per index. An arrow shifts its independent return. Address.ren handles this shift. The paths cross only products. Substitution in Tip preserves the selected variable, with the index raised on codomain descent. For arbitrary expansions use Follows, which asks for a reduct with that path.
+* [Projection](../formal/FrontierResearch/PolyReturnProject.lean) does not require strong or weak normalization. The number of complete developments is taken from a finite path to a generic term displaying the occurrence. Pulling the address back through the identifying renaming yields one of two indices. Project each original witness through the same reduction. [Watches.red](../formal/FrontierResearch/PolyReturnWatch.lean) uses choice over the parameter index. The result needs no equality between different decompositions of the residual. Pointwise reduction applies to the template on the reconstructed side.
+* [Type comparison](../formal/FrontierResearch/PolyReturnScheme.lean) uses FreshApplied.rigid for the selected argument and SortPaths.joint with isolation for restoring the precise sort. Scheme.arrow requires a sorting at every allowed assignment of its accessible parameters, including after substitution of nonnormal terms. [Chain](../formal/FrontierResearch/PolyReturnChain.lean) supplies it by exact substitution from X:e. The desired instance of [Tree](../formal/FrontierResearch/PolyReturnTrees.lean) follows by structural induction without assuming any auxiliary typing theorem.
+* [Application](../formal/FrontierResearch/PolyReturnApply.lean) uses literal equality at a parameter leaf whose old assignment is already a product. For an arrow the domain join is on assignments only. An old codomain may use the application argument, even when the reconstructed one omits it. For a new type argument its assignment reduces to e before the call. Trace.cod uses an ordinary map into the preceding declaration for the recursive comparison. At abstraction the product rule and source sorts are retained.
+* [The raw theorem](../formal/FrontierResearch/PolyReturnUse.lean) starts with Images and Fresh. At a single replacement it requires R typing at the family itself. Conversion suffices for the incoming assignment when the family is normal. The assignment after substitution is a reduct of the requested instance. A literal sort has no proper reduct. No analogous statement about arbitrary reductions of the subject is used.
+* At the [C104 boundary](../formal/FrontierResearch/PolyReturnBoundary.lean) use the sorting of the recovered codomain even when its sort differs from e. For [round six](../formal/FrontierResearch/PolyReturnSix.lean) the developed second domain is required only if at least two binders are present. The stronger exclusion uses the same two formal binders by lambda injectivity. [Round nine](../formal/FrontierResearch/PolyReturnFinal.lean) also assumes six succeeded on that sample. The closed and local blocks and strict lower bound in Failure are inherited from C097. This occurrence need not be the C104 boundary.
+* [Control](../formal/FrontierResearch/PolyReturnControl.lean) checks the two-entry supply, R sort e and both exclusions on each request. The quantification over the C099 family is over all indices. Nothing requires the example to fail EP. The claim makes no separation assertion about other criteria.
+
+## Independent review
+
+One read-only reviewer proposed independent paths for the different parameters before formalization of that extension. A separate read-only audit found no gap, confirmed the requirement on nonnormal family assignments, and suggested combining the four criteria at the last step. The claim labels that consequence as a paper corollary. No cofinality conclusion follows from the raw theorem at H.
+
+## Verification
+
+Proof commit `ddf6ab4c4746584c748a1e217b8f5ae109954095`, formal tree `27137cc23a70f40f151712844f5eb2424a4e3ede`. The umbrella build and `python3.12 scripts/check_formal.py` passed under Lean 4.33.1 with one worker. The checker audited 4,275 declarations and replayed 682 local modules in a fresh kernel. Of 94 new audits, 13 use no axioms, eight use propext, 46 use propext and Quot.sound, and 27 also use Classical.choice. No proof holes or additional axioms.
+
+Registry generation and validation passed. Python 3.12.4 passed all 38 tests via `scripts/check.py`. Clean reproduction is recorded separately on the issue.
