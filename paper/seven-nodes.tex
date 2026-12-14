@@ -34,7 +34,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-One contraction of an identity produces the normal term \(\out\). The same term can be the only type assignable to \(f\,g\) by reductions alone. In a fixed countable system, each construction gives an equivalent test for expansion postponement in all pure type systems. If postponement fails in the one-sort system, seven nodes are necessary and sufficient for an application assignment there to lack a sort. Whether either test always succeeds remains open.
+One contraction of an identity produces the normal term \(\out\). The same term can be the only type assignable to \(f\,g\) by reductions alone. In a fixed countable system, each construction gives an equivalent test for expansion postponement in all pure type systems. If postponement fails in the one-sort system, seven nodes are the least size of a type with no \(R\) sort among types assigned to applications by \(R\). Whether either test always succeeds remains open.
 \end{abstract}
 
 \section{Two tests with one expression}
@@ -49,9 +49,13 @@ Both premises use \(R\) throughout. The printed rule in \cite{adams} instead che
 
 Let \(\Omega\) contain a disjoint tagged copy of every finite specification on natural number labels. Add a fresh \(e\), the axiom \(e\ty e\) and all rules \((p,e,e)\). In the one-sort system retain only \(e=\star\), \(\star\ty\star\) and \((\star,\star,\star)\).
 
+All new names are fresh. In both tests each declaration has an \(R\) sort in its prefix, as follows from the \(R\) premises. We call such contexts \(R\)-valid. An assignment of \(m\) is a term \(B\) with \(m\ty B\). Sorting \(B\) means typing \(B\) at a sort.
+
 \begin{theorem}\label{main}
 Each test on page~\pageref{tests} in \(\Omega\) is equivalent to historical EP for all specifications. In the one-sort system each is equivalent to EP for that system alone. Both ask for some \(R\) type of \(U=\out\).
 \end{theorem}
+
+We use soundness of \(R\) in \(D\), ordinary subject reduction and ordinary sorting of application assignments \cite{rules}. Exact substitution in \(R\) takes an argument of the declared type. Strengthening in \(R\) drops the last declaration from a valid context when the subject reduces from a term in the prefix. The resulting assignment need not be prescribed \cite{tools}.
 
 \newpage
 \noindent\textbf{Test 1. One identity.}\label{tests}
@@ -92,7 +96,7 @@ Use the direct-call criterion \cite{calls}. For every \(R\)-typed \((\lambda x\t
 \]
 In \(I\) reduce the assigned input domains of \(h\) and the lambda to \(L\). The types agree at \(B[a/x]\), without sorting it. For \(W\), sort \(t\) under \(x\), form \(e\arr t\), introduce the lambda and reduce its assigned domain to \(L\). Thus both required sortings hold.
 
-A typing of \(\five\) supplies a sorted assignment to \(g\,e\) under \(d\). Every such assignment reduces from \(J\). Indeed every product reached from \(W\) reduces from its root contractum. Steps in \(t,a\) before the root can be repeated after substitution in all remaining copies. Steps in \(A\) disappear. Product reduction and instantiation at \(e\) now give the claim. Remove unused \(d,g\) by strengthening \cite{tools}. The head \(h\) persists in every reduct of \(J\). Invert application to type a reduct of \(b[a/x]\), then drop \(h\).
+A typing of \(\five\) supplies a sorted assignment to \(g\,e\) under \(d\). Every such assignment reduces from \(J\). Indeed every product reached from \(W\) reduces from its root contractum. Steps in \(t,a\) before the root can be repeated after substitution in all remaining copies. Steps in \(A\) disappear \cite{tools}. Product reduction and instantiation at \(e\) now give the claim. Remove \(d\), then \(g\), by strengthening \cite{tools}. The head \(h\) persists in every reduct of \(J\). Invert application to type a reduct of \(b[a/x]\), then drop \(h\).
 \end{proof}
 
 \newpage
@@ -108,11 +112,11 @@ Conversely start in the situation of Lemma~\ref{small}. Put \(P=e\arr I\) and \(
 \end{proof}
 
 \begin{example}
-Take \(I=(\lambda x\ty e.e)\,e\), \(W=(\lambda x\ty e.(e\arr e))\,e\) and \(V=e\arr I\). Both \(V\) and \(W\) contract to \(e\arr e\). Thus \(g\,e\ty e\). Reduce the input of \(k\) from \(e\arr I\) to \(e\arr e\). This gives \(U\ty e\), although \(f\,g\) cannot receive \(e\) in \(R\). Its sole assignment is \(U\).
+Take \(I=(\lambda x\ty e.e)\,e\), \(W=(\lambda x\ty e.(e\arr e))\,e\) and \(V=e\arr I\). Both \(V\) and \(W\) contract to \(e\arr e\). Thus \(g\,e\ty e\). Reduce the input of \(k\) from \(e\arr I\) to \(e\arr e\). This gives \(U\ty e\) in \(R\), although \(f\,g\) cannot receive \(e\) in \(R\). Its sole assignment is \(U\).
 \end{example}
 
 \begin{proposition}\label{min}
-If one-sort EP fails, seven is the least possible size of an \(R\) application assignment with no \(R\) sort. Count each variable, sort and constructor once, including annotations.
+If one-sort EP fails, the least size of \(B\) with \(\Gamma\R f\,a\ty B\) and no \(\Gamma\R B\ty s\) is seven. Count variable occurrences, sorts and constructors, including annotations. Binder names cost zero.
 \end{proposition}
 \begin{proof}
 By Test~2 a failure gives such a \(U\), with no \(R\) type at all. Conversely each application assignment has an ordinary sort in an \(R\)-valid context. Its root cannot be a lambda. Below seven nodes, both children of a binary constructor have fewer than five nodes. Thus no lambda anywhere has an application as immediate body. The syntax lemma of \cite{five} recovers the exact sort.
@@ -120,14 +124,14 @@ By Test~2 a failure gives such a \(U\), with no \(R\) type at all. Conversely ea
 
 \newpage
 \section{A limit of testing all arguments}
-The lower bound concerns the assignment alone. The earlier five-node subject in Lemma~\ref{small} need not itself have a sort. Five nodes can also suffice for a failing assignment, conditional on universal failure, in a different system with additional rules \cite{pair}.
+The lower bound concerns the assignment alone. Lemma~\ref{small} counts an arbitrary subject. Five nodes can also suffice for a failing assignment, conditional on universal failure, in a different system with additional rules \cite{pair}.
 
 Consider a sufficient condition used in a substitution argument \cite{defer}. At a stopping type \(B\) in \(\Xi,y\ty L\), require that whenever
 \[
  \Xi\R L\ty p,\quad (p,q,r)\text{ is a rule},\quad
  \Xi,y\ty L\R S\ty q,\quad S\red B,\quad \Xi,y\ty L\R m\ty B,
 \]
-some reduct of \(B\) has \(R\) sort \(q\) there. Start at a declaration \(A\) weakened into any nonempty ordinary valid extension of its prefix. Stop at any convertible term, or choose a convertible product, supply any ordinarily typed argument of its domain, and continue at the instantiated codomain.
+some reduct of \(B\) has \(R\) sort \(q\) there. Weaken \(A\) into any \(D\)-valid extension by at least one declaration. In this fixed context use any finite list, even empty. At \(X\) stop at any \(B\equiv X\), or choose \(X\equiv\Pi x\ty M.N\) and \(a\ty M\) in \(D\), then continue at \(N[a/x]\).
 
 \begin{proposition}
 Requiring this condition for \(A=\Pi z\ty e.h\,z\) after every \(R\)-valid prefix extended by \(h\ty e\arr e\) is equivalent to the respective EP assertion of Theorem~\ref{main}.
@@ -135,7 +139,7 @@ Requiring this condition for \(A=\Pi z\ty e.h\,z\) after every \(R\)-valid prefi
 \begin{proof}
 EP sorts \(B\) by ordinary subject reduction. Conversely take \(T,U\) in Test~1. Add \(h\) and then \(y\ty h\,T\). The ordinary argument \(U\ty e\) gives the stop \(h\,U\). Take \(S=L=h\,T\), \(m=y\), and the rule \((e,e,e)\). Reduce the assignment of \(y\) to \(h\,U\). This stop is normal, so the condition types \(h\,U\). Invert and remove \(y,h\) to type \(U\).
 \end{proof}
-For this very \(A\), substitution itself is immediate. If \(a\) has \(R\) type \(X\equiv A\), confluence gives a common reduct. As \(A\) contains no lambda, it is normal. Thus \(X\red A\). Reduce before exact substitution. The harder condition quantifies over ordinary arguments that the substitution proof may never use. The unrestricted problem remains open.
+For this very \(A\), substitution itself is immediate. If \(a\) has \(R\) type \(X\equiv A\), confluence gives a common reduct. As \(A\) contains no lambda, it is normal. Thus \(X\red A\). Reduce before exact substitution. The condition tests arguments that substitution may never use. The unrestricted problem remains open.
 
 \section{Lean verification}
 The \GH{formal/README.md}{Lean guide} gives the command for Lean 4.33.1. See
@@ -151,10 +155,10 @@ The \GH{formal/README.md}{Lean guide} gives the command for Lean 4.33.1. See
 \bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
 \bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96, Problem~5.
 \bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
-\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001} and \Cite{024}.
+\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001}, \Cite{024} and \Cite{019}.
 \bibitem{five} TLCA 23 research notes. \GH{output/pdf/five-nodes.pdf}{A five-node test}, \Cite{068} and \Lean{SortArgumentTest}{14-L68}{restricted criterion}.
 \bibitem{calls} TLCA 23 research notes. \Cite{029}, \Lean{HeadCall}{70-L75}{direct-call criteria}.
-\bibitem{tools} TLCA 23 research notes. \Lean{Thin}{116-L131}{Strengthening}, \Lean{PairWitness/Principal}{45-L70}{principal assignment}.
+\bibitem{tools} TLCA 23 research notes. \Lean{Regular}{77-L124}{Substitution}, \Lean{Thin}{116-L131}{strengthening}, \Lean{TwinStream}{42-L49}{factorization}, \Lean{PairWitness/Principal}{45-L70}{assignment}.
 \bibitem{pair} TLCA 23 research notes. \Cite{047}, the distinct five-node assignment test.
 \bibitem{defer} TLCA 23 research notes. \Lean{DeferredSort}{10-L35}{The condition}, \Lean{DeferredSortSubst}{117-L139}{substitution} and \Lean{BareResult}{38-L40}{the bare case}.
 \end{thebibliography}\endgroup

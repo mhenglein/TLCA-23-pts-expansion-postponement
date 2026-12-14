@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/five-nodes.pdf) · [Edit the LaTeX](five-nodes.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/five-nodes.md)
+[Read the latest paper](../output/pdf/seven-nodes.pdf) · [Edit the LaTeX](seven-nodes.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/seven-nodes.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## A seven-node assignment and expansion postponement
+
+[Four pages](../output/pdf/seven-nodes.pdf) · [LaTeX](seven-nodes.tex) · [Review](../reviews/seven-nodes.md) · [Identity](../research/claims/C070.md) · [Unique assignment](../research/claims/C071.md) · [Limit of the substitution method](../research/claims/C072.md)
+
+An identity contraction and the sole assignment of a two-variable application give separate equivalent tests in Ω and ★. The lower bound on the size of an unsortable application assignment uses an additional hypothesis that holds in ★. Rebuild with `python3.12 paper/compile.py seven-nodes`.
 
 ## A five-node test for expansion postponement
 

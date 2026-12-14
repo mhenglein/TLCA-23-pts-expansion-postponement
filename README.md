@@ -4,13 +4,11 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**[A five-node test for expansion postponement (PDF)](output/pdf/five-nodes.pdf)** · [Editable LaTeX](paper/five-nodes.tex) · [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Independent review](reviews/five-nodes.md) · [Reproduce](#reproduce-the-checks)
+**[A seven-node assignment and expansion postponement (PDF)](output/pdf/seven-nodes.pdf)** · [Editable LaTeX](paper/seven-nodes.tex) · [Lean](formal/FrontierResearch/NormalPairTest.lean#L48-L86) · [Independent review](reviews/seven-nodes.md) · [Reproduce](#reproduce-the-checks)
 
-**[Seven nodes](research/claims/C070.md).** A single identity contraction leads to **k (λd:e.g e)**. In Ω, asking if this preserves some typing already tests historical postponement for all systems. This expression can also be the [only possible type of f g](research/claims/C071.md). In ★, seven is the minimum size of an unsortable application assignment if postponement fails there. [Lean](formal/FrontierResearch/NormalPairTest.lean#L58-L86) · [Verification](reviews/seven-checks.md)
+**What we proved.** It suffices to test one expression, **k (λd:e.g e)**, in [one fixed system Ω](research/claims/C024.md). Does it keep some type after [one identity contraction](research/claims/C070.md)? The same expression can be the [only type of f g](research/claims/C071.md) even when the type of f is already a product and both input types meet in one step. If [one-sort postponement](research/questions/Q014.md) fails, seven is the minimum size of an application assignment without a sort in that system. [Proof checks](reviews/seven-checks.md)
 
-**[Five nodes](research/claims/C068.md).** It suffices to test the single normal term **λd:e.g e** in [one fixed system Ω](research/claims/C024.md). Whenever the term has an ordinary type and its context is valid by reductions alone, must it have some type by reductions alone? An answer settles the historical question. With ★ in the one-sort system, the same test settles [that system alone](research/questions/Q014.md). If it fails there, five is the smallest subject size for which no reduction-only type exists in a context valid by reductions alone. [Hypotheses and controls](reviews/sort-argument.md)
-
-**Remaining gap.** The type W of g can be arbitrarily complex. In the [restricted test](research/claims/C068.md#the-two-restricted-tests) W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of sort e by reductions alone contracts to J in one step. Does J have any reduct typable by reductions alone?
+**Remaining gap.** In the [restricted test](research/claims/C068.md#the-two-restricted-tests), the type W of g has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term with the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? The prefix and W have no size bound.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 
@@ -24,11 +22,15 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py five-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
-## Two related tests
+## Related tests
+
+**[Five nodes](research/claims/C068.md).** In Ω, the normal subject λd:e.g e also tests the universal question. Five is the conditional minimum in ★ for an arbitrary ordinarily typable subject without a reduction-only type in a context valid by reductions alone. [Paper](output/pdf/five-nodes.pdf) · [Source](paper/five-nodes.tex) · [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Checks](reviews/five-nodes.md)
+
+**[Substitution](research/claims/C069.md).** One can wait to recover a sort until an abstraction needs it. Testing every ordinary argument would already require full postponement even in [a bare family](research/claims/C072.md) where substitution itself is immediate.
 
 **[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original and both results have the same sort by reductions alone. In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Must they have a common reduct with any reduction-only type? [Paper](output/pdf/three-corners.pdf) · [Editable LaTeX](paper/three-corners.tex) · [Lean theorem](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Paper review](reviews/three-corners.md) · [Proof and controls](reviews/typed-diamond.md)
 
@@ -38,6 +40,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [A seven-node assignment and expansion postponement](output/pdf/seven-nodes.pdf) | [LaTeX](paper/seven-nodes.tex) |
 | [A five-node test for expansion postponement](output/pdf/five-nodes.pdf) | [LaTeX](paper/five-nodes.tex) |
 | [Three typed corners and expansion postponement](output/pdf/three-corners.pdf) | [LaTeX](paper/three-corners.tex) |
 | [Testing expansion postponement with a closed identity](output/pdf/closed-identity.pdf) | [LaTeX](paper/closed-identity.tex) |

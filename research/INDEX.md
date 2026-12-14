@@ -374,6 +374,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 bare stop
   - Next: Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.
 
+- [A093: Publish the seven-node assignment paper](../research/approaches/A093.md) (completed)
+  - Owner: Codex TLCA-23 seven nodes
+  - Next: Keep the standalone article and PDF together. Test the seven-node criteria without assuming preservation of sorting.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

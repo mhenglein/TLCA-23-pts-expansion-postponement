@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/five-nodes.pdf) · [LaTeX](paper/five-nodes.tex) · [Review](reviews/five-nodes.md) · [Three typed corners](output/pdf/three-corners.pdf) · [Source](paper/three-corners.tex) · [Checks](reviews/three-corners.md) · [Closed identity](output/pdf/closed-identity.pdf)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/seven-nodes.pdf) · [LaTeX](paper/seven-nodes.tex) · [Review](reviews/seven-nodes.md) · [Five nodes](output/pdf/five-nodes.pdf) · [LaTeX](paper/five-nodes.tex) · [Review](reviews/five-nodes.md) · [Three typed corners](output/pdf/three-corners.pdf) · [Source](paper/three-corners.tex) · [Checks](reviews/three-corners.md) · [Closed identity](output/pdf/closed-identity.pdf)
 
 [C069](research/claims/C069.md) defers the sort test until a real product premise. [C070](research/claims/C070.md) reduces historical EP to one contraction in Ω. [C071](research/claims/C071.md) makes k (λd:e.g e) the unique type of f g even for a literal product and a one-step join. The minimum size seven for a failing assignment is conditional and specific to ★. [C072](research/claims/C072.md) shows why testing all ordinary arguments costs full EP even in a bare example of [Q041](research/questions/Q041.md). Its actual substitution works. [Checks](reviews/seven-checks.md) · [Ownership](reviews/parallel-integration.md#14-december-follow-up)
 

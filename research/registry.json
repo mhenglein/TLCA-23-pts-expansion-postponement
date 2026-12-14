@@ -4049,6 +4049,28 @@
       ]
     },
     {
+      "id": "A093",
+      "title": "Publish the seven-node assignment paper",
+      "status": "completed",
+      "owner": "Codex TLCA-23 seven nodes",
+      "path": "research/approaches/A093.md",
+      "next_step": "Keep the standalone article and PDF together. Test the seven-node criteria without assuming preservation of sorting.",
+      "depends_on": [
+        "C068",
+        "C069",
+        "C070",
+        "C071",
+        "C072"
+      ],
+      "evidence": [
+        "paper/seven-nodes.tex",
+        "output/pdf/seven-nodes.pdf"
+      ],
+      "reviews": [
+        "reviews/seven-nodes.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
