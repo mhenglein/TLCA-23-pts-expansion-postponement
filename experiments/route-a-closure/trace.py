@@ -55,8 +55,40 @@ def with_marker(n, code):
     src = relations(n)
     facts = {p for i, p in enumerate(src) if code >> i & 1}
     facts.add((n, n))
-    facts.update((n, j, j) for j in range(n+1))
+    facts.update((n, j, j) for j in range(n))
     return sum(1 << i for i, p in enumerate(relations(n+1)) if p in facts)
+
+
+def free_of_identities(t):
+    if len(t) == 2:
+        return True
+    if t[0] == 'lam' and t[2] == x:
+        return False
+    return free_of_identities(t[1]) and free_of_identities(t[2])
+
+
+def closed_call(c, guard, b):
+    def fixed_mark(t, free=0):
+        # Specialize both oldest marker parameters to the same literal.
+        u = mark(t, tuple(range(free)))
+        return inst(inst(u, guard, free), guard, free)
+
+    a, v, actual = map(fixed_mark, (D, Y, identity))
+    body = fixed_mark(c, 1)
+    assert v in ref['closure'](a)
+    assert free_of_identities(actual) and not free_of_identities(identity)
+    call = app(lam(a, body), actual)
+    target = head_step(call, ref['beta'])
+    assert target == fixed_mark(inst(c, identity)) and target[0] == 'pi'
+    assert free_of_identities(call) and free_of_identities(target)
+    assert b.infer((), actual).types.get(v) == 1
+    assert b.ep((), call, S).yes and b.ep((), target, S).yes
+    branches = set(steps(call)) | set(steps(target))
+    assert branches and all(free_of_identities(u) for u in branches)
+    small = pi(arr(D, S), app(x, y))
+    variants = ref['closure'](app(lam(a, fixed_mark(small, 1)), actual))
+    assert len(variants) == 12 and all(free_of_identities(u) for u in variants)
+    return len(branches)
 
 
 def finite():
@@ -70,6 +102,7 @@ def finite():
         tagged = ref['closure'](mark(m, env))
         assert {mark(t, env) for t in reachable} <= tagged
         for t in tagged:
+            assert free_of_identities(t)
             origin = erase(t, env)
             assert origin in reachable
             allowed = {origin, *ref['steps'](origin)}
@@ -235,12 +268,14 @@ def replay():
     assert not independent(reduced)
     branches = set(steps(reduced))
     assert branches and all(not independent(u) for u in branches)
-    return len(branches)
+    two = closed_call(c, xi, Batch(2, codes, cap=16, queries=60000))
+    one = closed_call(c, S, Batch(1, [3], cap=16, queries=60000))
+    return len(branches), (one, two)
 
 
 if __name__ == '__main__':
     varying()
     counts = finite()
     counts['table_assignments'] = table_test()
-    print(json.dumps(dict(status='PASS', head_steps=head_controls(),
-                          marked_branches=replay(), **counts), sort_keys=True))
+    counts['marked_branches'], counts['call_branches'] = replay()
+    print(json.dumps(dict(status='PASS', head_steps=head_controls(), **counts), sort_keys=True))
