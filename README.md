@@ -6,7 +6,9 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
-**New result.** At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
+**New in [Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. Both possibilities remain open. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
+
+At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
 
 **[Appendix B](output/pdf/finite-plans.pdf)** shows that the [five- and seven-node tests](research/claims/C082.md) alone cannot sustain such a family. However far the contexts grow, there must be a request with no reduct of either shape. Whether a single test can fail remains open. [Lean](formal/FrontierResearch/RequestSupportTest.lean#L9-L51) · [Checks](reviews/request-support.md)
 

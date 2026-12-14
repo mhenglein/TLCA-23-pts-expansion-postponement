@@ -442,6 +442,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 local bodies
   - Next: Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?
 
+- [A110: Find the lambda with a failed assignment](../research/approaches/A110.md) (completed)
+  - Owner: Codex TLCA-23 failed returns
+  - Next: Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -775,6 +779,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C083: A necessary condition on applications inside lambdas](../research/claims/C083.md) (established)
   - Owner: Codex TLCA-23 local bodies
   - Next: Can one locate an actual failed return at a variable call in a normal request and follow every raw trace from there?
+
+- [C084: A failed sorting forces a path of actual failed returns](../research/claims/C084.md) (established)
+  - Owner: Codex TLCA-23 failed returns
+  - Next: Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?
 
 ## Experiments
 

@@ -4410,6 +4410,27 @@
       ]
     },
     {
+      "id": "A110",
+      "title": "Find the lambda with a failed assignment",
+      "status": "completed",
+      "owner": "Codex TLCA-23 failed returns",
+      "path": "research/approaches/A110.md",
+      "next_step": "Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C083"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/FailedReturn.lean"
+      ],
+      "reviews": [
+        "reviews/failed-return.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5226,6 +5247,33 @@
       ],
       "reviews": [
         "reviews/local-bodies.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "A failed sorting forces a path of actual failed returns",
+      "status": "established",
+      "owner": "Codex TLCA-23 failed returns",
+      "path": "research/claims/C084.md",
+      "next_step": "Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?",
+      "depends_on": [
+        "A110",
+        "C081",
+        "C082",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FailedReturn.lean",
+        "formal/FrontierResearch/FailedReturnSite.lean",
+        "formal/FrontierResearch/FailedReturnApplied.lean",
+        "formal/FrontierResearch/FailedReturnChain.lean",
+        "formal/FrontierResearch/FailedReturnPolicy.lean",
+        "formal/FrontierResearch/FailedReturnControl.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Normal.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/failed-return.md"
       ]
     }
   ]
