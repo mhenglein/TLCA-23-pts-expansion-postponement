@@ -522,6 +522,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 principal supply
   - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
 
+- [A130: A normalizing witness for round six](../research/approaches/A130.md) (completed)
+  - Owner: Codex TLCA-23 normal loss
+  - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -935,6 +939,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C103: Round six is equivalent to exact typing of normal judgments](../research/claims/C103.md) (established)
   - Owner: Codex TLCA-23 principal supply
   - Next: Does a sixth-round failure force permanent loss on a weakly normalizing restricted identity test?
+
+- [C104: Normal forms at the first permanent loss](../research/claims/C104.md) (established)
+  - Owner: Codex TLCA-23 normal loss
+  - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
 
 ## Experiments
 

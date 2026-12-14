@@ -369,3 +369,5 @@ A single variable can witness loss of every sort on every reduct of the codomain
 [C094](../research/claims/C094.md) · [Generic loss](FrontierResearch/DependentSpineLoss.lean) · [Extended finite record](FrontierResearch/DependentSpineBuild.lean) · [Inference](FrontierResearch/DependentSpineInfer.lean) · [Iteration](FrontierResearch/DependentSpineChain.lean) · [Identity test](FrontierResearch/DependentSpineIdentity.lean) · [Review](../reviews/dependent-spines.md)
 
 No normal form is needed to follow a failure through further requests. An application step gives permanent loss of every sort in the generic codomain. A rule step gives permanent loss at a specified sort. Functionality or total product availability excludes the latter.
+
+[C104](../research/claims/C104.md) · [Pointwise test](FrontierResearch/NormalLossCriterion.lean) · [Change the last domain](FrontierResearch/NormalLossRecast.lean) · [Prescribed first loss](FrontierResearch/NormalLossDelay.lean) · [Long tests](FrontierResearch/NormalLossFinal.lean) · [Review](../reviews/normal-loss.md)
