@@ -490,6 +490,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 single declaration
   - Next: Can a closed change force loss even after substituting a normal lambda?
 
+- [A122: Substitute the monomorphic identity and force both outcomes](../research/approaches/A122.md) (completed)
+  - Owner: Codex TLCA-23 actual identity
+  - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -871,6 +875,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C095: One changed declaration with a shared normal domain](../research/claims/C095.md) (established)
   - Owner: Codex TLCA-23 single declaration
   - Next: Can a closed change force loss even after substituting a normal lambda?
+
+- [C096: One development of a call on a monomorphic identity](../research/claims/C096.md) (established)
+  - Owner: Codex TLCA-23 actual identity
+  - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
 
 ## Experiments
 
