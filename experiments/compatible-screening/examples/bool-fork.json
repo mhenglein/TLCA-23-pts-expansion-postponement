@@ -1,0 +1,5 @@
+{
+  "sorts": ["false", "true"],
+  "axioms": [["false", "false"], ["false", "true"], ["true", "false"], ["true", "true"]],
+  "rules": [["false", "false", "false"], ["false", "false", "true"]]
+}
