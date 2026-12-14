@@ -1,11 +1,11 @@
 import Lean
-import LiftTransfer
+import LiftControl
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`LiftCofinal, `LiftProduct, `LiftEdge, `LiftFormation, `LiftCompare, `LiftCycle, `LiftTransfer] do
+  for mod in [`LiftCofinal, `LiftProduct, `LiftEdge, `LiftFormation, `LiftCompare, `LiftCycle, `LiftTransfer, `LiftTable, `LiftControl] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -53,3 +53,16 @@ open Lean
 #print axioms FrontierResearch.SortLift.conflictLoss
 #print axioms FrontierResearch.SortLift.conflictCycle
 #print axioms FrontierResearch.SortLift.remaining
+#print axioms FrontierResearch.SortLift.twoFinite
+#print axioms FrontierResearch.SortLift.twoUnique
+#print axioms FrontierResearch.SortLift.twoNoConflict
+#print axioms FrontierResearch.SortLift.twoJoint
+#print axioms FrontierResearch.SortLift.twoUnstable
+#print axioms FrontierResearch.SortLift.twoTwin
+#print axioms FrontierResearch.SortLift.twoIncompatible
+#print axioms FrontierResearch.SortLift.twoPossible
+#print axioms FrontierResearch.SortLift.twoUnranked
+#print axioms FrontierResearch.SortLift.twoLoop
+#print axioms FrontierResearch.SortLift.controlDomain
+#print axioms FrontierResearch.SortLift.controlBody
+#print axioms FrontierResearch.SortLift.control
