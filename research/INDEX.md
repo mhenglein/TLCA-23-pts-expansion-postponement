@@ -446,6 +446,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 failed returns
   - Next: Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?
 
+- [A111: Find the first argument at which all sorts can be lost](../research/approaches/A111.md) (completed)
+  - Owner: Codex TLCA-23 lambda inputs
+  - Next: Can the normal application in case 3 use the identity at a literal sort?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -783,6 +787,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C084: A failed sorting forces a path of actual failed returns](../research/claims/C084.md) (established)
   - Owner: Codex TLCA-23 failed returns
   - Next: Can an infinite run of failed applications always be replaced by a persistent failure without a normal form?
+
+- [C085: A normal lambda input or a type without a normal form](../research/claims/C085.md) (established)
+  - Owner: Codex TLCA-23 lambda inputs
+  - Next: Can the normal application in case 3 use the identity at a literal sort?
 
 ## Experiments
 

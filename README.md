@@ -6,7 +6,9 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
-**New in [Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. Both possibilities remain open. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
+**New in [Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. We have no witness for any case. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
+
+**[Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. Both possibilities remain open. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
 
 At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
 

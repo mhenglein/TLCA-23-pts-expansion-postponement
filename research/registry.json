@@ -4431,6 +4431,28 @@
       ]
     },
     {
+      "id": "A111",
+      "title": "Find the first argument at which all sorts can be lost",
+      "status": "completed",
+      "owner": "Codex TLCA-23 lambda inputs",
+      "path": "research/approaches/A111.md",
+      "next_step": "Can the normal application in case 3 use the identity at a literal sort?",
+      "depends_on": [
+        "C002",
+        "C077",
+        "C082",
+        "C084"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/LambdaInput.lean"
+      ],
+      "reviews": [
+        "reviews/lambda-input.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5274,6 +5296,33 @@
       ],
       "reviews": [
         "reviews/failed-return.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "A normal lambda input or a type without a normal form",
+      "status": "established",
+      "owner": "Codex TLCA-23 lambda inputs",
+      "path": "research/claims/C085.md",
+      "next_step": "Can the normal application in case 3 use the identity at a literal sort?",
+      "depends_on": [
+        "A111",
+        "C002",
+        "C077",
+        "C082",
+        "C084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LambdaInput.lean",
+        "formal/FrontierResearch/LambdaInputSite.lean",
+        "formal/FrontierResearch/LambdaInputCriterion.lean",
+        "formal/FrontierResearch/LambdaInputControl.lean",
+        "formal/FrontierResearch/StationaryArgument.lean",
+        "formal/FrontierResearch/ExtraArgument/Fixed/Normal.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/lambda-input.md"
       ]
     }
   ]
