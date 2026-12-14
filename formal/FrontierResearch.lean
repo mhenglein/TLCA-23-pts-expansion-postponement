@@ -97,6 +97,7 @@ import FrontierResearch.PolyReturnFinal
 import FrontierResearch.FixedPredicateFinal
 import FrontierResearch.PredicateBinderFinal
 import FrontierResearch.PredicateUseFinal
+import FrontierResearch.UpperCallFinal
 namespace FrontierResearch
 open Tm
 
