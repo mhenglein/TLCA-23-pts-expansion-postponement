@@ -85,7 +85,7 @@ Here \(x\) is fresh for the outer expressions and maps. We use finite variable s
 Write \(m\step n\) for the identity substitution with all variables available. Write \(\pathrel\) for finite chains of these steps. In the example, retaining \(w\) maps it to \(z\). Skipping \(y\) leaves \(h,w\) available, and rule 2 replaces \(y\,u\). The shorter expansion \(\Pi z\ty F.(\lambda w\ty F.h\,(w\,\st))\,z\) uses retention alone. Replacing only disjoint subterms by trees \cite{earlier} cannot give the first transformation. It would have to replace the entire outer call by the application \(h\,(z\,\st)\).
 
 \paragraph{A substitution.}
-Extend the example's prefix by \(q\ty Y\). Under \(x\ty A\), the term \(\lambda d\ty\st.x\) has type \(\st\to A\). Use Theorem~\ref{main} with \(a=q\) and \(X=Y\). The term \(\lambda d\ty\st.q\) has type \(\st\to Y\). It cannot have the old type. Inversion would give a type of \(q\) reducing to \(A\), but its only type is the normal \(Y\).
+Extend the example's prefix by \(q\ty Y\). Under \(x\ty A\), the term \(\lambda d\ty\st.x\) has type \(\st\to A\). Use Theorem~\ref{main} with \(a=q\) and \(X=Y\). The term \(\lambda d\ty\st.q\) has type \(\st\to Y\). It cannot have the old type. Inversion would give a type of \(q\) reducing to \(A\), but in \(R\) its only type in that context is the normal \(Y\).
 
 \begin{lemma}\label{square}
 If \(m\ff n\), then \(m\sigma\red n\). Given \(\delta,\varepsilon,\tau,L\), assume for each \(i\) that
@@ -101,13 +101,17 @@ Induct on the rules. For the first assertion reduce the argument to \(v\) before
 
 \newpage
 \section{Projection and typing}
-We use three instances of Lemma~\ref{square}. From \(b\fit{\sigma^\uparrow}{K\cup\{x\}}c\) and \(a\ff v\) obtain \(b[a/x]\ff c[v/x]\), by substituting \(a,v\) on the two sides. In either call rule its body premise gives \(b[a/x]\ff n\). Substitute \(a\) on the left and leave the right unchanged. Retention uses \(a\ff v\) for the new position. All these statements hold with any body, including a type.
+We use three instances of Lemma~\ref{square}. Take the new map and set to be \(\sigma,K\), and \(\delta=[a/x]\) with \(x\) fresh. First use the lifted old map \(\sigma^\uparrow\) and \(\varepsilon=[v/x]\). From \(b\fit{\sigma^\uparrow}{K\cup\{x\}}c\) and \(a\ff v\) obtain \(b[a/x]\ff c[v/x]\). Next use either call rule's extended map and \(\varepsilon=\mathrm{id}\). Its body premise gives \(b[a/x]\ff n\). At \(x\), skipping requires only \(a\sigma\equiv a\sigma\), while retention uses \(a\ff v\) and \(a\sigma\red v\). At older entries use lookup for available variables. The body may be a type.
 
 \begin{lemma}\label{cross}
 Let \(m\ff n\), \(m\red p\), and \(\sigma i\red\tau i\) for each \(i\). Then \(p\fit{\tau}{K}q\) and \(n\red q\) for some \(q\).
 \end{lemma}
 \begin{proof}
-First let \(m\) take one parallel step, possibly the identity. It acts by congruence or reduces a lambda body and argument in parallel and contracts the call. Induct on \(m\ff n\). At variables use the image reductions. At trees use confluence since \(m\sigma\red p\tau\) and the tree is normal. Lift the reductions at binders. For a structural application meeting a root contraction, the transformed function must still be a lambda. Project the function against the parallel step that keeps the annotation and develops the body. Invert the resulting lambda transformation. Project the argument, use the first substitution instance above and contract on the output side.
+First let \(m\) take one parallel step, possibly the identity. It acts by congruence or reduces a lambda body and argument in parallel and contracts the call. Induct on \(m\ff n\). At variables use the image reductions. At trees use confluence since \(m\sigma\red p\tau\) and the tree is normal. Lift the reductions at binders. For a structural application meeting a root contraction, use the following inversion. Only the structural lambda rule accepts a lambda input. A tree cannot result from a lambda by reduction and both call rules require applications. Suppose \(m=(\lambda x\ty A.b)\,a\) and \(p=b'[a'/x]\) by parallel steps on \(b,a\). Project the function against the step keeping \(A\) and developing \(b\) to \(b'\), and project the argument. Inversion gives
+\[
+ n\red(\lambda x\ty X.c)\,v,\qquad b'\fit{\tau^\uparrow}{K\cup\{x\}}c,\qquad a'\fit{\tau}{K}v .
+\]
+Contract to \(c[v/x]\) and apply the first substitution instance.
 
 At a skipped call, update the image of \(x\) along the argument and map reductions. Induct on the body. At a retained call the argument induction first gives \(v\red v'\). Use this reduction for \(x\) in the body induction. If the call remains, reapply its rule. In the retained case the domain induction still ends at \(T\) since \(T\) has no distinct reduct. If it contracts, use the corresponding body instance above. The other cases are congruences. Every compatible reduction is a sequence of parallel steps. Use a first identity step if necessary to change the images, then iterate with the images fixed.
 \end{proof}
@@ -126,7 +130,7 @@ If \(\Gamma\R m\ty B\) and \(m\ff n\), then for some \(U\),
 Induct on the typing for all such maps. Keep two additional conclusions. For a product subject we can sort a transformed domain before transforming the codomain. For \(\lambda x\ty A.b\) at \(B\), retain a sorting of \(A\), a path \(\Pi x\ty A.E\red B\) and the induction assertion for \(b\ty E\) under \(x\ty A\). Formation and abstraction supply these, respectively. Weakening shifts them and a final type reduction extends the path. Appendix~A details the structural facts.
 
 \newpage
-At a selected tree, ordinary substitution and ordinary subject reduction give \(\Delta\D n\ty B\sigma\). Invert this typing. At a sort use the same axiom. At a product recursively reconstruct both input sortings in the target, extending it by the domain, then reuse the product rule. At each node the assigned type is convertible to the resulting sort and hence reduces to it. Thus \(B\sigma\red s\) and \(\Delta\R n\ty s\). The tree rule gives \(B\ff s\).
+At a selected tree, ordinary substitution and ordinary subject reduction give \(\Delta\D n\ty B\sigma\). Lemma~\ref{restore} in Appendix~A gives \(B\sigma\red s\) and \(\Delta\R n\ty s\). The tree rule gives \(B\ff s\).
 
 Use validity for axioms, the image assumption for lookup and restrict the map for weakening. At a product, the domain induction gives \(A\ff X\) with \(X\) sorted at the original sort. Lift the map under \(x\ty X\). Lookup supplies the new \(R\) image and ordinary conversion supplies its old type \(A\sigma\). The codomain induction now gives its original sort. Reuse the rule.
 
@@ -142,7 +146,11 @@ Confluence gives \(U\red T\) since \(T\) has no distinct reduct. Thus \(v\) has 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Write \(A=A_0\step\cdots\step A_k=Y\). By Lemma~\ref{typing} with identity images every \(A_i\) inherits the original sort. At step \(i\) map \(x\) to itself under \(x\ty A_{i+1}\). Lookup gives that type and ordinary conversion gives \(A_i\). Keep earlier variables unchanged. Apply Lemma~\ref{typing} with the identity transformation on \(b\). Its successive assignments form the required chain. Only now reduce \(X\) to \(Y\) and use exact \(R\) substitution. Lemma~\ref{square} with the same substitution on both sides preserves each assignment step.
+Write \(A=A_0\step\cdots\step A_k=Y\). Validity gives a sort for \(A_0\). By Lemma~\ref{typing} with identity images each \(A_i\) inherits this sort. Start with \(B_0=B\). Given \(\Gamma,x\ty A_i\R b\ty B_i\), map \(x\) to itself under \(x\ty A_{i+1}\). Lookup gives that type and ordinary conversion gives \(A_i\). Keep earlier variables unchanged. Lemma~\ref{typing} with the identity transformation on \(b\) gives
+\[
+  \Gamma,x\ty A_{i+1}\R b\ty B_{i+1},\qquad B_i\step B_{i+1}.
+\]
+Use this derivation at the next step and concatenate to obtain \(B\pathrel B_k\). Only now reduce \(X\) to \(Y\) and use exact \(R\) substitution. Lemma~\ref{square} with the same substitution on both sides preserves each assignment step.
 \end{proof}
 
 \newpage
@@ -173,8 +181,15 @@ The two systems add their respective rules
 \]
 We use the standard substitution, confluence and ordinary subject reduction theorems \cite{tools}. Every \(R\) judgement gives an ordinary one. At a reduction of an assignment, ordinary correctness of types either gives a sort for the old type, preserved under reduction, or the old type is itself an irreducible sort. Context validity follows by induction on derivations.
 
+\begin{lemma}\label{restore}
+If \(n\) is a tree, \(\Gamma\D n\ty V\) and \(\Delta\) is \(R\)-valid, then for some sort \(s\), \(V\red s\) and \(\Delta\R n\ty s\).
+\end{lemma}
+\begin{proof}
+Ordinary generation strips final conversions and weakenings. A conversion composes the comparison of assignments. A weakening transports the premises, under the binder for the codomain. Thus a sort has an axiom with target \(s\equiv V\). Use that axiom in \(\Delta\). A product has formation premises at \(p,q\) with a rule \((p,q,s)\) and \(s\equiv V\). Induct on both subtrees, first in \(\Delta\), then in \(\Delta\) extended by the domain. Since \(p,q\) are irreducible the recovered sorts are exactly \(p,q\). Reuse the rule. In both cases confluence gives \(V\red s\).
+\end{proof}
+
 \paragraph{Weakening in Lemma~\ref{typing}.}
-Under fresh names a weakened term has no occurrence of the added variable. Restricting the source map and \(K\) does not affect its transformation. Induct on the rules, observing that the image of every subterm is unchanged. Conversely one can reinsert the unused entry by the same induction. For a lambda use that argument on its body with the local parameter still last. Weaken its domain sorting and keep the path of products. A product's domain conclusion follows by the same restriction. Under a newly introduced target binder weaken all old images and assignments. The transformation lifts because renaming the target preserves reductions, trees and fixed terms. No strengthening of a target typing is required.
+Under fresh names a weakened term has no occurrence of the added variable. Restricting the source map and \(K\) does not affect its transformation. Induct on the rules in both directions. At lookup, membership in \(K\) agrees on old variables. Subterm images and fixed witnesses are unchanged. Each fresh binder extends both maps alike and adds its variable on both sides unless skipped. For a lambda use that argument on its body with the local parameter still last. Weaken its domain sorting and keep the path of products. A product's domain conclusion follows by the same restriction. Under a newly introduced target binder weaken all old images and assignments. The transformation lifts because renaming the target preserves reductions, trees and fixed terms. No strengthening of a target typing is required.
 
 \paragraph{Compatibility and iteration.}
 A structural transformation with all variables available can always return \(m\sigma\), by induction. Thus \(\step\) is reflexive. By transforming one child at a time we can lift chains under every constructor. If \(A\pathrel T\) with \(T\) fixed, first change the annotation and then retain the argument using its identity transformation. This gives
