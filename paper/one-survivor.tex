@@ -1,0 +1,242 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 one-survivor.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Substitution with one surviving argument | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/acc25d0a609ad594bf92aa91336cb32c9dc66836/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\ourfamily}{\Pi z\ty C.\,h\,z}
+\newcommand{\Rel}{\mathrel{\triangleright}}
+\newcommand{\ourstar}{\mathord{\star}}
+\title{Substitution with one surviving argument}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a declaration reduces to \(\ourfamily\), with \(h\) a variable. We prove a substitution theorem for reduction-only typing, including the case where a supplied function creates a redex. Two copies can reduce differently. We keep just the copy needed to recover the sort in the abstraction rule. The result concerns a special case of a question arising from expansion postponement.
+\end{abstract}
+
+\section{A change of declaration}
+A pure type system specifies sorts, axioms \(s\ty t\) and product rules \((p,q,r)\). Write \(\one\) for one compatible beta contraction (including in annotations), \(\red\) for zero or more and \(\equiv\) for conversion. Substitution avoids capture. Ordinary typing \(D\) may change \(m\ty B\) to \(m\ty A\) given \(B\equiv A\) and \(A\ty s\). In \(R\) the only change allowed is \(B\red A\), with no sorting premise. See Appendix A for the six common rules and both final steps. In particular, abstraction requires formation of its entire assigned product.
+
+Pollack's conjecture \cite{pollack,poll} asks whether \(R\) and at most one final expansion suffice. This final step requires both \(m\ty B\) and \(A\ty s\) in \(R\), with \(A\red B\). Poll treats normalising systems. The display in \cite{adams} checks \(B\ty s\) and \(B\red A\), which repeats reduction \cite{rules}. We study the historical question. It remains open in general here.
+
+Call \(C\) \emph{bare} if it contains no lambda. Call it \emph{rigid} if, whenever \(\Gamma\D a\ty C\), every \(X\) with \(\Gamma\D a\ty X\) satisfies \(X\red C\). Assume \(C\) bare and either every variable renaming of \(C\) rigid (even under noninjective renaming), or the following property of the specification, called \emph{Reforms}. It requires
+\[
+ \Gamma\D\Pi y\ty L.B\ty s,\quad \Gamma,y\ty L\D m\ty E,\quad E\equiv B
+ \quad\Longrightarrow\quad \exists t,\ \Gamma\D\Pi y\ty L.E\ty t .
+\]
+Functional systems and those with a product rule for each pair satisfy Reforms \cite{reflect}.
+
+\begin{theorem}\label{main}
+Let \(\mathrm{FV}(C)\cup\{h\}\subseteq\mathrm{dom}(\Gamma)\), with \(h\) a variable. Choose \(x\) fresh for \(\Gamma,A,X,a\) and \(z\) fresh throughout. Let \(A\red\ourfamily\) and \(A\equiv X\). Suppose \(\Gamma,x\ty A\R b\ty B\). Under the assumptions on \(C\) above,
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item if \(\Gamma\R a\ty X\), then \(\Gamma\R b[a/x]\ty U\) for some \(B[a/x]\red U\),
+\item if \(\Gamma\R X\ty t\), then \(\Gamma,x\ty X\R b\ty U\) for some \(B\red U\).
+\end{enumerate}
+\end{theorem}
+
+For example, in \(\ourstar\ty\ourstar\) with rule \((\ourstar,\ourstar,\ourstar)\), put \(C=\ourstar\to\ourstar\), \(h\ty C\to\ourstar\), \(I=\lambda t\ty\ourstar.t\). Let \(A=\Pi z\ty C.(\lambda w\ty C.h\,w)\,z\) and \(X=\ourfamily\). Changing \(x\ty A\) to \(x\ty X\) leaves \(\lambda d\ty\ourstar.x\,I\) typable. Its type reduces from \(\ourstar\to(\lambda w\ty C.h\,w)\,I\) to \(\ourstar\to h\,I\). Inverting the call would require \(h\,I\) to reduce to \((\lambda w\ty C.h\,w)\,I\) to keep the old type.
+
+\newpage
+\section{A projection for raw terms}
+The initial declaration can contain arbitrary redexes before reaching \(\ourfamily\). After one call, the result can still contain lambdas. We need to find an actual occurrence inside this result before taking any further step.
+
+\begin{lemma}\label{raw}
+Write \(Z(a)\) for \(Z[a/z]\) with \(z\) fresh for \(a\) and distinct from \(h\). If \(Z(z)\red h\,z\) and \(Z(a)\red V\), then there are \(a'\) and \(G\) with
+\[
+ a\red a',\qquad G(z)\red h\,z,\qquad V=G(a').
+\]
+\end{lemma}
+
+\begin{proof}
+Start with \(G=Z\) and \(a'=a\). Suppose the current representation is \(G(b)\) and take one compatible contraction. Choose all local binders fresh. There are three cases, by following the contracted position down the syntax tree.
+
+\emph{A redex in the generic term.} Contract it in \(G\). Substitution commutes with that contraction. The new generic term reduces to \(h\,z\) by confluence and normality.
+
+\emph{A step inside one copy of \(b\).} Let \(b\one c\). Give this occurrence of \(z\) a fresh name \(w\) in \(G\), obtaining \(F(z,w)\). Thus \(F(z,z)=G(z)\), and the actual new term is \(F(b,c)\). We claim that \(F(z,w)\) reduces either to \(h\,z\) or to \(h\,w\).
+
+A full development reduces subterms recursively and contracts each original beta redex with its developed body and argument. A parallel round may leave any such redex intact. If \(m\) reaches \(n\) in one round, then \(n\) reaches the full development of \(m\) in one round. This triangle property follows by structural induction using parallel substitution in the beta case. It gives the diamond property, hence confluence. Applying the triangle twice gives monotonicity of development for \(\red\).
+
+Now write the path from \(F(z,z)\) to \(h\,z\) in \(k\) parallel rounds. After \(k\) full developments the result is a reduct of \(h\,z\) by induction using the triangle property and monotonicity \cite{dev}, hence equals it. Full development commutes with the renaming identifying \(w\) with \(z\). Renaming preserves every constructor and fixes \(h\). Thus the developed separated term has exactly one of the two claimed forms. In the first case use \(F(z,c)\) with argument \(b\). In the second use \(F(b,z)\) with argument \(c\). The unchosen copies are fixed syntax in the new generic term. This is why we do not require \(Z\red G\).
+
+\emph{A redex created at the boundary.} Here an occurrence \(z\,u\) has acquired a lambda as its head. Replace this whole site in \(G\) by the actual contractum, keeping the surrounding bound variables in scope and avoiding the fresh \(z\). Instantiating the resulting term at \(b\) gives exactly the required term.
+
+To see why the generic path survives, relate terms by permitting arbitrary replacements of sites \(z\,u\), with congruence elsewhere. Precisely, relate variables and sorts to themselves, close under both children of application, product and lambda, and relate \(z\,u\) to every term in its local scope. Choose the same \(b\) as the next argument. It is stable under substitution of related terms for a different variable. This follows by structural induction, since the head \(z\) of a replaced site is fixed. Simulate each parallel round on the left by reductions on the right. Congruence is immediate. At a generic root beta step the lambda is preserved and the substitution property applies. At a replaced site the left head is still \(z\), so the only possible changes are inside \(u\). The right side can stand still. At \(h\,z\) the relation allows only equality. For instance, in \((\lambda r\ty L.h\,z)\,(z\,u)\) the second occurrence can create a redex, yet the entire argument of the outer redex will disappear. This completes the induction.
+\end{proof}
+
+\newpage
+\begin{example}\label{two}
+The stronger requirement \(Z\red G\) fails. In \(\star\ty\star\) with rule \((\ourstar,\ourstar,\ourstar)\), put \(h\ty\ourstar\to\ourstar\), \(a=(\lambda s\ty\ourstar.\ourstar)\,\ourstar\) and \(Z(z)=(\lambda r\ty\ourstar.h\,z)\,z\). Contract the last copy only, obtaining
+\[
+ V=(\lambda r\ty\ourstar.h\,a)\,\ourstar .
+\]
+Even \(V\) has \(R\) sort \(\ourstar\). Neither possible reduct of \(Z\), namely \(Z\) and \(h\,z\), gives \(V\) by a uniform substitution. Take instead \(G(z)=(\lambda r\ty\ourstar.h\,z)\,\ourstar\).
+\end{example}
+
+\section{Recovery at a product premise}
+Use ordinary subject reduction and soundness of \(R\) in \(D\) \cite{rules}. No preservation of \(R\) under reduction of the subject is assumed.
+
+\begin{lemma}[Combined recovery]\label{read}
+If \(G(z)\red h\,z\), \(\Gamma\R G(b)\ty q\) for a sort \(q\), and \(\Gamma\D b\ty C\), then \(\Gamma\R h\,b\ty q\).
+\end{lemma}
+\begin{proof}
+The hole occurs in \(G\), since reduction cannot introduce a free variable. Invert the typing down to a copy of \(b\). Inversion strips final type reductions and carries weakening through the premises. An application supplies typings of both children. At a lambda its product premise supplies the domain, and at a product both components have sorts. Under binders remove each added declaration by strengthening for a shifted subject \cite{tools}. This is the conclusion of \texttt{read}, namely \(\Gamma\R b\ty L\) for some \(L\). The rest combines \texttt{restore} and \texttt{atStop}.
+
+Ordinary subject reduction gives \(\Gamma\D h\,b\ty q\). Invert to obtain \(h\ty\Pi y\ty M.E\) and \(b\ty M\) in \(D\), with \(E[b/y]\equiv q\). Variable generation gives the declared type of \(h\), convertible to this product. By confluence take a common reduct, necessarily a product. Reduction in \(R\) gives \(h\ty\Pi y\ty M'.E'\) with \(M\red M'\) and \(E\red E'\).
+
+If \(C\) is rigid then \(L\red C\) and \(M\red C\). Hence \(M'\red C\) by normality. Reduce both assignments to use domain \(C\), apply, then reduce \(E'[b/y]\) to \(q\).
+
+Under Reforms, erase all sort names in the typings to \(\ourstar\). In this functional system uniqueness up to conversion gives a common reduct of the erased \(M'\) and \(L\). Apply there and reduce the result to \(\ourstar\). Reflection (Appendix B), applied to the ordinary typing of \(h\,b\) and the erased \(R\) typing, returns an \(R\) assignment convertible to \(q\). It reduces to \(q\).
+\end{proof}
+
+For example, rigid domains include bare variables and bare applications in every specification, by uniqueness away from products and sorts \cite{tools}. A product with bare domain and rigid codomain is rigid. Any alternative assignment reduces to a product with the same domain by domain comparison and normality. Weaken and apply the function at both types to the same fresh variable. Rigidity gives reduction of the second codomain to the first. The universal system of \cite{rules} adds a fresh sort \(e\) to disjoint copies of all finite specifications, with \(e\ty e\) and rules \((s,e,e)\) for every \(s\). It preserves the distinction between \(e\) and all older sorts when comparing possible sort assignments. Erasure to one sort forces any alternative type of a subject of type \(e\) to reduce to a sort. The distinction forces it to be \(e\), proving rigidity \cite{tools}.
+
+\newpage
+\section{Substitution}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Relate old and new assignments \(T\Rel U\) by four clauses. Allow equality, \(T\red\ourfamily=U\), \(G(b)\Rel h\,b\) with \(G(z)\red h\,z\) and \(b\ty C\) in \(D\), or a change recursively in the codomain of a product with unchanged ordinarily sorted domain. Here \(h,C\) are renamed from the original prefix. Locally bound variables may occur in \(G,b\). Maps may replace newer variables by ordinary terms of their substituted types, keeping prefix variables as older variables. These maps compose and lift under a binder. They preserve the clauses by ordinary substitution, since the prefix still supplies variables for \(h,C\).
+
+We have \(T\red U\). If also \(T\red V\), then \(V\Rel W\) for some \(U\red W\). Use normality in the family case and Lemma~\ref{raw} with ordinary subject reduction at the call. In a product project the codomain, then transport it to the reduced domain by ordinary context conversion. Moreover \(T\ty q\) in \(R\) gives \(U\ty q\) in \(R\). Use ordinary subject reduction and bare inference \cite{tools} for the family, Lemma~\ref{read} at the call, and the original rule under a product.
+
+Suppose each variable image in an \(R\)-valid target has a type related to its substituted declaration. By induction on \(\Delta\R m\ty T\), for this map \(\sigma\) we get \(m\sigma\ty U\) in \(R\) with \(T\sigma\Rel U\). Lookup and weakening use and drop images. Axioms follow by validity. A sort can change only to itself, so product formation lifts the map at the exact domain. At abstraction its product premise gives the exact substituted product. Invert it and use the preceding sort recovery on the changed body type. Rebuild with the same rule. Reduction uses projection.
+
+At application an unchanged function type needs only a reduction of the domain to the new argument assignment. For a change inside the codomain, convert the argument back to the original sorted domain in \(D\) and instantiate the relation. For a whole change to \(\ourfamily\), the argument assignment reduces to \(C\) by confluence and normality. Apply at \(C\). Product inversion gives \(B'\red h\,z\) for the old codomain \(B'\). The third clause pairs \(B'(b)\) with \(h\,b\). A product cannot reduce to \(h\,b\).
+
+Finally \(X\) reduces to the bare family. Use the supplied argument or the new variable at that reduced type. All earlier variables keep their assignments.
+\end{proof}
+
+\noindent\textbf{Limit.} Take \(Z(z)=h\,(z\,\ourstar)\) and normal \(a=\lambda r\ty\ourstar.\ourstar\). Then \(Z(a)\one h\,\ourstar\), which cannot equal \(G(a)\) for \(G(z)\red Z(z)\). Such a \(G\) must contain \(z\), so \(G(a)\) contains a lambda. This last observation is informal. The general question \GH{research/questions/Q041.md}{Q041} remains open.
+
+\subsection*{Lean verification}
+The \Lean{MarkedStopSubst}{104-L126}{theorem} (any raw head index), \Lean{MarkedStopControl}{30-L77}{example}, \Lean{MarkedStop}{233-L251}{projection}, \Lean{MarkedStopHide}{61-L100}{erasure}, \Lean{MarkedStopRead}{41-L80}{occurrence proof}, \Lean{MarkedStopDomain}{105-L119}{sort recovery} and \Lean{MarkedStopControl}{89-L150}{two-copy test} use Lean 4.33.1. The example also passes the \Lean{MarkedStopSubst}{146-L158}{product test} of Q041. Run \texttt{python3.12 scripts/check\_formal.py} at the linked revision.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), 89--96.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\bibitem{rules} TLCA 23 research notes. \GH{research/problem.md}{Rules}, \Cite{001}, \Cite{024}, \Lean{Subject}{127-L140}{subject reduction}.
+\bibitem{reflect} TLCA 23 research notes. \Cite{015} and \Lean{Reflection}{196-L209}{reflection}.
+\bibitem{dev} TLCA 23 research notes. \Lean{Beta}{166-L184}{Triangle}, \Lean{Development}{8-L24}{renaming}, \Lean{Delay}{11-L20}{bound}, \Lean{Budget}{15-L20}{iteration}.
+\bibitem{tools} TLCA 23 research notes. \Lean{Thin}{116-L131}{Strengthening}, \Lean{BareResult}{41-L76}{bare inference}, \Lean{MarkedStopDomain}{20-L74}{rigidity}.
+\end{thebibliography}\endgroup
+\newpage
+\appendix
+\section{Rules and inversion}
+Names are fresh up to alpha conversion. The paper appends \(x\ty A\) on the right. Lean puts \(A\) first, at index zero. A context is \(J\)-valid if each declaration has a sort in its prefix in \(J\). Every \(J\) derivation implies validity by induction. In particular, \(\Gamma,x\ty A\) in Theorem~\ref{main} is \(R\)-valid. For \(J=D,R\), write \(\Gamma\vdash m\ty T\) using that same \(J\) throughout the following rules.
+\[
+\frac{(s,t)\in\mathrm{Ax}}{\varnothing\vdash s\ty t}\qquad
+\frac{\Gamma\vdash A\ty s}{\Gamma,x\ty A\vdash x\ty A}\qquad
+\frac{\Gamma\vdash m\ty T\quad\Gamma\vdash A\ty s}{\Gamma,x\ty A\vdash m\ty T}
+\]
+\[
+\frac{\Gamma\vdash A\ty p\quad\Gamma,x\ty A\vdash B\ty q\quad(p,q,r)\in\mathrm{Ru}}
+ {\Gamma\vdash\Pi x\ty A.B\ty r}
+\]
+\[
+\frac{\Gamma,x\ty A\vdash b\ty B\quad\Gamma\vdash\Pi x\ty A.B\ty s}
+ {\Gamma\vdash\lambda x\ty A.b\ty\Pi x\ty A.B}
+\qquad
+\frac{\Gamma\vdash f\ty\Pi x\ty A.B\quad\Gamma\vdash a\ty A}
+ {\Gamma\vdash f\,a\ty B[a/x]}
+\]
+Add just the corresponding type change from page~1. Keeping the target \(m\ty A\) fixed, the two proposed final steps have different premises.
+\[
+\underbrace{\frac{\Gamma\R m\ty B\quad\Gamma\R B\ty s\quad B\red A}
+ {\Gamma\vdash m\ty A}}_{\text{printed sheet \cite{adams}}}
+\qquad
+\underbrace{\frac{\Gamma\R m\ty B\quad\Gamma\R A\ty s\quad A\red B}
+ {\Gamma\vdash m\ty A}}_{\text{Pollack and Poll \cite{pollack,poll}}}
+\]
+In either formulation one may instead finish in \(R\). To see why the first cannot replace ordinary conversion, take \(x\ty\ourstar\) and \(A=(\lambda y\ty\ourstar.y)\,\ourstar\) in the one-sort system. The common rules give \(A\ty\ourstar\), and \(A\red\ourstar\) by one contraction. Thus \(x\ty A\) follows by conversion or by the historical final rule. Every printed type change reduces the old type. By variable inversion only \(\ourstar\) is reachable \cite{rules}.
+
+\paragraph{Facts used.}
+We use ordinary subject reduction and type correctness \cite[Theorem~2]{poll}. Thus \(D\) assignments are sorts or have sorts. This gives soundness of \(R\) in \(D\) by induction. In the reduction rule a sort is fixed, and otherwise subject reduction sorts the new type so conversion applies. Ordinary substitution follows by induction with maps assigning each image its substituted type. Lift a map under a binder by weakening old images and adding the new variable. In particular a change from a sorted declaration to a reduct gives such a map by conversion back to the original type.
+
+Generation strips final conversions in \(D\) or reductions in \(R\), propagating weakening into premises. In \(D\) the resulting assignment is convertible to the given one. In \(R\) it reduces to it. In an \(R\)-valid context, a bare subject with an ordinary typing admits an \(R\) assignment reducing from the ordinary type. Induct on syntax. Variable and sort use validity, joining the native type with the requested one. Products use the two exact sorts obtained by induction. At application the inferred product has a reduced domain. Join that domain with the argument assignment, reduce the product domain and argument type to the join, and apply. The resulting codomain instance and the requested type are convertible. Reduce both to a join. Sorts are irreducible, so a requested sorting is recovered exactly.
+
+For strengthening in \(R\), retain any set of variables containing the free variables of the subject and closed under dependencies of retained declarations. Show unconditionally that the assigned type uses only retained variables. Also prove that the typing restricts if the retained context is \(R\)-valid. Induct on the proof. Lookup uses closure, weakening restricts the set, application uses substitution, and reduction cannot add variables. Under a binder retain its variable too. At abstraction, induction on the body first gives support of its type, so the product premise restricts. Its domain supplies validity for restricting the body derivation \cite{tools}.
+
+\newpage
+\section{Reflection and the induction invariant}
+\paragraph{Reflection used in Lemma~\ref{read}.}
+Write \(|m|\) for erasure of sort names to \(\ourstar\) and \(|\Gamma|\) for pointwise erasure. Under Reforms, in an \(R\)-valid context,
+\[
+ \Gamma\D m\ty T,\quad |\Gamma|\R |m|\ty W
+ \quad\Longrightarrow\quad
+ \exists V,\ \Gamma\R m\ty V,\quad V\equiv T,\quad |V|=W .
+\]
+Here the second premise uses the one-sort system. Erasure preserves typings by induction. Since it commutes with substitution and preserves constructors, each erased contraction lifts at the same position. One-sort uniqueness up to conversion follows by induction on syntax using generation. At a call use product injectivity by confluence and instantiate both codomains.
+
+Induct on the erased proof \(\Xi\R v\ty w\). Allow a variable map \(\rho\) from \(\Xi\) into \(\Gamma\) whose image declarations erase to their renamed source declarations. Require \(|m|=v\rho\) and conclude \(|V|=w\rho\). For a product subject retain also this assertion for its domain at \(\ourstar\). Axioms and lookup use generation and validity. For weakening restrict the map. A last reduction lifts as above. At a product restore both sorts by induction, extending the map under its binder. A restored assignment erasing to \(\ourstar\) must be a sort, so convertibility to the requested sort gives equality.
+
+At application the restored function type must be a product by its erasure. Its domain is convertible to the restored argument type by ordinary generation and product injectivity. Reduce both to a join. Changing only the domain preserves the required erased result. At a lambda, generation gives \(b\ty B\) and a sorted \(\Pi x\ty A.B\) in \(D\). Restore the domain by the saved part of the product induction. Restore the body at \(E\equiv B\) in the extended context. By soundness and Reforms, \(\Pi x\ty A.E\) has an ordinary sort. Its erasure now agrees with the product premise in the erased proof. Restore that sort by the product induction and abstract. The identity map gives the stated result \cite{reflect}.
+
+\paragraph{Two kinds of maps in Theorem~\ref{main}.}
+Split each target into older declarations and a suffix of \(n\) local declarations. In a pair \(T\Rel U\), the occurrences of \(h\) and all free variables of \(C\) refer only to the older part. Thus the index of \(h\) is at least \(n\). The product clause requires \(L\) ordinarily sorted and a pair of bodies under \(y\ty L\), now with \(n+1\) locals. Transport a pair to any context with \(k\) locals along an ordinary map taking older variables to older variables. Only locals can receive arbitrary terms. The formal \texttt{Ready} requires bareness and either Reforms or rigidity after every such map to zero locals, even untyped. This holds since \(C\) is only renamed. For Lemma~\ref{read} take \(n=0\). In the call clause lift the map under the formal \(z\), keeping it fresh. The path to \(h\,z\) is preserved and instantiation commutes with this lift.
+
+In contrast the map \(\sigma\) on the original derivation requires for each \(x\ty A\) an assignment \(V_x\) with \(A\sigma\Rel V_x\) and \(\sigma x\ty V_x\) in \(R\). No ordinary typing at \(A\sigma\) is required. Under a sorted binder weaken each old pair and typing and use equality for the new variable. At application of a product with related codomains, the old domain is ordinarily sorted by the clause. Convert the new argument to it in \(D\), giving exactly the first kind of map from \(n+1\) locals to \(n\). At abstraction the sorted old product gives the domain sort and the actual product rule. Apply induction under the lifted map, then recover its codomain sort before using that rule.
+
+Appendix C displays the invariant. Use zero locals for substitution and one local, the new \(x\ty X\), for declaration change. Both use the family clause, weakened in the latter case.
+\newpage
+\section{Local checks on the proof}
+\begin{lemma}
+Write \(M\sim_z N\) for the replacement relation on page~2. For \(x\ne z\), if \(M\sim_z N\) and \(u\sim_z v\), then \(M[u/x]\sim_z N[v/x]\). Full development commutes with every variable renaming \(\rho\), even if \(\rho\) identifies variables.
+\end{lemma}
+\begin{proof}
+Induct on the relation. At \(x\) use the second premise. Other variables and sorts are fixed. At an application use both inductive hypotheses. At a product or lambda rename the binder fresh for \(x,z,u,v\), apply induction to the annotation in the original scope and to the body under that binder. Finally, a replaced \(z\,t\) becomes \(z\,(t[u/x])\), still related to any term, in particular \(N[v/x]\), even if \(x\) occurs in \(t\) or \(N\).
+
+For development induct on syntax. Variables and sorts are immediate. Products and lambdas use the same two scopes with the renaming extended by the fresh binder. A variable renaming cannot create or remove a lambda at the root of the function. Thus applications take the same branch on both sides. In the redex branch use commutation of renaming with instantiation, which follows by induction on the body with this same fresh-binder convention.
+\end{proof}
+
+\paragraph{Erasure.}
+The target has only \(\ourstar\), axiom \(\ourstar\ty\ourstar\) and rule \((\ourstar,\ourstar,\ourstar)\). Erase each declaration, annotation and body, preserving variables. For \(J=D,R\), \(\Gamma\vdash_J m\ty T\) implies \(|\Gamma|\vdash_J |m|\ty |T|\). Indeed each rule erases to the same rule, using commutation with instantiation for application and hence for beta steps. For one-sort uniqueness, generation gives the same declared type or sort up to conversion at variables, sorts and products. At lambdas use induction on the body with identical annotation. At applications the two product types of the function are convertible by induction. A common reduct is a product, so corresponding components are convertible. Instantiation preserves conversion.
+
+\paragraph{Exact induction assertion.}
+Write \(T\Rel_{n,\Delta}U\) for \(\texttt{Tail}\ P\ n\ \Delta\ T\ U\), the four clauses of page~4 with the side conditions of Appendix B. For all \(\Xi,\Delta,m,T,\sigma\) and \(0\le n\le\mathrm{length}(\Delta)\) with \(\Delta\) \(R\)-valid, prove
+\[
+\begin{gathered}
+ \Xi\R m\ty T,\quad
+ \forall(x\ty A)\in\Xi\ \exists V,\quad
+ A\sigma\Rel_{n,\Delta} V \ \land\ \Delta\R\sigma x\ty V\\
+ \Longrightarrow\quad
+ \exists U,\quad T\sigma\Rel_{n,\Delta} U\ \land\ \Delta\R m\sigma\ty U .
+\end{gathered}
+\]
+Substitute through annotations and lift under binders. Suppress \(\sigma\) on the old expressions below. In the codomain case, for ordinarily sorted \(L\), \(L\Rel_{n,\Delta} V\) and \(B\Rel_{n+1,(\Delta,y:L)} E\), we obtain
+\[
+ \frac{\Delta\R f\ty\Pi y\ty L.E\quad L\red V\quad\Delta\R a\ty V}
+ {\Delta\R f\,a\ty E[a/y]}
+ \qquad B[a/y]\Rel_{n,\Delta}E[a/y].
+\]
+For abstraction, the lifted assertion gives \(B\Rel_{n+1,(\Delta,y:L)} E\) and \(b\ty E\). With the actual product rule \((p,q,r)\), use
+\[
+ \frac{\Delta,y\ty L\R b\ty E\qquad
+   \dfrac{\Delta\R L\ty p\quad\Delta,y\ty L\R B\ty q\quad B\Rel_{n+1,(\Delta,y:L)}E}
+         {\Delta\R\Pi y\ty L.E\ty r}}
+      {\Delta\R\lambda y\ty L.b\ty\Pi y\ty L.E}.
+\]
+The inner inference uses sort recovery. The product clause relates the two assignments.
+\end{document}
