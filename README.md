@@ -6,7 +6,9 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
-**New in [Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. We have no witness for any case. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
+**New in [Appendix F, pp. 17–18](output/pdf/finite-plans.pdf).** The normal application in [Theorem 11](research/claims/C085.md) cannot use the identity λz:e.z at a literal sort e. After any reduction, a further reduction can recover a sort under the hypotheses of [Theorem 16](research/claims/C086.md). Other lambdas and two cases without normal forms remain open. [Lean](formal/FrontierResearch/LiteralIdentityCofinal.lean#L82-L104) · [Checks](reviews/literal-identity.md)
+
+**[Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. We have no witness for any case. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
 
 **[Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. Both possibilities remain open. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
 

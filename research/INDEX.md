@@ -450,6 +450,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 lambda inputs
   - Next: Can the normal application in case 3 use the identity at a literal sort?
 
+- [A112: Erase calls to an identity at a literal sort](../research/approaches/A112.md) (completed)
+  - Owner: Codex TLCA-23 literal identity
+  - Next: Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -791,6 +795,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C085: A normal lambda input or a type without a normal form](../research/claims/C085.md) (established)
   - Owner: Codex TLCA-23 lambda inputs
   - Next: Can the normal application in case 3 use the identity at a literal sort?
+
+- [C086: An identity at a literal sort preserves cofinal sorting](../research/claims/C086.md) (established)
+  - Owner: Codex TLCA-23 literal identity
+  - Next: Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?
 
 ## Experiments
 

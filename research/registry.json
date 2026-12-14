@@ -4453,6 +4453,25 @@
       ]
     },
     {
+      "id": "A112",
+      "title": "Erase calls to an identity at a literal sort",
+      "status": "completed",
+      "owner": "Codex TLCA-23 literal identity",
+      "path": "research/approaches/A112.md",
+      "next_step": "Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?",
+      "depends_on": [
+        "C085"
+      ],
+      "evidence": [
+        "paper/finite-plans.tex",
+        "output/pdf/finite-plans.pdf",
+        "formal/FrontierResearch/LiteralIdentity.lean"
+      ],
+      "reviews": [
+        "reviews/literal-identity.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5323,6 +5342,33 @@
       ],
       "reviews": [
         "reviews/lambda-input.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "An identity at a literal sort preserves cofinal sorting",
+      "status": "established",
+      "owner": "Codex TLCA-23 literal identity",
+      "path": "research/claims/C086.md",
+      "next_step": "Can a normal lambda with repeated parameter occurrences preserve cofinal sorting?",
+      "depends_on": [
+        "A112",
+        "C085"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LiteralIdentity.lean",
+        "formal/FrontierResearch/LiteralIdentityTyping.lean",
+        "formal/FrontierResearch/LiteralIdentityImage.lean",
+        "formal/FrontierResearch/LiteralIdentityLift.lean",
+        "formal/FrontierResearch/LiteralIdentityCofinal.lean",
+        "formal/FrontierResearch/LiteralIdentityCriterion.lean",
+        "formal/FrontierResearch/LiteralIdentityControl.lean",
+        "formal/FrontierResearch/LambdaInputCriterion.lean",
+        "formal/FrontierResearch/Thin.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/literal-identity.md"
       ]
     }
   ]
