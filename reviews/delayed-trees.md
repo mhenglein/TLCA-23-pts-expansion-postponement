@@ -14,6 +14,8 @@ The reader accepted the separate retained rule subject to raw substitution and p
 
 The reader also asked whether duplication forces two paths inside one argument image to agree. [Projection](../formal/FrontierResearch/DelayedTreeProjection.lean#L164-L232) only transports a common image while the variable is still bound. At a contraction the argument is inserted by the substitution lemma. The following rounds operate on ordinary syntax, with no requirement that the two copies reduce alike.
 
+The final mathematical reading confirmed the selected-call argument, example and negative controls. It requested an explicit passage to finite chains. The [revised proof](../research/claims/C074.md) follows the reader’s second proposed route and [the checked induction](../formal/FrontierResearch/DelayedTreeChain.lean#L54-L71). Change the declaration by lookup at each link, compose the changes in the body assignment, then use the supplied argument just once. The raw projection and substitution inductions are explicit too.
+
 ## Independent attack and source check
 
 A second reader tested the original marked-occurrence argument. The obstruction h ((λr:★.k) ★) → h k persists. A proposed alternative used a raw common reduct with head h. A join of that kind follows from confluence and gives no R typing of the new subject. We did not rely on it. The reader also suggested using the tree domain of a surviving call. The retained rule here supplies and transports a witness for that application. C030 alone does not project an arbitrary reduction of an expanded family onto this rule.
