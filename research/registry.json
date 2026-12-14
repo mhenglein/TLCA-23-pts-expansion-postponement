@@ -4576,6 +4576,29 @@
       ]
     },
     {
+      "id": "A118",
+      "title": "Can a closed normal call lose all later sortings?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 closed returns",
+      "path": "research/approaches/A118.md",
+      "next_step": "Can later dependent arguments block every sorting after the first five developments?",
+      "depends_on": [
+        "C087",
+        "C088",
+        "C089",
+        "C090",
+        "C091"
+      ],
+      "evidence": [
+        "research/claims/C092.md",
+        "formal/FrontierResearch/ClosedReturnFixed.lean",
+        "formal/FrontierResearch/ClosedReturnLong.lean"
+      ],
+      "reviews": [
+        "reviews/closed-returns.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5660,6 +5683,39 @@
       ],
       "reviews": [
         "reviews/dependent-transport.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "One fixed closed argument suffices",
+      "status": "established",
+      "owner": "Codex TLCA-23 closed returns",
+      "path": "research/claims/C092.md",
+      "next_step": "Can later dependent arguments block every sorting after the first five developments?",
+      "depends_on": [
+        "A118",
+        "C087",
+        "C088",
+        "C089",
+        "C090",
+        "C091"
+      ],
+      "evidence": [
+        "research/claims/C092.md",
+        "formal/FrontierResearch/ClosedReturn.lean",
+        "formal/FrontierResearch/ClosedReturnBoundary.lean",
+        "formal/FrontierResearch/ClosedReturnCall.lean",
+        "formal/FrontierResearch/ClosedReturnCriterion.lean",
+        "formal/FrontierResearch/ClosedReturnExact.lean",
+        "formal/FrontierResearch/ClosedReturnFixed.lean",
+        "formal/FrontierResearch/ClosedReturnForm.lean",
+        "formal/FrontierResearch/ClosedReturnIdentity.lean",
+        "formal/FrontierResearch/ClosedReturnLong.lean",
+        "formal/FrontierResearch/ClosedReturnRounds.lean",
+        "formal/FrontierResearch/ClosedReturnSuffix.lean"
+      ],
+      "reviews": [
+        "reviews/closed-returns.md"
       ]
     }
   ]

@@ -297,3 +297,9 @@ The independent-arrow argument gives a normal reduct at the original sort when a
 [C091](../research/claims/C091.md) · [Convertible assignments](FrontierResearch/DependentTransport.lean) · [Derivation paths](FrontierResearch/DependentTransportTyping.lean) · [Syntax induction](FrontierResearch/DependentTransportNormalize.lean) · [First declaration](FrontierResearch/DependentTransportFirst.lean) · [Returned type](FrontierResearch/DependentTransportReturn.lean) · [Equivalences](FrontierResearch/DependentTransportCriterion.lean) · [Review](../reviews/dependent-transport.md)
 
 The new restriction excludes [the last C090 control](FrontierResearch/DependentTransportControl.lean). A blocked abstraction on a derivation path refutes historical EP. Failure to normalize at a call in the syntax walk is only necessary for the fixed tests to fail. The raw return is R-sorted and might lack a normal form.
+
+## One closed argument
+
+[C092](../research/claims/C092.md) · [Reopen products](FrontierResearch/ClosedReturn.lean) · [Closed application](FrontierResearch/ClosedReturnCall.lean) · [One fixed identity](FrontierResearch/ClosedReturnFixed.lean) · [Seven nodes](FrontierResearch/ClosedReturnSuffix.lean) · [Unbounded suffix](FrontierResearch/ClosedReturnLong.lean) · [Review](../reviews/closed-returns.md)
+
+The closed test uses the same normal polymorphic identity in every application. The more restrictive form preserves the original sort through five complete developments. Requiring some R sort after every later development is equivalent to universal EP in Ω⁺ and separately to EP in ★.
