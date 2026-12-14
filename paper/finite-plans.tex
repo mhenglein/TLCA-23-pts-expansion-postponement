@@ -204,7 +204,7 @@ Reduce the domain of \(c_0\,\Delta\) to this type before applying it to \(h_0\).
 \newpage
 \section{How much of the context must survive?}\label{support}
 
-Each entry of a plan has a longer context than the term being checked. A much smaller part can suffice for the entry itself. In this appendix we measure only the free variables of the requested term, including those in its annotations. We keep the actual context throughout.
+As on page~1, a trap consists of requests with ordinary witnesses in their actual contexts. Each entry of a plan extends the input context. In this appendix we measure only the free variables of the requested term, including those in its annotations. We keep the actual context throughout.
 
 Fix a split of a context into its first \(n\) declarations \(G\) in declaration order and a remaining suffix \(D_0\). Write \(G^-\) for \(G\) without its last declaration, empty when \(n=0\). A term \emph{uses only} \(G\) if all its free variables are declared there. For binders below the root put the new declarations in the suffix. Call a term \emph{simple for the split} if each lambda occurrence, including in annotations, has immediate body of one of these forms.
 \begin{enumerate}
@@ -222,7 +222,7 @@ Call a member persistent if all its reducts, with the same context and sort, are
 
 Choose a plan there as in Lemma~\ref{cover}. It must list a persistent member. The generating lambda cannot have a sort or product body. Its assignment could then only be a sort, even after assignment reductions, and a sort has no lambda.
 
-For a call as in case 2, every plan assignment has a reduct using only \(G^-\). Indeed the declared type of \(f\) uses only earlier variables. This property of assignments survives reduction by joining with the chosen reduct, since reduction adds no free variables. At application suppose the function has assignment \(\Pi x\ty A.B\). Its chosen reduct is \(\Pi x\ty A'.B'\) using only \(G^-\). Choose \(a_i\red a_i'\) as in case 2. Then \(B[a_i/x]\red B'[a_i'/x]\), which uses only \(G^-\). This inductive argument permits dependent products and arbitrarily many arguments.
+In case 2 fix \emph{any} plan for the call. We show by induction on this plan that its assignment has a reduct using only \(G^-\). The plan need not have selected the argument reductions. Indeed the declared type of \(f\) uses only earlier variables. This property of assignments survives reduction by joining with the chosen reduct, since reduction adds no free variables. At application suppose the function has assignment \(\Pi x\ty A.B\). Its chosen reduct is \(\Pi x\ty A'.B'\) using only \(G^-\). Choose \(a_i\red a_i'\) as in case 2. Then \(B[a_i/x]\red B'[a_i'/x]\), which uses only \(G^-\). The last reduction changes the assignment alone. The plan itself still applies the function to \(a_i\).
 
 Consequently the selected entry has a reduct using only \(G^-\). This gives another persistent member, still beyond \(l\), since entry contexts strictly extend the input. The occurrence of \(f\) ensures \(n>0\). Thus this member admits a prefix of size \(n-1\), a contradiction.
 \end{proof}
@@ -240,7 +240,7 @@ where \(k,x,g\) are variables of the starting context and \(r,s\) are literal so
 Take the member from Theorem~\ref{depth}. Each reduct uses only \(G\). In the first shape \(x\) is therefore in \(G\), and in the second shape \(g\) is in \(G\) and \(s\) is closed. Both pass case 2. There are no other lambdas.
 \end{proof}
 
-These include the five- and seven-node assignments of \Cite{047} and \Cite{070}. Even failure of EP would not allow the associated family \(M\) on page~3 to consist eventually of just these shapes. A failure at an individual occurrence could still lead to a different shape. The proposition does not prove either individual test. In Proposition~4 it is the bound \(x\) itself that occurs in the identity body. That head does not belong to \(G\).
+\paragraph{Application.} The first form is the five-node \(k\,(\lambda d\ty r.x)\) of \Cite{047}. Taking \(r=s=e\) in the second gives the seven-node \(k\,(\lambda d\ty e.g\,e)\) of \Cite{070}. Even failure of EP would not allow the associated family \(M\) on page~3 to consist eventually of just these shapes. A failure at an individual occurrence could still lead to a different shape. The proposition does not prove either individual test. In Proposition~4 it is the bound \(x\) itself that occurs in the identity body. That head does not belong to \(G\).
 
 \begin{example}[Why check arguments?]
 Take two sorts, all axioms and all triples, and write \(e\) for the first sort. In particular the same sort has two different types. Put \(H=\Pi z\ty e.z\). In the context \(f\ty H,k\ty H\to e\),
