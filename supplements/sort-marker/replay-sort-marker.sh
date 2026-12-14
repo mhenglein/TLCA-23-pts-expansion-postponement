@@ -12,7 +12,7 @@ lake build FrontierResearch.Certify FrontierResearch.ClosedIdentityControl Front
 export LEAN_PATH="$tmp"
 shared=../supplements/persistent-sorting
 lake env lean -R "$shared" -o "$tmp/PersistentSorting.olean" "$shared/PersistentSorting.lean"
-for name in MarkerSystem MarkerCall MarkerRead MarkerExact MarkerCriterion MarkerAudit; do
+for name in MarkerSystem MarkerCall MarkerRead MarkerExact MarkerCriterion MarkerShell MarkerOne MarkerCorners MarkerAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v MarkerCriterion
+lake env leanchecker --fresh -v MarkerCorners

@@ -1,11 +1,11 @@
 import Lean
-import MarkerCriterion
+import MarkerCorners
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`MarkerSystem, `MarkerCall, `MarkerRead, `MarkerExact, `MarkerCriterion] do
+  for mod in [`MarkerSystem, `MarkerCall, `MarkerRead, `MarkerExact, `MarkerCriterion, `MarkerShell, `MarkerOne, `MarkerCorners] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -55,3 +55,28 @@ open Lean
 #print axioms FrontierResearch.SortMarker.twoCriterion
 #print axioms FrontierResearch.SortMarker.fixed
 #print axioms FrontierResearch.SortMarker.universal
+#print axioms FrontierResearch.SortMarker.shellStep
+#print axioms FrontierResearch.SortMarker.shellNormal
+#print axioms FrontierResearch.SortMarker.normalAnnotation
+#print axioms FrontierResearch.SortMarker.argM
+#print axioms FrontierResearch.SortMarker.argB
+#print axioms FrontierResearch.SortMarker.argSelf
+#print axioms FrontierResearch.SortMarker.high
+#print axioms FrontierResearch.SortMarker.run
+#print axioms FrontierResearch.SortMarker.early
+#print axioms FrontierResearch.SortMarker.late
+#print axioms FrontierResearch.SortMarker.request
+#print axioms FrontierResearch.SortMarker.readShell
+#print axioms FrontierResearch.SortMarker.terminal
+#print axioms FrontierResearch.SortMarker.probeSort
+#print axioms FrontierResearch.SortMarker.original
+#print axioms FrontierResearch.SortMarker.iffProbe
+#print axioms FrontierResearch.SortMarker.exactShell
+#print axioms FrontierResearch.SortMarker.testOfOne
+#print axioms FrontierResearch.SortMarker.oneCriterion
+#print axioms FrontierResearch.SortMarker.both
+#print axioms FrontierResearch.SortMarker.raiseStep
+#print axioms FrontierResearch.SortMarker.annSteps
+#print axioms FrontierResearch.SortMarker.annContract
+#print axioms FrontierResearch.SortMarker.testOfCorners
+#print axioms FrontierResearch.SortMarker.cornerCriterion

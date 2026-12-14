@@ -11,26 +11,30 @@ universe u
 section Extension
 
 open Guard (cons cleanRen cleanRed cleanInst reduces renames instanceEq)
-variable {I : Type u} {H : Spec I} {row : Option I → Prop}
+variable {I : Type u} {H : Spec I} {row : Option I → Prop} {column : I → Prop}
   {Δ : List (Tm (Option I))} {x V : Tm (Option I)}
 
-/-- The only new axioms start at the fresh sort. No new product rules. -/
-def add (H : Spec I) (row : Option I → Prop) : Spec (Option I) where
+/-- The only new axioms start at the fresh sort. New product rules, if any,
+    require the fresh sort as their second input and return it. -/
+def extendBy (H : Spec I) (row : Option I → Prop) (column : I → Prop) : Spec (Option I) where
   ax
     | none, t => row t
     | some i, some j => H.ax i j
     | some _, none => False
   rule
     | some i, some j, some k => H.rule i j k
+    | some i, none, none => column i
     | _, _, _ => False
 
-theorem keep {Γ : List (Tm I)} {m T} (h : R H Γ m T) :
-    R (add H row) (Γ.map Guard.up) (Guard.up m) (Guard.up T) :=
+def add (H : Spec I) (row : Option I → Prop) := extendBy H row (fun _ => False)
+
+theorem keep {Γ : List (Tm I)} {m T} {k : Mode} (h : Has H k Γ m T) :
+    Has (extendBy H row column) k (Γ.map Guard.up) (Guard.up m) (Guard.up T) :=
   FiniteTable.translate (P := H) some (fun u => u) (fun u => u) h
 
 /-- As in Guard.reflectExtension, induction keeps all the assignments clean.
     Here the row starting at the fresh sort is completely unrestricted. -/
-theorem reflect (base : I) (h : R (add H row) Δ x V) (g : Old Δ) (c : Clean x) :
+theorem reflect (base : I) (h : R (extendBy H row column) Δ x V) (g : Old Δ) (c : Clean x) :
     Clean V ∧ R H (Δ.map (back base)) (back base x) (back base V) := by
   induction h with
   | @ax s t a =>
