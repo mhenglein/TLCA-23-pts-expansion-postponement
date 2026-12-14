@@ -414,6 +414,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 stationary arguments
   - Next: Test a path from the actual argument to a stationary non-lambda and a sequence of assignment changes.
 
+- [A103: Publish the stationary argument and normal lambda appendices](../research/approaches/A103.md) (completed)
+  - Owner: Codex TLCA-23 application appendix
+  - Next: Keep the source and PDF in sync. Test a sequence of assignment changes when an argument can first reduce.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

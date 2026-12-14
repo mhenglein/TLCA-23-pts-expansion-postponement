@@ -22,9 +22,7 @@ An argument may need a beta step before its type matches. The proof allows earli
 
 **[Changing a function type under a binder (PDF)](output/pdf/tracked-applications.pdf)** · [Editable LaTeX](paper/tracked-applications.tex) · [Review](reviews/tracked-applications.md)
 
-The new rule changes the type of x in λd:e.x d even in an example where the previous test fails. A [closed product argument](formal/FrontierResearch/VariableArgumentBoundary.lean#L32-L46) defeats the unrestricted version. [C076](research/claims/C076.md) · [Lean](formal/FrontierResearch/VariableArgumentReplay.lean#L47-L111)
-
-**[Which other arguments work?](research/claims/C077.md)** A literal sort works, as does any term with no distinct reduct and no outer lambda. Even a closed normal lambda can defeat the rule. [Lean](formal/FrontierResearch/StationaryArgumentApply.lean#L40-L63) · [Example](formal/FrontierResearch/StationaryArgumentTyping.lean#L53-L70) · [Review](reviews/stationary-arguments.md)
+The [four-page core](research/claims/C076.md) changes the type of x in λd:e.x d. [Appendix A](research/claims/C077.md) allows a sort or any term with no distinct reduct and no outer lambda. A [closed product](formal/FrontierResearch/VariableArgumentBoundary.lean#L32-L46) and a [closed normal lambda](formal/FrontierResearch/StationaryArgumentTyping.lean#L53-L70) show why each condition matters. The historical final expansion works in the lambda example. [Lean](formal/FrontierResearch/StationaryArgumentApply.lean#L40-L63) · [Checks](reviews/stationary-arguments.md)
 
 **Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114) and [a fourth case](formal/FrontierResearch/VariableArgumentTest.lean#L70-L103) where the body proof can be reused after substitution. The prefix and W have no size bound.
 

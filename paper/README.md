@@ -26,9 +26,9 @@ Edit the LaTeX and publish the matching PDF for every paper update. The older Re
 
 ## Changing a function type under a binder
 
-[Four pages](../output/pdf/tracked-applications.pdf) · [LaTeX](tracked-applications.tex) · [Review](../reviews/tracked-applications.md) · [Claim and scope](../research/claims/C076.md)
+[Four pages and two appendices](../output/pdf/tracked-applications.pdf) · [LaTeX](tracked-applications.tex) · [Review](../reviews/tracked-applications.md) · [C076](../research/claims/C076.md) · [C077](../research/claims/C077.md)
 
-Substitution of a variable into the result type amounts to renaming. A closed product can break the rule even when the application has a type. Rebuild with `python3.12 paper/compile.py tracked-applications`.
+Substituting a variable is a renaming. Appendix A covers a literal sort and more general arguments. Appendix B shows how a closed normal lambda defeats the stronger assignment test while allowing a final expansion. Rebuild with `python3.12 paper/compile.py tracked-applications`.
 
 ## When a reduced argument has the required type
 

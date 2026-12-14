@@ -4257,6 +4257,26 @@
       ]
     },
     {
+      "id": "A103",
+      "title": "Publish the stationary argument and normal lambda appendices",
+      "status": "completed",
+      "owner": "Codex TLCA-23 application appendix",
+      "path": "research/approaches/A103.md",
+      "next_step": "Keep the source and PDF in sync. Test a sequence of assignment changes when an argument can first reduce.",
+      "depends_on": [
+        "A101",
+        "C077"
+      ],
+      "evidence": [
+        "paper/tracked-applications.tex",
+        "output/pdf/tracked-applications.pdf"
+      ],
+      "reviews": [
+        "reviews/tracked-applications.md",
+        "reviews/stationary-arguments.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
