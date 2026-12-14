@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[A dependent result](research/claims/C097.md)** can keep its sort when a variable receives the parameter as a whole argument. The other arguments can apply the parameter. A checked example uses a domain with no normal form. [Lean](formal/FrontierResearch/VisibleArgumentUse.lean) · [Checks](reviews/visible-argument.md)
+
 **[One complete development](research/claims/C096.md)** suffices for a new closed test. Apply a lambda to the identity at a normal type. Its requested domain normalizes by a forced sequence of steps, all preserving its sort. Can the first development of the application lose all sorts permanently? [Lean](formal/FrontierResearch/ActualIdentityFinal.lean) · [Checks](reviews/actual-identity.md)
 
 **[One closed declaration](research/claims/C095.md)** suffices to test the question. Both versions are arrows with the same normal domain. Can changing the declaration destroy every sort on every reduct of the remaining product? The new declaration has a closed normal inhabitant. [Lean](formal/FrontierResearch/SingleChangeFinal.lean) · [Checks](reviews/single-change.md)

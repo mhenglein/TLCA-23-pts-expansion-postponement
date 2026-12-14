@@ -4703,6 +4703,30 @@
       ]
     },
     {
+      "id": "A123",
+      "title": "Keep one visible argument in a dependent result",
+      "status": "completed",
+      "owner": "Codex TLCA-23 visible argument",
+      "path": "research/approaches/A123.md",
+      "next_step": "Can a returned h (z ★) be transported when there is no whole occurrence of z?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "formal/FrontierResearch/VisibleArgumentFinal.lean",
+        "formal/FrontierResearch/VisibleArgumentUse.lean"
+      ],
+      "reviews": [
+        "reviews/visible-argument.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5971,6 +5995,45 @@
       ],
       "reviews": [
         "reviews/actual-identity.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "A visible argument carries a dependent result through substitution",
+      "status": "established",
+      "owner": "Codex TLCA-23 visible argument",
+      "path": "research/claims/C097.md",
+      "next_step": "Can a returned h (z ★) be transported when there is no whole occurrence of z?",
+      "depends_on": [
+        "A123",
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "formal/FrontierResearch/VisibleArgument.lean",
+        "formal/FrontierResearch/VisibleArgumentBare.lean",
+        "formal/FrontierResearch/VisibleArgumentControl.lean",
+        "formal/FrontierResearch/VisibleArgumentFamily.lean",
+        "formal/FrontierResearch/VisibleArgumentFinal.lean",
+        "formal/FrontierResearch/VisibleArgumentLocate.lean",
+        "formal/FrontierResearch/VisibleArgumentProject.lean",
+        "formal/FrontierResearch/VisibleArgumentSeparate.lean",
+        "formal/FrontierResearch/VisibleArgumentSwap.lean",
+        "formal/FrontierResearch/VisibleArgumentTrace.lean",
+        "formal/FrontierResearch/VisibleArgumentTransfer.lean",
+        "formal/FrontierResearch/VisibleArgumentUse.lean",
+        "formal/FrontierResearch/VisibleArgumentWitness.lean",
+        "formal/FrontierResearch/MarkedStop.lean",
+        "formal/FrontierResearch/MarkedStopHide.lean",
+        "formal/FrontierResearch/MarkedStopRead.lean"
+      ],
+      "reviews": [
+        "reviews/visible-argument.md"
       ]
     }
   ]

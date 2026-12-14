@@ -494,6 +494,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 actual identity
   - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
 
+- [A123: Keep one visible argument in a dependent result](../research/approaches/A123.md) (completed)
+  - Owner: Codex TLCA-23 visible argument
+  - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -879,6 +883,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C096: One development of a call on a monomorphic identity](../research/claims/C096.md) (established)
   - Owner: Codex TLCA-23 actual identity
   - Next: Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?
+
+- [C097: A visible argument carries a dependent result through substitution](../research/claims/C097.md) (established)
+  - Owner: Codex TLCA-23 visible argument
+  - Next: Can a returned h (z ★) be transported when there is no whole occurrence of z?
 
 ## Experiments
 

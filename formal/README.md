@@ -310,6 +310,12 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Dependent results with one visible argument
+
+[C097](../research/claims/C097.md) · [Projection](FrontierResearch/VisibleArgumentProject.lean) · [Substitution](FrontierResearch/VisibleArgumentUse.lean) · [Position](FrontierResearch/VisibleArgumentLocate.lean) · [Witness](FrontierResearch/VisibleArgumentWitness.lean) · [Separation](FrontierResearch/VisibleArgumentControl.lean) · [Review](../reviews/visible-argument.md)
+
+A variable head can receive the bound parameter as a whole argument and apply it elsewhere in the result. The substitution theorem uses firmness, determinacy and either a normal domain or a lambda-free result. It excludes a class of failures at a specific position in a specialized C089 spine.
+
 ## One development of an identity call or product
 
 [C096](../research/claims/C096.md) · [All assignments](FrontierResearch/ActualIdentitySpine.lean) · [Substitution](FrontierResearch/ActualIdentityPlug.lean) · [Forced steps](FrontierResearch/ActualIdentityRoute.lean) · [Restoration](FrontierResearch/ActualIdentityRecover.lean) · [Both tests](FrontierResearch/ActualIdentityFinal.lean) · [Review](../reviews/actual-identity.md)
