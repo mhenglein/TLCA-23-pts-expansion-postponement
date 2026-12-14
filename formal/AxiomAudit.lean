@@ -3141,3 +3141,16 @@ import FrontierResearch
 #print axioms FrontierResearch.ClosedReturn.Data.early
 #print axioms FrontierResearch.ClosedReturn.escape
 #print axioms FrontierResearch.ClosedReturn.Data.late
+#print axioms FrontierResearch.ClosedReturn.Long.shape
+#print axioms FrontierResearch.ClosedReturn.extractLong
+#print axioms FrontierResearch.ClosedReturn.noLong
+#print axioms FrontierResearch.ClosedReturn.universalLong
+#print axioms FrontierResearch.ClosedReturn.singleLong
+#print axioms FrontierResearch.ClosedReturn.universalLongTail
+#print axioms FrontierResearch.ClosedReturn.singleLongTail
+#print axioms FrontierResearch.ClosedReturn.appendLast
+#print axioms FrontierResearch.ClosedReturn.sealAll
+#print axioms FrontierResearch.ClosedReturn.openSeven
+#print axioms FrontierResearch.ClosedReturn.fromClosed
+#print axioms FrontierResearch.ClosedReturn.universalSeven
+#print axioms FrontierResearch.ClosedReturn.singleSeven

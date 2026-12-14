@@ -474,6 +474,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 dependent transport
   - Next: Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?
 
+- [A118: Can a closed normal call lose all later sortings?](../research/approaches/A118.md) (completed)
+  - Owner: Codex TLCA-23 closed returns
+  - Next: Can later dependent arguments block every sorting after the first five developments?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -839,6 +843,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C091: What must go wrong inside a declaration?](../research/claims/C091.md) (established)
   - Owner: Codex TLCA-23 dependent transport
   - Next: Can a nonnormalizing intermediate return prevent every sorting needed at a surrounding abstraction?
+
+- [C092: One fixed closed argument suffices](../research/claims/C092.md) (established)
+  - Owner: Codex TLCA-23 closed returns
+  - Next: Can later dependent arguments block every sorting after the first five developments?
 
 ## Experiments
 
