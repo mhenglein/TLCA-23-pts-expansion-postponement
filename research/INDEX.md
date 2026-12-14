@@ -382,6 +382,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 marked stop
   - Next: Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.
 
+- [A095: Publish substitution with one surviving argument](../research/approaches/A095.md) (completed)
+  - Owner: Codex TLCA-23 one survivor
+  - Next: Keep the standalone article and PDF together. Track the first applied occurrence and check whether it can be recovered at a product premise.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

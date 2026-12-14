@@ -8,6 +8,8 @@
 
 **What we proved.** It suffices to test one expression, **k (λd:e.g e)**, in [one fixed system Ω](research/claims/C024.md). Does it keep some type after [one identity contraction](research/claims/C070.md)? The same expression can be the [only type of f g](research/claims/C071.md) even when the type of f is already a product and both input types meet in one step. If [one-sort postponement](research/questions/Q014.md) fails, seven is the minimum size of an application assignment without a sort in that system. [Proof checks](reviews/seven-checks.md)
 
+**[Substitution with one surviving argument (PDF)](output/pdf/one-survivor.pdf)** · [Editable LaTeX](paper/one-survivor.tex) · [Review](reviews/one-survivor.md)
+
 **[Substitution for an expanded declaration](research/claims/C073.md).** If A reduces to Πz:C.h z, the old product premise can recover a typing for the copy of the argument that survives. This covers every lambda-free C in ★ and [some domains in arbitrary systems](formal/FrontierResearch/MarkedStopDomain.lean#L55-L74). [Lean](formal/FrontierResearch/MarkedStopSubst.lean#L104-L126) · [Checks](reviews/marked-stop.md)
 
 **Remaining gap.** In the [restricted test](research/claims/C068.md#the-two-restricted-tests), the type W of g has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term with the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? The prefix and W have no size bound.
@@ -24,7 +26,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py one-survivor` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -42,6 +44,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Substitution with one surviving argument](output/pdf/one-survivor.pdf) | [LaTeX](paper/one-survivor.tex) |
 | [A seven-node assignment and expansion postponement](output/pdf/seven-nodes.pdf) | [LaTeX](paper/seven-nodes.tex) |
 | [A five-node test for expansion postponement](output/pdf/five-nodes.pdf) | [LaTeX](paper/five-nodes.tex) |
 | [Three typed corners and expansion postponement](output/pdf/three-corners.pdf) | [LaTeX](paper/three-corners.tex) |

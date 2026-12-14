@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/seven-nodes.pdf) · [Edit the LaTeX](seven-nodes.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/seven-nodes.md)
+[Read the latest paper](../output/pdf/one-survivor.pdf) · [Edit the LaTeX](one-survivor.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/one-survivor.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## Substitution with one surviving argument
+
+[Four pages and three appendices](../output/pdf/one-survivor.pdf) · [LaTeX](one-survivor.tex) · [Review](../reviews/one-survivor.md) · [Claim and scope](../research/claims/C073.md)
+
+A generic reduction to h z identifies one surviving copy of the supplied argument. The old product premise gives a typing of that copy. The article explains the domain assumption and gives a counterexample to keeping all copies equal. Rebuild with `python3.12 paper/compile.py one-survivor`.
 
 ## A seven-node assignment and expansion postponement
 

@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/seven-nodes.pdf) · [LaTeX](paper/seven-nodes.tex) · [Review](reviews/seven-nodes.md) · [Five nodes](output/pdf/five-nodes.pdf) · [LaTeX](paper/five-nodes.tex) · [Review](reviews/five-nodes.md) · [Three typed corners](output/pdf/three-corners.pdf) · [Source](paper/three-corners.tex) · [Checks](reviews/three-corners.md) · [Closed identity](output/pdf/closed-identity.pdf)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/one-survivor.pdf) · [LaTeX](paper/one-survivor.tex) · [Review](reviews/one-survivor.md) · [Seven nodes](output/pdf/seven-nodes.pdf) · [LaTeX](paper/seven-nodes.tex) · [Review](reviews/seven-nodes.md) · [Five nodes](output/pdf/five-nodes.pdf) · [LaTeX](paper/five-nodes.tex) · [Review](reviews/five-nodes.md) · [Three typed corners](output/pdf/three-corners.pdf) · [Source](paper/three-corners.tex) · [Checks](reviews/three-corners.md) · [Closed identity](output/pdf/closed-identity.pdf)
 
 [C073](research/claims/C073.md) proves both substitution and declaration change when A reduces to Πz:C.h z under the stated domain conditions. It includes [Q041](research/questions/Q041.md)'s expanded example with C = ★ → ★. One can track the surviving occurrence through arbitrary reductions even if a substituted lambda forms a redex. The case where the result uses z as a function remains open. [Review](reviews/marked-stop.md) · [Lean](formal/FrontierResearch/MarkedStopSubst.lean#L104-L126)
 

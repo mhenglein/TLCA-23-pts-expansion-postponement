@@ -4097,6 +4097,24 @@
       ]
     },
     {
+      "id": "A095",
+      "title": "Publish substitution with one surviving argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23 one survivor",
+      "path": "research/approaches/A095.md",
+      "next_step": "Keep the standalone article and PDF together. Track the first applied occurrence and check whether it can be recovered at a product premise.",
+      "depends_on": [
+        "C073"
+      ],
+      "evidence": [
+        "paper/one-survivor.tex",
+        "output/pdf/one-survivor.pdf"
+      ],
+      "reviews": [
+        "reviews/one-survivor.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
