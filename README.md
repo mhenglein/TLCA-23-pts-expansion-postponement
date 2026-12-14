@@ -8,7 +8,13 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Recovery of assignments](notes/2026-12-14-sort-recovery.md)** holds when related sorts preserve outgoing axioms and the subject already has a reduction-only typing. The [separate Lean replay](supplements/sort-recovery/replay.sh) checks this criterion and its limits.
+
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
+
+**[One complete development](research/claims/C096.md)** suffices for a new closed test. Apply a lambda to the identity at a normal type. Its requested domain normalizes by a forced sequence of steps, all preserving its sort. Can the first development of the application lose all sorts permanently? [Lean](formal/FrontierResearch/ActualIdentityFinal.lean) · [Checks](reviews/actual-identity.md)
+
+**[One closed declaration](research/claims/C095.md)** suffices to test the question. Both versions are arrows with the same normal domain. Can changing the declaration destroy every sort on every reduct of the remaining product? The new declaration has a closed normal inhabitant. [Lean](formal/FrontierResearch/SingleChangeFinal.lean) · [Checks](reviews/single-change.md)
 
 **[A failure must keep going](research/claims/C094.md)** even when no normal form exists. In ★ each step leads from an application to a failure in the open codomain under a fresh variable. The argument has yet to be substituted. [Lean](formal/FrontierResearch/DependentSpineIdentity.lean) · [Checks](reviews/dependent-spines.md)
 
