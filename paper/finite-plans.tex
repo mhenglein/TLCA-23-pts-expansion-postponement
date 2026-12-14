@@ -53,7 +53,7 @@ A \emph{request} \(\req{\Ga}{B}{q}\) asks to sort \(B\) at \(q\). Require witnes
 \[
  \G\D A\ty p,\quad (p,q,t)\text{ a rule},\quad \Ga\D b\ty B,\quad \Ga\D B\ty q .
 \]
-A \emph{plan} \(\Pl{\G}{m}{T}{L}\) follows the syntax of \(m\) and lists the requests \(L\). Axioms and declaration lookups in the current context give empty lists. Product formation and application use the usual two premises as plans and concatenate their lists. Reduction of the assigned type keeps the list. The only remaining rule is
+A \emph{plan} \(\Pl{\G}{m}{T}{L}\) follows the syntax of \(m\) and lists the requests \(L\). Axioms and declaration lookups in the current context give empty lists. Product formation and application use the usual two premises as plans and concatenate their lists. Reduction of the assigned type keeps the list. There is no weakening rule for plans. The only remaining rule is
 \[
  \frac{\Pl{\G}{A}{p}{L}\qquad \Pl{\Ga}{b}{B}{K}\qquad \Ga\D B\ty q
        \qquad (p,q,t)\text{ a rule}}
@@ -66,7 +66,7 @@ Here \(+\) concatenates lists and \(::\) prepends. The ordinary side proof contr
 \]
 
 \begin{theorem}\label{main}
-For each specification, EP fails if and only if a trap exists.
+For each specification, historical EP fails if and only if a trap exists.
 \end{theorem}
 \newpage
 \section{There are always plans}
@@ -86,9 +86,9 @@ Induct on \(m\). At any stage, to adjust the target to a convertible type, join 
 
 Use generation. A variable takes its declaration, a sort its axiom. At a product both recursive targets are sorts. Form the product with the recovered rule.
 
-At an application \(f\,a\) let the original premises have types \(\Pi x\ty A.B\) and \(A\). The recursive plans return \(\Pi x\ty A'.B'\) and \(A''\), since a product reduces componentwise. Join \(A',A''\) below \(A\). Reduce both assignments to agree on that domain. Apply using the original \(a\). The result \(B'[a/x]\) is below \(B[a/x]\).
+At an application \(f\,a\) let the original premises have types \(\Pi x\ty A.B\) and \(A\). The recursive plans return \(\Pi x\ty A'.B'\) and \(A''\), since a product reduces componentwise. Join \(A',A''\) below \(A\). Reduce both assignments to agree on that domain. Apply using the original \(a\). The result \(B'[a/x]\) is below \(B[a/x]\). Indeed \(B\red B'\) persists after capture-free substitution. Induct on the reduction, lifting the substitution under each binder. For a beta step use composition of substitutions (\Lean{Beta}{34-L42}{composition}, \Lean{Beta}{80-L101}{reduction and product inversion}).
 
-At an abstraction recover \(A\ty p,b\ty B,B\ty q\) and a rule \((p,q,t)\) by generation, including generation on the product premise. Recursion gives \(A\ty p\) and \(b\ty C\) with \(B\red C\). If some \(C\red V\) leaves \(X\) at the given context and sort, choose it. Otherwise take \(V=C\). Reduce the body's assignment to \(V\). Ordinary subject reduction supplies \(V\ty q\). Use the lambda rule with \(V\), then adjust the assigned product as above.
+At an abstraction recover \(A\ty p,b\ty B,B\ty q\) and a rule \((p,q,t)\) by generation, including generation on the product premise. Recursion gives \(A\ty p\) and \(b\ty C\) with \(B\red C\). By excluded middle, if some \(C\red V\) leaves \(X\) at the given context and sort, choose it. Otherwise take \(V=C\). Reduce the body's assignment to \(V\). Ordinary subject reduction supplies \(V\ty q\). Use the lambda rule with \(V\), then adjust the assigned product as above.
 \end{proof}
 
 Thus each trap member admits a plan at its exact sort. Some entry belongs to the trap with \emph{all} its reducts. Repeat from such an entry. The context lengths grow without bound, even among these entries. Each member contains a lambda. This rules out a finite set of literal triples, but permits families given by a finite description.
@@ -106,18 +106,18 @@ A plan is \emph{clear} of \(X\) if none of its entries belongs to \(X\). Say \(X
 If \(X\) meets its plans, every \(R\) judgment has a clear plan for the exact same judgment.
 \end{lemma}
 \begin{proof}
-Induct on the \(R\) proof. Generalize to any renaming into an ordinarily valid context that preserves declaration lookup exactly. Extract the plan there. We cannot assume that renaming a clear list preserves clearness.
+Induct on the \(R\) proof. Given \(\G\R m\ty T\), for each ordinarily valid \(\Delta\) and renaming \(\rho\) taking each lookup \(i\ty A\) in \(\G\) to a lookup \(\rho i\ty A\rho\) in \(\Delta\), build a clear plan for \(m\rho\ty T\rho\) in \(\Delta\). We cannot rename a clear list since \(X\) can distinguish contexts.
 
-An axiom uses the same axiom. Start uses the image of the new variable. For weakening compose with the shift that skips the added declaration. Application and reduction follow by the plan rules, since renaming commutes with instantiation and preserves reduction. For a product, the domain plan gives ordinary validity under its binder. Lift the renaming by fixing the new variable and shifting the older images. It still preserves lookup. Use the induction hypothesis there for the codomain.
+An axiom uses the same axiom. Start uses the image of the new variable. For weakening in \(R\), apply induction on the earlier proof with the composite of the shift and \(\rho\). This skips the added declaration and returns a plan directly in \(\Delta\). Application and reduction follow by the plan rules, since renaming commutes with instantiation and preserves reduction. For a product, the domain plan gives ordinary validity under its binder. Lift the renaming by fixing the new variable and shifting the older images. It still preserves lookup. Use the induction hypothesis there for the codomain.
 
-For abstraction write the renamed formation premise as \(\Pi x\ty A.B\ty s\). Its clear plan splits into clear plans for \(A\ty p\) and \(B\ty q\) with a single rule \((p,q,t)\). Indeed, strip trailing assignment reductions. Only product formation remains, and its list is a concatenation. The second plan certifies both \(\Ga\D B\ty q\) and \(\req{\Ga}{B}{q}\notin X\), since a member cannot have a clear plan. Apply induction to the body under the lifted renaming. The lambda rule adds exactly the entry just excluded.
+For abstraction write the renamed formation premise as \(\Pi x\ty A.B\ty s\). Its clear plan splits into clear plans for \(A\ty p\) and \(B\ty q\) with a single rule \((p,q,t)\). Indeed, strip trailing assignment reductions. Plans have no weakening, so only product formation remains, and its list is a concatenation. The second plan certifies both \(\Ga\D B\ty q\) and \(\req{\Ga}{B}{q}\notin X\), since a member cannot have a clear plan. Apply induction to the body under the lifted renaming. The lambda rule adds exactly the entry just excluded.
 
 Finally take the identity. An \(R\) proof gives ordinary validity by soundness, using ordinary type correctness and subject reduction at assignment reductions.
 \end{proof}
 
 A member of a trap therefore has no \(R\) proof of its sorting. EP would give exactly that proof since the requested sort cannot reduce. This proves one implication.
 
-For the converse let \(M\) consist of the requests whose domain \(A\ty p\) and body \(b\ty B\) can be witnessed in \(R\), with the same rule as in the definition, but with no \(R\) proof of \(B\ty q\). In any \(R\)-valid context a plan clear of \(M\) gives an exact \(R\) proof. Induct on the plan. Use validity for axioms and lookups. A domain proof validates the extension in products and abstractions. At a lambda, induction gives \(A\ty p\) and \(b\ty B\) in \(R\). If \(B\ty q\) failed in \(R\), the new entry would be in \(M\). Thus we can form the product and abstract. Application and reduction are immediate. Since each member has an \(R\) body witness, its context is \(R\)-valid. Hence \(M\) meets its plans.
+For the converse take those requests \(\req{\Ga}{B}{q}\) with no \(R\) proof of \(B\ty q\) for which some \(p,t,b\) satisfy \(\G\R A\ty p\), \((p,q,t)\) a rule and \(\Ga\R b\ty B\). Call this set \(M\). In any \(R\)-valid context a plan clear of \(M\) gives an exact \(R\) proof. Induct on the plan. Use validity for axioms and lookups. A domain proof validates the extension in products and abstractions. At a lambda, induction gives \(A\ty p\) and \(b\ty B\) in \(R\). If \(B\ty q\) failed in \(R\), the new entry would be in \(M\). Thus we can form the product and abstract. Application and reduction are immediate. Since each member has an \(R\) body witness, its context is \(R\)-valid. Hence \(M\) meets its plans.
 
 If \(M\) were empty, Lemma~\ref{cover} would now recover each ordinary judgment up to reduction of its type in any \(R\)-valid context. Recover validity itself in declaration order, since each declaration has an ordinary sort in its prefix and that sort is recovered exactly. Finally, a requested type which is a sort is unchanged. Any other requested type has an ordinary sort by type correctness. Recover that sorting exactly as well, giving both premises of the final expansion. This proves EP, as required. \(\square\)
 
@@ -132,7 +132,7 @@ Use the typed loop from \Cite{018}, a specialization of Barthe and Coquand \cite
 \[
  F(Y)=\Pi h\ty((Y\to Y)\to\st).\,h\,(\lambda x\ty Y.x).
 \]
-There is a closed \(T_0\) with \(\R T_0\ty\st\) and an indexed family with \(T_i\red F(T_{i+1})\). The index can change. We need no fixed point. Call a type live if it is convertible to a renamed stage. The Lean proof allows all stages of the two head computations in \Cite{018}. Every live \(Y\) reduces to
+There is a closed \(T_0\) with \(\R T_0\ty\st\) and an indexed family with \(T_i\red F(T_{i+1})\). The index can change. We need no fixed point. Call a type live if it is convertible to a renamed stage. Appendix~\ref{app} gives the terms and the slightly more general Lean invariant. Every live \(Y\) reduces to
 \[
        \Pi h\ty A'.\,h\,(\lambda x\ty Y'.x)
 \]
@@ -140,7 +140,7 @@ with \(Y'\) live. Indeed join \(Y\) with the next displayed frame. The product, 
 
 Take requests whose term has this product shape with a live annotation \(Y\). They include the sorting of \(F(T_0)\) under \(w\ty F(T_0)\), inhabited by \(w\). The closed product has sort \(\st\) in \(R\) by forming \(T_0\to T_0\), typing the identity and applying \(h\). Weaken to get the starting sorting.
 
-Given any member, plan the product domain and the identity annotation by Lemma~\ref{cover}. Under \(h,x\ty Y\), reduce the assignment of \(x\) to the displayed product reduct of \(Y\). It has ordinary sort \(\st\) by weakening and subject reduction. The identity therefore requests this new product. To apply \(h\), its declaration is convertible to a product whose domain is convertible to \(Y\to Y\), by generation at the application and the identity. Join the declaration with that product, then join the exposed domain with the identity's new assignment. Reduce both assignments accordingly. As in Lemma~\ref{cover}, the result reduces to the required sort. Product formation preserves the new request, which belongs to the family. Lemma~\ref{escape} excludes this family as a trap.
+Given any member, plan the product domain and the identity annotation by Lemma~\ref{cover}. In \(\Delta,h\ty A,x\ty Y\), reduce the lookup assignment of \(x\) to the displayed reduct \(V\) of \(Y\). It has ordinary sort \(\st\) by weakening and subject reduction. The child is \(\req{\Delta,h\ty A,x\ty Y}{V}{\st}\), with inhabitant \(x\) by ordinary conversion. To apply \(h\), its declaration is convertible to a product whose domain is convertible to \(Y\to Y\), by generation at the application and the identity. Join the declaration with that product, then join the exposed domain with the identity's new assignment. Reduce both assignments accordingly. As in Lemma~\ref{cover}, the result reduces to the required sort. Product formation preserves the new request, which belongs to the family. Lemma~\ref{escape} excludes this family as a trap.
 \end{proof}
 
 \section{Lean verification}
@@ -154,4 +154,49 @@ Run \texttt{LEAN\_NUM\_THREADS=1 python3.12 scripts/check\_formal.py} at the \GH
 \bibitem{loop} G. Barthe and T. Coquand. \href{https://doi.org/10.1017/S0956796803004726}{Remarks on the equational theory of non-normalizing pure type systems}. \emph{JFP} 16 (2006), Fig.~3 and Prop.~16.
 \bibitem{hurkens} A. J. C. Hurkens. \href{https://doi.org/10.1007/BFb0014058}{A simplification of Girard's paradox}. TLCA 1995, \S3.
 \end{thebibliography}\endgroup
+
+\newpage
+\appendix
+\section{The indexed loop}\label{app}
+
+Here are the terms behind Proposition~4. We use the answer type \(\st\) and the step \(f_0=\lambda X\ty\st.F(X)\) with \(F\) as on page~4. This is the specialization of \cite[Fig.~3]{loop} checked in \Cite{018}. All abbreviations expand as terms. Bound names are fresh and \(P X=X\to\st\), \(P P X=P(P X)\).
+\begin{align*}
+ U &= \Pi X\ty\st.(P P X\to X)\to P P X,\\
+ \tau &= \lambda t\ty P P U.\lambda X\ty\st.\lambda f\ty P P X\to X.\lambda p\ty P X.
+                   t\,(\lambda x\ty U.p\,(f\,(x\,X\,f))),\\
+ \sigma x &= x\,U\,\tau, \qquad d\,x = \tau\,(\sigma x),\qquad
+ p^+ = \lambda x\ty U.p\,(d\,x),\\
+ S\,c &= \lambda p\ty P U.c\,p^+,\qquad J\,p = \Pi x\ty U.\sigma x\,p\to p\,x,\\
+ \Omega &= \tau\,(\lambda p\ty P U.J\,p),\qquad
+ E\,x = \Pi p\ty P U.\sigma x\,p\to p\,(d\,x),\\
+ \Delta &= \lambda x\ty U.E\,x\to\st,\\
+ c_0 &= \lambda p\ty P U.\lambda h\ty J\,p.h\,\Omega\,h^+,\\
+ h_0 &= \lambda x\ty U.\lambda y\ty\sigma x\,\Delta.\lambda c\ty E\,x.
+                   f_0\,(c\,\Delta\,y\,(S\,c)),\\
+ c_{i+1} &= S\,c_i,\qquad h_{i+1}=h_i^+,\qquad T_i=c_i\,\Delta\,h_i\,(S\,c_i).
+\end{align*}
+
+\paragraph{Head computations.}
+For all arguments we have
+\[
+ c_i\,p\,h\red h\,\Omega\,h^+,\qquad
+ h_i\,x\,y\,c\red f_0\,(c\,\Delta\,y\,(S\,c)).
+\]
+At zero contract the indicated lambdas. At a successor the first expression replaces \(p\) by \(p^+\) and the second replaces \(x\) by \(d\,x\). Neither affects the corresponding right side. Hence
+\[
+ T_i\red h_i\,\Omega\,h_i^+\,(S\,c_i)\red f_0\,T_{i+1}\one F(T_{i+1}).
+\]
+The \Lean{Loop}{42-L81}{Lean construction} allows any pair \(c,h\) satisfying those two computations. Updating the pair to \(S\,c,h^+\) preserves them. Liveness allows conversion to any renamed \(c\,\Delta\,h\,(S\,c)\) for such a pair. Renaming composes and preserves conversion, so weakening the annotation before the next request preserves liveness.
+
+\paragraph{Typing the start.}
+Here are the domain checks that matter for \(R\). We have \(\tau\ty P P U\to U\), since \(x\,X\,f\ty P P X\) and the argument of \(t\) has type \(P U\). Thus \(\sigma x\ty P P U\) for \(x\ty U\), \(d\,x\ty U\), \(\Omega\ty U\) and \(\Delta\ty P U\). The basic computations are
+\[
+ \sigma(d\,x)\,p\red\sigma x\,p^+,\qquad
+ \sigma\Omega\,p\red J\,p^+ .
+\]
+For \(h\ty J\,p\), reduce the type of \(h^+\) to \(J\,p^+\), which is also a reduct of the domain of \(h\,\Omega\). Hence \(c_0\ty\Pi p\ty P U.J\,p\to p\,\Omega\). For \(c\ty E\,x\), the type of \(S\,c\) and \(E\,(d\,x)\) both reduce to
+\(\Pi p\ty P U.\sigma x\,p^+\to p\,(d\,(d\,x))\).
+Thus \(c\,\Delta\,y\) can take \(S\,c\) since its type reduces to \(E\,(d\,x)\to\st\). The result sorts the argument of \(f_0\). Therefore \(h_0\) has the type obtained from \(J\,\Delta\) by reducing \(\Delta\,x\) to \(E\,x\to\st\).
+
+Now \(c_0\,\Delta\,h_0\) has type \(\Delta\,\Omega\red E\,\Omega\to\st\). The type of \(S\,c_0\) and \(E\,\Omega\) reduce to \(\Pi p\ty P U.J\,p^+\to p\,(d\,\Omega)\). This proves \(\R T_0\ty\st\). The \Lean{Certify}{173-L179}{checked certificate} concerns this one input.
 \end{document}
