@@ -4277,6 +4277,27 @@
       ]
     },
     {
+      "id": "A104",
+      "title": "Can one application detect all failures of the tracked rule at a sort?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 argument criterion",
+      "path": "research/approaches/A104.md",
+      "next_step": "Test for a suitably sorted assignment at a surrounding lambda when tracking fails.",
+      "depends_on": [
+        "A103",
+        "C076",
+        "C077"
+      ],
+      "evidence": [
+        "paper/tracked-applications.tex",
+        "output/pdf/tracked-applications.pdf",
+        "formal/FrontierResearch/ArgumentCriterionSort.lean"
+      ],
+      "reviews": [
+        "reviews/argument-criterion.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4938,6 +4959,31 @@
       ],
       "reviews": [
         "reviews/stationary-arguments.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "One typed test for uniform preservation of a tracked application",
+      "status": "established",
+      "owner": "Codex TLCA-23 argument criterion",
+      "path": "research/claims/C078.md",
+      "next_step": "Test for a suitably sorted assignment at a surrounding lambda when tracking fails.",
+      "depends_on": [
+        "A104",
+        "C075",
+        "C076",
+        "C077"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ArgumentCriterion.lean",
+        "formal/FrontierResearch/ArgumentCriterionRun.lean",
+        "formal/FrontierResearch/ArgumentCriterionProbe.lean",
+        "formal/FrontierResearch/ArgumentCriterionSort.lean",
+        "formal/FrontierResearch/ArgumentCriterionControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/argument-criterion.md"
       ]
     }
   ]

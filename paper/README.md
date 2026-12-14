@@ -1,6 +1,6 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/tracked-applications.pdf) · [Edit the LaTeX](tracked-applications.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/tracked-applications.md)
+[Read the latest paper](../output/pdf/tracked-applications.pdf) · [Edit the LaTeX](tracked-applications.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/argument-criterion.md)
 
 **The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
@@ -26,9 +26,9 @@ Edit the LaTeX and publish the matching PDF for every paper update. The older Re
 
 ## Changing a function type under a binder
 
-[Four pages and two appendices](../output/pdf/tracked-applications.pdf) · [LaTeX](tracked-applications.tex) · [Review](../reviews/tracked-applications.md) · [C076](../research/claims/C076.md) · [C077](../research/claims/C077.md)
+[Four pages and three appendices](../output/pdf/tracked-applications.pdf) · [LaTeX](tracked-applications.tex) · [Review](../reviews/tracked-applications.md) · [C076](../research/claims/C076.md) · [C077](../research/claims/C077.md)
 
-Substituting a variable is a renaming. Appendix A covers a literal sort and more general arguments. Appendix B shows how a closed normal lambda defeats the stronger assignment test while allowing a final expansion. Rebuild with `python3.12 paper/compile.py tracked-applications`.
+Substituting a variable is a renaming. Appendix A covers a literal sort and more general arguments. Appendix B shows how a closed normal lambda defeats the stronger assignment test while allowing a final expansion. Appendix C gives an [exact test for arguments typed at a sort](../research/claims/C078.md). [Independent readings and checks](../reviews/argument-criterion.md). Rebuild with `python3.12 paper/compile.py tracked-applications`.
 
 ## When a reduced argument has the required type
 

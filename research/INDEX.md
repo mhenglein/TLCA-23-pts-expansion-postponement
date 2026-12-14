@@ -418,6 +418,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 application appendix
   - Next: Keep the source and PDF in sync. Test a sequence of assignment changes when an argument can first reduce.
 
+- [A104: Can one application detect all failures of the tracked rule at a sort?](../research/approaches/A104.md) (completed)
+  - Owner: Codex TLCA-23 argument criterion
+  - Next: Test for a suitably sorted assignment at a surrounding lambda when tracking fails.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -727,6 +731,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C077: Applying a changed function to a term with no distinct reduct](../research/claims/C077.md) (established)
   - Owner: Codex TLCA-23 stationary arguments
   - Next: Determine how to replay a surrounding lambda when the assigned type cannot follow a single tracked change.
+
+- [C078: One typed test for uniform preservation of a tracked application](../research/claims/C078.md) (established)
+  - Owner: Codex TLCA-23 argument criterion
+  - Next: Test for a suitably sorted assignment at a surrounding lambda when tracking fails.
 
 ## Experiments
 

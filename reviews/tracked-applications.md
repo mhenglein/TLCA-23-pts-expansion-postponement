@@ -16,7 +16,7 @@ The lead checked both changes against the proof. We explicitly retain R inputs w
 
 ## Build and readback
 
-These hashes describe the [four-page edition](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/e921b427e95e1dca3faae9b2e873636e4d52e40e/output/pdf/tracked-applications.pdf). See [the appendix checks](#appendices-on-stationary-arguments) for the current files.
+These hashes describe the [four-page edition](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/e921b427e95e1dca3faae9b2e873636e4d52e40e/output/pdf/tracked-applications.pdf). See [the appendix checks](#appendices-on-stationary-arguments) for the six-page edition and [the latest review](argument-criterion.md) for the current files.
 
 The [revised article](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/578a21fbfe4849e3ccd686a9f9b0d4ef3e9d847d) built byte-for-byte from a clean branch clone and again from just its TeX in a separate empty directory. Use `python3.12 paper/compile.py tracked-applications` for the former and the command at the top of the source for the latter. We used Tectonic 0.17.0, one process at a time, one Rayon thread and a 120-second limit. We inspected all four A4 pages, extracted the text, checked font embedding, link rectangles and the absence of undefined references and overfull boxes. All 16 pinned targets resolve in the verified Git tree, including the cited line ranges. The Poll DOI and the Adams PDF responded to live checks. There are 18 distinct external link destinations.
 
@@ -43,7 +43,7 @@ The reader distinguished the specific q e witness from the formal conclusion. [e
 
 The clean checkout and standalone commands above both reproduced the revised PDF exactly. This remains a document-only change on the [C077 revision](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/bf403c890942c6cf6e829c7f0583e41c68dabf58). [The release issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/112) records the public readback.
 
-| Current file | SHA-256 |
+| [Six-page edition](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/0e5687ba5902057ff66cab34c52dbeccde4f59d0/output/pdf/tracked-applications.pdf) | SHA-256 |
 | --- | --- |
 | Source | `f1b2916f1f9a48634c9d2a9323586cd7af64a7c4c5ca0b1c4d73bd9e337c4e77` |
 | PDF | `cfc63bc26cbc210b908908cc0737ac15903c6472ef8c4a8645437e14c4391d13` |
