@@ -36,4 +36,29 @@ From the repository root with Python 3.12.5, run `python3.12 -B experiments/rout
 | 3 | 14 | 12,570 | 229,322 | 30,492 | 259,814 | 45,990 |
 | 4 | 19 | 16,505 | 301,116 | 40,118 | 341,234 | 54,666 |
 
-**UNKNOWN.** All 784,238 generated requests had EP endings. Counts include repetitions. The last column counts table, direction and subject queries where more source types could have been missed. It can overlap the tested cases. Neither the source search nor the operator grammar is exhaustive. The next test is to make a closed predicate depend on the identity contraction of [C107](../research/claims/C107.md) inside the loop.
+**UNKNOWN.** All 784,238 generated requests had EP endings. Counts include repetitions. The last column counts table, direction and subject queries where more source types could have been missed. It can overlap the tested cases. Neither the source search nor the operator grammar is exhaustive.
+
+## Opening the recursive tail in the C107 test
+
+[Reproduction](../experiments/route-a-closure/predicate.py) · [C107 notation](../research/claims/C107.md). Write e for sort 0. We seek a closed p of R type B → e where p r reaches e → L by weak-head reduction and **no** reduct of L has an R sort. A failure also needs C107's positive path at r′. The following rejection test uses only r.
+
+**An open test.** Take an R-valid Γ, e:e and (e,e,e). Suppose Γ ⊢R q:B → e and q r reaches e → K by weak-head reduction. Let q₀ be any reduct of q. Put J = Πp:(B → e).p r. If in Γ,h:J the subject h q₀ e has an R assignment V with an R sort, then K has an R-sorted reduct in Γ. This conclusion survives every **exact** R substitution for Γ.
+
+* Invert the two applications from h outward. The first assignment is below q₀ r. Thus q₀ r reduces to some Πd:A.U and U[e/d] reduces to V. The first weak-head product of q r dominates that product by the application argument above. Therefore e → K reduces to Πd:A.U. The codomain cannot acquire d, so K reduces to V up to weakening.
+* Remove h from the sorting of V. For R, dropping an unused declaration from the subject and the later declarations also drops it from the assignment and derivation. Induct on the proof. Lookup uses the retained declaration. At a lambda, first drop it from the body proof and hence from the inferred codomain, then from the product proof. Substitution and assignment reduction preserve absence. Finally exact R substitution preserves R proofs and compatible contraction paths.
+
+**When Six supplies the test.** In Ω⁺ or ★ assume [C103, condition 5](../research/claims/C103.md), equivalently Six there. Require Γ normal and q to have a normal form q₀. Ordinary subject reduction gives e → K:e and q₀:B → e. Product inversion and substitution of e for the dummy give K an ordinary sort. In the normal context Γ,h:J, ordinary conversion from q₀ r to e → K therefore types the normal subject h q₀ e at K. Condition 5 supplies precisely the sorted assignment above. Nothing requires q r or K to normalize.
+
+**Consequence for loops.** Take p = λz:B.T₀(z) with Tᵢ(z) →wh⁺ H(z,Tᵢ₊₁(z)) for every i using the same H. Require X:e ⊢R q:B → e for q = λz:B.H(z,X) and ⊢R T₁(r):e. Any finite weak-head result p r →wh* e → L factors as q r →wh* e → K with L = K[T₁(r)/X].
+
+Indeed, run the head steps of H(r,X) with X open. They commute with filling X until X itself heads the spine. Reaching X with any pending arguments would expose the next stage, repeat those same steps and expose yet another stage forever. Thus a finite product must already be visible with X open. Its domain is literally e unless it is X with T₁(r) literally e, which the positive unfolding step excludes. Substitution cannot remove a free occurrence of the product binder. This proves the factorization. The open test with the exact tail then rules out loss for the **whole** family under Six whenever q normalizes.
+
+## Falsification and boundaries
+
+Run `python3.12 -B experiments/route-a-closure/predicate.py`. Opening an arbitrary argument can hide a product, as X filled by e → e shows. The script tests that control, a constant predicate, the head X with and without pending arguments, and both operators independently. It checks the full and open products against one another with a second β implementation.
+
+* In the nested example, decompose the [C018](../research/claims/C018.md) seed as c Δ h s. Choose its computed type C for c and put A = (λY:e.Y) C. Take H(z,X) = z A (λu:A.e → X → u Δ h s) c. The open body normalizes in 30 steps. H(r,X) exposes e → X → T₀ with the **inner** non-normalizing seed T₀. Normalizing only c, Δ, h, s in 4, 1, 9, 8 steps gives exactly the checked sorted assignment of the neutral subject above. A first draft failed by exchanging the binders without swapping their indices. The test now checks the substitution equation.
+* The table test uses e:e and (e,e,e), with the ★ table, all 1,024 eligible two-sort tables and the same larger samples as above. For every triple of sorts k,v,d put A = Π_:X.(λY:d.Y) v and a = λ_:X.k. Test H(z,X) = z A (λu:A.e → Πg:((e → A) → e).g (λ_:e.u)) a. Keep only checked seeds. The 1, 2,688, 10,107 and 18,804 accepted table/template pairs respectively gave **126,400** positive product checks, open and closed at r′ and r. These direct checks use no Six.
+* On the ★ instance k=v=d=e, direct comparison reached the size cap. Both h:J′ and h:J give m(p) the respective types e → I and e → L in R. Since p r′ contracts to p r, the two products join. Reduce the latter assignment to the join and use the R sorting of the former to finish by historical expansion. The cutoff was inconclusive.
+
+**General EP remains open.** The loop argument does not cover a varying operator, a merely convertible tail assignment, or the case where q itself has no normal form and no sorted assignment has been found. The next search should force one of those failures before unrolling more copies.

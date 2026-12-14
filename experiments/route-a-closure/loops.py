@@ -36,7 +36,7 @@ def frame(t):
 
 
 def loop(body=None, index=0):
-    """The chosen operator body is open in X at index 0."""
+    """The body sees X at index 0 above any surrounding parameters."""
     if type(index) != int or index < 0:
         raise ValueError(index)
     body = frame(x) if body is None else body
@@ -69,7 +69,9 @@ def loop(body=None, index=0):
         return app(c, delta, h, step(c))
 
     c = lam(power(u), lam(ind(x), app(x, omega, plus(x))))
-    h = lam(u, lam(app(sigma(x), delta), lam(diag(y), app(lam(S, body), call(x, y)))))
+    # h binds three variables between the operator and its parameters.
+    operator = lam(S, lift(body, 3, 1))
+    h = lam(u, lam(app(sigma(x), delta), lam(diag(y), app(operator, call(x, y)))))
     for _ in range(index):
         c, h = step(c), plus(h)
     return call(c, h)
