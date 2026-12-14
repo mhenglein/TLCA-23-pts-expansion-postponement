@@ -8,9 +8,19 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[One free variable suffices](notes/2026-12-14-short-context.md)** for the test on λd:e.g e. The type of g is unrestricted. The [fixed regularity proof](notes/2026-12-14-fixed-regularity.md) and [finite unfolding analysis](notes/2026-12-14-finite-unfolding.md) explain the remaining obstruction. [Lean replay](supplements/persistent-sorting/replay-short.sh)
+
 **[Recovery of assignments](notes/2026-12-14-sort-recovery.md)** holds when related sorts preserve outgoing axioms and the subject already has a reduction-only typing. The [separate Lean replay](supplements/sort-recovery/replay.sh) checks this criterion and its limits.
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
+
+**[Two supplied identities](research/claims/C100.md)** suffice for the closed test. If historical EP fails, then for any n a test can keep its sort through n complete developments and lose all sorts permanently later. [Lean](formal/FrontierResearch/TwoActualIterate.lean) · [Checks](reviews/two-actuals.md)
+
+**[Substitution in Ω⁺](research/claims/C099.md)** works at every expansion of Πz:e → e.h (z e), with e the fresh sort, even when ordinary types are ambiguous. [Lean](formal/FrontierResearch/FreshAppliedUse.lean) · [Checks](reviews/fresh-applied.md)
+
+**[An applied argument](research/claims/C098.md)** can disappear as a separate term when a function contracts. In ★, every expansion of Πz:★ → ★.h (z ★) allows substitution at a compatible type. [Lean](formal/FrontierResearch/AppliedHoleTest.lean) · [Checks](reviews/applied-hole.md)
+
+**[A dependent result](research/claims/C097.md)** can keep its sort when a variable receives the parameter as a whole argument. The other arguments can apply the parameter. A checked example uses a domain with no normal form. [Lean](formal/FrontierResearch/VisibleArgumentUse.lean) · [Checks](reviews/visible-argument.md)
 
 **[One complete development](research/claims/C096.md)** suffices for a new closed test. Apply a lambda to the identity at a normal type. Its requested domain normalizes by a forced sequence of steps, all preserving its sort. Can the first development of the application lose all sorts permanently? [Lean](formal/FrontierResearch/ActualIdentityFinal.lean) · [Checks](reviews/actual-identity.md)
 

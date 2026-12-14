@@ -1,12 +1,12 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/60653176d372e8b815ae623e50d12aff010e7cc4) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/e1e036fb5201121ecd062f9b857d49aa31ee587b)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/2402676c81124015e9f11ac151267b94da124b0c) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/6280f1ee43b6496c1b4f8e2e85e12b85e3b6a658)
 
-Main includes the verified work through `9ad19941177d6dcc8b1609d7effe4cb651a38028` and supersedes the earlier draft for those results. This snapshot uses research revision `bca4aa1e66d21dce20cf253bf18cb072ee3cbb23` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `2b3589aaaf86db14819d8ca3c3f2d8fe85165cc1` and supersedes the earlier draft for those results. This snapshot uses research revision `2b3589aaaf86db14819d8ca3c3f2d8fe85165cc1`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Main includes C096 and the separate recovery supplement. Test the C097 transport argument on a dependent product whose argument stays visible, then isolate exactly where specialization can still lose sorting. Rebuild and verify the new imports and proof receipts. Historical expansion postponement remains open.
+C100 and the one-variable criterion supersede the earlier draft. The delay statement assumes failure. Determine whether the fixed normal term can ever lose every reduction-only type in a one-variable context. Check the distinction between a finite delay and permanent loss.
 
 ## Verification
 
@@ -20,24 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch.lean`
-- `formal/FrontierResearch/MarkedStop.lean`
-- `formal/FrontierResearch/MarkedStopHide.lean`
-- `formal/FrontierResearch/MarkedStopRead.lean`
-- `formal/FrontierResearch/VisibleArgument.lean`
-- `formal/FrontierResearch/VisibleArgumentBare.lean`
-- `formal/FrontierResearch/VisibleArgumentControl.lean`
-- `formal/FrontierResearch/VisibleArgumentFamily.lean`
-- `formal/FrontierResearch/VisibleArgumentFinal.lean`
-- `formal/FrontierResearch/VisibleArgumentLocate.lean`
-- `formal/FrontierResearch/VisibleArgumentProject.lean`
-- `formal/FrontierResearch/VisibleArgumentSeparate.lean`
-- `formal/FrontierResearch/VisibleArgumentSwap.lean`
-- `formal/FrontierResearch/VisibleArgumentTrace.lean`
-- `formal/FrontierResearch/VisibleArgumentTransfer.lean`
-- `formal/FrontierResearch/VisibleArgumentUse.lean`
-- `formal/FrontierResearch/VisibleArgumentWitness.lean`
-- `formal/audit.json`
-- `research/approaches/A123.md`
-- `research/claims/C097.md`
+- `research/approaches/A127.md`
