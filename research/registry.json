@@ -5126,6 +5126,30 @@
       ]
     },
     {
+      "id": "A139",
+      "title": "Can the failed comparison descend to a smaller redex?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 domain descent",
+      "path": "research/approaches/A139.md",
+      "next_step": "Can the interior binder retain all later arguments and exclude later recovery?",
+      "depends_on": [
+        "C089",
+        "C096",
+        "C099",
+        "C112"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "formal/FrontierResearch/DomainDescentClosed.lean",
+        "formal/FrontierResearch/DomainDescentFinal.lean",
+        "formal/FrontierResearch/DomainDescentSplit.lean",
+        "formal/FrontierResearch/DomainDescentStep.lean"
+      ],
+      "reviews": [
+        "reviews/domain-descent.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -7010,6 +7034,44 @@
       ],
       "reviews": [
         "reviews/residual-call.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "An interior binder must lose every assignment in one contraction",
+      "status": "established",
+      "owner": "Codex TLCA-23 domain descent",
+      "path": "research/claims/C113.md",
+      "next_step": "Can the interior binder retain all later arguments and exclude later recovery?",
+      "depends_on": [
+        "A139",
+        "C089",
+        "C096",
+        "C099",
+        "C112"
+      ],
+      "evidence": [
+        "research/claims/C113.md",
+        "formal/FrontierResearch/DomainDescent.lean",
+        "formal/FrontierResearch/DomainDescentCheck.lean",
+        "formal/FrontierResearch/DomainDescentClosed.lean",
+        "formal/FrontierResearch/DomainDescentCopy.lean",
+        "formal/FrontierResearch/DomainDescentCover.lean",
+        "formal/FrontierResearch/DomainDescentDemand.lean",
+        "formal/FrontierResearch/DomainDescentEdge.lean",
+        "formal/FrontierResearch/DomainDescentFinal.lean",
+        "formal/FrontierResearch/DomainDescentHead.lean",
+        "formal/FrontierResearch/DomainDescentLast.lean",
+        "formal/FrontierResearch/DomainDescentLine.lean",
+        "formal/FrontierResearch/DomainDescentOrigin.lean",
+        "formal/FrontierResearch/DomainDescentRigid.lean",
+        "formal/FrontierResearch/DomainDescentSafe.lean",
+        "formal/FrontierResearch/DomainDescentSplit.lean",
+        "formal/FrontierResearch/DomainDescentStep.lean",
+        "formal/FrontierResearch/DomainDescentSupply.lean"
+      ],
+      "reviews": [
+        "reviews/domain-descent.md"
       ]
     }
   ]

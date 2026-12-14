@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[An interior binder](research/claims/C113.md)** would give one R-typed call whose contractum has no R type. Closed lambda annotations at every depth exclude such a loss in any PTS. [Lean](formal/FrontierResearch/DomainDescentFinal.lean) · [Checks](reviews/domain-descent.md)
+
 **[Which argument fails?](research/claims/C112.md)** A loss would require a typed instance of the redex with a failed comparison between its domain and its actual argument's assignment. A path on that pair ends in permanent loss of one sort. [Lean](formal/FrontierResearch/ResidualCallLate.lean) · [Checks](reviews/residual-call.md)
 
 **[Where a development could first lose a sort](research/claims/C111.md)** identifies a redex in the subject at each of two boundaries. It also excludes a class of dependent domains with arbitrarily many arguments. [Lean](formal/FrontierResearch/DependentReadLate.lean) · [Checks](reviews/dependent-read.md)
