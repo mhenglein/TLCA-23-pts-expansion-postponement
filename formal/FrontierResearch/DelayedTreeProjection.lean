@@ -6,14 +6,16 @@ universe u
 variable {S : Type u} {m n a b A B T U X Y : Tm S} {s : S}
   {σ τ δ ε : Nat → Tm S} {K L : Nat → Prop} {ρ κ : Nat → Nat}
 
+variable {d₀ d₁ : Option Nat}
+
 /-- The two routes around a substitution square can differ by conversion.
     For a retained variable the new syntax must also fit. -/
-private structure Square (σ τ δ ε : Nat → Tm S) (K L : Nat → Prop) : Prop where
+private structure Square (d₁ : Option Nat) (σ τ δ ε : Nat → Tm S) (K L : Nat → Prop) : Prop where
   all : ∀ i, Conv ((δ i).sub τ) ((σ i).sub ε)
-  kept : ∀ i, K i → Fits τ L (δ i) ((σ i).sub ε)
+  kept : ∀ i, K i → Scoped d₁ τ L (δ i) ((σ i).sub ε)
 
-private theorem Square.up (x : Square σ τ δ ε K L) :
-    Square (lift σ) (lift τ) (lift δ) (lift ε) (more K) (more L) := by
+private theorem Square.up (x : Square d₁ σ τ δ ε K L) :
+    Square (deeper d₁) (lift σ) (lift τ) (lift δ) (lift ε) (more K) (more L) := by
   constructor
   · rintro (_|i)
     · exact .red .refl
@@ -49,7 +51,7 @@ private theorem agree {α β : Nat → Tm S} (m : Tm S) (h : ∀ i, Conv (α i) 
     obtain ⟨_,p,q⟩ := (j (up h)).join
     exact .trans (.red (.pi x p)) (.symm (.red (.pi y q)))
 
-private theorem Square.map (x : Square σ τ δ ε K L) (m : Tm S) :
+private theorem Square.map (x : Square d₁ σ τ δ ε K L) (m : Tm S) :
     Conv ((m.sub δ).sub τ) ((m.sub σ).sub ε) := by
   rw [sub_sub,sub_sub]
   exact agree m x.all
@@ -57,8 +59,8 @@ private theorem Square.map (x : Square σ τ δ ε K L) (m : Tm S) :
 private theorem noShift (m : Tm S) : m.ren id = m := by
   rw [ren_as_sub]; exact sub_id m
 
-private theorem Square.skipper (x : Square σ τ δ ε K L) (a : Tm S) :
-    Square (enter σ a) (enter τ (a.sub δ)) (lift δ) ε (skip K) (skip L) := by
+private theorem Square.skipper (x : Square d₁ σ τ δ ε K L) (a : Tm S) :
+    Square d₁ (enter σ a) (enter τ (a.sub δ)) (lift δ) ε (skip K) (skip L) := by
   constructor
   · rintro (_|i)
     · exact x.map a
@@ -67,11 +69,11 @@ private theorem Square.skipper (x : Square σ τ δ ε K L) (a : Tm S) :
   · rintro (_|i) k
     · cases k
     have t := (x.kept i k).ren (ρ := Nat.succ) (κ := id) (τ := enter τ (a.sub δ))
-      (L := skip L) (fun _ => (noShift _).symm) (fun _ p => p)
+      (L := skip L) (fun _ => (noShift _).symm) (fun _ p => p) (Admits.ident d₁)
     rwa [noShift] at t
 
-private theorem Square.pushing (x : Square σ τ δ ε K L) (v : Tm S) :
-    Square (push σ v) (push τ (v.sub ε)) (lift δ) ε (more K) (more L) := by
+private theorem Square.pushing (x : Square d₁ σ τ δ ε K L) (v : Tm S) :
+    Square d₁ (push σ v) (push τ (v.sub ε)) (lift δ) ε (more K) (more L) := by
   constructor
   · rintro (_|i)
     · exact .red .refl
@@ -80,33 +82,34 @@ private theorem Square.pushing (x : Square σ τ δ ε K L) (v : Tm S) :
   · rintro (_|i) k
     · exact .keep trivial
     have t := (x.kept i k).ren (ρ := Nat.succ) (κ := id) (τ := push τ (v.sub ε))
-      (L := more L) (fun _ => (noShift _).symm) (fun _ p => p)
+      (L := more L) (fun _ => (noShift _).symm) (fun _ p => p) (Admits.ident d₁)
     rwa [noShift] at t
 
 private theorem acrossTree (r : Red (m.sub σ) n) (t : Tree n)
-    (x : Square σ τ δ ε K L) : Fits τ L (m.sub δ) (n.sub ε) := by
+    (x : Square d₁ σ τ δ ε K L) : Scoped d₁ τ L (m.sub δ) (n.sub ε) := by
   obtain ⟨_,p,q⟩ := ((x.map m).trans (.red (r.sub ε))).join
   rw [t.closed] at q ⊢
   cases t.normal q
   exact .tree p t
 
-private theorem subst (c : Fits σ K m n) (x : Square σ τ δ ε K L) :
-    Fits τ L (m.sub δ) (n.sub ε) := by
-  induction c generalizing τ δ ε L with
+private theorem subst (c : Scoped d₀ σ K m n) (x : Square d₁ σ τ δ ε K L)
+    (z : Admits d₀ d₁ ε) :
+    Scoped d₁ τ L (m.sub δ) (n.sub ε) := by
+  induction c generalizing d₁ τ δ ε L with
   | keep p => exact x.kept _ p
   | sort => exact .sort
-  | app _ _ i j => exact .app (i x) (j x)
-  | lam _ _ i j => exact .lam (i x) (j x.up)
-  | pi _ _ i j => exact .pi (i x) (j x.up)
+  | app _ _ i j => exact .app (i x z) (j x z)
+  | lam _ _ i j => exact .lam (i x z) (j x.up z.lifted)
+  | pi _ _ i j => exact .pi (i x z) (j x.up z.lifted)
   | atVar r t => exact acrossTree r t x
   | atApp r t => exact acrossTree r t x
-  | call _ i => exact .call (i (x.skipper _))
+  | call _ i => exact .call (i (x.skipper _) z)
   | useArg _ t _ _ i j k =>
-    exact .useArg (i x) (by rw [t.closed]; exact t) (j x) (k (x.pushing _))
+    exact .useArg (i x z) (t.sub z) (j x z) (k (x.pushing _) z)
 
-theorem Fits.inst (c : Fits (lift σ) (more K) m n) (h : Fits σ K a b) :
-    Fits σ K (m.inst a) (n.inst b) := by
-  apply subst c (δ := single a) (ε := single b)
+theorem Scoped.inst (c : Scoped (deeper d₀) (lift σ) (more K) m n) (h : Scoped d₀ σ K a b) :
+    Scoped d₀ σ K (m.inst a) (n.inst b) := by
+  apply subst c (δ := single a) (ε := single b) _ (Admits.plug d₀ b)
   constructor
   · rintro (_|i)
     · exact .red h.red
@@ -114,22 +117,22 @@ theorem Fits.inst (c : Fits (lift σ) (more K) m n) (h : Fits σ K a b) :
     rw [inst_ren_succ]; exact .red .refl
   · rintro (_|i) k
     · exact h
-    change Fits σ K (var i) (((σ i).ren Nat.succ).inst b)
+    change Scoped d₀ σ K (var i) (((σ i).ren Nat.succ).inst b)
     rw [inst_ren_succ]; exact .keep k
 
-theorem Fits.drop (c : Fits (enter σ a) (skip K) m n) :
-    Fits σ K (m.inst a) n := by
-  have h : Square (enter σ a) σ (single a) var (skip K) K := by
+theorem Scoped.drop (c : Scoped d₀ (enter σ a) (skip K) m n) :
+    Scoped d₀ σ K (m.inst a) n := by
+  have h : Square d₀ (enter σ a) σ (single a) var (skip K) K := by
     constructor
     · intro i; rw [sub_id]; cases i <;> exact .red .refl
     · intro i k; rw [sub_id]; cases i
       · cases k
       · exact .keep k
-  simpa only [Tm.inst,sub_id] using subst c h
+  simpa only [Tm.inst,sub_id] using subst c h (Admits.ident _)
 
-theorem Fits.release (c : Fits (push σ b) (more K) m n) (g : Fits σ K a b) :
-    Fits σ K (m.inst a) n := by
-  have h : Square (push σ b) σ (single a) var (more K) K := by
+theorem Scoped.release (c : Scoped d₀ (push σ b) (more K) m n) (g : Scoped d₀ σ K a b) :
+    Scoped d₀ σ K (m.inst a) n := by
+  have h : Square d₀ (push σ b) σ (single a) var (more K) K := by
     constructor
     · intro i; rw [sub_id]; cases i
       · exact .red g.red
@@ -137,7 +140,7 @@ theorem Fits.release (c : Fits (push σ b) (more K) m n) (g : Fits σ K a b) :
     · intro i k; rw [sub_id]; cases i
       · exact g
       · exact .keep k
-  simpa only [Tm.inst,sub_id] using subst c h
+  simpa only [Tm.inst,sub_id] using subst c h (Admits.ident _)
 
 private theorem underRed (h : ∀ i, Red (σ i) (τ i)) : ∀ i, Red (lift σ i) (lift τ i) := by
   rintro (_|i)
@@ -161,8 +164,8 @@ private theorem raised (h : ∀ i, Red (σ i) (τ i)) (g : Red a b) :
 
 /-- Project a source parallel round while also reducing the images.
     A retained argument can change here before entering the body. -/
-private theorem cross (c : Fits σ K m n) (r : Par m X) (e : ∀ i, Red (σ i) (τ i)) :
-    ∃ Y, Fits τ K X Y ∧ Red n Y := by
+private theorem cross (c : Scoped d₀ σ K m n) (r : Par m X) (e : ∀ i, Red (σ i) (τ i)) :
+    ∃ Y, Scoped d₀ τ K X Y ∧ Red n Y := by
   induction c generalizing X τ with
   | keep g => cases r; exact ⟨_, .keep g, e _⟩
   | atVar p t =>
@@ -224,39 +227,72 @@ private theorem cross (c : Fits σ K m n) (r : Par m X) (e : ∀ i, Red (σ i) (
     cases t.normal h
     exact ⟨_,.tree g t,.refl⟩
 
-theorem Fits.project (c : Fits σ K m n) (r : Red m X) :
-    ∃ Y, Fits σ K X Y ∧ Red n Y := by
-  apply r.preserve (Q := fun z => ∃ y, Fits σ K z y ∧ Red n y) _ ⟨_,c,.refl⟩
+theorem Scoped.project (c : Scoped d₀ σ K m n) (r : Red m X) :
+    ∃ Y, Scoped d₀ σ K X Y ∧ Red n Y := by
+  apply r.preserve (Q := fun z => ∃ y, Scoped d₀ σ K z y ∧ Red n y) _ ⟨_,c,.refl⟩
   rintro _ _ ⟨_,g,d⟩ p
   obtain ⟨_,h,v⟩ := cross g p (fun _ => .refl)
   exact ⟨_,h,d.trans v⟩
 
-theorem Fits.all (σ : Nat → Tm S) (k : ∀ i, K i) (m : Tm S) : Fits σ K m (m.sub σ) := by
+theorem Scoped.all (σ : Nat → Tm S) (k : ∀ i, K i) (m : Tm S) : Scoped d₀ σ K m (m.sub σ) := by
   have up {K : Nat → Prop} (k : ∀ i, K i) : ∀ i, more K i := by
     rintro (_|i)
     · trivial
     exact k _
-  induction m generalizing σ K with
+  induction m generalizing d₀ σ K with
   | var => exact .keep (k _)
   | sort => exact .sort
   | app _ _ i j => exact .app (i _ k) (j _ k)
   | lam _ _ i j => exact .lam (i _ k) (j _ (up k))
   | pi _ _ i j => exact .pi (i _ k) (j _ (up k))
 
+/-- Output substitution is restricted only on the earlier variables. -/
+abbrev AtLevel (d : Option Nat) (m n : Tm S) := Scoped d var (fun _ => True) m n
+
+theorem AtLevel.refl (d : Option Nat) (m : Tm S) : AtLevel d m m := by
+  simpa only [sub_id] using Scoped.all (d₀ := d) (K := fun _ => True) var (fun _ => trivial) m
+
+theorem AtLevel.reduction (c : AtLevel d₀ m n) : Red m n := by
+  simpa only [sub_id] using c.red
+
+theorem AtLevel.sub (c : AtLevel d₀ m n) (h : Admits d₀ d₁ σ) :
+    AtLevel d₁ (m.sub σ) (n.sub σ) := by
+  apply subst c _ h
+  constructor
+  · intro i; rw [sub_id]; exact .red .refl
+  · intro i _; exact AtLevel.refl _ _
+
+theorem Scoped.fill (c : Scoped d₀ σ K m n) : AtLevel d₀ (m.sub σ) n := by
+  have g : Square d₀ σ var σ var K (fun _ => True) := by
+    constructor
+    · intro i; exact .red .refl
+    · intro i _; rw [sub_id]; exact AtLevel.refl _ _
+  simpa only [sub_id] using subst c g (Admits.ident _)
+
+theorem Fits.inst (c : Fits (lift σ) (more K) m n) (h : Fits σ K a b) :
+    Fits σ K (m.inst a) (n.inst b) := Scoped.inst c h
+
+theorem Fits.drop (c : Fits (enter σ a) (skip K) m n) :
+    Fits σ K (m.inst a) n := Scoped.drop c
+
+theorem Fits.release (c : Fits (push σ b) (more K) m n) (g : Fits σ K a b) :
+    Fits σ K (m.inst a) n := Scoped.release c g
+
+theorem Fits.project (c : Fits σ K m n) (r : Red m X) :
+    ∃ Y, Fits σ K X Y ∧ Red n Y := Scoped.project c r
+
+theorem Fits.all (σ : Nat → Tm S) (k : ∀ i, K i) (m : Tm S) : Fits σ K m (m.sub σ) :=
+  Scoped.all σ k m
+
 /-- No initial binders are skipped. A derivation chooses its own calls. -/
 abbrev Cover (m n : Tm S) := Fits var (fun _ => True) m n
 
-theorem Cover.refl (m : Tm S) : Cover m m := by
-  simpa only [sub_id] using Fits.all (S := S) (K := fun _ => True) var (fun _ => trivial) m
+theorem Cover.refl (m : Tm S) : Cover m m := AtLevel.refl none m
 
-theorem Cover.reduction (c : Cover m n) : Red m n := by
-  simpa only [sub_id] using c.red
+theorem Cover.reduction (c : Cover m n) : Red m n := AtLevel.reduction c
 
-theorem Cover.sub (c : Cover m n) (σ : Nat → Tm S) : Cover (m.sub σ) (n.sub σ) := by
-  apply subst c
-  constructor
-  · intro i; rw [sub_id]; exact .red .refl
-  · intro i _; exact Cover.refl _
+theorem Cover.sub (c : Cover m n) (σ : Nat → Tm S) : Cover (m.sub σ) (n.sub σ) :=
+  AtLevel.sub (d₀ := none) (d₁ := none) c trivial
 
 theorem Cover.includes (c : Change m n) : Cover m n := by
   have k : more (fun _ => True) = (fun _ => True) := by funext i; cases i <;> rfl
@@ -269,11 +305,6 @@ theorem Cover.includes (c : Change m n) : Cover m n := by
   | pi _ _ i j => exact .pi i (by rw [k,v]; exact j)
   | hit r t => exact .tree (by rw [sub_id]; exact r) t
 
-theorem Fits.fill (c : Fits σ K m n) : Cover (m.sub σ) n := by
-  have g : Square σ var σ var K (fun _ => True) := by
-    constructor
-    · intro i; exact .red .refl
-    · intro i _; rw [sub_id]; exact Cover.refl _
-  simpa only [sub_id] using subst c g
+theorem Fits.fill (c : Fits σ K m n) : Cover (m.sub σ) n := Scoped.fill c
 
 end FrontierResearch.DelayedTree
