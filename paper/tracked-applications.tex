@@ -40,7 +40,7 @@ If the type of \(x\) changes, can we still type \(\lambda d\ty e.x\,d\) using re
 
 \section{The role of the argument}
 
-Fix any pure type specification. Write \(\red\) for zero or more beta reductions, including in annotations and under binders. Use capture-free substitution and identify bound renamings. In reduction-only typing \(R\), an assignment \(m\ty T\) gives \(m\ty U\) when \(T\red U\). All premises use \(R\), including the one requiring the full product at a lambda to have a sort. Section~4 relates this to the original question.
+Fix any pure type specification. Write \(\red\) for zero or more beta reductions, including in annotations and under binders. Use capture-free substitution and identify terms up to alpha conversion. A renaming here is any map of variables to variables, including one that identifies two free variables. In reduction-only typing \(R\), an assignment \(m\ty T\) gives \(m\ty U\) when \(T\red U\). All premises use \(R\), including the one requiring the full product at a lambda to have a sort. Section~4 relates this to the original question.
 
 In particular, the abstraction rule is
 \[
@@ -80,7 +80,7 @@ The second rule lets us start at level zero \emph{inside} the product.
 The relation \(\chg\) implies reduction, preserves \(R\) sorts and admits all renamings. If \(T\chg U\) and \(T\red X\), then \(X\chg V\) and \(U\red V\) for some \(V\). If \(T=\Pi x\ty A.B\), then \(U=\Pi x\ty D.Y\) with \(A\red D\) and \(B\chg Y\).
 \end{lemma}
 \begin{proof}
-Induct on the two rules. For a path, use the facts just recalled. In extracting the codomain path, use the identity map from one to zero. For the second rule, invert a product sorting and rebuild it with the same formation rule. Lift renamings under the binder. For projection, \(X\) is a product. Keep its domain on both sides and project recursively in its body. The last assertion is immediate in this case.
+Induct on the two rules. For a path, use the facts just recalled. In extracting the codomain path, use the identity map from one to zero. For the second rule, invert a product sorting and rebuild it with the same formation rule. Lift renamings under the binder. For projection, raw reduction of a product preserves its constructor and reduces both components, by induction. Thus \(X\) is a product. Keep its domain on both sides and project recursively in its body. The last assertion is immediate in this case.
 \end{proof}
 
 \paragraph{One function, two arguments.}
@@ -104,7 +104,12 @@ Take an \(R\) proof of \(\Gamma\R m\ty T\), a substitution \(\sigma\) and an \(R
    \tm{tracked}:~ T\sigma\chg U,\qquad
    \tm{loose}:~ T\sigma\red U,
 \]
-respectively. Assign a strength to each source variable. Require this conclusion for every image using its declaration in the full source context. These are the image hypotheses. A finite decoration uses the following rules. We may always weaken a conclusion along the displayed order.
+respectively. Write \(r_x\) for the strength of source variable \(x\), viewed as one of these three relations. The image hypotheses are
+\[
+ \forall (x\ty A)\in\Gamma\quad\exists X,\qquad A\sigma\mathrel{r_x} X
+          \quad\text{and}\quad\Delta\R\sigma(x)\ty X .
+\]
+Read \(A\) in the full source context. A finite decoration uses the following rules. We may always weaken a conclusion along the displayed order.
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item An axiom gives same. A starting variable gets its specified strength. Weakening checks the previous proof with the newest image omitted. Keep the original declaration sorting at start and weakening. For each binder lift \(\sigma\) and give the new variable strength same.
 \item Formation needs both premises loose and gives same. Abstraction needs the full product proof loose. Check the body at same or tracked. Give the lambda that strength.
@@ -113,12 +118,12 @@ respectively. Assign a strength to each source variable. Require this conclusion
 \end{enumerate}
 
 \begin{theorem}\label{replay}
-Under the image hypotheses every such decoration gives the stated conclusion.
+Each decoration gives its conclusion under the image hypotheses.
 \end{theorem}
 \begin{proof}
-Induct on the decoration. Use validity for an axiom, the image hypothesis at start, and the restricted list of images for weakening. When extending the target by a sorted domain, the new variable has its exact assignment. Weaken the older typings and rename the corresponding relations.
+Induct on the decoration. Use validity for an axiom, the image hypothesis at start, and the restricted list of images for weakening. When extending the target by a sorted domain, the new variable has its exact assignment. Weaken the older typings and shift their relations.
 
-At formation a loose sort is exact since a sort cannot reduce. Check the domain first, extend and check the codomain. Apply the original rule. At abstraction recover the exact product sorting first. Invert it for the domain, extend and apply induction to the body. Use the original substituted product for same and the argument on page~1 for tracked.
+At formation a loose sort is exact since a sort cannot reduce. Check the domain first, extend and check the codomain. Apply the rule. At abstraction recover the exact product sorting. Invert it for the domain, extend and apply induction to the body. Use the original substituted product for same and the argument on page~1 for tracked.
 
 At application use Theorem~\ref{app} for tracked. For same, reduce only the assigned domain of the function to the new type of the argument. For loose, invert the product reduction, join the two domain reducts and substitute the actual argument in the codomain reduction. Finally, project a trailing assignment reduction by equality, Lemma~\ref{paths} or confluence according to the strength. This also proves the weakening of conclusions since the three relations are nested.
 \end{proof}
@@ -147,7 +152,7 @@ In the direct-call test \cite{tests}, an \(R\)-typed call must give some \(R\)-t
 
 In the five-node test \cite{tests}, let \(W=(\lambda x\ty A.\Pi u\ty e.b)\,a\), with \(u\) unused. Suppose \(W,I\) have \(R\) sort \(e\) and \(I\one J\) in one compatible step. Can we type \(\lambda d\ty e.g\,e\) by \(R\) under \(g\ty W\)? A proof prepared at \(e\) for \(b\) gives \(b'[c/x]\) of sort \(e\) since a sort cannot reduce. Reduce the assignment of \(g\,e\) from \(J\) to this term. Its sorting gives the full product premise. Thus in addition to the three exclusions of \cite{prior} we can exclude prepared proofs at \(e\). The earlier exclusions rule out an \(a\red c\) with \(\Gamma\R c\ty D\) and \(A\W{0}D\), a path \(W\W{0}\Pi x\ty X.Y\), and any \(I\W{0}Z\) with \(J\red Z\).
 
-Each residual question in the fixed system \(\Omega\) of \cite{tests} is equivalent to historical postponement for all specifications. In \(\st\) it tests only that system. Indeed, a solution for all inputs covers the restricted inputs. The preceding arguments give the converse by handling every omitted case. Both systems have \(e\ty e\) and all rules \((p,e,e)\) with \(e=\st\) in the latter.
+These are sufficient tests. We do not know how to decorate every proof for a given map. Each residual question in the fixed system \(\Omega\) of \cite{tests} is equivalent to historical postponement for all specifications. In \(\st\) it tests only that system. Indeed, a solution for all inputs covers the restricted inputs. The preceding arguments give the converse by handling every omitted case. Both systems have \(e\ty e\) and all rules \((p,e,e)\) with \(e=\st\) in the latter.
 
 \section*{Lean verification}
 At \GH{reviews/variable-arguments.md}{the reviewed revision} run \texttt{python3.12 scripts/check\_formal.py}. See \Lean{VariableArgument}{12-L89}{changes}, \Lean{VariableArgumentDemand}{62-L89}{application}, \Lean{VariableArgumentBoundary}{13-L46}{the obstruction}, \Lean{VariableArgumentControl}{33-L90}{the variable example}, \Lean{VariableArgumentReplay}{11-L111}{replay}, \Lean{VariableArgumentPlan}{12-L65}{exact images} and \Lean{VariableArgumentTest}{15-L110}{the two tests}.
