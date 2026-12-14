@@ -371,3 +371,9 @@ A single variable can witness loss of every sort on every reduct of the codomain
 No normal form is needed to follow a failure through further requests. An application step gives permanent loss of every sort in the generic codomain. A rule step gives permanent loss at a specified sort. Functionality or total product availability excludes the latter.
 
 [C104](../research/claims/C104.md) · [Pointwise test](FrontierResearch/NormalLossCriterion.lean) · [Change the last domain](FrontierResearch/NormalLossRecast.lean) · [Prescribed first loss](FrontierResearch/NormalLossDelay.lean) · [Long tests](FrontierResearch/NormalLossFinal.lean) · [Review](../reviews/normal-loss.md)
+
+## Polymorphic arrow trees
+
+[C105](../research/claims/C105.md) · [Projection](FrontierResearch/PolyReturnProject.lean) · [Multiple parameters](FrontierResearch/PolyReturnWatch.lean) · [Substitution](FrontierResearch/PolyReturnUse.lean) · [Last argument](FrontierResearch/PolyReturnBoundary.lean) · [Round six](FrontierResearch/PolyReturnSix.lean) · [Separation](FrontierResearch/PolyReturnControl.lean) · [Review](../reviews/poly-return.md)
+
+At an isolated sort e with the mixed rules, apply Tree.family and Tree.normal to transport through any two expansions of a closed tree. The finite tree grammar allows arbitrary nesting of ΠX:e and independent arrows. The more general Scheme.arrow has a separate sorting premise. Raw substitution does not decide cofinal sorting.

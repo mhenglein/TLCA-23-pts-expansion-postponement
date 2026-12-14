@@ -526,6 +526,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 normal loss
   - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
 
+- [A131: Follow the final type variable](../research/approaches/A131.md) (completed)
+  - Owner: Codex TLCA-23 polymorphic returns
+  - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -943,6 +947,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C104: Normal forms at the first permanent loss](../research/claims/C104.md) (established)
   - Owner: Codex TLCA-23 normal loss
   - Next: Can a sorted reduct of the shorter product always be used at the last closed argument?
+
+- [C105: Substitution at polymorphic arrow trees](../research/claims/C105.md) (established)
+  - Owner: Codex TLCA-23 polymorphic returns
+  - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
 
 ## Experiments
 

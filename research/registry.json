@@ -4905,6 +4905,39 @@
       ]
     },
     {
+      "id": "A131",
+      "title": "Follow the final type variable",
+      "status": "completed",
+      "owner": "Codex TLCA-23 polymorphic returns",
+      "path": "research/approaches/A131.md",
+      "next_step": "Can transport follow a term argument whose type is itself a supplied type parameter?",
+      "depends_on": [
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C097",
+        "C099",
+        "C100",
+        "C104"
+      ],
+      "evidence": [
+        "research/claims/C105.md",
+        "formal/FrontierResearch/PolyReturnBoundary.lean",
+        "formal/FrontierResearch/PolyReturnControl.lean",
+        "formal/FrontierResearch/PolyReturnFinal.lean",
+        "formal/FrontierResearch/PolyReturnProject.lean",
+        "formal/FrontierResearch/PolyReturnSix.lean",
+        "formal/FrontierResearch/PolyReturnTrees.lean",
+        "formal/FrontierResearch/PolyReturnUse.lean",
+        "formal/FrontierResearch/PolyReturnWatch.lean"
+      ],
+      "reviews": [
+        "reviews/poly-return.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6467,6 +6500,50 @@
       ],
       "reviews": [
         "reviews/normal-loss.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "Substitution at polymorphic arrow trees",
+      "status": "established",
+      "owner": "Codex TLCA-23 polymorphic returns",
+      "path": "research/claims/C105.md",
+      "next_step": "Can transport follow a term argument whose type is itself a supplied type parameter?",
+      "depends_on": [
+        "A131",
+        "C073",
+        "C089",
+        "C092",
+        "C093",
+        "C095",
+        "C097",
+        "C099",
+        "C100",
+        "C104"
+      ],
+      "evidence": [
+        "research/claims/C105.md",
+        "formal/FrontierResearch/PolyReturn.lean",
+        "formal/FrontierResearch/PolyReturnAddress.lean",
+        "formal/FrontierResearch/PolyReturnApply.lean",
+        "formal/FrontierResearch/PolyReturnBoundary.lean",
+        "formal/FrontierResearch/PolyReturnChain.lean",
+        "formal/FrontierResearch/PolyReturnConsume.lean",
+        "formal/FrontierResearch/PolyReturnControl.lean",
+        "formal/FrontierResearch/PolyReturnFinal.lean",
+        "formal/FrontierResearch/PolyReturnProject.lean",
+        "formal/FrontierResearch/PolyReturnScheme.lean",
+        "formal/FrontierResearch/PolyReturnSeparate.lean",
+        "formal/FrontierResearch/PolyReturnSix.lean",
+        "formal/FrontierResearch/PolyReturnSpine.lean",
+        "formal/FrontierResearch/PolyReturnSupply.lean",
+        "formal/FrontierResearch/PolyReturnTrace.lean",
+        "formal/FrontierResearch/PolyReturnTrees.lean",
+        "formal/FrontierResearch/PolyReturnUse.lean",
+        "formal/FrontierResearch/PolyReturnWatch.lean"
+      ],
+      "reviews": [
+        "reviews/poly-return.md"
       ]
     }
   ]

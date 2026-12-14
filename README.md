@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Substitution at polymorphic types](research/claims/C105.md)** works at every expansion of ΠX:e.X → X and at nested trees of arrows and type quantifiers. This rules out a class of missing sorts at round six. Later developments remain open. [Lean](formal/FrontierResearch/PolyReturnUse.lean) · [Checks](reviews/poly-return.md)
+
 **[When could the first permanent loss occur?](research/claims/C104.md)** A failed sixth-round test is equivalent to a restricted identity test reaching a lost normal form at any prescribed round from ten onward, keeping its original sort until then. Whether such a failure exists is open. [Lean](formal/FrontierResearch/NormalLossFinal.lean) · [Checks](reviews/normal-loss.md)
 
 **[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. Both possibilities remain open. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
