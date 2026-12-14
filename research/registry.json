@@ -5019,6 +5019,33 @@
       ]
     },
     {
+      "id": "A135",
+      "title": "Closing the lower tail in an upper application",
+      "status": "completed",
+      "owner": "Codex TLCA-23 upper call",
+      "path": "research/approaches/A135.md",
+      "next_step": "Can the original dependent application already fail before its lower list?",
+      "depends_on": [
+        "C013",
+        "C014",
+        "C033",
+        "C037",
+        "C088",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C109.md",
+        "formal/FrontierResearch/UpperCallExpansion.lean",
+        "formal/FrontierResearch/UpperCallFinal.lean",
+        "formal/FrontierResearch/UpperCallFront.lean",
+        "formal/FrontierResearch/UpperCallLoss.lean",
+        "formal/FrontierResearch/UpperCallReady.lean"
+      ],
+      "reviews": [
+        "reviews/upper-call.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6736,6 +6763,42 @@
       ],
       "reviews": [
         "reviews/predicate-use.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Two upper lambdas suffice without later arguments in mixed systems",
+      "status": "established",
+      "owner": "Codex TLCA-23 upper call",
+      "path": "research/claims/C109.md",
+      "next_step": "Can the original dependent application already fail before its lower list?",
+      "depends_on": [
+        "A135",
+        "C013",
+        "C014",
+        "C033",
+        "C037",
+        "C088",
+        "C092"
+      ],
+      "evidence": [
+        "research/claims/C109.md",
+        "formal/FrontierResearch/UpperCall.lean",
+        "formal/FrontierResearch/UpperCallBody.lean",
+        "formal/FrontierResearch/UpperCallEnv.lean",
+        "formal/FrontierResearch/UpperCallExpansion.lean",
+        "formal/FrontierResearch/UpperCallExtract.lean",
+        "formal/FrontierResearch/UpperCallFinal.lean",
+        "formal/FrontierResearch/UpperCallFront.lean",
+        "formal/FrontierResearch/UpperCallLoss.lean",
+        "formal/FrontierResearch/UpperCallReady.lean",
+        "formal/FrontierResearch/UpperCallShape.lean",
+        "formal/FrontierResearch/UpperCallSlot.lean",
+        "formal/FrontierResearch/UpperCallSpine.lean",
+        "formal/FrontierResearch/UpperCallTester.lean"
+      ],
+      "reviews": [
+        "reviews/upper-call.md"
       ]
     }
   ]

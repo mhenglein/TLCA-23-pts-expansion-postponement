@@ -542,6 +542,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 predicate use
   - Next: Can the inner call be handled using its actual preceding arguments?
 
+- [A135: Closing the lower tail in an upper application](../research/approaches/A135.md) (completed)
+  - Owner: Codex TLCA-23 upper call
+  - Next: Can the original dependent application already fail before its lower list?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -975,6 +979,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C108: A normal failing predicate would need exactly two uses at minimum](../research/claims/C108.md) (established)
   - Owner: Codex TLCA-23 predicate use
   - Next: Can the inner call be handled using its actual preceding arguments?
+
+- [C109: Two upper lambdas suffice without later arguments in mixed systems](../research/claims/C109.md) (established)
+  - Owner: Codex TLCA-23 upper call
+  - Next: Can the original dependent application already fail before its lower list?
 
 ## Experiments
 
