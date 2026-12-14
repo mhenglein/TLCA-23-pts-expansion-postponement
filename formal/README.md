@@ -383,3 +383,9 @@ At an isolated sort e with the mixed rules, apply Tree.family and Tree.normal to
 [C106](../research/claims/C106.md) · [Types](FrontierResearch/FixedPredicate.lean) · [Tracking](FrontierResearch/FixedPredicateTrack.lean) · [Unary identity](FrontierResearch/FixedPredicateOnce.lean) · [Tests](FrontierResearch/FixedPredicateTests.lean) · [Normal forms](FrontierResearch/FixedPredicateFinal.lean) · [Review](../reviews/fixed-predicate.md)
 
 The fields of FixedPredicate.universal and FixedPredicate.single are individual equivalences. The first declaration change uses the fixed order X,F,x. The monoSupply and monoCall fields use the same unary identity at J, with requested type J → J′.
+
+## Comparison at one closed predicate
+
+[C107](../research/claims/C107.md) · [Pair](FrontierResearch/PredicateBinderCompare.lean) · [Normal input](FrontierResearch/PredicateBinderBoundary.lean) · [Pointwise result](FrontierResearch/PredicateBinderExact.lean) · [Tests](FrontierResearch/PredicateBinderTests.lean) · [Restrictions](FrontierResearch/PredicateBinderFinal.lean) · [Review](../reviews/predicate-binder.md)
+
+Use PredicateBinder.universal or single for all predicates, normalTests or weakTests for Six. In PairData the second path must be weak-head. The comparison asks for some sorted reduct of the exposed return.

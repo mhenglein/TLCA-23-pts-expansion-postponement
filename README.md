@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[One predicate](research/claims/C107.md)** now tests both historical postponement and the sixth round. The whole problem allows arbitrary closed predicates. The sixth round allows precisely the same test on normal predicates. [Lean](formal/FrontierResearch/PredicateBinderFinal.lean) · [Checks](reviews/predicate-binder.md)
+
 **[One fixed identity](research/claims/C106.md)** suffices to test historical postponement. Its requested type is also fixed, with a single redex. Can contracting the call leave no typable reduct? [Lean](formal/FrontierResearch/FixedPredicateTests.lean) · [Checks](reviews/fixed-predicate.md)
 
 **[Substitution at polymorphic types](research/claims/C105.md)** works at every expansion of ΠX:e.X → X and at nested trees of arrows and type quantifiers. This rules out a class of missing sorts at round six. Later developments remain open. [Lean](formal/FrontierResearch/PolyReturnUse.lean) · [Checks](reviews/poly-return.md)

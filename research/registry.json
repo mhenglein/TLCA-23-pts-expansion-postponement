@@ -4965,6 +4965,33 @@
       ]
     },
     {
+      "id": "A133",
+      "title": "A single predicate in a fixed context",
+      "status": "completed",
+      "owner": "Codex TLCA-23 predicate binder",
+      "path": "research/approaches/A133.md",
+      "next_step": "Can a failed comparison always be witnessed by a normal predicate?",
+      "depends_on": [
+        "C089",
+        "C096",
+        "C103",
+        "C104",
+        "C105",
+        "C106"
+      ],
+      "evidence": [
+        "research/claims/C107.md",
+        "formal/FrontierResearch/PredicateBinderBoundary.lean",
+        "formal/FrontierResearch/PredicateBinderCompare.lean",
+        "formal/FrontierResearch/PredicateBinderDirect.lean",
+        "formal/FrontierResearch/PredicateBinderFinal.lean",
+        "formal/FrontierResearch/PredicateBinderTests.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-binder.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6613,6 +6640,41 @@
       ],
       "reviews": [
         "reviews/fixed-predicate.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "One predicate tests both the sixth round and historical postponement",
+      "status": "established",
+      "owner": "Codex TLCA-23 predicate binder",
+      "path": "research/claims/C107.md",
+      "next_step": "Can a failed comparison always be witnessed by a normal predicate?",
+      "depends_on": [
+        "A133",
+        "C089",
+        "C096",
+        "C103",
+        "C104",
+        "C105",
+        "C106"
+      ],
+      "evidence": [
+        "research/claims/C107.md",
+        "formal/FrontierResearch/PredicateBinder.lean",
+        "formal/FrontierResearch/PredicateBinderBoundary.lean",
+        "formal/FrontierResearch/PredicateBinderCompare.lean",
+        "formal/FrontierResearch/PredicateBinderDirect.lean",
+        "formal/FrontierResearch/PredicateBinderExact.lean",
+        "formal/FrontierResearch/PredicateBinderFeed.lean",
+        "formal/FrontierResearch/PredicateBinderFinal.lean",
+        "formal/FrontierResearch/PredicateBinderHead.lean",
+        "formal/FrontierResearch/PredicateBinderIdentity.lean",
+        "formal/FrontierResearch/PredicateBinderNormal.lean",
+        "formal/FrontierResearch/PredicateBinderTests.lean",
+        "formal/FrontierResearch/PredicateBinderTyping.lean"
+      ],
+      "reviews": [
+        "reviews/predicate-binder.md"
       ]
     }
   ]

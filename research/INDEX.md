@@ -534,6 +534,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 fixed predicate
   - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
 
+- [A133: A single predicate in a fixed context](../research/approaches/A133.md) (completed)
+  - Owner: Codex TLCA-23 predicate binder
+  - Next: Can a failed comparison always be witnessed by a normal predicate?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -959,6 +963,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C106: One fixed declaration and a fixed unary identity](../research/claims/C106.md) (established)
   - Owner: Codex TLCA-23 fixed predicate
   - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
+
+- [C107: One predicate tests both the sixth round and historical postponement](../research/claims/C107.md) (established)
+  - Owner: Codex TLCA-23 predicate binder
+  - Next: Can a failed comparison always be witnessed by a normal predicate?
 
 ## Experiments
 
