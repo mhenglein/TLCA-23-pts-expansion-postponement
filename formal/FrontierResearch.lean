@@ -81,6 +81,7 @@ import FrontierResearch.SupplyReturnResidual
 import FrontierResearch.DependentTransportCriterion
 import FrontierResearch.DependentTransportReturn
 import FrontierResearch.ClosedReturnLong
+import FrontierResearch.DependentDomainControl
 namespace FrontierResearch
 open Tm
 
