@@ -482,6 +482,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 dependent domains
   - Next: Can an exposed dependent result force permanent loss after further applications?
 
+- [A120: Follow failure into the generic codomain of an actual function](../research/approaches/A120.md) (completed)
+  - Owner: Codex TLCA-23 dependent spines
+  - Next: Can the failure be forced at a single change of a sorted declaration?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -855,6 +859,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C093: Changing a dependent assignment through later applications](../research/claims/C093.md) (established)
   - Owner: Codex TLCA-23 dependent domains
   - Next: Can an exposed dependent result force permanent loss after further applications?
+
+- [C094: Infinite descent through open codomains, even without normal forms](../research/claims/C094.md) (established)
+  - Owner: Codex TLCA-23 dependent spines
+  - Next: Can the failure be forced at a single change of a sorted declaration?
 
 ## Experiments
 
