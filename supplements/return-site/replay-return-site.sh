@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../../formal"
+unset LEAN_PATH
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
+src=../supplements/return-site
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+lake env lean --version
+lake build FrontierResearch.DomainDescentEdge
+export LEAN_PATH="$tmp"
+
+for name in ReturnPack ReturnDemand ReturnIdentity ReturnMap ReturnOnly ReturnAudit; do
+  lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
+done
+lake env leanchecker --fresh -v ReturnOnly
