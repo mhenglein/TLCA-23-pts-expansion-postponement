@@ -1,11 +1,11 @@
 import Lean
-import WorldPromotion
+import WorldCriterion
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle, `WorldSort, `WorldTests, `WorldBinder, `WorldSeal, `WorldCall, `WorldPath, `WorldObserve, `WorldPromotion] do
+  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle, `WorldSort, `WorldTests, `WorldBinder, `WorldSeal, `WorldCall, `WorldPath, `WorldObserve, `WorldPromotion, `WorldEnv, `WorldFundamental, `WorldCriterion] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -112,3 +112,24 @@ open Lean
 #print axioms FrontierResearch.ClosedWorld.project
 #print axioms FrontierResearch.ClosedWorld.allLists
 #print axioms FrontierResearch.ClosedWorld.promote
+#print axioms FrontierResearch.ClosedWorld.Args.ordinary
+#print axioms FrontierResearch.ClosedWorld.Args.move
+#print axioms FrontierResearch.ClosedWorld.Args.tail
+#print axioms FrontierResearch.ClosedWorld.Args.up
+#print axioms FrontierResearch.ClosedWorld.plugged
+#print axioms FrontierResearch.ClosedWorld.Args.add
+#print axioms FrontierResearch.ClosedWorld.Ready.safe
+#print axioms FrontierResearch.ClosedWorld.Ready.sorted
+#print axioms FrontierResearch.ClosedWorld.Ready.good
+#print axioms FrontierResearch.ClosedWorld.readyPi
+#print axioms FrontierResearch.ClosedWorld.readyLam
+#print axioms FrontierResearch.ClosedWorld.readyApp
+#print axioms FrontierResearch.ClosedWorld.fundamental
+#print axioms FrontierResearch.ClosedWorld.start
+#print axioms FrontierResearch.ClosedWorld.sufficient
+#print axioms FrontierResearch.ClosedWorld.collapse
+#print axioms FrontierResearch.ClosedWorld.pools
+#print axioms FrontierResearch.ClosedWorld.criterion
+#print axioms FrontierResearch.ClosedWorld.globalEP
+#print axioms FrontierResearch.ClosedWorld.universal
+#print axioms FrontierResearch.ClosedWorld.single

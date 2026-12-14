@@ -10,7 +10,7 @@ trap 'rm -rf "$tmp"' EXIT
 lake env lean --version
 lake build FrontierResearch.UpperCallFinal FrontierResearch.ClosedReturnIdentity FrontierResearch.ActualIdentityPlug
 export LEAN_PATH="$tmp"
-for name in WorldContext WorldAppend WorldProduct WorldSingle WorldSort WorldTests WorldBinder WorldSeal WorldCall WorldPath WorldObserve WorldPromotion WorldAudit; do
+for name in WorldContext WorldAppend WorldProduct WorldSingle WorldSort WorldTests WorldBinder WorldSeal WorldCall WorldPath WorldObserve WorldPromotion WorldEnv WorldFundamental WorldCriterion WorldAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v WorldPromotion
+lake env leanchecker --fresh -v WorldCriterion
