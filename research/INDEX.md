@@ -506,6 +506,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 fresh applied
   - Next: Can a dependent product return force loss on the restricted identity test?
 
+- [A126: Two identities at the sixth development](../research/approaches/A126.md) (completed)
+  - Owner: Codex TLCA-23 two identities
+  - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -903,6 +907,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C099: An applied argument at an isolated sort](../research/claims/C099.md) (established)
   - Owner: Codex TLCA-23 fresh applied
   - Next: Can a dependent product return force loss on the restricted identity test?
+
+- [C100: Two supplied identities and arbitrarily late loss](../research/claims/C100.md) (established)
+  - Owner: Codex TLCA-23 two identities
+  - Next: Does failure after the sixth round force some closed normal specialization with no sorted reduct?
 
 ## Experiments
 

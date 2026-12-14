@@ -14,6 +14,8 @@
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
 
+**[Two supplied identities](research/claims/C100.md)** suffice for the closed test. If historical EP fails, then for any n a test can keep its sort through n complete developments and lose all sorts permanently later. [Lean](formal/FrontierResearch/TwoActualIterate.lean) · [Checks](reviews/two-actuals.md)
+
 **[Substitution in Ω⁺](research/claims/C099.md)** works at every expansion of Πz:e → e.h (z e), with e the fresh sort, even when ordinary types are ambiguous. [Lean](formal/FrontierResearch/FreshAppliedUse.lean) · [Checks](reviews/fresh-applied.md)
 
 **[An applied argument](research/claims/C098.md)** can disappear as a separate term when a function contracts. In ★, every expansion of Πz:★ → ★.h (z ★) allows substitution at a compatible type. [Lean](formal/FrontierResearch/AppliedHoleTest.lean) · [Checks](reviews/applied-hole.md)
