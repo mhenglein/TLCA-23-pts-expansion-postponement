@@ -49,3 +49,14 @@ done
 ```
 
 **Combined formal check PASS.** Lean 4.33.1 verified all 1,835 exact reports and replayed all 292 local modules in a fresh kernel. The command on the final proof clone was `LEAN_NUM_THREADS=1 python3.12 scripts/check_formal.py`. The clean reproduction of the guides and the public CI results are recorded with the final revision in [the integration issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/85). The separate E001 diagnostic remains UNKNOWN, so the diagnostic aggregate is INCONCLUSIVE. The article sources and PDFs are unchanged from the [published set](normal-domains-paper.md).
+
+## 14 December follow-up
+
+A fresh reading of the six latest completed reports found the same releases and refinements indexed above. [Issue 85](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/85) records the integrated revision. The [notes](../notes/parallel-readings.md) still distinguish the proposals from the Lean results.
+
+- [Issue 74](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/74) retains direct repair in ★. The lead's [C068](../research/claims/C068.md) verified its five-node test. [C070](../research/claims/C070.md) uses a contraction in a body. The proposal involving an unused annotation and the four abstractions remain separate.
+- [Issue 75](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/75) retains Q041, including the dependent and variable endpoints. The new [terminal theorem](../research/claims/C069.md#consequences-and-limits) gives a necessary obstruction. [C072](../research/claims/C072.md) blocks the route by unrestricted ordinary arguments as an easier sufficient condition. Lower-depth recovery for T(d) = d ★ ★ and retention of the formal argument are still proposed methods.
+- [Issue 76](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/76) retains the proposed contraction bounds. [C047](../research/claims/C047.md) remains the five-node exception outside the lower bound of [C071](../research/claims/C071.md). The audit of the normal-expression lemma stands.
+- The owners in [issue 82](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/82) and [issue 67](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/67) retain the general substitution comparison and accessibility question respectively. Their released partial equivalences remain on main. The lead retains [issue 83](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/83) with the earlier context dependencies. [C071](../research/claims/C071.md) removes one constructed checker by its own inhabitant. It makes no assumption that an arbitrary earlier declaration can be removed.
+
+[Joint proof revisions, independent readings and replay](seven-checks.md).

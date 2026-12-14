@@ -3959,6 +3959,96 @@
       ]
     },
     {
+      "id": "A089",
+      "title": "Defer sorting to a product formation site",
+      "status": "completed",
+      "owner": "Codex TLCA-23 deferred sorts",
+      "path": "research/approaches/A089.md",
+      "next_step": "Recover a sort only for actual arguments of the changed derivation. Test this against Q041.",
+      "depends_on": [
+        "C029",
+        "C043",
+        "C068"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DeferredSort.lean",
+        "formal/FrontierResearch/DeferredSortSubst.lean",
+        "formal/FrontierResearch/DeferredSortTest.lean",
+        "formal/FrontierResearch/DeferredSortControl.lean"
+      ],
+      "reviews": [
+        "reviews/deferred-sorts.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "A090",
+      "title": "One contraction of an identity",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal identity",
+      "path": "research/approaches/A090.md",
+      "next_step": "Recover an R typing after the single displayed contraction, or rule out all such typings in one context.",
+      "depends_on": [
+        "C024",
+        "C029",
+        "C068",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalIdentity.lean",
+        "formal/FrontierResearch/NormalIdentitySharp.lean",
+        "formal/FrontierResearch/NormalIdentityControl.lean"
+      ],
+      "reviews": [
+        "reviews/normal-identity.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "A091",
+      "title": "A literal product with two one-step domain reductions",
+      "status": "completed",
+      "owner": "Codex TLCA-23 normal pair",
+      "path": "research/approaches/A091.md",
+      "next_step": "Find a sorted reduct in the common codomain without assuming R subject reduction.",
+      "depends_on": [
+        "C019",
+        "C047",
+        "C068",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalPair.lean",
+        "formal/FrontierResearch/NormalPairTest.lean",
+        "formal/FrontierResearch/NormalPairControl.lean"
+      ],
+      "reviews": [
+        "reviews/normal-pair.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "A092",
+      "title": "A bare family with one ordinary argument",
+      "status": "completed",
+      "owner": "Codex TLCA-23 bare stop",
+      "path": "research/approaches/A092.md",
+      "next_step": "Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.",
+      "depends_on": [
+        "C043",
+        "C069",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BareStop.lean",
+        "formal/FrontierResearch/BareStopTest.lean"
+      ],
+      "reviews": [
+        "reviews/bare-stop.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4387,6 +4477,104 @@
       ],
       "reviews": [
         "reviews/sort-argument.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "Substitution with an inhabited sort test",
+      "status": "established",
+      "owner": "Codex TLCA-23 deferred sorts",
+      "path": "research/claims/C069.md",
+      "next_step": "Recover a sort only for actual arguments of the changed derivation. Test this against Q041.",
+      "depends_on": [
+        "A089",
+        "C029",
+        "C043",
+        "C068"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DeferredSort.lean",
+        "formal/FrontierResearch/DeferredSortSubst.lean",
+        "formal/FrontierResearch/DeferredSortTest.lean",
+        "formal/FrontierResearch/DeferredSortControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/deferred-sorts.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "A seven-node test for sorted subjects",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal identity",
+      "path": "research/claims/C070.md",
+      "next_step": "Recover an R typing after the single displayed contraction, or rule out all such typings in one context.",
+      "depends_on": [
+        "A090",
+        "C024",
+        "C029",
+        "C068",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalIdentity.lean",
+        "formal/FrontierResearch/NormalIdentitySharp.lean",
+        "formal/FrontierResearch/NormalIdentityControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/normal-identity.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "Seven nodes as the unique assignment of two variables",
+      "status": "established",
+      "owner": "Codex TLCA-23 normal pair",
+      "path": "research/claims/C071.md",
+      "next_step": "Find a sorted reduct in the common codomain without assuming R subject reduction.",
+      "depends_on": [
+        "A091",
+        "C019",
+        "C047",
+        "C068",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NormalPair.lean",
+        "formal/FrontierResearch/NormalPairTest.lean",
+        "formal/FrontierResearch/NormalPairControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/normal-pair.md",
+        "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "The cost of requiring every ordinary stop",
+      "status": "established",
+      "owner": "Codex TLCA-23 bare stop",
+      "path": "research/claims/C072.md",
+      "next_step": "Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.",
+      "depends_on": [
+        "A092",
+        "C043",
+        "C069",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BareStop.lean",
+        "formal/FrontierResearch/BareStopTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/bare-stop.md",
+        "reviews/seven-checks.md"
       ]
     }
   ]

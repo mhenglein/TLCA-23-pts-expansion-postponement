@@ -257,3 +257,13 @@ The universal criterion uses the direct-call theorem. The local reconstruction u
 [Call and formation](FrontierResearch/SortArgument.lean) · [Principal assignment and dependent criterion](FrontierResearch/SortArgumentProduct.lean#L14-L81) · [Product sufficiency and nondependent converse](FrontierResearch/SortArgumentProduct.lean#L82-L115) · [Restricted calls](FrontierResearch/SortArgumentTest.lean) · [Syntax and exact final step](FrontierResearch/SortArgumentSize.lean#L131-L169) · [Two fixed tests and sharp bound](FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Controls](FrontierResearch/SortArgumentControl.lean) · [Review](../reviews/sort-argument.md)
 
 The result for Ω uses the fresh sort. The result for the one-sort system does not imply the universal criterion by itself. The lower bound counts the subject in an R-valid context and asks for any R type.
+
+## Deferred sorting and seven nodes
+
+[Ordinary maps](FrontierResearch/DeferredSort.lean) · [Substitution](FrontierResearch/DeferredSortSubst.lean) · [Terminal test](FrontierResearch/DeferredSortTest.lean) · [Strict example](FrontierResearch/DeferredSortControl.lean)
+
+[Identity step](FrontierResearch/NormalIdentity.lean) · [Conditional lower bound](FrontierResearch/NormalIdentitySharp.lean) · [Mismatch](FrontierResearch/NormalIdentityControl.lean) · [Unique assignment](FrontierResearch/NormalPair.lean) · [Two-variable equivalences](FrontierResearch/NormalPairTest.lean) · [Strict join](FrontierResearch/NormalPairControl.lean)
+
+[Exact bare substitution](FrontierResearch/BareStop.lean) · [Why safety costs full EP](FrontierResearch/BareStopTest.lean) · [Combined checks](../reviews/seven-checks.md)
+
+The seven-node bound applies to ordinary sortings in R-valid contexts under Reforms. It applies to R application assignments by ordinary correctness. The matching witness in ★ is conditional on failure of EP there.

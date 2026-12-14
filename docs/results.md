@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[A seven-node test](../research/claims/C070.md).** In Ω the normal result of one identity contraction tests universal EP. It can be the [unique assignment of f g](../research/claims/C071.md) even when the function already has a product type. The lower bound for sorted subjects requires Reforms. The [new substitution proof](../research/claims/C069.md) avoids sorting every change immediately. Its [limit](../research/claims/C072.md) already appears at Πf:e.h f. [Checks](../reviews/seven-checks.md)
+
 **[A five-node test](../research/claims/C068.md).** The normal subject λd:e.g e in Ω tests EP for all systems. The same expression with ★ tests one-sort EP. In the second case a negative answer would give a smallest subject lacking any R type in an R-valid context. [Paper and checks](../reviews/five-nodes.md) · [Conditional minimum](../formal/FrontierResearch/SortArgumentFixed.lean#L48-L66) · [Positive class and checks](../reviews/sort-argument.md)
 
 **[Disjoint contractions](../research/claims/C067.md).** One step changes the domain, the other the body. For this family, an R typing anywhere below their common fourth product suffices to type that product itself at e. The two side typings are required. [Review and control](../reviews/disjoint-products.md)

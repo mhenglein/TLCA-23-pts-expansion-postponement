@@ -358,6 +358,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 five nodes
   - Next: Keep the standalone article and PDF together. Seek a typed reduct in the restricted test of C068.
 
+- [A089: Defer sorting to a product formation site](../research/approaches/A089.md) (completed)
+  - Owner: Codex TLCA-23 deferred sorts
+  - Next: Recover a sort only for actual arguments of the changed derivation. Test this against Q041.
+
+- [A090: One contraction of an identity](../research/approaches/A090.md) (completed)
+  - Owner: Codex TLCA-23 normal identity
+  - Next: Recover an R typing after the single displayed contraction, or rule out all such typings in one context.
+
+- [A091: A literal product with two one-step domain reductions](../research/approaches/A091.md) (completed)
+  - Owner: Codex TLCA-23 normal pair
+  - Next: Find a sorted reduct in the common codomain without assuming R subject reduction.
+
+- [A092: A bare family with one ordinary argument](../research/approaches/A092.md) (completed)
+  - Owner: Codex TLCA-23 bare stop
+  - Next: Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -631,6 +647,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C068: A five-node test and a conditional lower bound](../research/claims/C068.md) (established)
   - Owner: Codex TLCA-23 sort argument
   - Next: Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.
+
+- [C069: Substitution with an inhabited sort test](../research/claims/C069.md) (established)
+  - Owner: Codex TLCA-23 deferred sorts
+  - Next: Recover a sort only for actual arguments of the changed derivation. Test this against Q041.
+
+- [C070: A seven-node test for sorted subjects](../research/claims/C070.md) (established)
+  - Owner: Codex TLCA-23 normal identity
+  - Next: Recover an R typing after the single displayed contraction, or rule out all such typings in one context.
+
+- [C071: Seven nodes as the unique assignment of two variables](../research/claims/C071.md) (established)
+  - Owner: Codex TLCA-23 normal pair
+  - Next: Find a sorted reduct in the common codomain without assuming R subject reduction.
+
+- [C072: The cost of requiring every ordinary stop](../research/claims/C072.md) (established)
+  - Owner: Codex TLCA-23 bare stop
+  - Next: Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.
 
 ## Experiments
 
