@@ -64,6 +64,7 @@ import FrontierResearch.NormalIdentityControl
 import FrontierResearch.NormalPairControl
 import FrontierResearch.BareStopTest
 import FrontierResearch.MarkedStopControl
+import FrontierResearch.DelayedTreeControl
 namespace FrontierResearch
 open Tm
 
