@@ -1,14 +1,14 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Earlier snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/75aed3bd408c542a9f96ea6acc4214bece1126c5)
+14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Earlier snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/8ba3df423e5bc6dba00b4d01424c759029ea3669)
 
 This is an archive of work on the earlier [baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/2b25a52b07aec66126562a33072f4aeab96509ea). [Current main](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/db49c797f14fe2dbbcd26aad2771f14a32b463f7) supersedes this branch for active research. The original issue was parked during the transition to exploration mode. Follow the current STATE.md and global-route issues. Keep the freeze on new Lean files and LaTeX work. Do not merge this snapshot.
 
 ## Verification and limits
 
-C115–C117 locate failure and give repair for flat annotations. The C117 Lean tree matches the fresh replay of 5,253 declarations except for documentation. C118 is a further provisional test of nested dependencies and copying. Historical postponement remains open.
+C118 isolates a dependent redex or unbounded copying within one context. The local verification record covers 5,315 declarations and 893 modules. Historical postponement remains open.
 
-This snapshot includes work through `96b29457d91e6d650a054c19c88834bf414f3177` with 3 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
+This snapshot includes work through `03e7bacaac948dc8fc360e1fb8d693e3d7507019` with 0 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
 
 ## Next test
 

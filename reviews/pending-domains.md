@@ -13,3 +13,5 @@
 ## Verification
 
 Proof commit `96b29457d91e6d650a054c19c88834bf414f3177`, formal tree `0066d844902640a05c36659f710bc351f482489b`. The single-worker umbrella build passed. Of 62 new theorem audits, five report no axioms, four just propext, 20 propext and Quot.sound, and 33 also Classical.choice. No new axiom was introduced.
+
+Lean 4.33.1 via `python3.12 scripts/check_formal.py` passed with 5,315 audited declarations and fresh kernel replay of 893 local modules. The registry build and check and all 38 Python 3.12.4 infrastructure tests passed. Clean reproduction is reported on issue 122. These checks concern the dedicated branch. Main switched to exploration mode during this checkpoint. This record closes the local work and does not change the freeze or the Global Attack Board on main.
