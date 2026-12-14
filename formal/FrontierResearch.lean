@@ -61,6 +61,7 @@ import FrontierResearch.DisjointProductControl
 import FrontierResearch.SortArgumentControl
 import FrontierResearch.DeferredSortControl
 import FrontierResearch.NormalIdentityControl
+import FrontierResearch.NormalPairControl
 namespace FrontierResearch
 open Tm
 

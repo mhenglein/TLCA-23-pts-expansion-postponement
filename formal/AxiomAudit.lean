@@ -2066,3 +2066,16 @@ import FrontierResearch
 #print axioms FrontierResearch.NormalIdentity.universalFailure
 #print axioms FrontierResearch.NormalIdentity.sharp
 #print axioms FrontierResearch.NormalIdentity.Control.mismatch
+#print axioms FrontierResearch.NormalPair.count
+#print axioms FrontierResearch.NormalPair.normal
+#print axioms FrontierResearch.NormalPair.assignment
+#print axioms FrontierResearch.NormalPair.rename
+#print axioms FrontierResearch.NormalPair.prepare
+#print axioms FrontierResearch.NormalPair.ofEP
+#print axioms FrontierResearch.NormalPair.discard
+#print axioms FrontierResearch.NormalPair.small
+#print axioms FrontierResearch.NormalPair.universal
+#print axioms FrontierResearch.NormalPair.single
+#print axioms FrontierResearch.NormalPair.shorter
+#print axioms FrontierResearch.NormalPair.sharp
+#print axioms FrontierResearch.NormalPair.Control.inhabited
