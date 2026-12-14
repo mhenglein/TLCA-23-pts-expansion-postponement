@@ -84,6 +84,7 @@ import FrontierResearch.ClosedReturnLong
 import FrontierResearch.DependentDomainControl
 import FrontierResearch.DependentSpineIdentity
 import FrontierResearch.SingleChangeFinal
+import FrontierResearch.ActualIdentityFinal
 namespace FrontierResearch
 open Tm
 
