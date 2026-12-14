@@ -4,6 +4,10 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
+**[Testing substitution with five nodes (PDF)](output/pdf/sorted-body.pdf)** · [Editable LaTeX](paper/sorted-body.tex) · [Lean](formal/FrontierResearch/SortedBodyProbe.lean#L12-L102) · [Independent review](reviews/sorted-body.md) · [Reproduce](#reproduce-the-checks)
+
+**What remains.** Use reductions alone in [Ω](research/claims/C024.md). Suppose I has a sort, a has type J and I reduces to J. Assume I cannot reduce to a product or a sort. Must there be a reduct v of a with both v : Y and Y : T for some Y and T? [This question alone is equivalent to historical EP for every specification](research/claims/C079.md). The test can use the normal argument g e in the five-node body k (λd:e.x). Even a single contraction at the root of I suffices.
+
 **[When does one application test every function?](output/pdf/tracked-applications.pdf)** If a has sort e by reductions alone, a single application q a detects whether a stronger typing rule works uniformly. Assume e:e and the rule (e,e,e). This [exact local test](research/claims/C078.md) still works if we repeat the permitted changes to the assigned type. [LaTeX](paper/tracked-applications.tex) · [Lean](formal/FrontierResearch/ArgumentCriterionSort.lean#L78-L104) · [Review](reviews/argument-criterion.md)
 
 **[A seven-node assignment and expansion postponement (PDF)](output/pdf/seven-nodes.pdf)** · [Editable LaTeX](paper/seven-nodes.tex) · [Lean](formal/FrontierResearch/NormalPairTest.lean#L48-L86) · [Independent review](reviews/seven-nodes.md) · [Reproduce](#reproduce-the-checks)
@@ -40,7 +44,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the latest paper use `python3.12 paper/compile.py sorted-body`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -58,6 +62,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Testing substitution with five nodes](output/pdf/sorted-body.pdf) | [LaTeX](paper/sorted-body.tex) |
 | [Changing a function type under a binder](output/pdf/tracked-applications.pdf) | [LaTeX](paper/tracked-applications.tex) |
 | [When a reduced argument has the required type](output/pdf/reduced-argument.pdf) | [LaTeX](paper/reduced-argument.tex) |
 | [Two contraction rules for reduction-only typing](output/pdf/retained-arguments.pdf) | [LaTeX](paper/retained-arguments.tex) |

@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 argument criterion
   - Next: Test for a suitably sorted assignment at a surrounding lambda when tracking fails.
 
+- [A105: How small can a sorted substitution body be?](../research/approaches/A105.md) (completed)
+  - Owner: Codex TLCA-23 sorted bodies
+  - Next: Test the map condition when a fresh function variable is replaced by the closed identity.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -735,6 +739,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C078: One typed test for uniform preservation of a tracked application](../research/claims/C078.md) (established)
   - Owner: Codex TLCA-23 argument criterion
   - Next: Test for a suitably sorted assignment at a surrounding lambda when tracking fails.
+
+- [C079: One test for all substitutions at a domain with no product reduct](../research/claims/C079.md) (established)
+  - Owner: Codex TLCA-23 sorted bodies
+  - Next: Test the map condition when a fresh function variable is replaced by the closed identity.
 
 ## Experiments
 

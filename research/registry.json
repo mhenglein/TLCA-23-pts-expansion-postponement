@@ -4298,6 +4298,31 @@
       ]
     },
     {
+      "id": "A105",
+      "title": "How small can a sorted substitution body be?",
+      "status": "completed",
+      "owner": "Codex TLCA-23 sorted bodies",
+      "path": "research/approaches/A105.md",
+      "next_step": "Test the map condition when a fresh function variable is replaced by the closed identity.",
+      "depends_on": [
+        "A104",
+        "C029",
+        "C031",
+        "C055",
+        "C056",
+        "C068",
+        "C070"
+      ],
+      "evidence": [
+        "paper/sorted-body.tex",
+        "output/pdf/sorted-body.pdf",
+        "formal/FrontierResearch/SortedBodyTest.lean"
+      ],
+      "reviews": [
+        "reviews/sorted-body.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4984,6 +5009,36 @@
       ],
       "reviews": [
         "reviews/argument-criterion.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "One test for all substitutions at a domain with no product reduct",
+      "status": "established",
+      "owner": "Codex TLCA-23 sorted bodies",
+      "path": "research/claims/C079.md",
+      "next_step": "Test the map condition when a fresh function variable is replaced by the closed identity.",
+      "depends_on": [
+        "A105",
+        "C029",
+        "C031",
+        "C055",
+        "C068",
+        "C070",
+        "C075",
+        "C078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SortedBody.lean",
+        "formal/FrontierResearch/SortedBodyFixed.lean",
+        "formal/FrontierResearch/SortedBodyProbe.lean",
+        "formal/FrontierResearch/SortedBodyTest.lean",
+        "formal/FrontierResearch/SortedBodySharp.lean",
+        "formal/FrontierResearch/SortedBodyControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sorted-body.md"
       ]
     }
   ]
