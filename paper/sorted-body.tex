@@ -1,0 +1,160 @@
+% Self-contained article. In an empty directory run
+% SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 sorted-body.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Testing substitution with five nodes | TLCA 23},
+  pdfauthor={TLCA 23 research notes},pdfsubject={Pure type systems}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\red}{\mathrel{\twoheadrightarrow}}
+\newcommand{\ty}{\mathord{:}}
+\newcommand{\D}{\mathrel{\vdash_D}}
+\newcommand{\R}{\mathrel{\vdash_R}}
+\newcommand{\one}{\mathrel{\to_\beta}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/b4c71e2c67cc21eb4487921f7afa311be95751ee/#1}{#2}}
+\newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
+\newcommand{\Cite}[1]{\GH{research/claims/C#1.md}{C#1}}
+\newcommand{\st}{\mathord{\star}}
+\newcommand{\chk}[1]{k\,(\lambda d\ty e.#1)}
+\newcommand{\K}{(e\to I)\to e}
+\newcommand{\nf}{\mathsf{NP}}
+\newcommand{\unif}{\mathsf{U}}
+\newcommand{\fixed}{\mathsf{F}}
+\title{Testing substitution with five nodes}
+\author{TLCA 23 research notes}
+\date{Working paper, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A type may reduce to the type of an argument without itself being available to the argument. Can we still substitute? We give a single test for all bodies when the domain cannot reduce to a product. Even in that case a general positive answer would settle historical expansion postponement. A failure would need five nodes in a sorted body and, under this restriction, three in its argument. The general question remains open.
+\end{abstract}
+
+\section{Which substitutions suffice?}
+
+Write \(D\) for ordinary pure type system typing and \(R\) for the same rules with conversion replaced by reduction of the assigned type. Write \(\red\) for compatible beta reduction in zero or more steps, including in annotations, and \(\equiv\) for conversion. Say \(m\) \emph{recovers} in \(\Gamma\) if some \(m\red v\) has \(\Gamma\R v\ty T\) for some \(T\).
+
+Historical expansion postponement (EP) asks whether \(\Gamma\D m\ty A\) implies \(\Gamma\R m\ty A\) or permits one final expansion from \(\Gamma\R m\ty B\), \(\Gamma\R A\ty s\) and \(A\red B\) \cite{pollack,poll}. Both premises use \(R\) throughout. The display in \cite{adams} sorts \(B\) and takes \(B\red A\), duplicating reduction. That replacement fails (\Cite{001}).
+
+\begin{theorem}\label{main}
+Historical EP for all specifications is equivalent to the following assertion in the fixed system \(\Omega\). Assume
+\[
+  \Gamma\R I\ty p,\qquad \Gamma\R a\ty J,\qquad I\red J,
+  \qquad I\text{ has no product or sort reduct}.
+\]
+Then there exist \(v,Y,T\) with \(a\red v\), \(\Gamma\R v\ty Y\) and \(\Gamma\R Y\ty T\).
+The same equivalence holds separately for EP and this assertion in the one-sort system \(\st\).
+\end{theorem}
+
+Here \(\Omega\) contains separate copies of all finite tables of axioms and product rules on numbered sorts, tagged by the table. Add \(e\ty e\) and all rules \((p,e,e)\), with \(e\) fresh (\Cite{024}). In \(\st\) use only \(e=\st\), \(e\ty e\) and \((e,e,e)\). There is no normalization assumption. The theorem removes the product case from the earlier \Lean{NeutralCase}{55-L58}{two-part criterion}. The premises leave open whether \(J\) has an \(R\) sort.
+
+We use standard product formation from \(A\ty p\), \(B\ty q\) under \(x\ty A\) and a rule \((p,q,r)\). Abstraction requires the entire product \(\Pi x\ty A.B\) to be sorted in the same judgment. Application substitutes the actual argument in \(B\). A context is \(R\)-valid when each declaration has an \(R\) sort in the preceding context. All substitutions avoid capture. We leave weakening implicit.
+
+The idea is to make substitution observable inside \(\chk{x}\). Any typing of the resulting lambda needs a sorted assignment to its body. We can read that assignment back even though the variable \(k\) was introduced only for this test. This combines the earlier \Cite{056} and \Cite{068} constructions with the seven-node expression of \Cite{070}. We count the five nodes \emph{before} substitution.
+
+\newpage
+\section{One test for an individual argument}
+
+Let \(\nf(I)\) mean that \(I\) has no product reduct. For now assume only \(e\ty e\), \((e,e,e)\), \(\Gamma\R I\ty e\) and \(\nf(I)\). Choose fresh \(k\ty\K\) and \(d\). For any expression \(a\) in \(\Gamma\), put
+\[
+             P(a)=\chk{a}\qquad\text{in }\Gamma,k\ty\K .
+\]
+Write \(\unif(I,a)\) for the following property. Take any simultaneous substitution \(\sigma\) from \(\Gamma\) to an \(R\)-valid context \(\Delta\), typing each image by \(R\) at its exact substituted declaration. Require \(\nf(I\sigma)\). For every body \(b\) and type \(T\),
+\[
+ \Delta,x\ty I\sigma\R b\ty T
+ \ \Longrightarrow\
+ \exists U,\quad T[a\sigma/x]\red U,\quad \Delta\R b[a\sigma/x]\ty U .
+\]
+A map can turn a variable into a product, so we check \(\nf\) again after applying it. We choose the body only then. The target sort or type of \(a\) need not be known in advance.
+
+\begin{theorem}\label{point}
+The following conditions are equivalent.
+\begin{enumerate}
+\item \(P(a)\) has some \(R\) type.
+\item For some \(Y,q\), \(\Gamma\R a\ty Y\), \(\Gamma\R Y\ty q\) and \(I\equiv Y\).
+\item \(\unif(I,a)\) holds.
+\item \(P(a)\) has \(R\) sort \(e\).
+\end{enumerate}
+Moreover \(P(a)\) recovers exactly when \(\unif(I,v)\) holds for some \(a\red v\). One \(v\) works for all maps and bodies.
+\end{theorem}
+
+\begin{proof}
+Invert the application in 1. The domain used for \(k\) reduces from \(e\to I\), since \(k\) is a variable. The lambda rule supplies a product \(\Pi d\ty e.B\) reducing to that same domain, with proofs of \(a\ty B\) and of a sort for \(B\) under \(k,d\). Thus \(I\equiv B\) there by product injectivity for conversion. Substitute \(e\) for \(d\), then \(\lambda z\ty(e\to I).e\) for \(k\). These exact \(R\) substitutions leave \(a,I\) unchanged and give 2.
+
+Transport 2 along \(\sigma\). Now \(Y\sigma\) is sorted and cannot reach a product by confluence. The \Lean{NeutralSubst}{88-L94}{substitution lemma} of \Cite{031} gives 3. It allows any sorted \(Y\sigma\equiv I\sigma\) with this property, even if their sorts differ.
+
+For 4 use weakening past \(k\) as \(\sigma\). A product reduct after weakening would give one before it by lowering the indices. Under \(x\ty I\) the body \(\chk{x}\) has sort \(e\) by the two product formations. Apply 3. A sort cannot reduce. Finally 4 gives 1.
+
+Every reduct of \(P(a)\) keeps the variable head, lambda and annotation. Repeat the inversion above and the two substitutions. The resulting subject is a reduct \(v\) of \(a\), by stability of reduction under substitution. Thus 2 holds for \(v\). Conversely \(P(a)\red P(v)\) and 3 gives 4 for \(v\).
+\end{proof}
+
+\newpage
+\section{How a product problem becomes a nonproduct problem}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+EP gives the assertion with \(v=a,\ Y=J,\ T=p\) by ordinary subject reduction on \(I\) and EP at a sort. In the other direction we use the \Lean{HeadCall}{62-L75}{direct-call criterion} (\Cite{029}). In the indicated system it suffices that every \(R\)-typable \((\lambda y\ty A.m)\,u\) have a contractum \(m[u/y]\) that recovers.
+
+Generation gives \(m\ty B\) under \(y\ty A\), a sorting of \(\Pi y\ty A.B\), and \(u\ty L\) with \(A\red L\), all by \(R\). In the original context add a fresh variable \(h\ty\Pi y\ty A.\Pi z\ty B.e\). Put
+\[
+\begin{aligned}
+ t &= h\,y\,m, & I &=(\lambda y\ty A.t)\,u,\\
+ J &= h\,u\,(m[u/y]), & W &=(\lambda y\ty A.\Pi w\ty e.t)\,u .
+\end{aligned}
+\]
+Both \(I,W\) have \(R\) sort \(e\). Indeed \(t\ty e\) under \(y\ty A\) follows by weakening the proof for \(m\) past \(h\) and applying \(h\) twice. Use \((p,e,e)\) for each needed \(p\). At each outer call reduce the assigned domain from \(A\) to \(L\). We have two root contractions
+\[
+              I\one J,\qquad W\one(e\to J).
+\]
+Extend by \(g\ty W\). Then \(g\,e\ty J\) by \(R\). All reducts of \(J\) retain the head \(h\), so confluence excludes both product and sort reducts of \(I\).
+
+By hypothesis a reduct of \(g\,e\) has a typable assignment \(Y\). The subject is normal. Every \(R\) assignment of \(g\,e\) reduces from \(J\). Indeed any product reached from \(W\) lies below \(e\to J\) by \Lean{SortArgumentProduct}{24-L33}{weak-head factorization}. Invert the application and substitute \(e\) in the reduced codomain. Thus \(J\red Y\). Every such \(Y\) is \(h\,u'\,m'\) with \(m[u/y]\red m'\). Its typing gives one of \(m'\). Strengthen away \(g,h\), since \(m'\) reduces from a term in the original context (\Lean{Thin}{116-L131}{strengthening}). This proves the direct-call condition.
+\end{proof}
+
+\begin{proposition}\label{fixed}
+It suffices instead to ask for recovery of \(P(g\,e)\) in the construction above, with \(k\) added last.
+\end{proposition}
+\begin{proof}
+EP gives the exact sort by ordinary conversion of \(g\,e\) to \(I\), then substitution into \(\chk{x}\). Conversely Theorem~\ref{point} gives a sorted assignment to \(g\,e\), since it has no distinct reduct. Finish as above. No bound on the terms inside \(I,W\) follows.
+\end{proof}
+
+The \Lean{SortedBodyTest}{15-L25}{formal test} admits any prefix ending in \(g\), with \(I\ty e\) and \(g\,e\ty J\) by \(R\), a root step \(I\one J\), and all assignments of \(g\,e\) below \(J\). Every reduct of \(J\) must be an application whose function is not a lambda. We can exclude cases where a finite sequence of changes from \Cite{078} takes \(I\) to an assignment of \(g\,e\). Such changes preserve sorting, so Theorem~\ref{point} already gives the result there.
+
+\newpage
+\section{How small can a failure be?}
+
+\begin{theorem}\label{size}
+In any specification let \(\Gamma,x\ty I\R b\ty s\), \(\Gamma\R a\ty J\), \(I\red J\). Count one node per variable, sort, application, lambda or product, including annotations. If \(b[a/x]\) fails to recover then \(b\) has at least five nodes. If also \(\nf(I)\), every reduct of \(a\) has at least three.
+\end{theorem}
+
+\begin{proof}
+A sorted subject cannot be a lambda. Below five nodes the only other possibilities are leaves and applications or products of leaves. More generally any lambda-free subject admits the replay of \Cite{055} with \(x\) unmarked. In that induction a variable needs only a type below its substituted declaration. Applications join the two domain reductions. Products recover exact sorts and extend the substitution under the binder. No lambda requires an exact body assignment. Thus \(b[a/x]\) retains sort \(s\).
+
+Suppose \(\nf(I)\). If \(I\) reduces to a sort, so does \(J\) to the same sort. That sort has an \(R\) sort by ordinary subject reduction and axiom inversion on the sorting of \(I\) from context validity. Apply \Cite{031}. Otherwise the \Lean{NeutralCase}{14-L25}{neutral substitution lemma} shows that no reduct of \(a\) can have a typable \(R\) assignment. A variable reduct would have its sorted declaration in this valid context. A sort or product reduct would force \(J\) convertible to a sort and a lambda reduct would force a product, by ordinary generation. Thus every reduct is an application.
+\end{proof}
+
+Both bounds are attained together if the relevant EP fails. Proposition~\ref{fixed} uses \(b=\chk{x}\) and \(a=g\,e\). The context has no size bound.
+
+\begin{example}
+In \(\st\) take \(F\ty e\to e,\ z\ty e\). Put \(I=(\lambda y\ty e.F\,y)\,z\) and \(g\ty(\lambda y\ty e.\Pi w\ty e.F\,y)\,z\). The only assignment of \(g\,e\) is \(F\,z\). This has sort \(e\). Reduce the input of \(k\) to \(e\to F\,z\) and obtain \(P(g\,e)\ty e\), although \(g\,e\) cannot have type \(I\).
+\end{example}
+
+\section{Lean verification}
+Run \texttt{python3 scripts/check\_formal.py} with Lean 4.33.1 in the \GH{README.md}{repository}. See the \Lean{SortedBodyProbe}{12-L102}{individual test}, \Lean{SortedBodyTest}{17-L117}{root construction}, \Lean{SortedBodySharp}{23-L83}{equivalences and bounds} and \Lean{SortedBodyControl}{13-L48}{stronger checked example}. The example above is a paper calculation. The missing step is a typing for some reduct of \(J\).
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{pollack} Randy Pollack. Typechecking in pure type systems. B{\aa}stad, 1992, Table~6.
+\bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{JFP} 8 (1998), Problem~5.
+\bibitem{adams} Robin Adams. \href{https://tlca.di.unito.it/opltlca/problem23.pdf}{Problem 23}. \emph{Open Problems in Typed Lambda Calculi}, 2014.
+\end{thebibliography}\endgroup
+\end{document}
