@@ -10,7 +10,7 @@ trap 'rm -rf "$tmp"' EXIT
 lake env lean --version
 lake build FrontierResearch.FirstGap FrontierResearch.ClosedReturnIdentity
 export LEAN_PATH="$tmp"
-for name in EdgeBasic EdgePass EdgeCycle EdgeSolo EdgeExact EdgeAudit; do
+for name in EdgeBasic EdgePass EdgeCycle EdgeSolo EdgeExact EdgeBind EdgeBridge EdgeExpand EdgeList EdgeObserve EdgeLower EdgeAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v EdgeExact
+lake env leanchecker --fresh -v EdgeLower
