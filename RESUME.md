@@ -1,12 +1,12 @@
 # TLCA 23 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/6757ba785b558286b4268f26b81c0938ccb40c96) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/deb7490f636005c2e6650ee54a1823a6bf52538e)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/60653176d372e8b815ae623e50d12aff010e7cc4) · [Research issue](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122) · [Previous snapshot](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/e1e036fb5201121ecd062f9b857d49aa31ee587b)
 
-Main includes the verified work through `46d4c322aeb421e9984cb848fd2f90b2c604cc67` and supersedes the earlier draft for those results. This snapshot uses research revision `46d4c322aeb421e9984cb848fd2f90b2c604cc67` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `9ad19941177d6dcc8b1609d7effe4cb651a38028` and supersedes the earlier draft for those results. This snapshot uses research revision `bca4aa1e66d21dce20cf253bf18cb072ee3cbb23` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Test whether changing a single sorted declaration suffices to propagate the missing sort from C094. Preserve the distinction between failure at a specific input and some failure on a path. The separate loop supplement on main excludes the named example only.
+Main includes C096 and the separate recovery supplement. Test the C097 transport argument on a dependent product whose argument stays visible, then isolate exactly where specialization can still lose sorting. Rebuild and verify the new imports and proof receipts. Historical expansion postponement remains open.
 
 ## Verification
 
@@ -20,11 +20,24 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/SingleChange.lean`
-- `formal/FrontierResearch/SingleChangeBoundary.lean`
-- `formal/FrontierResearch/SingleChangeCriterion.lean`
-- `formal/FrontierResearch/SingleChangeFeed.lean`
-- `formal/FrontierResearch/SingleChangeLocate.lean`
-- `formal/FrontierResearch/SingleChangePack.lean`
-- `formal/FrontierResearch/SingleChangeRestrictions.lean`
-- `research/approaches/A121.md`
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch.lean`
+- `formal/FrontierResearch/MarkedStop.lean`
+- `formal/FrontierResearch/MarkedStopHide.lean`
+- `formal/FrontierResearch/MarkedStopRead.lean`
+- `formal/FrontierResearch/VisibleArgument.lean`
+- `formal/FrontierResearch/VisibleArgumentBare.lean`
+- `formal/FrontierResearch/VisibleArgumentControl.lean`
+- `formal/FrontierResearch/VisibleArgumentFamily.lean`
+- `formal/FrontierResearch/VisibleArgumentFinal.lean`
+- `formal/FrontierResearch/VisibleArgumentLocate.lean`
+- `formal/FrontierResearch/VisibleArgumentProject.lean`
+- `formal/FrontierResearch/VisibleArgumentSeparate.lean`
+- `formal/FrontierResearch/VisibleArgumentSwap.lean`
+- `formal/FrontierResearch/VisibleArgumentTrace.lean`
+- `formal/FrontierResearch/VisibleArgumentTransfer.lean`
+- `formal/FrontierResearch/VisibleArgumentUse.lean`
+- `formal/FrontierResearch/VisibleArgumentWitness.lean`
+- `formal/audit.json`
+- `research/approaches/A123.md`
+- `research/claims/C097.md`

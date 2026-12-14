@@ -2,24 +2,17 @@ import FrontierResearch.SingleChangeLocate
 
 namespace FrontierResearch.SingleChange
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p s t : S}
-  {a b f g m n T U A B C X Y L E : Tm S}
-  {σ τ θ : Nat → Tm S} {ρ : Nat → Nat} {i j r : Nat}
-  {k l : Nat → Bool} {δ ε : Nat → Tm S} {ψ : Nat → Nat} {V d c : Tm S}
-open NormalTelescope (Tel Supply Blocks Rules tail)
-open LambdaInput (Cofinal)
-open NormalTelescope (prod feed skip dummy system)
-open NormalReturn (arr)
-open SupplyReturn (Raised Suffix Right layer LayerMap)
-open SortWitness (NoPi NoSort)
-variable {F G : Tm S → Prop} {o h : Nat}
-open NormalTelescope (seven sevenNF sevenFixed ClosedSpecializes)
-open ClosedReturn (Lost appendLast)
-open DependentDomain (Fit Apart)
-variable {lo n : Nat} {W G₀ K D₀ Q : Tm S}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S}
+  {a g n A B C Y E : Tm S}
+  {σ : Nat → Tm S} {r : Nat}
+  {k l : Nat → Bool} {d c : Tm S}
+open NormalTelescope (Blocks Rules)
+open NormalTelescope (system)
+variable {h : Nat}
+open NormalTelescope (seven)
+open ClosedReturn (Lost)
+variable {lo n : Nat} {W D₀ Q : Tm S}
 variable {N : Nat}
 
 theorem atEvery (a : Conv Y A) (y : ∃ p, R P Γ Y (sort p)) (w : Ends e n B)
@@ -81,6 +74,5 @@ theorem markedSingle (lo : Nat) : (¬ EP Delay.P) ↔ Marked Delay.P () lo :=
 
 theorem single (lo : Nat) : (¬ EP Delay.P) ↔ One Delay.P () lo :=
   ⟨fun h => ((markedSingle lo).mp h).one, One.notEP⟩
-
 
 end FrontierResearch.SingleChange

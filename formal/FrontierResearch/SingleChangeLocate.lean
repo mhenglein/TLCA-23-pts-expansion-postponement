@@ -2,24 +2,18 @@ import FrontierResearch.SingleChangeBoundary
 
 namespace FrontierResearch.SingleChange
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh)
+open ExtraArgument.Fixed (NF)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p s t : S}
-  {a b f g m n T U A B C X Y L E : Tm S}
-  {σ τ θ : Nat → Tm S} {ρ : Nat → Nat} {i j r : Nat}
-  {k l : Nat → Bool} {δ ε : Nat → Tm S} {ψ : Nat → Nat} {V d c : Tm S}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S}
+  {a b f g m n A Y E : Tm S}
+  {σ : Nat → Tm S} {i j r : Nat}
+  {k l : Nat → Bool} {V d c : Tm S}
 open NormalTelescope (Tel Supply Blocks Rules tail)
-open LambdaInput (Cofinal)
-open NormalTelescope (prod feed skip dummy system)
-open NormalReturn (arr)
-open SupplyReturn (Raised Suffix Right layer LayerMap)
-open SortWitness (NoPi NoSort)
-variable {F G : Tm S → Prop} {o h : Nat}
-open NormalTelescope (seven sevenNF sevenFixed ClosedSpecializes)
-open ClosedReturn (Lost appendLast)
-open DependentDomain (Fit Apart)
-variable {lo n : Nat} {W G₀ K D₀ Q : Tm S}
+open NormalTelescope (dummy)
+variable {h : Nat}
+open NormalTelescope (seven sevenNF)
+open ClosedReturn (Lost)
+variable {n : Nat} {W : Tm S}
 variable {N : Nat}
 
 theorem amongClosed (r : Rules P e) (z : Tel P Z) (d : Supply P Z [] σ)
@@ -80,6 +74,5 @@ theorem start (r : Rules P e) (z : Tel P Z) (d : Blocks P Z Γ σ)
   have m := Thin.drop (valid (Has.start y)) p (m := five e) .refl
   rw [Thin.lower] at m
   exact u ⟨_, m⟩
-
 
 end FrontierResearch.SingleChange

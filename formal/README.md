@@ -310,6 +310,18 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## One development of an identity call or product
+
+[C096](../research/claims/C096.md) · [All assignments](FrontierResearch/ActualIdentitySpine.lean) · [Substitution](FrontierResearch/ActualIdentityPlug.lean) · [Forced steps](FrontierResearch/ActualIdentityRoute.lean) · [Restoration](FrontierResearch/ActualIdentityRecover.lean) · [Both tests](FrontierResearch/ActualIdentityFinal.lean) · [Review](../reviews/actual-identity.md)
+
+Each of OnCall and OnProduct tests historical EP. Exact supplies the same witness for both failures and keeps an arbitrary strict lower bound on the local context. No witness is asserted to exist.
+
+## Changing one sorted declaration
+
+[C095](../research/claims/C095.md) · [Seven and the length bound](FrontierResearch/SingleChangeCriterion.lean) · [Selector](FrontierResearch/SingleChangeSelector.lean) · [Closed criterion](FrontierResearch/SingleChangeFinal.lean) · [Review](../reviews/single-change.md)
+
+A single variable can witness loss of every sort on every reduct of the codomain. In the closed criterion both declarations have the same normal domain. The closed normal inhabitant has the new declaration by introduction. The test leaves the variable in place.
+
 ## Following open codomains
 
 [C094](../research/claims/C094.md) · [Generic loss](FrontierResearch/DependentSpineLoss.lean) · [Extended finite record](FrontierResearch/DependentSpineBuild.lean) · [Inference](FrontierResearch/DependentSpineInfer.lean) · [Iteration](FrontierResearch/DependentSpineChain.lean) · [Identity test](FrontierResearch/DependentSpineIdentity.lean) · [Review](../reviews/dependent-spines.md)

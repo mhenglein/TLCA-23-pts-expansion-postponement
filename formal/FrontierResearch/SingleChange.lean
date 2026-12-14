@@ -2,24 +2,18 @@ import FrontierResearch.DependentSpineIdentity
 
 namespace FrontierResearch.SingleChange
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
 open ContextStep (sh)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p s t : S}
-  {a b f g m n T U A B C X Y L E : Tm S}
-  {σ τ θ : Nat → Tm S} {ρ : Nat → Nat} {i j r : Nat}
-  {k l : Nat → Bool} {δ ε : Nat → Tm S} {ψ : Nat → Nat} {V d c : Tm S}
-open NormalTelescope (Tel Supply Blocks Rules tail)
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p s t : S}
+  {b m n T U A C Y : Tm S}
+  {σ : Nat → Tm S} {i j r : Nat}
+  {k : Nat → Bool} {V d : Tm S}
+open NormalTelescope (Blocks)
 open LambdaInput (Cofinal)
-open NormalTelescope (prod feed skip dummy system)
-open NormalReturn (arr)
-open SupplyReturn (Raised Suffix Right layer LayerMap)
-open SortWitness (NoPi NoSort)
-variable {F G : Tm S → Prop} {o h : Nat}
-open NormalTelescope (seven sevenNF sevenFixed ClosedSpecializes)
-open ClosedReturn (Lost appendLast)
-open DependentDomain (Fit Apart)
-variable {lo n : Nat} {W G₀ K D₀ Q : Tm S}
+variable {h : Nat}
+open NormalTelescope (seven sevenNF)
+open ClosedReturn (Lost)
+variable {n : Nat}
 
 /-- A row of n consecutive products around the literal seven nodes. -/
 inductive Ends (e : S) : Nat → Tm S → Prop where
@@ -92,6 +86,5 @@ theorem Change.notCofinal (w : Change P Γ A Y C) : ¬ Cofinal P Γ (pi A C) := 
   intro v
   obtain ⟨_, _, r, z⟩ := ClosedReturn.reopen v y w.compatible.symm .refl
   exact w.no r _ z
-
 
 end FrontierResearch.SingleChange

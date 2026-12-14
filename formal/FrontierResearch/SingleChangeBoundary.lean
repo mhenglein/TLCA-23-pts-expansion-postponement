@@ -2,24 +2,16 @@ import FrontierResearch.SingleChangeRestrictions
 
 namespace FrontierResearch.SingleChange
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
-open ContextStep (sh)
+open ExtraArgument.Fixed (NF)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p s t : S}
-  {a b f g m n T U A B C X Y L E : Tm S}
-  {σ τ θ : Nat → Tm S} {ρ : Nat → Nat} {i j r : Nat}
-  {k l : Nat → Bool} {δ ε : Nat → Tm S} {ψ : Nat → Nat} {V d c : Tm S}
-open NormalTelescope (Tel Supply Blocks Rules tail)
-open LambdaInput (Cofinal)
-open NormalTelescope (prod feed skip dummy system)
-open NormalReturn (arr)
-open SupplyReturn (Raised Suffix Right layer LayerMap)
-open SortWitness (NoPi NoSort)
-variable {F G : Tm S → Prop} {o h : Nat}
-open NormalTelescope (seven sevenNF sevenFixed ClosedSpecializes)
-open ClosedReturn (Lost appendLast)
-open DependentDomain (Fit Apart)
-variable {lo n : Nat} {W G₀ K D₀ Q : Tm S}
+variable {S : Type u} {P : Spec S} {Γ Z : List (Tm S)} {e p t : S}
+  {a b g m n T U A B Y L E : Tm S}
+  {σ : Nat → Tm S} {j r : Nat}
+  {k l : Nat → Bool} {V d c : Tm S}
+open NormalTelescope (Tel Supply Blocks tail)
+variable {h : Nat}
+open ClosedReturn (Lost)
+variable {n : Nat}
 
 /-- A closed normal argument reaches the bad part of the chain.
     Keep the normal introduction itself, with its own sorted product. -/
@@ -75,6 +67,5 @@ theorem closedDrop (d : Supply P (A :: Z) [] σ)
       (DependentDomain.replace (DependentDomain.range _ _) m j g).finish
     rw [z.fromSort] at b
     exact (bad (k.sub _) _ b).elim
-
 
 end FrontierResearch.SingleChange

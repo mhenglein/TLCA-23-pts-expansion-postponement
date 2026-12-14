@@ -2,24 +2,16 @@ import FrontierResearch.SingleChange
 
 namespace FrontierResearch.SingleChange
 open Tm Regular
-open ExtraArgument.Fixed (NF NonLam)
+open ExtraArgument.Fixed (NF)
 open ContextStep (sh)
 universe u
-variable {S : Type u} {P : Spec S} {Γ Δ Z Ξ : List (Tm S)} {e p s t : S}
-  {a b f g m n T U A B C X Y L E : Tm S}
-  {σ τ θ : Nat → Tm S} {ρ : Nat → Nat} {i j r : Nat}
-  {k l : Nat → Bool} {δ ε : Nat → Tm S} {ψ : Nat → Nat} {V d c : Tm S}
-open NormalTelescope (Tel Supply Blocks Rules tail)
-open LambdaInput (Cofinal)
-open NormalTelescope (prod feed skip dummy system)
-open NormalReturn (arr)
-open SupplyReturn (Raised Suffix Right layer LayerMap)
-open SortWitness (NoPi NoSort)
-variable {F G : Tm S → Prop} {o h : Nat}
-open NormalTelescope (seven sevenNF sevenFixed ClosedSpecializes)
-open ClosedReturn (Lost appendLast)
-open DependentDomain (Fit Apart)
-variable {lo n : Nat} {W G₀ K D₀ Q : Tm S}
+variable {S : Type u} {P : Spec S} {Γ : List (Tm S)} {e p s t : S}
+  {b g m n T U A C X Y L E : Tm S}
+  {i r : Nat}
+  {k l : Nat → Bool} {V d : Tm S}
+open SortWitness (NoPi)
+variable {h : Nat}
+variable {n : Nat} {D₀ : Tm S}
 
 open TwinStream (Head)
 open DependentDomain (Walk endpoints range Barrier Shortage)
@@ -92,6 +84,5 @@ theorem Change.dependent (w : Change P Γ A Y C) (r : Red C (sh U)) :
   have z := Thin.drop (valid y) d (m := U) .refl
   rw [Thin.lower] at z
   exact w.no r _ (.wk z y)
-
 
 end FrontierResearch.SingleChange

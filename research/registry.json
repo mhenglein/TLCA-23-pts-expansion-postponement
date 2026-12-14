@@ -4651,6 +4651,58 @@
       ]
     },
     {
+      "id": "A121",
+      "title": "Isolate one change of declaration in the seven-node test",
+      "status": "completed",
+      "owner": "Codex TLCA-23 single declaration",
+      "path": "research/approaches/A121.md",
+      "next_step": "Can a closed change force loss even after substituting a normal lambda?",
+      "depends_on": [
+        "C027",
+        "C029",
+        "C032",
+        "C055",
+        "C068",
+        "C088",
+        "C089",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "formal/FrontierResearch/SingleChangeCriterion.lean",
+        "formal/FrontierResearch/SingleChangeFinal.lean"
+      ],
+      "reviews": [
+        "reviews/single-change.md"
+      ]
+    },
+    {
+      "id": "A122",
+      "title": "Substitute the monomorphic identity and force both outcomes",
+      "status": "completed",
+      "owner": "Codex TLCA-23 actual identity",
+      "path": "research/approaches/A122.md",
+      "next_step": "Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?",
+      "depends_on": [
+        "C032",
+        "C086",
+        "C087",
+        "C089",
+        "C092",
+        "C095"
+      ],
+      "evidence": [
+        "research/claims/C096.md",
+        "formal/FrontierResearch/ActualIdentityCriterion.lean",
+        "formal/FrontierResearch/ActualIdentityFinal.lean",
+        "formal/FrontierResearch/ActualIdentityFirst.lean"
+      ],
+      "reviews": [
+        "reviews/actual-identity.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -5849,6 +5901,76 @@
       ],
       "reviews": [
         "reviews/dependent-spines.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "One changed declaration with a shared normal domain",
+      "status": "established",
+      "owner": "Codex TLCA-23 single declaration",
+      "path": "research/claims/C095.md",
+      "next_step": "Can a closed change force loss even after substituting a normal lambda?",
+      "depends_on": [
+        "A121",
+        "C027",
+        "C029",
+        "C032",
+        "C055",
+        "C068",
+        "C088",
+        "C089",
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "formal/FrontierResearch/SingleChange.lean",
+        "formal/FrontierResearch/SingleChangeBoundary.lean",
+        "formal/FrontierResearch/SingleChangeChecker.lean",
+        "formal/FrontierResearch/SingleChangeCriterion.lean",
+        "formal/FrontierResearch/SingleChangeFeed.lean",
+        "formal/FrontierResearch/SingleChangeFinal.lean",
+        "formal/FrontierResearch/SingleChangeLocate.lean",
+        "formal/FrontierResearch/SingleChangePack.lean",
+        "formal/FrontierResearch/SingleChangeRestrictions.lean",
+        "formal/FrontierResearch/SingleChangeSelector.lean"
+      ],
+      "reviews": [
+        "reviews/single-change.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "One development of a call on a monomorphic identity",
+      "status": "established",
+      "owner": "Codex TLCA-23 actual identity",
+      "path": "research/claims/C096.md",
+      "next_step": "Does a specialized contraction on a normal actual preserve some sorted reduct at the critical step?",
+      "depends_on": [
+        "A122",
+        "C032",
+        "C086",
+        "C087",
+        "C089",
+        "C092",
+        "C095"
+      ],
+      "evidence": [
+        "research/claims/C096.md",
+        "formal/FrontierResearch/ActualIdentity.lean",
+        "formal/FrontierResearch/ActualIdentityBody.lean",
+        "formal/FrontierResearch/ActualIdentityCall.lean",
+        "formal/FrontierResearch/ActualIdentityCriterion.lean",
+        "formal/FrontierResearch/ActualIdentityCut.lean",
+        "formal/FrontierResearch/ActualIdentityFinal.lean",
+        "formal/FrontierResearch/ActualIdentityFirst.lean",
+        "formal/FrontierResearch/ActualIdentityPlug.lean",
+        "formal/FrontierResearch/ActualIdentityRecover.lean",
+        "formal/FrontierResearch/ActualIdentityRoute.lean",
+        "formal/FrontierResearch/ActualIdentitySpine.lean"
+      ],
+      "reviews": [
+        "reviews/actual-identity.md"
       ]
     }
   ]
