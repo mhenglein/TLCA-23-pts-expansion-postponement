@@ -1,12 +1,12 @@
 # Results, limits and open tests
 
-[Three typed corners](../output/pdf/three-corners.pdf) · [Closed identity](../output/pdf/closed-identity.pdf) · [One declaration](../output/pdf/one-declaration.pdf) · [Normal domains](../output/pdf/normal-domains.pdf) · [Active sorts](../output/pdf/active-results.pdf) · [Odd-walk paper](../output/pdf/odd-walk.pdf) · [Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
+[Five nodes](../output/pdf/five-nodes.pdf) · [Three typed corners](../output/pdf/three-corners.pdf) · [Closed identity](../output/pdf/closed-identity.pdf) · [One declaration](../output/pdf/one-declaration.pdf) · [Normal domains](../output/pdf/normal-domains.pdf) · [Active sorts](../output/pdf/active-results.pdf) · [Odd-walk paper](../output/pdf/odd-walk.pdf) · [Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
 
 [Active sorts review](../reviews/active-results.md) · [Odd-walk review](../reviews/odd-walk-paper.md) · [Edition checks](../reviews/editions.md) · [Standalone builds](../paper/README.md#build-the-papers)
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
-**[A five-node test](../research/claims/C068.md).** The normal subject λd:e.g e in Ω tests EP for all systems. The same expression with ★ tests one-sort EP. In the second case a negative answer would give a smallest subject lacking any R type in an R-valid context. [Conditional minimum](../formal/FrontierResearch/SortArgumentFixed.lean#L48-L66) · [Positive class and checks](../reviews/sort-argument.md)
+**[A five-node test](../research/claims/C068.md).** The normal subject λd:e.g e in Ω tests EP for all systems. The same expression with ★ tests one-sort EP. In the second case a negative answer would give a smallest subject lacking any R type in an R-valid context. [Paper and checks](../reviews/five-nodes.md) · [Conditional minimum](../formal/FrontierResearch/SortArgumentFixed.lean#L48-L66) · [Positive class and checks](../reviews/sort-argument.md)
 
 **[Disjoint contractions](../research/claims/C067.md).** One step changes the domain, the other the body. For this family, an R typing anywhere below their common fourth product suffices to type that product itself at e. The two side typings are required. [Review and control](../reviews/disjoint-products.md)
 

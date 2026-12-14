@@ -4,15 +4,11 @@
 
 **The [printed replacement](https://tlca.di.unito.it/opltlca/problem23.pdf) fails. We have no verified general solution to [Pollack and Poll’s question](sources/README.md#which-way-does-the-arrow-go).** To change the type of m from B to A, the printed rule checks B : s and B ↠ A. This duplicates reduction. The [historical rule](research/problem.md) checks A : s and A ↠ B. Here ↠ means zero or more β reductions. Both premises m : B and A : s must use no expansion, including in contexts, products, abstractions and applications.
 
-**[The five-node test](research/claims/C068.md).** In the fixed system Ω, does **λd:e.g e** always have some reduction-only type when it has an ordinary type and the context is valid by reductions alone? This is equivalent to the historical question for all systems. In the one-sort system the same test characterizes that system alone. Five is the smallest possible subject size for such a failure there, if one exists. [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Checks](reviews/sort-argument.md)
+**[A five-node test for expansion postponement (PDF)](output/pdf/five-nodes.pdf)** · [Editable LaTeX](paper/five-nodes.tex) · [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Independent review](reviews/five-nodes.md) · [Reproduce](#reproduce-the-checks)
 
-**[Three typed corners and expansion postponement (PDF)](output/pdf/three-corners.pdf)** · [Editable LaTeX](paper/three-corners.tex) · [Lean theorem](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Paper review](reviews/three-corners.md)
+**[What we proved](research/claims/C068.md).** It suffices to test the single normal term **λd:e.g e** in [one fixed system Ω](research/claims/C024.md). Whenever the term has an ordinary type and its context is valid by reductions alone, must it have some type by reductions alone? An answer settles the historical question. With ★ in the one-sort system, the same test settles [that system alone](research/questions/Q014.md). If it fails there, five is the smallest subject size for which no reduction-only type exists in a context valid by reductions alone. [Hypotheses and controls](reviews/sort-argument.md)
 
-**[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original term and both results have the same sort by reductions alone. Must the two results have a common reduct with any reduction-only type? This test in [one fixed system](research/claims/C024.md) is equivalent to the historical question.
-
-**[Disjoint contractions](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
-
-**Remaining gap.** In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Both contract once more to W, which reduces to every common reduct. Does any reduct of W have a reduction-only type? [Proof and controls](reviews/typed-diamond.md) · [Reproduce](#reproduce-the-checks)
+**Remaining gap.** The type W of g can be arbitrarily complex. In the [restricted test](research/claims/C068.md#the-two-restricted-tests) W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of sort e by reductions alone contracts to J in one step. Does J have any reduct typable by reductions alone?
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 
@@ -26,14 +22,21 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py three-corners`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For just the latest paper use `python3.12 paper/compile.py five-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
+
+## Two related tests
+
+**[Three typed corners](research/claims/C066.md).** Contract either of two redexes in a closed term. The original and both results have the same sort by reductions alone. In the [hard case](formal/FrontierResearch/TypedDiamondTest.lean#L22-L23) neither result reduces to the other. Must they have a common reduct with any reduction-only type? [Paper](output/pdf/three-corners.pdf) · [Editable LaTeX](paper/three-corners.tex) · [Lean theorem](formal/FrontierResearch/TypedDiamondTest.lean#L85-L108) · [Paper review](reviews/three-corners.md) · [Proof and controls](reviews/typed-diamond.md)
+
+**[Disjoint contractions](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
 
 ## Working papers
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [A five-node test for expansion postponement](output/pdf/five-nodes.pdf) | [LaTeX](paper/five-nodes.tex) |
 | [Three typed corners and expansion postponement](output/pdf/three-corners.pdf) | [LaTeX](paper/three-corners.tex) |
 | [Testing expansion postponement with a closed identity](output/pdf/closed-identity.pdf) | [LaTeX](paper/closed-identity.tex) |
 | [One declaration suffices to test expansion postponement](output/pdf/one-declaration.pdf) | [LaTeX](paper/one-declaration.tex) |

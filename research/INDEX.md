@@ -354,6 +354,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 sort argument
   - Next: Find a typed reduct of the first specialized codomain in the restricted test, or exclude every such reduct on one input.
 
+- [A088: Present the five-node criterion](../research/approaches/A088.md) (completed)
+  - Owner: Codex TLCA-23 five nodes
+  - Next: Keep the standalone article and PDF together. Seek a typed reduct in the restricted test of C068.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

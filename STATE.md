@@ -1,6 +1,6 @@
 # Current state
 
-**Historical EP remains open in general.** [Latest PDF](output/pdf/three-corners.pdf) · [LaTeX](paper/three-corners.tex) · [Review](reviews/three-corners.md) · [Previous paper](output/pdf/closed-identity.pdf)
+**Historical EP remains open in general.** [Latest PDF](output/pdf/five-nodes.pdf) · [LaTeX](paper/five-nodes.tex) · [Review](reviews/five-nodes.md) · [Three typed corners](output/pdf/three-corners.pdf) · [Source](paper/three-corners.tex) · [Checks](reviews/three-corners.md) · [Closed identity](output/pdf/closed-identity.pdf)
 
 [C068](research/claims/C068.md) verifies the five-node proposal in [issue 74](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/74) and establishes a separate Ω criterion. The positive product test allows different product reducts for the call and the sorting. The exact final rule holds for functional or product-total systems if no lambda has an application as its immediate body anywhere in the declarations, subject or assigned type. The remaining test has a single literal sort as argument. [Lean](formal/FrontierResearch/SortArgumentFixed.lean) · [Scope and review](reviews/sort-argument.md)
 

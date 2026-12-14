@@ -3941,6 +3941,24 @@
       ]
     },
     {
+      "id": "A088",
+      "title": "Present the five-node criterion",
+      "status": "completed",
+      "owner": "Codex TLCA-23 five nodes",
+      "path": "research/approaches/A088.md",
+      "next_step": "Keep the standalone article and PDF together. Seek a typed reduct in the restricted test of C068.",
+      "depends_on": [
+        "C068"
+      ],
+      "evidence": [
+        "paper/five-nodes.tex",
+        "output/pdf/five-nodes.pdf"
+      ],
+      "reviews": [
+        "reviews/five-nodes.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
