@@ -1,11 +1,11 @@
 import Lean
-import WorldCriterion
+import WorldWitness
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle, `WorldSort, `WorldTests, `WorldBinder, `WorldSeal, `WorldCall, `WorldPath, `WorldObserve, `WorldPromotion, `WorldEnv, `WorldFundamental, `WorldCriterion] do
+  for mod in [`WorldContext, `WorldAppend, `WorldProduct, `WorldSingle, `WorldSort, `WorldTests, `WorldBinder, `WorldSeal, `WorldCall, `WorldPath, `WorldObserve, `WorldPromotion, `WorldEnv, `WorldFundamental, `WorldCriterion, `WorldPoint, `WorldGraph, `WorldWitness] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -133,3 +133,31 @@ open Lean
 #print axioms FrontierResearch.ClosedWorld.globalEP
 #print axioms FrontierResearch.ClosedWorld.universal
 #print axioms FrontierResearch.ClosedWorld.single
+#print axioms FrontierResearch.ClosedWorld.apart
+#print axioms FrontierResearch.ClosedWorld.monomorphic
+#print axioms FrontierResearch.ClosedWorld.smallK
+#print axioms FrontierResearch.ClosedWorld.consume
+#print axioms FrontierResearch.ClosedWorld.passes
+#print axioms FrontierResearch.ClosedWorld.restrictK
+#print axioms FrontierResearch.ClosedWorld.accept
+#print axioms FrontierResearch.ClosedWorld.refute
+#print axioms FrontierResearch.ClosedWorld.between
+#print axioms FrontierResearch.ClosedWorld.first
+#print axioms FrontierResearch.ClosedWorld.upperI
+#print axioms FrontierResearch.ClosedWorld.triple
+#print axioms FrontierResearch.ClosedWorld.run
+#print axioms FrontierResearch.ClosedWorld.last
+#print axioms FrontierResearch.ClosedWorld.self
+#print axioms FrontierResearch.ClosedWorld.failure
+#print axioms FrontierResearch.ClosedWorld.graph
+#print axioms FrontierResearch.ClosedWorld.globalGraph
+#print axioms FrontierResearch.ClosedWorld.starGraph
+#print axioms FrontierResearch.ClosedWorld.Alive.up
+#print axioms FrontierResearch.ClosedWorld.Entry.down
+#print axioms FrontierResearch.ClosedWorld.Bad.down
+#print axioms FrontierResearch.ClosedWorld.exposeBad
+#print axioms FrontierResearch.ClosedWorld.fromBad
+#print axioms FrontierResearch.ClosedWorld.typed
+#print axioms FrontierResearch.ClosedWorld.Witness.bad
+#print axioms FrontierResearch.ClosedWorld.separation
+#print axioms FrontierResearch.ClosedWorld.persist
