@@ -1,11 +1,11 @@
 import Lean
-import ReturnOnly
+import ReturnBridge
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`ReturnPack, `ReturnDemand, `ReturnIdentity, `ReturnMap, `ReturnOnly] do
+  for mod in [`ReturnPack, `ReturnDemand, `ReturnIdentity, `ReturnMap, `ReturnOnly, `ReturnLift, `ReturnBridge] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -49,3 +49,11 @@ open Lean
 #print axioms FrontierResearch.ReturnSite.alternatives
 #print axioms FrontierResearch.ReturnSite.forced
 #print axioms FrontierResearch.ReturnSite.fixedStep
+#print axioms FrontierResearch.ReturnSite.elevate
+#print axioms FrontierResearch.ReturnSite.ofCall
+#print axioms FrontierResearch.ReturnSite.ofInterior
+#print axioms FrontierResearch.ReturnSite.dataBlock
+#print axioms FrontierResearch.ReturnSite.blocks
+#print axioms FrontierResearch.ReturnSite.noEP
+#print axioms FrontierResearch.ReturnSite.universal
+#print axioms FrontierResearch.ReturnSite.star

@@ -8,10 +8,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 lake env lean --version
-lake build FrontierResearch.DomainDescentEdge
+lake build FrontierResearch.InteriorSupplyFinal FrontierResearch.DomainDescentEdge
 export LEAN_PATH="$tmp"
 
-for name in ReturnPack ReturnDemand ReturnIdentity ReturnMap ReturnOnly ReturnAudit; do
+for name in ReturnPack ReturnDemand ReturnIdentity ReturnMap ReturnOnly ReturnLift ReturnBridge ReturnAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v ReturnOnly
+lake env leanchecker --fresh -v ReturnBridge
