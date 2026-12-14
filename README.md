@@ -6,6 +6,8 @@
 
 **[Which lambda requests are unavoidable? (PDF)](output/pdf/finite-plans.pdf)** · [Editable LaTeX](paper/finite-plans.tex) · [Lean](formal/FrontierResearch/FinitePlanTrap.lean#L49-L70) · [Review](reviews/finite-plans.md) · [Reproduce](#reproduce-the-checks)
 
+**[Several dependent calls](research/claims/C102.md)** preserve cofinal sorting at identities such as the one at Πx:e.Πy:e.x. The final type can depend on any earlier sort argument. [Lean](formal/FrontierResearch/SortInputsCofinal.lean) · [Checks](reviews/sort-inputs.md)
+
 **[An identity at a dependent product](research/claims/C101.md)** preserves cofinal sorting at Πz:e.z. Even when z becomes a product, the translated call can accept further arguments. [Lean](formal/FrontierResearch/LastCallCofinal.lean) · [Checks](reviews/last-call.md)
 
 **[Two supplied identities](research/claims/C100.md)** suffice for the closed test. If historical EP fails, then for any n a test can keep its sort through n complete developments and lose all sorts permanently later. [Lean](formal/FrontierResearch/TwoActualIterate.lean) · [Checks](reviews/two-actuals.md)

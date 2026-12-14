@@ -4827,6 +4827,31 @@
       ]
     },
     {
+      "id": "A128",
+      "title": "Following several sort inputs before a dependent result",
+      "status": "completed",
+      "owner": "Codex TLCA-23 sort inputs",
+      "path": "research/approaches/A128.md",
+      "next_step": "Can the second domain be the first argument, as in ΠX:e.X → X?",
+      "depends_on": [
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C102.md",
+        "formal/FrontierResearch/SortInputsFinal.lean",
+        "formal/FrontierResearch/SortInputsTyping.lean"
+      ],
+      "reviews": [
+        "reviews/sort-inputs.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6276,6 +6301,43 @@
       ],
       "reviews": [
         "reviews/last-call.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Several sort arguments before a dependent result",
+      "status": "established",
+      "owner": "Codex TLCA-23 sort inputs",
+      "path": "research/claims/C102.md",
+      "next_step": "Can the second domain be the first argument, as in ΠX:e.X → X?",
+      "depends_on": [
+        "A128",
+        "C031",
+        "C085",
+        "C087",
+        "C089",
+        "C090",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C102.md",
+        "formal/FrontierResearch/SortInputs.lean",
+        "formal/FrontierResearch/SortInputsCofinal.lean",
+        "formal/FrontierResearch/SortInputsControl.lean",
+        "formal/FrontierResearch/SortInputsDevelopment.lean",
+        "formal/FrontierResearch/SortInputsEnd.lean",
+        "formal/FrontierResearch/SortInputsExample.lean",
+        "formal/FrontierResearch/SortInputsFinal.lean",
+        "formal/FrontierResearch/SortInputsFixed.lean",
+        "formal/FrontierResearch/SortInputsNormal.lean",
+        "formal/FrontierResearch/SortInputsSpine.lean",
+        "formal/FrontierResearch/SortInputsTelescope.lean",
+        "formal/FrontierResearch/SortInputsTrack.lean",
+        "formal/FrontierResearch/SortInputsTyping.lean"
+      ],
+      "reviews": [
+        "reviews/sort-inputs.md"
       ]
     }
   ]

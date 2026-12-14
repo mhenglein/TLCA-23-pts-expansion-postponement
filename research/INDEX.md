@@ -514,6 +514,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 dependent last call
   - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
 
+- [A128: Following several sort inputs before a dependent result](../research/approaches/A128.md) (completed)
+  - Owner: Codex TLCA-23 sort inputs
+  - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -919,6 +923,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C101: Cofinal sorting after a dependent last application](../research/claims/C101.md) (established)
   - Owner: Codex TLCA-23 dependent last call
   - Next: Can several successive inputs influence the final return while preserving cofinal sorting?
+
+- [C102: Several sort arguments before a dependent result](../research/claims/C102.md) (established)
+  - Owner: Codex TLCA-23 sort inputs
+  - Next: Can the second domain be the first argument, as in ΠX:e.X → X?
 
 ## Experiments
 

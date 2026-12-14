@@ -310,6 +310,12 @@ The closed test uses the same normal polymorphic identity in every application. 
 
 A replacement can occur anywhere in a dependent type. A changed piece can expose an independent arrow whose result supports the same operation again. There is no length bound. Loss of the original sort at round six of the restricted identity test requires a mismatch outside this class at the second argument.
 
+## Several sort arguments
+
+[C102](../research/claims/C102.md) · [Prefix](FrontierResearch/SortInputs.lean) · [Assignment changes](FrontierResearch/SortInputsEnd.lean) · [Cofinality](FrontierResearch/SortInputsCofinal.lean) · [Fixed tests](FrontierResearch/SortInputsFixed.lean) · [Example](FrontierResearch/SortInputsExample.lean) · [Review](../reviews/sort-inputs.md)
+
+An arbitrary dependent result can follow a sequence of literal domains. The polymorphic identity still escapes because the second domain is a variable.
+
 ## A dependent last application
 
 [C101](../research/claims/C101.md) · [Non-lambda](FrontierResearch/LastCall.lean) · [Typing](FrontierResearch/LastCallTyping.lean) · [Cofinality](FrontierResearch/LastCallCofinal.lean) · [Telescope](FrontierResearch/LastCallNormal.lean) · [Strictness](FrontierResearch/LastCallControl.lean) · [Boundary](FrontierResearch/LastCallBoundary.lean) · [Review](../reviews/last-call.md)
