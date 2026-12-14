@@ -4195,6 +4195,29 @@
       ]
     },
     {
+      "id": "A100",
+      "title": "Applications with a changed function type",
+      "status": "completed",
+      "owner": "Codex TLCA-23 variable arguments",
+      "path": "research/approaches/A100.md",
+      "next_step": "Test sort arguments and non-lambda terms with no distinct reduct.",
+      "depends_on": [
+        "C029",
+        "C055",
+        "C068",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/VariableArgument.lean",
+        "formal/FrontierResearch/VariableArgumentDemand.lean",
+        "formal/FrontierResearch/VariableArgumentReplay.lean",
+        "formal/FrontierResearch/VariableArgumentPlan.lean"
+      ],
+      "reviews": [
+        "reviews/variable-arguments.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4803,6 +4826,34 @@
       ],
       "reviews": [
         "reviews/prefix-calls.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "Replaying an application to a variable",
+      "status": "established",
+      "owner": "Codex TLCA-23 variable arguments",
+      "path": "research/claims/C076.md",
+      "next_step": "Recover an R-typed reduct when no prepared proof or path applies, or exhibit an instance with none.",
+      "depends_on": [
+        "A100",
+        "C029",
+        "C055",
+        "C068",
+        "C075"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/VariableArgument.lean",
+        "formal/FrontierResearch/VariableArgumentDemand.lean",
+        "formal/FrontierResearch/VariableArgumentReplay.lean",
+        "formal/FrontierResearch/VariableArgumentPlan.lean",
+        "formal/FrontierResearch/VariableArgumentControl.lean",
+        "formal/FrontierResearch/VariableArgumentBoundary.lean",
+        "formal/FrontierResearch/VariableArgumentTest.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/variable-arguments.md"
       ]
     }
   ]

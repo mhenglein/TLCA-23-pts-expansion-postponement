@@ -402,6 +402,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 reduced argument
   - Next: Keep the PDF and LaTeX together. Test domain changes under products when the actual arguments are variables.
 
+- [A100: Applications with a changed function type](../research/approaches/A100.md) (completed)
+  - Owner: Codex TLCA-23 variable arguments
+  - Next: Test sort arguments and non-lambda terms with no distinct reduct.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -703,6 +707,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C075: When a reduced argument has the required type](../research/claims/C075.md) (established)
   - Owner: Codex TLCA-23 prefix calls
   - Next: Obtain a typed reduct of J with all three exclusions or rule out every typing of its reducts in an instance.
+
+- [C076: Replaying an application to a variable](../research/claims/C076.md) (established)
+  - Owner: Codex TLCA-23 variable arguments
+  - Next: Recover an R-typed reduct when no prepared proof or path applies, or exhibit an instance with none.
 
 ## Experiments
 
