@@ -390,6 +390,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 delayed trees
   - Next: Test a retained argument using its actual typing when the written domain is open.
 
+- [A097: Publish the two contraction rules](../research/approaches/A097.md) (completed)
+  - Owner: Codex TLCA-23 retained arguments
+  - Next: Preserve the LaTeX and PDF together. Test the open example under substitutions that keep the earlier variables as variables.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)

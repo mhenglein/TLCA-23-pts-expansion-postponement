@@ -4136,6 +4136,24 @@
       ]
     },
     {
+      "id": "A097",
+      "title": "Publish the two contraction rules",
+      "status": "completed",
+      "owner": "Codex TLCA-23 retained arguments",
+      "path": "research/approaches/A097.md",
+      "next_step": "Preserve the LaTeX and PDF together. Test the open example under substitutions that keep the earlier variables as variables.",
+      "depends_on": [
+        "C074"
+      ],
+      "evidence": [
+        "paper/retained-arguments.tex",
+        "output/pdf/retained-arguments.pdf"
+      ],
+      "reviews": [
+        "reviews/retained-arguments.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",

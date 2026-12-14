@@ -12,6 +12,8 @@
 
 **[Substitution for an expanded declaration](research/claims/C073.md).** If A reduces to Πz:C.h z, the old product premise can recover a typing for the copy of the argument that survives. This covers every lambda-free C in ★ and [some domains in arbitrary systems](formal/FrontierResearch/MarkedStopDomain.lean#L55-L74). [Lean](formal/FrontierResearch/MarkedStopSubst.lean#L104-L126) · [Checks](reviews/marked-stop.md)
 
+**[Two contraction rules for reduction-only typing (PDF)](output/pdf/retained-arguments.pdf)** · [Editable LaTeX](paper/retained-arguments.tex) · [Review](reviews/retained-arguments.md)
+
 **[Two rules for contracting calls](research/claims/C074.md).** They preserve the exact sort even in annotations. One permits a surviving function argument. The other checks when a piece becomes a tree of sorts after substitution. Together they handle [two expansions ending in h (z ★)](formal/FrontierResearch/DelayedTreeControl.lean#L8-L76). [Lean theorem](formal/FrontierResearch/DelayedTreeChain.lean#L55-L74) · [Review](reviews/delayed-trees.md)
 
 **Remaining gap.** In the [restricted test](research/claims/C068.md#the-two-restricted-tests), the type W of g has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term with the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [restrict the question](formal/FrontierResearch/DelayedTreeChain.lean#L122-L157) to cases where the two rules cannot expose a product from W or reach a reduct of J from the other term. The prefix and W have no size bound.
@@ -28,7 +30,7 @@ python3.12 paper/compile.py
 python3.12 scripts/check.py
 ```
 
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py one-survivor` or `python3.12 paper/compile.py seven-nodes`.
+The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For one paper use `python3.12 paper/compile.py retained-arguments` or `python3.12 paper/compile.py seven-nodes`.
 
 The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
 
@@ -46,6 +48,7 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 | Read the PDF | Editable source |
 | --- | --- |
+| [Two contraction rules for reduction-only typing](output/pdf/retained-arguments.pdf) | [LaTeX](paper/retained-arguments.tex) |
 | [Substitution with one surviving argument](output/pdf/one-survivor.pdf) | [LaTeX](paper/one-survivor.tex) |
 | [A seven-node assignment and expansion postponement](output/pdf/seven-nodes.pdf) | [LaTeX](paper/seven-nodes.tex) |
 | [A five-node test for expansion postponement](output/pdf/five-nodes.pdf) | [LaTeX](paper/five-nodes.tex) |
