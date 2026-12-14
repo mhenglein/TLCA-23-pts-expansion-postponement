@@ -74,6 +74,7 @@ import FrontierResearch.LocalBodiesControl
 import FrontierResearch.FailedReturnControl
 import FrontierResearch.LambdaInputControl
 import FrontierResearch.LiteralIdentityControl
+import FrontierResearch.NormalReturnChainControl
 namespace FrontierResearch
 open Tm
 
