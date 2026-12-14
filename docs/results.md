@@ -6,6 +6,8 @@
 
 We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
 
+**[One surviving argument](../research/claims/C073.md).** The substitution and context conclusions hold for A ↠ Πz:C.h z with C lambda-free in systems satisfying Reforms. A second proof covers domains ending in a variable, application or isolated sort in arbitrary systems. [Negative control](../formal/FrontierResearch/MarkedStopControl.lean#L108-L127) · [Scope](../reviews/marked-stop.md)
+
 **[A seven-node test](../research/claims/C070.md).** In Ω the normal result of one identity contraction tests universal EP. It can be the [unique assignment of f g](../research/claims/C071.md) even when the function already has a product type. The lower bound for sorted subjects requires Reforms. The [new substitution proof](../research/claims/C069.md) avoids sorting every change immediately. Its [limit](../research/claims/C072.md) already appears at Πf:e.h f. [Article](../paper/seven-nodes.tex) · [Checks](../reviews/seven-checks.md)
 
 **[A five-node test](../research/claims/C068.md).** The normal subject λd:e.g e in Ω tests EP for all systems. The same expression with ★ tests one-sort EP. In the second case a negative answer would give a smallest subject lacking any R type in an R-valid context. [Paper and checks](../reviews/five-nodes.md) · [Conditional minimum](../formal/FrontierResearch/SortArgumentFixed.lean#L48-L66) · [Positive class and checks](../reviews/sort-argument.md)

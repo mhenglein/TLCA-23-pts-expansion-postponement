@@ -378,6 +378,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 seven nodes
   - Next: Keep the standalone article and PDF together. Test the seven-node criteria without assuming preservation of sorting.
 
+- [A094: Tracking an argument through one surviving occurrence](../research/approaches/A094.md) (completed)
+  - Owner: Codex TLCA-23 marked stop
+  - Next: Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -667,6 +671,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C072: The cost of requiring every ordinary stop](../research/claims/C072.md) (established)
   - Owner: Codex TLCA-23 bare stop
   - Next: Replace arbitrary ordinary arguments by evidence tied to the original R derivation and check closure under later substitutions.
+
+- [C073: Substitution when one argument survives](../research/claims/C073.md) (established)
+  - Owner: Codex TLCA-23 marked stop
+  - Next: Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.
 
 ## Experiments
 

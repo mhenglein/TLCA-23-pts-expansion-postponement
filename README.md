@@ -8,6 +8,8 @@
 
 **What we proved.** It suffices to test one expression, **k (λd:e.g e)**, in [one fixed system Ω](research/claims/C024.md). Does it keep some type after [one identity contraction](research/claims/C070.md)? The same expression can be the [only type of f g](research/claims/C071.md) even when the type of f is already a product and both input types meet in one step. If [one-sort postponement](research/questions/Q014.md) fails, seven is the minimum size of an application assignment without a sort in that system. [Proof checks](reviews/seven-checks.md)
 
+**[Substitution for an expanded declaration](research/claims/C073.md).** If A reduces to Πz:C.h z, the old product premise can recover a typing for the copy of the argument that survives. This covers every lambda-free C in ★ and [some domains in arbitrary systems](formal/FrontierResearch/MarkedStopDomain.lean#L55-L74). [Lean](formal/FrontierResearch/MarkedStopSubst.lean#L104-L126) · [Checks](reviews/marked-stop.md)
+
 **Remaining gap.** In the [restricted test](research/claims/C068.md#the-two-restricted-tests), the type W of g has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term with the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? The prefix and W have no size bound.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).

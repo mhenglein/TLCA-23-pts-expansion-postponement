@@ -4071,6 +4071,32 @@
       ]
     },
     {
+      "id": "A094",
+      "title": "Tracking an argument through one surviving occurrence",
+      "status": "completed",
+      "owner": "Codex TLCA-23 marked stop",
+      "path": "research/approaches/A094.md",
+      "next_step": "Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.",
+      "depends_on": [
+        "C015",
+        "C043",
+        "C069",
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MarkedStopHide.lean",
+        "formal/FrontierResearch/MarkedStop.lean",
+        "formal/FrontierResearch/MarkedStopRead.lean",
+        "formal/FrontierResearch/MarkedStopDomain.lean",
+        "formal/FrontierResearch/MarkedStopTail.lean",
+        "formal/FrontierResearch/MarkedStopSubst.lean",
+        "formal/FrontierResearch/MarkedStopControl.lean"
+      ],
+      "reviews": [
+        "reviews/marked-stop.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4597,6 +4623,34 @@
       "reviews": [
         "reviews/bare-stop.md",
         "reviews/seven-checks.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "Substitution when one argument survives",
+      "status": "established",
+      "owner": "Codex TLCA-23 marked stop",
+      "path": "research/claims/C073.md",
+      "next_step": "Handle a surviving application of the parameter, starting with h (z ★), or explain why recovery there would imply more.",
+      "depends_on": [
+        "A094",
+        "C015",
+        "C043",
+        "C069",
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MarkedStopHide.lean",
+        "formal/FrontierResearch/MarkedStop.lean",
+        "formal/FrontierResearch/MarkedStopRead.lean",
+        "formal/FrontierResearch/MarkedStopDomain.lean",
+        "formal/FrontierResearch/MarkedStopTail.lean",
+        "formal/FrontierResearch/MarkedStopSubst.lean",
+        "formal/FrontierResearch/MarkedStopControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/marked-stop.md"
       ]
     }
   ]

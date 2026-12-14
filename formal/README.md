@@ -267,3 +267,9 @@ The result for Ω uses the fresh sort. The result for the one-sort system does n
 [Exact bare substitution](FrontierResearch/BareStop.lean) · [Why safety costs full EP](FrontierResearch/BareStopTest.lean) · [Combined checks](../reviews/seven-checks.md)
 
 The seven-node bound applies to ordinary sortings in R-valid contexts under Reforms. It applies to R application assignments by ordinary correctness. The matching witness in ★ is conditional on failure of EP there.
+
+## One surviving argument
+
+[Erased applications](FrontierResearch/MarkedStopHide.lean) · [Raw projection](FrontierResearch/MarkedStop.lean#L233-L251) · [Occurrence typing](FrontierResearch/MarkedStopRead.lean) · [Domains](FrontierResearch/MarkedStopDomain.lean) · [Assignment changes](FrontierResearch/MarkedStopTail.lean) · [Substitution and context](FrontierResearch/MarkedStopSubst.lean#L104-L126) · [Controls](FrontierResearch/MarkedStopControl.lean) · [Review](../reviews/marked-stop.md)
+
+The projection needs no typing hypothesis. The two typing conclusions assume `End P C`. They leave [Q041](../research/questions/Q041.md) open when the marked argument is itself applied in the final result.
