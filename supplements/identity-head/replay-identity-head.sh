@@ -14,7 +14,7 @@ export LEAN_PATH="$tmp"
 for name in WorldContext WorldAppend WorldProduct WorldSingle WorldSort WorldTests WorldBinder WorldSeal WorldCall WorldPath WorldObserve WorldPromotion WorldEnv WorldFundamental WorldCriterion WorldPoint WorldGraph WorldWitness; do
   lake env lean -R "$shared" -o "$tmp/$name.olean" "$shared/$name.lean"
 done
-for name in IHeadGeneric IHeadLower IHeadLift IHeadOriginal HeadAudit; do
+for name in IHeadGeneric IHeadLower IHeadLift IHeadOriginal IHeadExact IHeadStop IHeadCases IHeadDiverge IHeadFinal HeadAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v IHeadOriginal
+lake env leanchecker --fresh -v IHeadFinal
