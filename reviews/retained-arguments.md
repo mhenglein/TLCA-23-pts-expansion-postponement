@@ -39,7 +39,7 @@ The source reader checked the [revised text](https://github.com/mhenglein/TLCA-2
 
 ## A boundary in the definition
 
-The first draft described a fixed term as closed and beta normal. This is sufficient, but [Fixed](../formal/FrontierResearch/DelayedTree.lean#L33-L40) states two invariances. Every substitution and every reduction must leave the term unchanged. A contraction can reproduce its own input. For the raw term on page 2 the only redex in D₀ D₀ contracts back to D₀ D₀. The final definition includes this case. We use only the lack of a *distinct* reduct. No typing of the self-application is claimed.
+The first draft described a fixed term as closed and beta normal. This is sufficient, but [Fixed](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/e04aa3225bee9344e29e4b3ea2a16372892e5227/formal/FrontierResearch/DelayedTree.lean#L33-L40) states two invariances. Every substitution and every reduction must leave the term unchanged. A contraction can reproduce its own input. For the raw term on page 2 the only redex in D₀ D₀ contracts back to D₀ D₀. The final definition includes this case. We use only the lack of a *distinct* reduct. No typing of the self-application is claimed.
 
 ## Next question
 

@@ -4154,6 +4154,29 @@
       ]
     },
     {
+      "id": "A098",
+      "title": "Earlier variables may be renamed",
+      "status": "completed",
+      "owner": "Codex TLCA-23 prefix calls",
+      "path": "research/approaches/A098.md",
+      "next_step": "Test repairs at application sites with no path from the written domain to the argument type.",
+      "depends_on": [
+        "C011",
+        "C068",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PrefixBounds.lean",
+        "formal/FrontierResearch/DelayedTree.lean",
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/DelayedTreeTyping.lean",
+        "formal/FrontierResearch/PrefixCalls.lean"
+      ],
+      "reviews": [
+        "reviews/prefix-calls.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -4734,6 +4757,34 @@
       ],
       "reviews": [
         "reviews/delayed-trees.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "When a reduced argument has the required type",
+      "status": "established",
+      "owner": "Codex TLCA-23 prefix calls",
+      "path": "research/claims/C075.md",
+      "next_step": "Obtain a typed reduct of J with all three exclusions or rule out every typing of its reducts in an instance.",
+      "depends_on": [
+        "A098",
+        "C011",
+        "C068",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PrefixBounds.lean",
+        "formal/FrontierResearch/DelayedTree.lean",
+        "formal/FrontierResearch/DelayedTreeProjection.lean",
+        "formal/FrontierResearch/DelayedTreeTyping.lean",
+        "formal/FrontierResearch/PrefixCalls.lean",
+        "formal/FrontierResearch/PrefixMatch.lean",
+        "formal/FrontierResearch/PrefixRigid.lean",
+        "formal/FrontierResearch/PrefixControl.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/prefix-calls.md"
       ]
     }
   ]

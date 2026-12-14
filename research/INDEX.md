@@ -394,6 +394,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 retained arguments
   - Next: Preserve the LaTeX and PDF together. Test the open example under substitutions that keep the earlier variables as variables.
 
+- [A098: Earlier variables may be renamed](../research/approaches/A098.md) (completed)
+  - Owner: Codex TLCA-23 prefix calls
+  - Next: Test repairs at application sites with no path from the written domain to the argument type.
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -691,6 +695,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C074: Which calls can be contracted inside a typing?](../research/claims/C074.md) (established)
   - Owner: Codex TLCA-23 delayed trees
   - Next: Recover a typed reduct of J when both path restrictions hold, or exclude all typed reducts on one input.
+
+- [C075: When a reduced argument has the required type](../research/claims/C075.md) (established)
+  - Owner: Codex TLCA-23 prefix calls
+  - Next: Obtain a typed reduct of J with all three exclusions or rule out every typing of its reducts in an instance.
 
 ## Experiments
 

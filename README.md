@@ -16,7 +16,9 @@
 
 **[Two rules for contracting calls](research/claims/C074.md).** They preserve the exact sort even in annotations. One permits a surviving function argument. The other checks when a piece becomes a tree of sorts after substitution. Together they handle [two expansions ending in h (z ★)](formal/FrontierResearch/DelayedTreeControl.lean#L8-L76). [Lean theorem](formal/FrontierResearch/DelayedTreeChain.lean#L55-L74) · [Review](reviews/delayed-trees.md)
 
-**Remaining gap.** In the [restricted test](research/claims/C068.md#the-two-restricted-tests), the type W of g has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term with the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [restrict the question](formal/FrontierResearch/DelayedTreeChain.lean#L122-L157) to cases where the two rules cannot expose a product from W or reach a reduct of J from the other term. The prefix and W have no size bound.
+**[When a reduced argument has the required type](research/claims/C075.md).** The argument may reach a suitable type only after it reduces. The new proof allows earlier variables to stay open. [Lean](formal/FrontierResearch/PrefixMatch.lean#L9-L44) · [Example](formal/FrontierResearch/PrefixControl.lean#L95-L124) · [Review](reviews/prefix-calls.md)
+
+**Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114), including calls where a reduced argument has a matching type. The prefix and W have no size bound.
 
 **Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
 
