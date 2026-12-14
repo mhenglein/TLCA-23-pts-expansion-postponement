@@ -530,6 +530,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-23 polymorphic returns
   - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
 
+- [A132: One prescribed predicate application](../research/approaches/A132.md) (completed)
+  - Owner: Codex TLCA-23 fixed predicate
+  - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
+
 ## Claims
 
 - [C001: The replacement as printed loses an ordinary judgment](../research/claims/C001.md) (established)
@@ -951,6 +955,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C105: Substitution at polymorphic arrow trees](../research/claims/C105.md) (established)
   - Owner: Codex TLCA-23 polymorphic returns
   - Next: Can transport follow a term argument whose type is itself a supplied type parameter?
+
+- [C106: One fixed declaration and a fixed unary identity](../research/claims/C106.md) (established)
+  - Owner: Codex TLCA-23 fixed predicate
+  - Next: Can a fixed declaration capture Six on normal subjects and full EP without that restriction?
 
 ## Experiments
 

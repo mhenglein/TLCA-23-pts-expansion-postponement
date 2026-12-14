@@ -4938,6 +4938,33 @@
       ]
     },
     {
+      "id": "A132",
+      "title": "One prescribed predicate application",
+      "status": "completed",
+      "owner": "Codex TLCA-23 fixed predicate",
+      "path": "research/approaches/A132.md",
+      "next_step": "Can a fixed declaration capture Six on normal subjects and full EP without that restriction?",
+      "depends_on": [
+        "C095",
+        "C096",
+        "C103",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "research/claims/C106.md",
+        "formal/FrontierResearch/FixedPredicate.lean",
+        "formal/FrontierResearch/FixedPredicateFinal.lean",
+        "formal/FrontierResearch/FixedPredicateIdentity.lean",
+        "formal/FrontierResearch/FixedPredicateOnce.lean",
+        "formal/FrontierResearch/FixedPredicateTests.lean",
+        "formal/FrontierResearch/FixedPredicateTrack.lean"
+      ],
+      "reviews": [
+        "reviews/fixed-predicate.md"
+      ]
+    },
+    {
       "id": "C052",
       "title": "Blocked supplies and a closed product in the one-sort system",
       "status": "established",
@@ -6544,6 +6571,48 @@
       ],
       "reviews": [
         "reviews/poly-return.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "One fixed declaration and a fixed unary identity",
+      "status": "established",
+      "owner": "Codex TLCA-23 fixed predicate",
+      "path": "research/claims/C106.md",
+      "next_step": "Can a fixed declaration capture Six on normal subjects and full EP without that restriction?",
+      "depends_on": [
+        "A132",
+        "C095",
+        "C096",
+        "C103",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "research/claims/C106.md",
+        "formal/FrontierResearch/FixedPredicate.lean",
+        "formal/FrontierResearch/FixedPredicateActual.lean",
+        "formal/FrontierResearch/FixedPredicateAfter.lean",
+        "formal/FrontierResearch/FixedPredicateCriterion.lean",
+        "formal/FrontierResearch/FixedPredicateEquivalence.lean",
+        "formal/FrontierResearch/FixedPredicateExact.lean",
+        "formal/FrontierResearch/FixedPredicateFinal.lean",
+        "formal/FrontierResearch/FixedPredicateFrame.lean",
+        "formal/FrontierResearch/FixedPredicateIdentity.lean",
+        "formal/FrontierResearch/FixedPredicateLoss.lean",
+        "formal/FrontierResearch/FixedPredicateOnce.lean",
+        "formal/FrontierResearch/FixedPredicateParameters.lean",
+        "formal/FrontierResearch/FixedPredicateRecover.lean",
+        "formal/FrontierResearch/FixedPredicateShort.lean",
+        "formal/FrontierResearch/FixedPredicateSpine.lean",
+        "formal/FrontierResearch/FixedPredicateTest.lean",
+        "formal/FrontierResearch/FixedPredicateTests.lean",
+        "formal/FrontierResearch/FixedPredicateTrack.lean",
+        "formal/FrontierResearch/FixedPredicateTyping.lean",
+        "formal/FrontierResearch/FixedPredicateUnary.lean"
+      ],
+      "reviews": [
+        "reviews/fixed-predicate.md"
       ]
     }
   ]

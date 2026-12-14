@@ -1,0 +1,22 @@
+# Review of the fixed declaration and identity tests
+
+14 December 2026 · [A132](../research/approaches/A132.md) · [C106](../research/claims/C106.md) · [Issue 122](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/122)
+
+## Definitions and dependencies
+
+* The [actual order](../formal/FrontierResearch/FixedPredicate.lean) is X,F,x. The first proposal in A132 used X,x,F. J′ has exactly the displayed redex by inspection, with an Erasing.One proof for its contraction. J and K have normality proofs. In [the identity test](../formal/FrontierResearch/FixedPredicateIdentity.lean) the supplied term is λs:J.s and the arrow points from J to J′ before the change. The step occurs only in the return. Neither inhabitance of J nor uniqueness of types is used.
+* [Frame](../formal/FrontierResearch/FixedPredicateFrame.lean) takes A and Y at e and permits any sort for C. The left and right typings follow from the fields of C095 Trial, the mixed rules, and packing over the prior context. Merely inverting a product of sort e would not justify the domain sort e. The old argument (λv:A.v) z has type A by a join on the input alone. Substitution into C is exact.
+* [Track](../formal/FrontierResearch/FixedPredicateTrack.lean) quantifies over every R typing of every reduct, allowing the set of typings to be empty. It is a necessary bound on assignments. Weak-head factorization is used both at the assigned product and at a lambda exposed in the function. When the redex contracts the argument may already have reduced. Root.arg moves every copy. The partially applied fixed inhabitant is handled one binder at a time. The simpler unary identity has an additional proof at the variable input.
+* The [last application](../formal/FrontierResearch/FixedPredicateSpine.lean) uses that C is scoped under just one binder, so instantiating it by variable zero returns C. This is false for arbitrary open terms with older free variables. [Inversion](../formal/FrontierResearch/FixedPredicateTest.lean) first restores each reduced binder through ContextForce.backStep. For removing older variables the proof uses the e-sorted precursor e → M and SingleChange.dropOlder, then stripDummy. There is no general subject reduction premise for R.
+* The [converse](../formal/FrontierResearch/FixedPredicateRecover.lean) and [pointwise equivalences](../formal/FrontierResearch/FixedPredicateOnce.lean) construct an assignment from a sorted reduct. They give typability of the subject, with no promise on all its reducts. At K the section binder is literally Πx:A.F x, before reducing F x. In the sort tests tag inversion works even if the inner subject can reduce. In each negative case the single input witnesses both development losses.
+* [Tests](../formal/FrontierResearch/FixedPredicateTests.lean) has one field per equivalence. The hypotheses for the positive and negative directions come from the Ω⁺ reflection and C095, or the separate ★ results. An unrelated specification with the mixed rules has the local implications but is not claimed to satisfy the global equivalences. [Weak normalization](../formal/FrontierResearch/FixedPredicateFinal.lean) concerns the subject before substitution. When Six holds it gives an R-typed normal reduct in the new context and, after substitution, some typed reduct.
+
+## Independent review
+
+Read-only proof audit found no gap. It checked the order of binders, the actuals, the partially contracted cases, the direction of Track and the exact weak existential goal. An additional observation follows on paper from C103. If Six holds, Y and C in a lost frame cannot both have normal forms. Ordinary conversion gives a sort for C under Y, where C103's weak-context lemma would then give a sorted reduct.
+
+## Verification
+
+Proof commit `1367c00c42f66ed140e860b92627f0abbbc36061`, formal tree `9bca63e8abe1bb161e576f743b53c66c78fa6c35`. The single-worker umbrella build passed with Lean 4.33.1. Of the 108 new theorem audits, 13 use no axioms, two use propext, 87 use propext and Quot.sound, and six also use Classical.choice.
+
+Lean 4.33.1 with one worker passed `python3.12 scripts/check_formal.py`, auditing 4,383 declarations and replaying 702 local modules in a fresh kernel. No proof holes or additional axioms. Registry build and check passed. All 38 infrastructure tests passed in Python 3.12.4 via `scripts/check.py`. The issue records clean reproduction separately.

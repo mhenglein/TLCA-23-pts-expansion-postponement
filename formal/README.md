@@ -377,3 +377,9 @@ No normal form is needed to follow a failure through further requests. An applic
 [C105](../research/claims/C105.md) · [Projection](FrontierResearch/PolyReturnProject.lean) · [Multiple parameters](FrontierResearch/PolyReturnWatch.lean) · [Substitution](FrontierResearch/PolyReturnUse.lean) · [Last argument](FrontierResearch/PolyReturnBoundary.lean) · [Round six](FrontierResearch/PolyReturnSix.lean) · [Separation](FrontierResearch/PolyReturnControl.lean) · [Review](../reviews/poly-return.md)
 
 At an isolated sort e with the mixed rules, apply Tree.family and Tree.normal to transport through any two expansions of a closed tree. The finite tree grammar allows arbitrary nesting of ΠX:e and independent arrows. The more general Scheme.arrow has a separate sorting premise. Raw substitution does not decide cofinal sorting.
+
+## Fixed predicate application
+
+[C106](../research/claims/C106.md) · [Types](FrontierResearch/FixedPredicate.lean) · [Tracking](FrontierResearch/FixedPredicateTrack.lean) · [Unary identity](FrontierResearch/FixedPredicateOnce.lean) · [Tests](FrontierResearch/FixedPredicateTests.lean) · [Normal forms](FrontierResearch/FixedPredicateFinal.lean) · [Review](../reviews/fixed-predicate.md)
+
+The fields of FixedPredicate.universal and FixedPredicate.single are individual equivalences. The first declaration change uses the fixed order X,F,x. The monoSupply and monoCall fields use the same unary identity at J, with requested type J → J′.
