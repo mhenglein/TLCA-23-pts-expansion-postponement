@@ -1,11 +1,11 @@
 import Lean
-import DomainDouble
+import DomainTable
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`DomainPaths, `DomainReplay, `DomainSite, `DomainLocate, `DomainSpine, `DomainPeak, `DomainDouble] do
+  for mod in [`DomainPaths, `DomainReplay, `DomainSite, `DomainLocate, `DomainSpine, `DomainPeak, `DomainDouble, `DomainTable] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -56,3 +56,16 @@ open Lean
 #print axioms FrontierResearch.DomainLists.Gap.hit
 #print axioms FrontierResearch.DomainLists.Hit.fails
 #print axioms FrontierResearch.DomainLists.doubleCriterion
+#print axioms FrontierResearch.DomainLists.Match.rigid
+#print axioms FrontierResearch.DomainLists.ofRigid
+#print axioms FrontierResearch.DomainLists.rigid
+#print axioms FrontierResearch.DomainLists.accepts
+#print axioms FrontierResearch.DomainLists.pair
+#print axioms FrontierResearch.DomainLists.unstable
+#print axioms FrontierResearch.DomainLists.twin
+#print axioms FrontierResearch.DomainLists.incompatible
+#print axioms FrontierResearch.DomainLists.possible
+#print axioms FrontierResearch.DomainLists.noRanking
+#print axioms FrontierResearch.DomainLists.control
+#print axioms FrontierResearch.DomainLists.controlPeak
+#print axioms FrontierResearch.DomainLists.recovers

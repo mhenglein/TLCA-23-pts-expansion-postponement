@@ -8,10 +8,12 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 lake env lean --version
-lake build FrontierResearch.LambdaInputCriterion FrontierResearch.SortPaths FrontierResearch.ProductHead
+lake build FrontierResearch.LambdaInputCriterion FrontierResearch.SortPaths FrontierResearch.ProductHead FrontierResearch.PairedSort FrontierResearch.SortTransfer FrontierResearch.HeadFrame
 export LEAN_PATH="$tmp"
 lake env lean -R ../supplements/sort-recovery -o "$tmp/Recovery.olean" ../supplements/sort-recovery/Recovery.lean
-for name in DomainPaths DomainReplay DomainSite DomainLocate DomainSpine DomainPeak DomainDouble ListsAudit; do
+lake env lean -R ../supplements -o "$tmp/CloudPilot23.olean" ../supplements/CloudPilot23.lean
+lake env lean -R ../supplements/persistent-sorting -o "$tmp/CofinalSort.olean" ../supplements/persistent-sorting/CofinalSort.lean
+for name in DomainPaths DomainReplay DomainSite DomainLocate DomainSpine DomainPeak DomainDouble DomainTable ListsAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v DomainDouble
+lake env leanchecker --fresh -v DomainTable
