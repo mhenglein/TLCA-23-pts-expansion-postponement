@@ -1,11 +1,11 @@
 import Lean
-import FrozenStart
+import FrozenFinal
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch, `FrozenMark, `FrozenProject, `FrozenEnv, `FrozenCarry, `FrozenChain, `FrozenLocal, `FrozenRepeat, `FrozenPack, `FrozenStart] do
+  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch, `FrozenMark, `FrozenProject, `FrozenEnv, `FrozenCarry, `FrozenChain, `FrozenLocal, `FrozenRepeat, `FrozenPack, `FrozenStart, `FrozenCase, `FrozenActual, `FrozenFinal] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -99,3 +99,10 @@ open Lean
 #print axioms FrontierResearch.Frozen.alone
 #print axioms FrontierResearch.Frozen.onlyFirst
 #print axioms FrontierResearch.Frozen.enter
+#print axioms FrontierResearch.Frozen.failed
+#print axioms FrontierResearch.Frozen.build
+#print axioms FrontierResearch.Frozen.rigidLoss
+#print axioms FrontierResearch.Frozen.transfer
+#print axioms FrontierResearch.Frozen.interiorTest
+#print axioms FrontierResearch.Frozen.universal
+#print axioms FrontierResearch.Frozen.star
