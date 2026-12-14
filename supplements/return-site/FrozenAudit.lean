@@ -1,11 +1,11 @@
 import Lean
-import FrozenSwitch
+import FrozenChain
 
 open Lean
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch] do
+  for mod in [`FrozenChallenge, `FrozenCod, `FrozenSupply, `FrozenArrow, `FrozenSwitch, `FrozenMark, `FrozenProject, `FrozenEnv, `FrozenCarry, `FrozenChain] do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
     let names := env.header.moduleData[idx.toNat]!.constNames
     if names.isEmpty then throwError "no declarations to audit in {mod}"
@@ -43,3 +43,40 @@ open Lean
 #print axioms FrontierResearch.Frozen.lost
 #print axioms FrontierResearch.Frozen.interior
 #print axioms FrontierResearch.Frozen.excludesReturn
+#print axioms FrontierResearch.Frozen.Shift.comp
+#print axioms FrontierResearch.Frozen.Shift.lower
+#print axioms FrontierResearch.Frozen.From.start
+#print axioms FrontierResearch.Frozen.From.move
+#print axioms FrontierResearch.Frozen.From.change
+#print axioms FrontierResearch.Frozen.From.red
+#print axioms FrontierResearch.Frozen.Mark.id
+#print axioms FrontierResearch.Frozen.Mark.par
+#print axioms FrontierResearch.Frozen.Mark.red
+#print axioms FrontierResearch.Frozen.Mark.move
+#print axioms FrontierResearch.Frozen.Mark.change
+#print axioms FrontierResearch.Frozen.Mark.wk
+#print axioms FrontierResearch.Frozen.mark
+#print axioms FrontierResearch.Frozen.PairMap.up
+#print axioms FrontierResearch.Frozen.Mark.sub
+#print axioms FrontierResearch.Frozen.Mark.inst
+#print axioms FrontierResearch.Frozen.Mark.cross
+#print axioms FrontierResearch.Frozen.Mark.project
+#print axioms FrontierResearch.Frozen.Answer.cut
+#print axioms FrontierResearch.Frozen.Reply.finish
+#print axioms FrontierResearch.Frozen.Reply.sort
+#print axioms FrontierResearch.Frozen.Reply.project
+#print axioms FrontierResearch.Frozen.Reply.apply
+#print axioms FrontierResearch.Frozen.Reply.beta
+#print axioms FrontierResearch.Frozen.Env.sound
+#print axioms FrontierResearch.Frozen.Env.older
+#print axioms FrontierResearch.Frozen.Env.up
+#print axioms FrontierResearch.Frozen.initial
+#print axioms FrontierResearch.Frozen.applyCall
+#print axioms FrontierResearch.Frozen.carry
+#print axioms FrontierResearch.Frozen.preserve
+#print axioms FrontierResearch.Frozen.keepSort
+#print axioms FrontierResearch.Frozen.markFits
+#print axioms FrontierResearch.Frozen.next
+#print axioms FrontierResearch.Frozen.infinite
+#print axioms FrontierResearch.Frozen.chain
+#print axioms FrontierResearch.Frozen.kept

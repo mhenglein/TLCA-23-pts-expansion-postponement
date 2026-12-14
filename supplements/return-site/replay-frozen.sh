@@ -13,7 +13,7 @@ export LEAN_PATH="$tmp"
 for name in ReturnPack ReturnDemand ReturnIdentity ReturnMap ReturnOnly; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-for name in FrozenChallenge FrozenCod FrozenSupply FrozenArrow FrozenSwitch FrozenAudit; do
+for name in FrozenChallenge FrozenCod FrozenSupply FrozenArrow FrozenSwitch FrozenMark FrozenProject FrozenEnv FrozenCarry FrozenChain FrozenAudit; do
   lake env lean -R "$src" -o "$tmp/$name.olean" "$src/$name.lean"
 done
-lake env leanchecker --fresh -v FrozenSwitch
+lake env leanchecker --fresh -v FrozenChain
