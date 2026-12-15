@@ -184,6 +184,12 @@ retain the exact new assignment at every compatible supply
 of the locals. No preservation across arbitrary reductions
 of that instance follows.
 
+[§53](#53-a-normal-test-of-an-arbitrary-assigned-type) uses
+a closed normal declaration to recover the type of a return.
+[§54](#54-applications-with-arbitrary-returns) turns the
+product test into a rule for a finite list of handled
+arguments. The intermediate types need no cofinal sorting.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -9370,6 +9376,238 @@ at Πw:Y.B(w), joining the domain where necessary. In both
 cases the exact returned B has sort t as well as e. The
 control p→p uses only t as output. No type for t is assumed.
 
+## 53. A normal test of an arbitrary assigned type
+
+Fix any specification with the mixed rules at e as in §52.
+The previous result lets us use a **normal** test even when
+there is no known R sorting of any reduct of the type we are
+testing. This gives a way to turn any failed application of
+two handled terms into a failure at the literal e, keeping
+the argument fixed.
+
+### A single observation
+
+Let Θ ⊢D T:s. From (47) take parameters Z, their closed normal
+actuals q, locals Δ and the normal representative T′ of T.
+Define the closed normal Q and the expression O by
+
+    Q = ΠZ.ΠΔ.Πw:T′.e
+    O(v,b) = Πk:Q. k q v b .                                     (51)
+
+Here v has as many entries as Θ. The last binder in Q is legal
+even if s has no axiom, since T′:s is available in N.
+We have Q:e in R. Fix an R-valid Γ. In this section a compatible
+assignment for a term means an R assignment convertible to the
+one requested. A list requires each term at its declaration
+with the earlier inputs substituted. No reduction of the
+supplied term is allowed in this definition.
+
+**Exact test.** For any v,b in Γ the following are equivalent.
+
+* O(v,b) has any R typing.
+* O(v,b) has R sort e.
+* The list v has compatible assignments at Θ and b has one
+  at T[v].
+
+For the last implication to the second, apply k to q by domain
+joins. Continue with v and b in order. Each exposed domain
+reduces to the one requested by (47), also after substituting
+the previous actuals. Keep each codomain and obtain e. Form the
+product. Conversely invert it. Starting at the declaration Q,
+each assignment of the variable application reduces from the
+return after the written inputs so far. Indeed at each application
+invert the previous product reduction, substitute the written
+argument into the resulting codomain reduction, then compose with
+the last assignment reduction. Thus each argument assignment is
+convertible to the indicated domain. Drop k separately on each
+argument by [strengthening](../formal/FrontierResearch/Thin.lean#L118-L131).
+All these subjects are weakenings. The earlier domain comparisons
+continue to hold after renaming down. This proves the equivalence.
+
+**Cofinal test.** O(v,b) is cofinally sorted if and only if every
+entry of v handles its type in the list and b handles T[v].
+It is then cofinally sorted at e itself. In fact the reducts are
+exactly O(v′,b′) with independent reductions in v and b. The
+head stays k and Q,q are normal. Request a reduction in one
+entry at a time to prove necessity, using the exact test and a
+last assignment join. For sufficiency choose the responses to
+all requests independently. Their types stay convertible when
+the earlier entries reduce, and the exact test applies again.
+
+This recovers an assignment up to a final join. There is no
+inference here from the assignment to an R sorting of that
+assignment. That difference matters at §7.
+
+### What a positive answer at a hidden product gives
+
+Keep Z,a as in (44), locally renaming the parameters of (51)
+when needed. Let W be any additional telescope. Assume ordinary
+validity of Γ,Z,W, with ordinary b:T and T:s there. Require this
+condition on Z,W,b in Γ.
+
+    After every reduction of the declarations and b there
+    are further reductions to R-valid Γ,Z′,W′ and b′ with
+    an R assignment convertible to T.                            (52)
+
+Only Z,W move in the context. The variables keep their names.
+This is the simultaneous version of (32). There is no request
+on T and no R sorting hypothesis on it.
+
+**Theorem.** L(Z,a) is equivalent to preservation of (52) upon
+substituting a for Z, for every W,b,T as above. The conclusion
+of (52) now concerns W[a],b[a],T[a] with the same fixed Γ.
+
+In (51) take Θ to be Γ,Z,W. Use as v all its variables, in
+order. By (52) and the exact test, ΠZ.ΠW.O(v,b) is cofinally
+sorted. Indeed first take the requested reductions of the
+declarations and b. At a response, lookup gives all variables
+compatible assignments since their declarations have only
+reduced. The resulting product over W and Z can be formed at
+e. All ordinary premises of (44) hold by application and
+formation in D. Apply (44) to ΠW.O(v,b). In the result,
+ask for arbitrary reductions on W[a] and b[a]. The variable
+list for Z has become a separate copy of a. Further reductions
+of it do not affect any of the conversions. Invert a sorted
+response through W and use the exact test again. This is the
+required (52).
+
+Conversely take ΠZ.E as in (44), W empty, b=e→E and T=e.
+Inverting responses and using the dummy binder gives (52)
+with its exact assignment e. The same property after supplying
+a gives cofinal sorting of E[a] by inversion and substitution
+of e for the unused variable. This proves the theorem.
+
+We did need a D sorting of T in the forward statement to
+introduce w in Q. The proof covers every ordinary application
+return, by ordinary regularity at the function product and
+substitution at its codomain. A prescribed untyped top sort
+as T is outside this statement. The reverse direction needs
+no such sorting at the sort of E.
+
+### Control
+
+The [test](../experiments/overnight-identity-r2/observe.py)
+keeps the table, X,Y and the first projection of §52. In u:e
+take T(u)=Πl:(e→e).l u. Use Δ with u:X and represent T by
+Πl:(Y→e).l b* with b* the first changed u. The script checks
+the reduction after both closed inputs and the local variable.
+In t:e,m:T(t) supply I(e) t for u and I(T(t)) m for the last
+input of (51). The four independent choices of reduction all
+give R sort e. Giving t for both entries would require its
+assignment e to convert to a product. Giving m for both would
+require the reverse. Variable generation excludes both.
+The control exercises the exact distinction, with no inference
+of impossibility from the limited proof generator.
+
+## 54. Applications with arbitrary returns
+
+Here are consequences of §§51–53 for the fixed test in #137.
+Use the same mixed rules and R-valid Γ. A term that handles
+a type throughout this section also has that type in D. Use
+ordinary product typings with an ordinary sorting of the
+product. No cofinal sorting of a return type is implicit.
+
+**Giving arguments.** Let ΠZ.e be cofinally sorted and let a
+be an ordinary supply for Z. Then L(Z,a) is equivalent to
+
+    For any handled d:ΠZ.T, the application d a handles T[a].       (53)
+
+For necessity take b=d Z in (52), with W empty. After a request
+on the declarations use ΠZ.e to choose R-valid Z′ below the
+request. Weaken d there. Each fresh variable handles the domain
+required of it since its actual declaration reduces from that
+domain. Apply the neutral input fact of §51 to all of them,
+in order, obtaining handling of d Z at T. This answers any
+request on the body there, hence proves (52). The return T
+has an ordinary sorting by formation. By §53 we obtain (53).
+For sufficiency use T=e and test 1 of §51.
+
+**A probe that works for each individual argument.** In the
+single-input case let f handle Πx:A.B. Fix Q and O in (51) for
+Γ,x:A ⊢D B:s, using Γ also to denote its list of variables.
+The following one function works uniformly for **every**
+ordinary c:A in Γ.
+
+    d_f = λx:A. O((Γ,x), f x)         : A→e
+    d_f c handles e   iff   c handles A and f c handles B[c/x].   (54)
+
+Indeed contract at the root. The cofinal test of §53 applies
+and the variables in Γ already handle their declarations.
+This direction needs no hypothesis on A beyond ordinary sorting.
+If A is cofinally sorted then d_f handles A→e. For any reduction
+in its annotation, choose an R-sorted A′ below that request.
+Under x:A′, f x handles B by the neutral input fact. The
+observation handles e by §53. Choose an R proof at e below
+the requested body, then introduce at A′→e. If f itself is
+a lambda, one can instead use its own annotation and its body
+in (54), with B the corresponding introduction codomain.
+This version is normal for a normal lambda.
+
+In particular suppose f and c handle their types, but f c fails.
+Then f must have a lambda reduct by
+[neutral application](../formal/FrontierResearch/Spines.lean#L98-L116).
+The annotation of this lambda is cofinally sorted, by requesting
+its reductions and inverting the R responses of f. The annotation
+is convertible to A, so d_f handles A→e. The same **argument** c
+now fails with a handled function at a single literal return e.
+One can request a losing reduct of f c in just the last position
+of (51). Every later R typing would provide an assignment for
+a further reduct, contradicting the choice. The reduct in this
+test has ordinary sort e and fails both historical endings.
+
+### Supplying a function
+
+A converse direction of use is stronger. Let A be cofinally
+sorted in Γ and L((x:A),f) hold for ordinary f:A. Follow **any
+finite list of handled arguments** v in this context. At each
+step choose an ordinarily sorted product convertible to the
+current type, give the argument at its domain and continue at
+the instantiated return. Write T for the final return, A for
+the empty list. Then
+
+    f v handles T          and          L((y:T), f v) holds.     (55)
+
+Neither the intermediate return types nor T need be cofinally
+sorted. There is no condition on the list as a simultaneous
+substitution.
+
+For proof take b=x v under x:A. After any request on A choose
+an R-sorted A′ further down. In Γ,x:A′ the variable x handles
+A. Each successive application still has a neutral operator.
+It handles its type by [Spines.neutralStep](../formal/FrontierResearch/Spines.lean#L98-L116),
+using the given handling proofs weakened from Γ. This gives
+(52) for b, so §53 gives the first conclusion.
+
+If T is not cofinally sorted the second test holds vacuously
+by product inversion. Otherwise let d:T→e handle that type.
+Repeat the argument with b=d (x v). Here x v is neutral and
+handles T, hence b handles e in every chosen extension by
+the neutral **input** fact. Again (52) and §53 give handling
+of d (f v) at e. Apply (53) at the single input f v, with
+return e sufficient by §51. This gives the second conclusion.
+
+Taking the empty list in (55) shows that no separate handling
+assumption on f is needed. In the first direction a handled
+input c satisfying L((x:A),c) can be used in **every** handled
+function with domain A, even if A is not cofinally sorted.
+When cofinal sorting fails, the function must be neutral by
+the annotation argument in (54). Use neutral application. In
+(55) the
+cofinal premise at the initial type A matters to the proof.
+
+**Implication for the identity.** The simultaneous substitution
+(T:e,z:T) ↦ (H,i) satisfies (53) by (46). In contrast, a positive
+single-input test at H for i would already give all the closed
+g i tests by (53). It would even follow from the single-input
+test at H→H for I(H), by applying (55) to the handled argument i
+and using conversion. The converse of each universal claim in
+Ω⁺ or ★ follows by EP. Thus one may deliver i as a function
+argument at a variable type without deciding its use at a
+concrete type. Passing a third argument to the result of a
+merely handled function still needs justification. Taking that
+function to be i itself, followed by G,g,i, gives exactly this
+obstruction.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -9403,6 +9641,7 @@ python3.12 -B experiments/overnight-identity-r2/selector.py
 python3.12 -B experiments/overnight-identity-r2/openinput.py
 python3.12 -B experiments/overnight-identity-r2/protected.py
 python3.12 -B experiments/overnight-identity-r2/projection.py
+python3.12 -B experiments/overnight-identity-r2/observe.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
