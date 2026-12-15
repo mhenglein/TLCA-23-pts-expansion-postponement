@@ -158,6 +158,12 @@ tests the comparison on two normal projection inputs and
 on a hidden product that uses a separate handling proof
 for a nonnormalizing tower.
 
+[§47](#47-supplying-a-list-of-neutral-arguments) gives a
+direct repair when a function calls its parameter on
+neutral inputs, even at dependent types. [§48](#48-the-next-call-of-the-same-selector)
+changes just one use at a fixed selector. A second
+argument already tests the entire handling question.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -8190,6 +8196,443 @@ The remaining question is how to admit a computation that returns
 to the **very sorting still being checked**. Treating it as a
 separately solved branch would assume the missing conclusion.
 
+## 47. Supplying a list of neutral arguments
+
+This section gives a positive result for a hidden product with a
+function as input. The function can directly call its parameter on
+several arguments. A later argument's type may depend on earlier
+ones. Neither the hidden product nor those arguments need have
+normal forms. Section 48 isolates the cost of **one more** application.
+
+Use any PTS and an R-valid Γ. All the following data except the
+binder x and its body are in Γ. Take n ≥ 1 and write
+
+    P = Πu₁:A₁.…Πuₙ:Aₙ.B        C = B[a₁,…,aₙ]      S = P → C
+    q = λk:P.k a₁ … aₙ .
+
+Assume every aᵢ is neutral, meaning that it has no lambda reduct.
+Assume q handles S. In particular q need not be normal. Take X ≡ S
+and a body b ordinarily typable under x:X. Assume that whenever
+
+    X ↠ X₀     and     b ↠ b₀ ,
+
+there are X₀ ↠ X₁ and b₀ ↠ b₁ with an R proof
+
+    Γ,x:X₁ ⊢ b₁:T₁        where T₁ ≡ T                         (32)
+
+for a fixed T in Γ,x:X. There is also a sorting version in which
+T₁ is just required to be some sort, possibly different each time.
+
+**Theorem.** If C has no product reduct then b[q/x] handles T[q/x].
+In the sorting version every reduct of b[q/x] has a further
+R-sorted reduct. No condition on the number of occurrences of x
+is needed. The same conclusions hold if C has a normal form, even a
+product, subject to this extra test. In each iterate of complete
+development of b, starting with b, exclude both patterns
+
+    (x d) v       and       x (λt₁:D₁.…λtⱼ:Dⱼ.x d)   for 0 ≤ j < n.   (33)
+
+The test looks everywhere in the written term, including annotations,
+with x free. It places no such restriction on assignments or stored
+sortings. When C has no product reduct both exclusions follow
+automatically. Indeed x d has only ordinary assignments convertible
+to C by variable generation and projection of product conversion.
+The first pattern would make it a function. In the second, peel the
+j lambdas in an ordinary typing at a type convertible to P. The
+body x d would have a type convertible to a remaining product.
+Ordinary subject reduction applies at every iterate.
+
+In particular suppose W is cofinally sorted and first exposes
+Πx:X.b. Inverting sorted responses to the requests on that product
+gives the sorting version of (32). If necessary start with an
+ordinary sorting of W to type the original b. The theorem answers
+the substitution test at this product. Similarly, if λx:X.b
+handles Πx:X.T, inversion gives (32) and the conclusion gives
+handling of its call on q. In both cases the R proofs required
+by (32) compare changes **in the declaration as well as the body**.
+R validity of one declaration alone would not give these responses.
+
+The proof uses the development bounds of [C007](../research/claims/C007.md),
+the translation method of [C087](../research/claims/C087.md) and the
+endpoints of [C031](../research/claims/C031.md). The two difficulties
+are that the inserted q calls its parameter, and that a new callback
+can appear *after* asking for an R proof. We prepare only the
+calls visible at the request. The later ones can stay uncontracted.
+
+### Preparing the inputs, last first
+
+Write d for one complete development. For neutral arguments we have
+
+    d(V[a]) = (d V)[d a] .                                      (34)
+
+No substituted variable can newly put a literal lambda in function
+position in that round. This is the substitution calculation of
+[C042](../research/claims/C042.md#1-reflecting-the-head), also for
+several arguments. The same calculation holds at all later rounds.
+
+There are two consequences of handling at q.
+
+1. **C is cofinally sorted.** Given a request on C, continue it to
+   some dⁱ C. Request the corresponding reduction in B inside P and
+   all the dⁱ aⱼ in q. By (34) they give just dⁱ C on instantiation.
+   A further R typing of this lambda sorts its introduction return
+   under k. Every R assignment of the variable spine k on the new
+   inputs is below the corresponding instance of the new B. This
+   follows by inversion as in [C088 §1](../research/claims/C088.md#1-a-normal-call).
+   Hence the sorted return reduces from dⁱ C. Strengthen away k,
+   which cannot occur in this reduct.
+2. **Two lists suffice.** Start below any prescribed finite
+   developments of q. Obtain by handling an R-typed
+
+       q⁺ = λk:P⁺.k a₁⁺ … aₙ⁺       at S⁺ below S.
+
+   For active calls we can choose aᵢ⁺ ↠ cᵢ and generic reductions
+   Aᵢ ↠ Gᵢ under the earlier formal parameters such that
+
+       Γ ⊢R cᵢ : Gᵢ[c₁,…,cᵢ₋₁] .                              (35)
+
+   The list on a bare copy of q⁺ can stay unchanged. There is no
+   assumption that q⁺ keeps its typing if just that list changes.
+
+For (35) work from i=n down to 1. Keep lower bounds on progress,
+initially the requests aⱼ⁺. Request those reductions in q for all
+remaining inputs. By handling and variable-spine inversion, the new
+i-th argument cᵢ has an R assignment below Aᵢ instantiated with the
+new earlier inputs. Continue that **assignment** to an iterate of
+complete development of this instance. By (34) this is a generic
+reduct Gᵢ applied to further reducts of those earlier inputs.
+Require at least these reductions on them in the remaining steps.
+Every later change to an earlier argument can be followed by
+reduction of the i-th assignment. The term cᵢ stays fixed.
+This finite backward induction proves (35). In particular, we do
+not project a reduction in one copy of an argument to *all* its
+copies until passing to a further reduct.
+
+### Two translations on syntax
+
+For any one of the above supplies define a translation R₀ on
+expressions in Γ,x:X with additional local variables. It deletes
+x by replacing it by the chosen lambda q⁺, and otherwise acts
+structurally except at each **literal** x v. There put F₁(v).
+The following recursion defines Fᵢ, with fresh names for the
+earlier parameters already peeled from v.
+
+* For i=n+1 put Fᵢ(v)=R₀(v).
+* For i≤n, if v=λt:D.w and Gᵢ ↠ D in those earlier parameter
+  names, put Fᵢ(v)=Fᵢ₊₁(w)[cᵢ/t]. In this comparison Gᵢ is
+  weakened across x and the unrelated local variables. In particular
+  D cannot use any of them.
+* If i≤n and v=x, put Fᵢ(v)=cᵢ c₁ … cₙ cᵢ₊₁ … cₙ.
+* Otherwise put Fᵢ(v)=R₀(v) cᵢ … cₙ. Stop peeling this prefix.
+
+The special v=x case uses q⁺ applied to cᵢ. It replaces each
+aⱼ⁺ by cⱼ after that contraction. All replacements under binders
+use weakening. The recursion for a direct application visits its
+proper argument first, and the recursion for a call either removes
+a leading lambda or returns to the structural translation on that
+argument.
+
+Call this the **restricted** translation. In the **full**
+translation use the same list in both places and allow every
+leading lambda without the comparison on D. Write Hᵣ for the
+full translation using dʳ q. This notation is local to this proof.
+
+Both translations have the following raw properties for fixed data,
+writing R₀ for either one.
+
+    m[q⁺/x] ↠ R₀(m)
+    R₀(m)[R₀(v)/y] ↠ R₀(m[v/y])
+    m ↠ m′    implies    R₀(m) ↠ R₀(m′).                         (36)
+
+Here y is an additional variable, absent from the data of the supply.
+For the first property use R₀(v) cᵢ … cₙ ↠ Fᵢ(v) for i≤n, by
+contracting the chosen prefix. At x v first contract q⁺ on the
+translated argument and reduce the copies of its inputs. For
+substitution use simultaneous structural induction with the
+corresponding statement for each Fᵢ. An allowed annotation stays
+allowed as y does not occur in the weakened Gᵢ. A newly allowed
+lambda or a new occurrence of x is handled by the first calculation.
+Substitution commutes with the substitutions of the cᵢ, which use
+none of these local names. For the last property use the same
+induction on a single step. Under an allowed lambda the annotation
+can only move further down, and a previously unpeeled term may now
+allow more contractions. At an original beta redex contract and
+use the substitution property. These arguments also show that
+further reductions of the supplied terms in the **full** translation
+give a reduct, keeping the source expression fixed.
+
+### Following a request far enough
+
+For m=dʳ b we have
+
+    d(Hᵣ(m)) ↠ Hᵣ₊₁(d m).                                       (37)
+
+Prove this by induction on m and on the prefixes consumed in Fᵢ.
+At a literal x, developing its image gives the next image.
+At an ordinary redex use the induction on both parts and the
+second property in (36). At a non-redex other than x v, the
+translated operator cannot become a literal lambda unless it was
+a direct x d. Pattern (33) rules that case out. Now develop the
+two children and allow a new x v contraction if needed.
+
+For x v follow F₁. Each peeled lambda uses (34) on the result for
+its body, so we can follow the induction there. At a bare x with
+remaining inputs the new head cᵢ is neutral, so development acts
+on the components. At a stop with nonempty input list and v
+neither a lambda nor x, the translation of v cannot be a literal
+lambda. The only other possibility is v=x d after fewer than n
+leading lambdas, the second forbidden pattern. Develop the
+components and, if d v now allows more of the prefix to contract,
+do so. At the end of the list just use the structural induction.
+This proves (37) without any test on later *typing* repairs.
+
+Given an arbitrary request below b[q/x], join it with H₀(b) and
+continue to a sufficiently late complete development of H₀(b).
+By (37) its endpoint reduces further to Hᵣ(dʳ b) for some r.
+Here we use preservation of multistep reduction by complete
+development. For one parallel step M ⇒ N we have N ⇒ d M by
+the triangle property, hence d M ⇒ d N by the same property.
+
+Choose q⁺,c,G as above starting below dʳ q. Use all leading
+lambdas without a comparison, but keep the original list at bare
+copies of q⁺ and c at activated calls. This intermediate
+translation is a reduct of Hᵣ(dʳ b), by reducing the copies
+of the inputs independently in the recursion. The proof of (36)
+works with this choice because aᵢ⁺ ↠ cᵢ.
+
+In dʳ b consider every x v. For each of the first n leading
+lambdas of v, its annotation Dᵢ is convertible to the corresponding
+Aᵢ under the earlier binders. This is ordinary generation and
+projection of product conversion, since the assignment of x
+is convertible to S. Reduce Dᵢ to a common reduct with Gᵢ,
+**before** substituting for x. Do this for the outermost of
+the selected annotation positions. They are disjoint. Each
+replacement comes from Gᵢ, so no replaced annotation still
+contains x. Any selected positions inside it have disappeared.
+Elsewhere an annotation change cannot change a surrounding
+operator or expose a new leading lambda. Call the result b₀.
+By (36) for the all-allowed choice we can move the reply down
+to its translation of b₀. This is now exactly R₀(b₀) for the
+restricted translation. No beta expansion of a computed term
+is being used.
+
+Choose X₀ below both X and S⁺. In the normal-form case choose
+its return to be the normal form N of C, by reducing that field
+further. Apply (32) to X₀,b₀. The restricted translation takes
+the request further to R₀(b₁). The new calls in b₁ need not
+have prepared annotations. It remains to type this term.
+
+### Typing the restricted translation
+
+In the normal-form case we translate R judgments at their exact
+translated assignments. In the no-product case allow a change
+at the end of a product prefix as in C031. More explicitly, pick
+**for each conclusion** an endpoint Y below C with an R sort in
+Γ. Use [C031's relation](../research/claims/C031.md#2-keeping-the-new-declaration-available)
+from the translated expected type to the actual assignment, with
+Y weakened across the new local context. It keeps identical
+terms, allows a term convertible to Y to be replaced by Y,
+allows a reduction to a literal sort, and passes through product
+returns with unchanged domain. Such a Y exists by the cofinal
+sorting above and cannot reduce to a product.
+
+Here are the precise facts used from C031. The relation implies
+conversion, projects forward along a reduction of the expected
+type by lowering the actual assignment, and preserves the
+identical domain of any displayed expected product. Substitution
+for the newest local variable preserves it because the endpoint
+does not use that variable. At a previously R-sorted expected
+type, the actual side can be lowered to a related type with
+**that very sort**. This last fact uses the two-sort comparison
+of C031 and does not require functionality.
+
+Translate the judgments of the returned R proof in Γ,x:X₁,
+translating each younger declaration in order. Prove the claim
+by R induction with an R-valid translated context. At x use q⁺
+by S⁺ ↠ X₁. Other lookups are exact, including the younger ones.
+Proofs confined to Γ are unchanged. Axioms and weakening are
+immediate. For formation, the literal input sorts are exact after
+assignment reduction. For introduction use the translated product
+sorting at its exact sort. Use the endpoint from the body to
+restore its return at the required sort by C031, then carry the
+same endpoint back outside the binder. At an ordinary application
+use only the function's endpoint. The argument is typed at a
+convertible assignment. Join it with the domain, retaining the
+return. Instantiate the relation and project along the second
+reduction of (36) for the required assignment. At assignment
+reduction use (36) and project again. In the exact case these
+steps need just ordinary reductions of the assignment.
+
+At x v the induction gives R₀(v) at a type convertible to P.
+We claim F₁(v) has an R assignment convertible to C. Follow
+the finite prefix one input at a time, maintaining an assignment
+convertible to the remaining product or final return specialized
+with the inputs so far.
+
+* When stopping, apply the remaining cᵢ in order. At each product
+  join domains by (35) and leave the return alone.
+* When peeling, after the earlier substitutions the translated
+  lambda has annotation D[c₁,…,cᵢ₋₁]. By the comparison with
+  Gᵢ this annotation used no x or extra local variables. Thus
+  (35) supplies cᵢ at that exact annotation by reduction.
+  Invert the lambda's R typing and substitute cᵢ in its actual
+  body proof. Product conversion gives the required return up
+  to conversion. This works even when the annotation and the
+  product in use have different domains.
+* At a residual x with inputs left, the function is q⁺. Every
+  R assignment of q⁺ is convertible to S by lambda inversion
+  and the lookup spine of k. Consequently the current domain
+  is convertible to P and the next return to C. The term cᵢ
+  can therefore take the full list c₁,…,cₙ by domain joins,
+  giving a result at a type convertible to C. Append the
+  remaining inputs by the same rule.
+
+In the normal-form case lower that last assignment to N.
+Every assignment of the original x v was already N by the
+choice of X₀ and variable inversion, so this is exact. In the
+no-product case join the last assignment with the weakening
+of C. The common reduct comes from Γ because it reduces from
+that weakening. Continue in Γ to an R-sorted Y using cofinal
+sorting of C. Lower to its weakening. The translation of the
+original assignment of x v is convertible to Y, giving the
+required endpoint relation. This is why the argument can use
+a different Y at each call without choosing any uniform stage.
+
+The proof now types R₀(b₁) at an assignment convertible to
+T[q/x] by (36), or at the returned literal sort. A last join
+in the first case gives the requested assignment reduction.
+This completes the theorem.
+
+A one-thread Lean stdin check using the existing
+[Pair](../formal/FrontierResearch/Pair.lean) import proved
+the peeling step for arbitrary specifications. From
+R(λt:D.w):U, U ≡ Πt:A.B, R a:X and X ↠ D it obtains
+R w[a/t]:V with V ≡ B[a/t]. It uses
+[lambda generation](../formal/FrontierResearch/Repair.lean#L64-L66),
+a product join and exact substitution. The axiom report was
+`propext`, `Quot.sound`. The theorem of this section is an
+ordinary draft argument.
+
+## 48. The next call of the same selector
+
+In ★, or with the new e of Ω⁺, take the H,i,G of §1. Use
+
+    P = e→G       S = P→G       q = λk:P.k e .
+
+Here q is closed, normal and has exact R type S. In §47 the
+argument e is neutral, n=1 and C=G is a normal product. Since
+P and G are distinct normal types, x (x d) is impossible in any
+ordinary reduct under x:S. Indeed the inner x d has type G up to
+conversion and the outer call requires P. So **just the first
+pattern** in (33) needs checking. In particular if the source
+body is normal, the test only inspects its syntax once.
+
+**Positive direction.** For any b with (32) at X=S, ordinary
+typing and no (x d) v in the indicated developments, §47 gives
+handling of b[q/x]. An R proof of a normal body under x:S gives
+(32) immediately. This includes proofs using x with two inputs
+inside **computed assignments**. Only their required R typings
+are used in the restricted translation. For example, under x:S
+and with a normal d:P take
+
+    Πk:(Πt:G.e→t i). Πl:((e→((x d) i))→e). l (λu:e.k (x d) e) .
+
+Here the type of the final inner call can be (x d) i.
+This displayed term would violate the guard through the annotation
+of l, even though the displayed lambda alone would pass it.
+One may instead use just λu:e.k (x d) e in a context with k
+older than x. The extra use of x is then only in its assignment.
+For instance take d=λv:e.g with g as below, and weaken it.
+The declaration of k has sort e since t i:e under t:G.
+The lambda has R type e→((x d) i) there. No part of §47
+asserts that this assignment handles its own sorting.
+
+**Sharpness for handling.** Keeping this **same q and same S**,
+allow one occurrence of the excluded pattern. For each closed
+normal g of R type G put
+
+    D = λv:e.g        b = x D i
+    V = (λx:S.Πw:e.b) q          ⇝   Πw:e.q D i .                (38)
+
+There is one x and it has two arguments. All operands in the
+generic body are normal. D:P, x D:G and b:e use only R. The
+products and the outer lambda use e:e and (e,e,e). Hence V:e
+and even its first product have R sort e. The latter uses exact
+substitution. The exposed body reduces to g i in two steps.
+The following statements are equivalent for this g.
+
+1. V handles e.
+2. Its first product handles e.
+3. g i handles e.
+
+Use invariance of handling to compare V to Πw:e.g i. For 3 to 1
+weaken the returned R sorting and form the product. For 1 to 3
+ask for any reduction of the body and invert a sorted response.
+The domain is literally e. Discharge w by e. The returned
+body reduct also has D sort e by ordinary subject reduction.
+Hence its R sort must be e by the one-sort table or the
+[Joint isolation argument of C099](../research/claims/C099.md).
+Here one needs the two typings of the **body**. The output sort
+of the product alone would not determine its second input in Ω⁺.
+
+By §1 even the particular g's supplied by the normal projection
+certificates suffice for the universal question in Ω⁺ and
+separately for ★. For the converse, EP and ordinary subject
+reduction give exact R:e at each reduct of each g i. At that
+literal target both allowed endings require an R proof at e.
+Conversely a request with no answer gives a D-typed reduct
+at e with no R proof at e, excluding both endings. This concerns
+handling, **not** absence of every R typing of the first product
+in (38). It adds no solution to the printed question.
+
+### Checks on the two directions
+
+The [selector check](../experiments/overnight-identity-r2/selector.py)
+uses the following small instance in ★. Here I is the identity at e.
+
+    a = I e          u:ΠT:e.T         h:e→a
+    P = Πw:e.(w→w)→w                 q = λk:P.k a h
+    x:P→a            D = λw:a.λz:(I w→w).z (u w)
+    b = (λf:P.x f) D .
+
+Both inputs are neutral. The assignment e→a of h is a reduct of
+a→a. But w→w is normal, so **no** earlier reduction of that
+generic domain gives this mixed instance when w is replaced by a.
+Continuing to e→e and taking e in the first slot solves (35).
+The control keeps a at a bare q while using e at an active call.
+It checks the translation on eight reducts of b, all twelve
+single steps between them and the development comparison. Both
+annotations of D have to change before the two calls can be
+peeled at the indicated templates. The script constructs selected
+positive R proofs, using only joins for application domains.
+
+For a nonnormalizing version, independently of the finite search,
+add F:e→e to the older context. Replace the last w of P by
+B(w)=F (w→T₀), for T₀ the §4 identity tower. Use
+C=B(a), q with this new P, and replace the terminal z (u w)
+in D by u (B(w)). The calls k a h and x D still type by
+domain joins. The same argument works at any reduct of q
+or after independent reductions of the declarations and b
+in (32), with a small qualification about the tower. First
+continue each affected copy to an R-sorted reduct by §4.
+Their convertible assignments suffice at applications. In D
+the application of u yields exactly the written B(w) with
+its chosen tower copy, so the introduction can use that
+sorted assignment. In b a surviving call to x always has
+the return from x's current declaration, which itself has
+an R sort after repairing its tower. Thus (32) holds at C
+and q handles P→C. The variable F prevents a product at C.
+The tower prevents a normal form there. This illustrates
+why a normal-form hypothesis on C in the first case would
+be restrictive.
+
+For a negative control on (37), take g=λt:H.t e e in (38).
+The full translation of the normal b is g i. Developing it gives
+i e e, which cannot reduce back to g i. Thus (37) fails even
+on a normal, ordinarily typed source when the second call is
+allowed. The checker still obtains R sort e at all six reducts
+of q D i. A failed comparison gives no loss of typing.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -8219,6 +8662,7 @@ python3.12 -B experiments/overnight-identity-r2/nested.py
 python3.12 -B experiments/overnight-identity-r2/concealed.py
 python3.12 -B experiments/overnight-identity-r2/signed.py
 python3.12 -B experiments/overnight-identity-r2/views.py
+python3.12 -B experiments/overnight-identity-r2/selector.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
