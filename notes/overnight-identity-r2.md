@@ -264,6 +264,11 @@ argument can fail. [§78](#78-reading-both-tests-on-the-same-arguments)
 gives an exact comparison on every handled argument
 under each of the three failure hypotheses.
 
+[§§79–81](#79-descent-through-hidden-products) exclude an infinite
+chain of first returns through local hidden products. In ★ any trap
+must repeatedly apply a supplied head to an argument from outside its
+code. A multivalued table can also force a change before introduction.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -13759,6 +13764,402 @@ assignment, as (98) demonstrates. The paired tests
 make this distinction explicit. They do not yet let
 one move such a request back into a joint template.
 
+## 79. Descent through hidden products
+
+**Question.** Could a failed request in §7 keep passing to
+another one just by exposing more products of declarations?
+Here is an obstruction for arbitrary tables. It uses no bound
+on the number of products, head steps, binders, or uses of an
+argument. The relevant step is the one in a
+[C081 plan](../research/claims/C081.md). A plan must sort the
+written subject. At each introduction λx:A.b it uses an
+ordinary sorting of the assigned type B of b, recording B
+at that sort as a further request. It can reduce assignments.
+It cannot reduce subjects.
+
+Here and below, expose products by weak-head reduction only.
+Take the first Π, instantiate its codomain at the **written**
+argument and repeat as necessary. Take no step after the
+last instantiation. I call this the first return. For a variable
+alone it is its declaration. All assignments by plans to a
+variable spine reduce from its first return. Indeed each
+product used by a plan reduces from the first exposed product,
+by [factorization](../formal/FrontierResearch/TwinStream.lean#L41-L49).
+Project the codomain reduction and substitute the unchanged
+argument. Ordinary typing guarantees that each required
+product is reachable. Use ordinary generation, product
+injectivity for conversion, confluence and head standardization
+as in [C068](../research/claims/C068.md#which-product-is-relevant).
+In particular this is true on the *open* spine, whenever it is
+ordinarily typable there.
+
+### Recording where a return came from
+
+Start with one finite ordinary context and one ordinarily
+typable term. Take all occurrences in its declarations in
+order, then all occurrences in the term. Number children
+before their parent, putting a binder domain before the
+whole body. The declaration of every variable occurrence
+has a smaller number, even under further binders. Every
+occurrence has some ordinary typing in its own original
+scope by generation and context validity. This initial
+syntax is the source.
+
+Represent an expression by a closure (s,ρ). Here s is a
+source occurrence. For each variable in its original scope
+keep either a supplied closure or a variable still in scope.
+The latter must have **exactly** its original declaration
+instantiated at the preceding entries of ρ. Different fresh
+copies are allowed. Additional intervening declarations are
+allowed. Supplied closures already refer to the ambient
+context, so substitutions are simultaneous. They need only
+be finite trees, possibly shared. Read the result literally
+with capture avoided. Weakening and fresh names cost nothing.
+
+Let i be the number of s. Use vectors of naturals indexed by
+the finite source, compared lexicographically from the *largest*
+index down. Write εᵢ for the ith unit vector. Put
+
+    w(s,ρ) = max({0} ∪ {w(a) | a supplied in ρ}) + εᵢ .         (102)
+
+Use ordinary componentwise addition. Include unused supplied
+entries too. Every child with the inherited environment has
+smaller weight, extending under a binder by a fresh variable.
+Every supplied entry itself has smaller weight.
+
+**Assembly bound.** Any finite closure made from source
+positions strictly before i with the old supplied entries
+as intact leaves has weight less than (102). Indeed on
+each branch the sum of new units has zero entries at i
+and above. Compare first on those coordinates with the
+maximum in (102), then use the extra unit at i. Taking
+the largest of finitely many branches preserves the bound.
+There is no uniform size bound on this new tree.
+
+### Jump at a variable spine
+
+Select a variable spine in the expression. Follow the
+recorded representation down to its root, entering an
+image when the **whole** selected occurrence is inside
+that image. Suppose the applications down to its head
+and the head variable itself are written in the resulting
+code, with that variable still a variable at its declaration.
+Arguments may contain any supplied entries.
+
+**The first return has a representation of strictly
+smaller weight than the starting expression.** Perform
+the exposure on the original open spine. All its required
+products already exist there. A head step remains a head
+step under substitution, and its final Π stays a Π.
+Instantiation commutes with the closing substitution.
+Thus this gives the literal first return on the actual
+spine, including all redexes left inside the product.
+
+For the size claim work with the original declaration
+and the original arguments. They all precede the spine.
+To compute a head step, push the pending arguments as
+closures, open a written lambda in its own environment
+with its parameter supplied by the next argument, and
+follow a supplied entry on lookup. To project a product
+do the same opening on the codomain. These operations
+read back as the indicated head contractions and
+instantiations. In the open computation the initial
+parameters are variables. Fill their slots only at the
+end. Consequently all new code positions are earlier
+and no old supplied entry has to be opened. This is
+exactly the assembly bound. A bare substituted variable
+can first be followed to its actual variable occurrence.
+
+In particular any spine referring to a binder **inside
+the expression** qualifies when the binder and spine are
+in a single piece of code. A fresh binder cannot be
+captured by an image supplied to that piece. The same
+argument covers earlier declarations, even with arguments
+using the most recent local variable. It does not assume
+that the declaration is a visible product.
+
+**Example excluded.** In ★ put
+
+    B(W,L) = Πv:W.Πk:((e→L)→e). k (λd:e.v e).
+
+There is no sequence of closed Wⱼ,Lⱼ with the initial
+B(W₀,L₀) ordinarily sorted and
+
+    Wⱼ ⇀* Πz:e.Cⱼ,    Cⱼ[e/z] = B(Wⱼ₊₁,Lⱼ₊₁)                (103)
+
+for every j. The written Lⱼ need not be the first return.
+In the next frame v is bound locally and the entire route
+from that binder to the head v is written in its code.
+If the frame itself is an image, enter it first.
+A substituted piece strictly inside the frame cannot
+contain this bound v. Jump at v e. Equation (103) would
+give infinite strict descent in a fixed finite
+lexicographic order. More generally the rest of the
+frame is irrelevant, provided the initial term is
+ordinarily typable and each selected spine refers to
+a binder inside its frame.
+
+If the equality only requires Cⱼ[e/z] to **reduce** to
+the next frame, the lookup example of [§4](#4-examples-and-attempts-to-falsify-the-test)
+does this indefinitely. Use Wⱼ=e→Tⱼ and Lⱼ=Tⱼ with the
+next index of the [Barthe–Coquand construction](../research/claims/C018.md#a-loop-with-a-visible-identity).
+The first return is Tⱼ. Opening the next frame requires
+extra contractions there. So arbitrary reduction after a
+jump would invalidate the descent.
+
+## 80. Which plans must leave that descent?
+
+This gives a necessary condition on failure, even with
+nonnormal requests. We need the exact body of an introduction,
+which may itself contain lambdas or redexes.
+
+### A first assignment
+
+Follow the path in [§8](#8-can-the-assignment-escape-from-the-argument).
+At a variable start with its declaration. At a sort or
+product start with its assigned sort. On the way back out,
+a lambda puts a Π around the result with the written domain.
+At application expose the first product of the result and
+instantiate its codomain at the written argument. Denote
+the result by P(b). The terminal sort, when needed, is
+the one in the chosen derivation. There is no reduction
+of b. In particular P((λx:A.x) u) is A.
+
+For every ordinary derivation of b:T this calculation exists
+and P(b) ≡ T. For a plan assigning T one has P(b) ↠ T.
+Use induction through ordinary generation for the former
+and induction on the plan for the latter. A lambda gives
+product congruence. At an ordinary application the preceding
+result is convertible to the required Π. Head exposure then
+gives convertible codomains and substitution preserves
+conversion. For a plan use first-product factorization
+as in §79. A final assignment reduction composes. Axiom
+and product choices need only be retained at the terminal
+of the path. This is a statement about shape. In a
+multivalued table P(b) need not allow the product rule
+used to introduce a lambda.
+
+### Tracking the assignment
+
+A result can now consist of new leading Π binders with
+closure domains and a final closure or literal sort.
+Give it the maximum of its component weights, using 0
+for a new sort. The new Π nodes alone introduce no lambda.
+Any lambda to be visited next is in a component. Its
+context includes the preceding binders, with their actual
+domains. Start each inspection at the code which contains
+the selected lambda, entering images on the way.
+
+At an application on the path push its argument. At a
+lambda with an argument pending, match that argument with
+the binder. At a lambda with none pending record a new
+leading Π. Here matching is a record of the substitutions
+on the **assignment** when unwinding. It does not replace
+a variable by a term on the path in the subject. At a
+variable still in scope, use the declaration. In particular
+a binder matched on this walk still gives its declaration.
+At a terminal sort or product no arguments can be left.
+
+If the path ends at a slot supplied by an earlier jump,
+check the length of the pending list.
+
+* With an empty list, continue this calculation on the
+  supplied closure in its own scope. All locally matched
+  substitutions fix it and its free declarations. Restore
+  any new leading Πs outside it.
+* With a nonempty list, call this a **crossing**. The
+  supplied expression is asked to take an argument from
+  outside its own code. Stop the descent test there.
+
+**If there is no crossing, P(b) has strictly smaller
+weight than the component containing λx:A.b.**
+For a path ending at a variable in scope do the calculation
+in the original open code and then fill the old slots.
+This works under all the matched lambdas. Indeed the
+assignment of a lambda starts with the written Π, so
+popping an application at that Π simply substitutes in its
+codomain. Any further exposure commutes with the closing
+substitution as in §79. All required exposures in the
+open calculation exist by the ordinary typing of the
+original body. If the path ends at a sort or product,
+the only effect of changing its assigned sort is at the
+terminal leaf. No product can be projected from that
+leaf. Every new domain comes from a proper subterm of
+the selected lambda. Projections use only earlier
+declarations, earlier arguments and their subterms.
+The assembly bound applies separately to each component.
+For the empty-list case recurse on the strictly smaller
+image. Use the same calculation there with the root
+of the image as bound. The
+surrounding domains still satisfy the original strict
+bound. This proves the assertion. The calculation does
+not need sort uniqueness at any point.
+
+There is a second way to pass the test even at a crossing.
+Compute P on the original body, keeping supplied slots
+as variables, then fill the answer. If the plan uses
+**this very expression** for the recorded request,
+the same assembly proof gives descent. In particular
+a plan for a supplied head at its exact instantiated
+declaration can follow the open spine. At each application
+reduce only the domain to meet the actual argument's
+assignment as in §8, provided the argument has a plan at
+a compatible type. No claim is made that such head plans
+are always available.
+
+### The obstruction
+
+Take any trap of [C081](../research/claims/C081.md) and
+start at any of its members, with its context and subject
+as fresh source. At a request choose a plan at its exact
+sort. Such a plan exists by ordinary coverage. Select
+a listed request still in the trap. When one of the
+descent tests above succeeds, retain that representation
+of the next request. Otherwise start afresh there with
+its actual ordinary context and subject. No hidden
+derivation has been assumed at a listed request. The
+ordinary premises of the plan give the new source typing.
+
+**On every infinite continuation there must be infinitely
+many restarts.** A final source would give an infinite
+descent by (102). At each restart, after the open test
+also fails, one of the following is necessary.
+
+1. The body path crosses into an image with arguments
+   pending.
+2. The recorded assignment is a proper reduct of P(b)
+   for the plan on that body.
+
+At a non-crossing site the unreduced assignment would
+pass directly. More strongly, among representations
+reached from any one starting member by these strict
+descents while staying in the trap, take one of least
+weight. **Every** plan there lists a trapped request
+and **no** trapped entry in any such plan passes a
+descent test. This last formulation needs no choice
+of an infinite sequence.
+
+In functional tables, and separately in tables with
+a product rule for every pair of input sorts, we can
+exclude case 2 as a reason to restart. Choose plans
+which always record P(b) itself. Here is the existence
+argument. Given a D typing, induct on the subject using
+generation to build a plan at P convertible to the
+given assignment. At a sort target reduce the assignment
+to that sort if required. At applications expose the
+first Π and join just the domains. At products obtain
+the exact prescribed input sorts. At λx:A.b let the
+ordinary premises use A:p and b:B with B:q. The body
+plan gives b:P in D by soundness, with P ≡ B. If P is
+a literal sort, B reduces to it, giving P:q by ordinary
+subject reduction. Otherwise correctness of types gives
+P:q′. In a [functional table](../formal/FrontierResearch/Uniqueness.lean#L66-L76)
+a common reduct of P and B has both sorts, so q′=q by
+uniqueness. With all pairs allowed use q′ directly.
+In either case record the request at the indicated sort
+and return Πx:A.P. This proves the construction, including
+when the top target is a sort. It uses no R subject
+reduction.
+
+Thus in ★ a failure forces a path on which positive
+crossings keep recurring even with this fixed choice
+of assignments. Literal local spines, declarations
+of earlier variables and zero-argument changes cannot
+alone sustain that path. In Ω⁺ the second alternative
+must also be investigated. If §7 has a first failed
+site, its changed-context body assignment V with the
+chosen rule is already a request in the canonical trap
+of C081. Start the argument there. At every trapped sort
+the two historical endings require the same exact R
+typing, since the target has no proper reduct. This
+concerns the [historical problem](../research/problem.md);
+the printed orientation has its separate answer in
+[C001](../research/claims/C001.md).
+
+## 81. Two limits of the descent
+
+### Different first returns in ★
+
+Write τ(A,b)=Πk:((e→A)→e).k (λd:e.b) as before. Let
+
+    S   = (λz:e.z) e
+    L   = ΠT:e.Πx:T.S
+    Y   = ΠT:e.Πx:T.(λz:T.e) x
+    V   = Πf:L.τ(e,f L f)
+    Γ   = v:V, y:Y
+    m   = λd:e.v y .
+
+All the required judgments have R proofs. Indeed S:e,
+L:e and Y:e, and L and Y both reduce to ΠT:e.Πx:T.e.
+For f:L the first return of f L f is S. Thus the
+dummy lambda can use e→S, lowering its assignment to
+e→e for the consumer. This gives V:e. The first return
+of v y is τ(e,y L y). Here the inner lambda can use
+e→((λz:L.e)y), lowering its assignment for the same
+consumer. This gives the needed sorting and m has type
+e→τ(e,y L y).
+
+The crossing is at the two arguments to the supplied y.
+The actual first return (λz:L.e)y does not reduce to S,
+nor S to it. In particular no plan on y L y can give
+the open prediction S. A shared reduct e exists, but
+choosing it changes the request.
+
+Even the weight can go up. In the source Γ,m number
+the template τ(e,f L f) by i, the body of Y after both
+products by j and the occurrence of y in v y by k.
+They satisfy i < j < k. The first request has weight
+εₖ + εᵢ. At the crossing, projecting Y with x supplied
+by that same y gives weight at least εₖ + εⱼ, even if
+one drops the intermediate alias at f. This concerns
+the indicated construction of closures. It is not a
+lower bound on every representation of the expression.
+
+### A shortening forced by the sort table
+
+Take distinct sorts r,D,d,s,p,q,u,v, just the axioms
+
+    r:r, D:d, s:p, s:q, p:p, q:q
+
+and the rules
+
+    (r,p,u), (d,q,v), (v,r,u), (r,r,u).
+
+Let W=(λx:r.s) r. This has sort p and reduces to s.
+It has **no** ordinary sort q. In the inner lambda
+the assigned type of s is convertible to p or q.
+If it is convertible to q, its sorting would also
+sort q by ordinary subject reduction. Only q:q is
+available, and (r,q,−) is absent. In the p case the
+application result is convertible to p, so it cannot
+be q. This argument includes final conversions and
+changes of product representative.
+
+Set U=Πy:D.s. In the R-valid context z:W,k:U→r
+the expression k (λy:D.z) has sort r. To form the
+inner lambda the first assignment W for z must be
+shortened. Its only other possibility in a plan is
+s. The rule (d,q,v) then applies. The change really
+occurs in an exact sort question. One can even append
+a variable declared at the whole expression and use
+this variable as body with rule (r,r,u), giving a
+request of the form in C081. Adding the fresh mixed
+rules of Ω⁺ to a copy of this finite example supplies
+no new sorting of W or D, so does not repair the
+unshortened choice.
+
+[Finite checks](../experiments/overnight-identity-r2/crossing.py)
+give positive R trees for three successive local frames
+and for the crossing, compare the complete small reduction
+cones, and find positions 32,40,45. They also check the
+two R choices at z and formation after shortening.
+The examples refute arguments for dropping the two
+exceptions without another step. Neither is a trap.
+The next question is whether a crossing can keep
+returning a live argument on which a later sorting
+depends, even after choosing the assignments to avoid
+that recurrence.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -13805,6 +14206,7 @@ python3.12 -B experiments/overnight-identity-r2/scope.py
 python3.12 -B experiments/overnight-identity-r2/localpair.py
 python3.12 -B experiments/overnight-identity-r2/hiddenpair.py
 python3.12 -B experiments/overnight-identity-r2/onehidden.py
+python3.12 -B experiments/overnight-identity-r2/crossing.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
