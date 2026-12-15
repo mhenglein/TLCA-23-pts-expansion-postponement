@@ -100,6 +100,11 @@ normal functions at the fixed identity differ at one leaf.
 Their first products have R sort e. The question is whether
 they can share any R-typable reduct.
 
+[§35](#35-a-marker-in-one-fixed-declaration) keeps the
+marker in a single fixed annotation. It can never be
+copied. The hidden product changes by one closed step
+elsewhere. Both ways of erasing the marker matter.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -5618,6 +5623,226 @@ data excluding all of them. A counterexample would have to
 lose the ability to type **every** route that erases u.
 The first product itself always succeeds.
 
+## 35. A marker in one fixed declaration
+
+The input of §34 may duplicate its marker many times.
+Here is a different test of historical EP where **every
+reduct has at most one occurrence**. It is directly a test
+of the five-node lambda in §7's change of context. The
+operator of the hidden product need not be normal. This
+last distinction matters when comparing with §34.
+
+Work again with e:e and both mixed rules. Use Ω⁺ for
+the universal question and ★ separately for EP in ★.
+Take [C106](../research/claims/C106.md)'s J, J′, D, D₀
+and actual a, writing J[t] with a hole under the binders.
+
+    J[t] = ΠX:e.ΠF:X→e.Πx:X.F t
+    J = J[x]          J′ = J[(λv:X.v) x]
+    D = J→J′          D₀ = J→J         a = λs:J.s
+
+In u:e use the following fixed types and closed term.
+
+    L(u) = J → J[((λv:X.λw:e.v) x) u]
+    L₁(u) = J → J[(λw:e.x) u]
+    j = (λr:D.r) a .
+
+L(u) → L₁(u) → D₀ is the entire reduction graph. The
+first step uses x at its exact type X. Only the second
+step discards u. Each declaration has R sort e by direct
+formation. We have a:D₀ and j:D in R. In the latter
+derivation reduce the input alone of D→D to D₀.
+The step j → a is fixed, closed, and independent of
+every term to be tested.
+
+### The test
+
+Vary only b(h), with no other free variable. Require
+the following two R proofs.
+
+    h:D ⊢R b(h):e             u:e,h:L(u) ⊢R b(h):e .
+
+It suffices to allow **one occurrence of h**. Define
+
+    V(u) = (λh:L(u). e→b(h)) j       T = e→b(j)
+    W(u) = (λh:L(u). e→b(h)) a       N = b(a) .
+
+Both declarations have R sort e. At the final application
+lower both inputs to D₀, keeping the common result e.
+The step V(u) → W(u) contracts j, away from u. The
+first products by head reduction are T and e→N,
+respectively. We have T:e in R by exact substitution
+for h:D. In particular V(u) has a **typed** u-free reduct
+after one step. W(u) has a u-free reduct after one step,
+and it has ordinary sort e. Neither root supplies a
+marker to b. While the root survives, u can occur only
+in the displayed annotation, hence at most once.
+
+**Pointwise equivalence.** For every such b, the
+following are equivalent.
+
+1. Some reduct of N has any R type in the empty context.
+2. Some u-free reduct of W(u) has any R type in u:e.
+3. In u:e,y:W(u), the term λd:e.y e has any R type.
+4. The ordinary judgment u:e,y:W(u) ⊢ λd:e.y e : T
+   has a historical ending.
+
+The same lambda has R type T in u:e,y:V(u), by exposing
+the first product and using T's sorting. This gives the
+ordinary judgment in 4 by ordinary context conversion.
+In fact y e still has R type N on the W side. Thus §7
+tests precisely whether this return can be sorted. The
+variable and application are successful on both sides.
+
+**Proof.** By ordinary subject reduction N and each of
+its reducts have ordinary sort e. So in 1 any R typing
+gives an R sort s by [someSort](../formal/FrontierResearch/ProductHead.lean#L51-L58).
+For such a reduct n, form e→n by (e,s,e). This proves 2
+and licenses the new lambda at e→n. Now T ↠ e→n
+since j → a. T has R sort e even in this context.
+Thus the sort premise of the historical final expansion
+in 4 is available. Either permitted ending in 4 gives 3.
+
+From 3 invert the introduction including its formation
+proof. Every assignment to y e reduces from N by
+[C068](../research/claims/C068.md#which-product-is-relevant).
+The formation proof sorts such an assignment. Remove
+the unused declarations d,y,u by [strengthening for
+reducts](../formal/FrontierResearch/Thin.lean#L116-L128).
+This gives 1.
+
+For 2 it is important to include the route **retaining**
+the application. Here is the general argument. Suppose
+
+    (λh:A.c) q ↠ n                 Γ ⊢R n:U .
+
+Assume for every retained decomposition
+n = (λh:A′.c′) q′ with A ↠ A′ and q ↠ q′ that
+Γ ⊢R q′:A′ **exactly**. Then c[q/h] has a reduct with
+R type U, either n itself or the result of one root
+contraction on n. Indeed, if the root was contracted,
+all steps before that contraction on c and q can also
+be made after substitution. In the retained case
+application and lambda inversion give c′:B in R under
+h:A′ and B[q′/h] ↠ U. Use the exact hypothesis, substitute
+and lower the resulting assignment to U. Again c′[q′/h]
+reduces from c[q/h]. No subject reduction in R was
+assumed.
+
+For W(u) every such A′ must equal D₀ by the three-state
+graph and absence of u. Also q′ = a by normality, with
+the required R type. Hence a reduct of e→N has R type U.
+Invert the product and strengthen as above to get 1.
+This proves the equivalence. It also shows that in 2
+one can require the **literal R sort e** by the proof of
+1 ⇒ 2.
+
+### Why the two open proofs do not weaken the question
+
+Assume EP fails. Use the frame and loss in
+[C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types).
+They supply closed A,Y of R sort e with A ≡ Y and
+x:A ⊢R C:t with no R-sorted reduct of C under x:Y.
+Write
+
+    F = λx:A.e→C             m(h) = λs:J.λz:Y.λd:e.h s A F z e
+    p = (λv:A.v) z           pᵤ = ((λv:A.λw:e.v) z) u
+    B(q) = Πs:J.Πz:Y.e→C[q/x]
+    b(h) = Πk:((e→B(p))→e). k (λd:e.m(h)) .
+
+In B the z in q is bound. Keep **p** in the written
+checker for both proofs. The first proof and loss of
+all R sorts for all reducts of b(a) are exactly
+[C106's unary construction](../formal/FrontierResearch/FixedPredicateOnce.lean).
+Since each such reduct has ordinary sort e, someSort
+excludes every R type. Hence 1 fails.
+
+For the second proof give pᵤ type A. Reduce the input
+of A→e→A and the assignment of z to a join of A,Y,
+retaining e→A as the output. Then apply to u. This
+gives C[pᵤ/x]:t by exact substitution and B(pᵤ):e
+by the mixed rules. The prefix h s A F z has assignment
+F pᵤ, reducing to e→C[pᵤ/x]. Thus m(h):B(pᵤ) in R.
+The dummy lambda has type e→B(pᵤ). This and k's domain
+e→B(p) reduce to e→B(z). Lower **only** the input
+on k's side. No sorting of B(z) is needed. This proves
+the second sorting of the exact b. In particular all the
+difference in this proof is in assignments and their
+sortings. The checker itself mentions h once and omits u.
+
+Conversely EP gives 4 on every input, or gives the
+literal R sort e at the ordinary N:e since no final
+expansion can start from a different type there. This
+and the construction prove the claimed reduction in
+the two settings above. The [printed rule](../research/claims/C001.md)
+is separate.
+
+### Why two steps in the declaration matter
+
+**One-step bound.** In any PTS, let Γ,u:U ⊢R A:s.
+Suppose u occurs in A, A has just one redex including
+annotations, and contracting it makes A u-free. Then
+that redex has an unused parameter. In particular its
+contraction is allowed by [C074](../research/claims/C074.md).
+Thus in the test above, if L(u) is replaced by such a
+declaration of sort e reducing to D₀, the answer is
+always positive. Transfer the second proof of b to
+h:D₀ by C074, retaining sort e. Substitute a and
+remove u.
+
+To prove the bound, write the redex (λv:P.r) t with
+fresh v. If v occurs free in r, erasure requires that
+both r and t omit u. Then u occurs in P alone. All
+binders on the path to the redex whose scope contains
+it have u-free domains. Their declarations, and Γ,
+are stable in the sense of §3. Invert along this path
+to an R typing of the redex, using the body of each
+enclosing lambda at its actual declaration. Application
+and introduction inversion give an R assignment of t
+below P. This assignment omits u by §3, since t uses
+only stable variables. But P is normal by the single
+redex hypothesis. This is a contradiction.
+
+For L(u) the **second** step is of the safe kind. In
+the failure construction even a sorting of a reduct
+of b under h:L₁(u) would give one under h:D₀ by C074.
+Substitute a and remove u to contradict failure of 1.
+Thus the difficulty is already at the **first** step,
+where x is passed at exactly X. The variable u has
+not yet disappeared. The bound concerns the annotation,
+not the number of redexes in b or the whole application.
+
+### Checks and remaining question
+
+Lean 4.33.1 on stdin with [the earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+accepted `keep35` with exactly `propext` and `Quot.sound`
+reported. It checks the general retained-or-contracted
+argument at **the same U**, assuming exact typing of
+each retained argument at its written domain. This
+does not certify the marker construction or EP.
+
+[one.py](../experiments/overnight-identity-r2/one.py)
+uses C(x) = x e, first with A = Y = e→e, then with
+A = ((λw:e.w) e)→e and Y = (λw:e.w→e) e. The latter
+domains meet only after reductions on both sides.
+It checks selected R proofs, both first products and
+all u-free reducts of W in these finite examples.
+There are 2 retained and 4 contracted in the first
+case, 48 and 96 in the second. All retained roots
+contract into the predicted set. It also checks the
+alternative j with L(e) in place of D. In general that
+alternative needs only the second open proof, by exact
+substitution u := e. Neither finite case is a loss.
+
+**Next test.** Can an R proof with the second open
+premise be transported through the first declaration
+step by using the fact that b omits u? A positive
+answer allowing even one R-sorted reduct suffices.
+For the displayed checker one must handle the return
+C[pᵤ/x]. After that step the return contains
+(λw:e.z) u, which no longer has the old assignment A
+merely by joining the domains.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -5638,6 +5863,7 @@ python3.12 -B experiments/overnight-identity-r2/dummy.py
 python3.12 -B experiments/overnight-identity-r2/bracket.py
 python3.12 -B experiments/overnight-identity-r2/shared.py
 python3.12 -B experiments/overnight-identity-r2/marked.py
+python3.12 -B experiments/overnight-identity-r2/one.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
