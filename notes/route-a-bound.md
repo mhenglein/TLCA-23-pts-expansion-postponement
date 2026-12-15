@@ -73,12 +73,37 @@ Both U and T step to e→M(i) by erasing the annotation. Hence f always has the 
 
 Thus even with a fixed normal subject pattern and a known short join, exact reachability can encode halting in ★. Take t(v)=e and fix p,q to halt. In the instance without OK supplied by EP failure, fix q to diverge instead. Every positive instance then needs the last expansion through an **unsorted** common assignment. A computable bound on the length from the body of U to the first usable introduction type on positive instances would decide halting. Follow the retained first domain to project a path of at most that length erasing x from S(p̄,x), and search the finite tree to that depth. Retention excludes such erasure for a nonhalting p. If OK holds, one step to M(i) always suffices. This is a conditional obstruction. We have no negative t and no unconditional bound for this last test.
 
+## Forcing an entire argument to survive
+
+Here is an alternative proof of the clock property for the three tests. It works with arbitrary open inputs, even functions. No special factorization of the recursive supply is needed.
+
+**Raw criterion.** Count the applications on the left edge of a term, so f u v has at least two. Write B(a) for capture-free substitution for free x in B(x). Suppose B(x) has reducts U x with this count unbounded. Then for every a, every reduct of B(a) contains a whole reduct of a, up to shifts under binders.
+
+* A [parallel round](../formal/FrontierResearch/Beta.lean#L103-L110) can remove at most one application on that edge. Only the innermost application there can have a literal lambda as function. The others use congruence, keeping the last argument up to reduction. There is no such bound for arbitrary nesting. Even six nested erasers L can disappear together.
+* Suppose first that each reduct of a contains a fresh free y. For any k-round path from B(a), choose a reduct U[a/x] a of depth greater than k by substitution. [Tile the parallel diamonds](../formal/FrontierResearch/Beta.lean#L212-L218) to a common reduct, using k rounds from this deep term. Its last argument must still be a reduct of a, hence contains y. A reduction cannot add free names, so the original k-round endpoint contains y.
+* For general a mark each inserted copy. Keep the mark on any internal reduct, even after a step at its root. External steps transport, copy or erase whole marks. If a marked lambda is applied across its boundary, drop that mark on contraction. Marks remain disjoint. Fresh binders avoid the free names of a, so substituting at such a binder cannot insert anything into a mark.
+* Simulate each marked u by λz:y.u z with fresh z,y. Internal steps occur in u, external steps transport the wrappers, and a boundary contraction takes two steps, first removing the wrapper. If no whole mark remained, this would give a y-free reduct of B(λz:y.a z). But every reduct of the wrapper retains y in its annotation. Apply the previous case. This simulation uses only raw syntax.
+
+**Typed clock.** Keep the [original Boolean computation test H](route-a-data.md#a-computation-that-keeps-its-input-until-it-stops). Put K = ΠX:e.X→X, l = λX:e.λz:X.z. Use the [C018 loop](../research/claims/C018.md#a-loop-with-a-visible-identity) at N→N→K→C with
+
+    F(g) = λp:N.λn:N.λu:K.λa:e. H p n e e (u C (g p (succ n) (u K l)) a)
+    Wⱼ ↠ F(Wⱼ₊₁)                 S(p,a) = W₀ p 0̄ l a.
+
+The new result type is closed, normal and sorted at e. The same loop typing applies since u K l has type K and u C consumes the next partial call of type C. Set u₀=l, uⱼ₊₁=uⱼ K l. Each uⱼ reduces to l. Use a numeral for p and normalize the counter to the next numeral between calls. On a false test, reduce the selector alone, reaching
+
+    uⱼ C (Wⱼ₊₁ p (succ n) uⱼ₊₁) a .
+
+Keep uⱼ₊₁ untouched in the argument. The left edge has length 2j+3. Reducing the leading identities gives the next call. Thus perpetual false tests give the raw criterion with a=x, and a first true test gives e. This proves retention also for this choice of S. For the step bound itself, project copies of the closed product c to x as [before](route-a-data.md#a-computation-that-keeps-its-input-until-it-stops).
+
+**The 27 bounded prefixes.** For the original clock used in the experiment, all 27 have r=0. The control H 0̄ n e e x reaches x in 12 head steps for arbitrary n,x. Its zero test selects false without inspecting n. [C018](../research/claims/C018.md#a-loop-with-a-visible-identity) exposes the handler in 6+2j steps including its application to the next call. The three clock binders and these 12 steps take Wⱼ 0̄ n C to Wⱼ₊₁ 0̄ (succ n) C in 21+2j head steps total. Iteration is infinite. By [head simulation](../research/claims/C029.md#3-reaching-the-product-despite-arbitrary-extra-steps) a reduction to e would give a finite head path to e. In the simulation the only final match for e after initial head steps is e itself. So the third clock blocks the exact answer on all 27. Their final expansions work.
+
 ## Checks and limits
 
 Run `python3.12 -B experiments/route-a-closure/bound.py` (Python 3.12.5, deterministic).
 
 * Two steppers and complete finite assignment sets check the first example for n = 0…16 and both expansion-only controls. On 310 raw inputs through five nodes, every one of 954 annotation states matched the three displayed possibilities, counting repetitions. In the t(v)=e control the two gates have 12 common reducts. Even an untypable input e e is discarded by the root, so such an input alone is no certificate.
-* Reuse the [finite clock control](route-a-data.md#falsification) on nine positive predicates and four triples each. Both normal subjects have historical endings in every two-sort table with the two e clauses. Of 36 clock paths, nine reached the exact target. The other 27 are UNKNOWN after 80 head steps per clock. The control uses a finite stopping test. It does not run a universal halting predicate.
+* Reuse the [finite clock control](route-a-data.md#falsification) on nine positive predicates and four triples each. Both normal subjects have historical endings in every two-sort table with the two e clauses. Of 36 clock paths, nine reached the exact target. The 80-step search alone leaves 27 UNKNOWN. The open calculation above settles them separately. The control uses a finite stopping test. It does not run a universal halting predicate.
+* At stages 0…5 check both clocks with the counter and last argument open. Over raw inputs through nine nodes check 268,104 parallel pairs, including reflexive ones. On templates through seven nodes with four replacements compare 28,065 one-step outputs against the wrapper simulation. Of these, 2,960 needed two steps. No typing premise in these raw checks.
 * For the actual loss search use [C018](../research/claims/C018.md) at D₀→e. Under the recursive g and v:D₀ try the M pattern with v for h, a varying sort for the dummy domain, and g v, r→g v, g v→r or g v→g v in place of b(v), with the corresponding change to c₀. Plug in the loop once. Check the resulting predicate under v:D₀ first. Whenever it has R sort e, test G(d), then test the closed M(i) and the open M(h) under h:Y, both at e. At a literal target the two historical endings coincide.
 * Use all 1,024 eligible two-sort tables and 1,024 cyclic samples each for three and four sorts from [hunt.py](../experiments/route-a-closure/hunt.py) (seed 230136 + number of sorts). An initial four-candidate limit per lambda left 50 predicate checks unresolved. At 16, all 36,864 trials finished, 35,140 met the premise and all 70,280 endpoint checks succeeded. Limits are 40,000 typing queries per predicate, 96 head steps in the batch checker, 24,000 nodes per bounded term and 5,000 states per finite cone.
 

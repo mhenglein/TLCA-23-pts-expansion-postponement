@@ -7,7 +7,7 @@ from audit import Literal, ref
 from beta import head_step, lift, steps
 from challenge import raw
 from checker import check_term, support
-from data import N, W, WithJoins, numeral
+from data import G, H, N, P, SUCC, W, WithJoins, numeral
 from dependency import CAST, D, I, J, Y, programs
 from hunt import tables
 from loops import S as E, app, arr, lam, loop, pi, x, y, z, w
@@ -152,6 +152,132 @@ def recursive(n):
             yield under(op, supply)[2]
 
 
+@lru_cache(8192)
+def par(t):
+    if len(t) == 2:
+        return frozenset((t,))
+    op, f, a = t
+    out = {(op, g, b) for g in par(f) for b in par(a)}
+    if op == '@' and f[0] == 'lam':
+        out.update(under(g, b) for g in par(f[2]) for b in par(a))
+    return frozenset(out)
+
+
+def depth(t):
+    n = 0
+    while t[0] == '@':
+        t = t[1]
+        n += 1
+    return n
+
+
+def falsify():
+    counts = Counter()
+    # Arbitrary nesting has no such lower bound.
+    t = x
+    for _ in range(6):
+        t = erase(t)
+    assert E in par(t)
+    for n in (1, 3, 5, 7, 9):
+        for t in raw(n, 1):
+            d = depth(t)
+            for u in par(t):
+                counts['parallel'] += 1
+                if u != t:
+                    counts['steps'] += 1
+                assert depth(u) >= d - 1
+                if d >= 2:
+                    assert u[0] == '@' and u[2] in par(t[2])
+                    counts['last'] += 1
+    return counts
+
+
+def wrappers():
+    # The fresh y of the proof can be a fresh literal in this raw test.
+    tag = ('s', 1)
+    counts = Counter()
+
+    def decode(t, depth=0):
+        if len(t) == 2:
+            return None if t == tag else t
+        op, a, b = t
+        if op == 'lam' and a == tag:
+            if b[0] != '@' or b[2] != x:
+                return None
+            result = under(b[1], E)
+            return result if lift(result) == b[1] and result in allowed(depth) else None
+        left = decode(a, depth)
+        right = decode(b, depth + (op != '@'))
+        return None if left is None or right is None else (op, left, right)
+
+    # Include an open replacement and a reducible lambda. Use the independent
+    # stepper to find the one- or two-step simulations, including under binders.
+    for value in (lam(E, x), lam(E, y), lam(E, app(lam(E, x), x)), app(lam(E, x), lam(E, y))):
+        reducts = cone(value)
+
+        def allowed(level):
+            return {lift(u, level) for u in reducts}
+
+        wrap = lam(tag, app(lift(value), x))
+        for n in (1, 3, 5, 7):
+            for t in raw(n, 1):
+                plain, marked = under(t, value), under(t, wrap)
+                assert decode(marked) == plain
+                first = set(ref['steps'](marked))
+                out = set(steps(plain))
+                both = out - {decode(v) for v in first}
+                if both:
+                    assert both <= {decode(w) for v in first for w in ref['steps'](v)}
+                counts['one_or_two'] += len(out)
+                counts['two_needed'] += len(both)
+    assert counts['two_needed']
+    return counts
+
+
+# Accumulate pending arguments in a polymorphic identity.
+ID_TYPE = pi(E, arr(x, x))
+ID = lam(E, lam(x, x))
+LONG = arr(N, arr(N, arr(ID_TYPE, C)))
+# g,p,n,u,a with indices 4,3,2,1,0.
+NEXT = app(('v', 4), w, app(SUCC, z), app(y, ID_TYPE, ID))
+STEP = lam(N, lam(N, lam(ID_TYPE, lam(E, app(H, w, z, E, E, app(y, C, NEXT, x))))))
+
+
+def path(t, k):
+    for _ in range(k):
+        v = head_step(t)
+        assert v is not None and v == head_step(t, ref['beta'])
+        t = v
+    return t
+
+
+def open_clock():
+    assert path(app(H, numeral(0), y, E, E, x), 12) == x
+    q = WithJoins(1, [3], cap=4, queries=40000)
+    for t, ty in ((ID, ID_TYPE), (loop(STEP, result=LONG), LONG)):
+        assert q.infer((), t).types.get(ty)
+    assert q.infer((LONG,), STEP).types.get(LONG)
+    u = ID
+    counts = Counter()
+    for j in range(6):
+        # On the original clock keep both the counter y and the last input x open.
+        t = app(loop(G, j, result=P), numeral(0), y, x)
+        want = app(loop(G, j+1, result=P), numeral(0), app(SUCC, y), x)
+        assert path(t, 21 + 2*j) == want
+        counts['old'] += 1
+        # The longer clock leaves an unbounded number of pending arguments.
+        raw_start = app(loop(STEP, j, result=LONG), numeral(0), y, u, x)
+        v = app(u, ID_TYPE, ID)
+        fn = app(loop(STEP, j+1, result=LONG), numeral(0), app(SUCC, y), v)
+        pending = app(u, C, fn, x)
+        assert path(raw_start, 22 + 2*j) == pending
+        assert depth(pending) == 2*j + 3
+        assert path(pending, 2*j + 2) == app(fn, x)
+        u = v
+        counts['new'] += 1
+    return counts
+
+
 @lru_cache(64)
 def prefix(v):
     for _ in range(80):
@@ -232,5 +358,6 @@ def search(n):
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('enable assertions')
-    print(json.dumps(dict(finite=small(), loops=clocks(),
+    print(json.dumps(dict(finite=small(), loops=clocks(), open_clock=open_clock(),
+                          spine=falsify(), wrappers=wrappers(),
                           tables={n: search(n) for n in (2, 3, 4)}), sort_keys=True))
