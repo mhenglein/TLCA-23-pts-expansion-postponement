@@ -170,6 +170,13 @@ The function is normal, with just one use of p:H. An open
 normal argument carries every local variable exactly once.
 Their declarations need not have normal forms.
 
+[§50](#50-a-function-at-a-generic-type) allows function
+inputs when the generic declaration cannot expose a product.
+[§51](#51-giving-the-list-and-accepting-the-list) relates
+a list to a single function that supplies it. For a fixed pair
+of closed normal functions, one order of the inputs is safe.
+Reversing two of them tests all of historical EP.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -8818,6 +8825,322 @@ of h l a b implies U[b] ↠ T. The axiom report for this lemma was
 `propext`, `Quot.sound`. The construction and both equivalences
 are draft mathematical arguments.
 
+## 50. A function at a generic type
+
+**Extension of §47 to function arguments.** Work in any PTS.
+Use all the hypotheses there for either conclusion except the
+neutrality of the list. Assume also ordinary typings of P at
+a sort and q at S in Γ. Replace neutrality by the following
+condition, separately for each i.
+
+    If Aᵢ has a product reduct in its generic prefix,
+    then aᵢ has no lambda reduct.                                (42)
+
+In particular aᵢ can be a function, even when its assignment
+after the earlier inputs is a product. Only the **generic**
+declaration matters. The condition applies to the whole
+telescope, with no order or length bound.
+
+### Proof
+
+An ordinarily typed expression cannot contain a call to a free
+variable whose declaration has no product reduct. Otherwise
+application and variable generation at that occurrence would
+give a product convertible to a weakening of the declaration.
+Join at a product, then undo the weakening. The argument covers
+occurrences in annotations and under further binders, and it
+applies again after any ordinary reduction.
+
+Consequently (34) still holds for simultaneous substitution into
+**ordinarily typed** expressions in the generic prefix. The only
+new root contraction that substitution can add to one complete
+development is at an operator that was a variable and is now a
+literal lambda. This is ruled out by (42) and the preceding
+observation. An old root contraction uses the substitution law.
+Iterate using ordinary subject reduction of the generic expression
+and neutrality of all reducts of the other images. This proves
+(34) for each Aᵢ and B in §47, hence all the preparation of
+the inputs, including (35).
+
+Here are the extra details needed at (37). The raw comparisons
+(36) do not require neutrality. Use the **full** translation in
+(37). On a direct call x v peel the longest prefix of at most n
+lambdas of v, say j, leaving w. Let c be the current list of
+images, given by the chosen developments of q. Write L for
+the full translation at this stage. Before plugging any of
+these j arguments, the ordinary type of each peeled variable tᵢ
+is convertible to Aᵢ. This follows by generation at x, product
+comparison and then generation down the lambdas. It stays true
+when replacing x by the current q image. In particular L(w)
+is ordinarily typed in the substituted context by (36), exact
+ordinary substitution and ordinary subject reduction. Its
+context still contains t₁,…,tⱼ as **variables**.
+
+* If j=n or w is not x, the answer of the recursion is
+  L(w)[c₁,…,cⱼ] applied to the remaining list. By (42) the
+  substitution of these j images commutes with development
+  on L(w). Indeed each tᵢ that can be called still has a
+  type convertible to its generic Aᵢ. Apply the induction
+  hypothesis to w.
+* With j<n and w different from x, the head L(w)[c₁,…,cⱼ]
+  of the remaining applications cannot be a lambda. Before
+  substitution, w is neither a lambda nor a direct x d by
+  (33). The translation is structural at its root. The one
+  extra possibility is w=tᵢ. This would give tᵢ a product
+  type already **before** supplying the prefix, hence cᵢ
+  is neutral by (42). Thus development acts on the separate
+  components. If more lambdas become available on the right,
+  contract them there as in §47.
+* With j<n and w=x the answer has head cⱼ₊₁. Here the
+  remaining product before supplying the prefix is convertible
+  to S. Its first domain Aⱼ₊₁ is therefore convertible to P,
+  itself a product since n≥1. Hence cⱼ₊₁ is neutral too.
+
+These cases give (37). No assumption about heads in a later
+R proof is needed. Preparation of the annotations, the
+restricted translation and the R induction in §47 now apply
+unchanged. This proves both versions, including exact handling
+at a prescribed type when (32) is supplied.
+
+A single-thread Lean stdin test proved the typed version of
+(34) in every PTS. Given D(m:T), require a non-lambda image
+for every lookup with a product reduct. Then
+d(mσ)=(d m)[dσ]. This one-step lemma requires no typing of
+the images and permits lambda reducts of an image provided
+it is currently a non-lambda in those positions. It uses
+[ordinary generation](../formal/FrontierResearch/Uniqueness.lean#L10-L46)
+and the calculation of [devSub](../formal/FrontierResearch/NormalReturnShape.lean#L81-L111).
+The axiom report was `propext`, `Quot.sound`. The extension
+of (37) and the full theorem are ordinary proofs.
+
+### Exchange the last two inputs
+
+In Ω⁺ or ★ set
+
+    P = ΠT:e.T→H→e               S = P→e
+    q₀ = λk:P.k H i h            q₁ = λk:P.k H h i               (43)
+
+in the one-variable context h:H. Both are normal with R type
+S by exact application. For q₀, (42) holds. The generic
+declaration of the second input is T. The third input h
+stays neutral. Thus §47 gives cofinal sorting after supplying
+q₀ to **any** hidden product in that test. There is no guard
+(33) to check since the return is e.
+
+The same universal sorting conclusion for q₁ in this same
+context is equivalent to historical EP, with the usual choice
+between universal EP and EP in ★. In the forward direction
+use any closed normal g:G of §1 and put
+
+    d = λT:e.λz:T.g              b = x d           x:S .
+
+Here d:P. The generic product Πx:S.b is normal and has R sort e.
+The instance q₁ d reduces to g i. An R-sorted response to any
+request below g i can be strengthened past h, or one can supply
+i exactly for h. Its sort is e by the ordinary typing at e and
+[C099](../research/claims/C099.md) or the single-sort table.
+This gives the handling test of §1. One can also first hide the
+body as (λx:S.Πu:e.b) q₁ as in (38). Conversely EP gives the
+sorting conclusion by ordinary substitution, ordinary subject
+reduction and the two historical endings at a sort.
+
+For a control keep the same P but let the last body in d be
+λu:H.(λj:H.j e e) u. The first development exposes u e e.
+For q₁, (37) now asks a proper reduct of i e e to reduce
+back to i e e. With q₀ the corresponding head h stays put.
+The [script](../experiments/overnight-identity-r2/protected.py)
+also keeps z in a return Πf:T→e.f z, and repeats both runs
+with H in the argument list delayed to I(e) H. Across these
+two example bodies it checks 14 and 16 distinct substituted
+terms for the two original lists, 27 and 29 after delay. All
+receive R sort e. The failure concerns the comparison of
+developments only.
+
+## 51. Giving the list and accepting the list
+
+Assume e:e and the mixed rules, in any PTS. Use an R-valid
+base Γ, a finite telescope Z making Γ,Z ordinary valid, and
+a list a in Γ giving an ordinary substitution for Z. Its entries
+need have no R typings. Put
+
+    P = ΠZ.e              S = P→e              q = λk:P.k a .
+
+A list after an operator denotes successive applications.
+For clarity take Z nonempty. Consider the assertion
+
+    L(Z,a)    For every E ordinarily sorted in Γ,Z,
+              cofinal R sorting of ΠZ.E in Γ implies
+              cofinal R sorting of E[a] in Γ.                     (44)
+
+Only some sort is required at each answer. Valid convertible
+declarations give the same test by ordinary context conversion
+and invariance of cofinal sorting under conversion.
+
+**Theorem.** The list and its function q satisfy
+
+    L(Z,a)    iff    L((x:S),q).                                  (45)
+
+If P is cofinally sorted, the following are also equivalent to (44).
+
+1. For every d:P in D that handles P, q d handles e.
+2. For every f:S→e in D that handles S→e, f q handles e.
+
+All contexts in the two quantifiers are exactly Γ. No upper
+or lower test on the functions is needed. The result lets us
+move a question about a hidden product from the function to its
+arguments or back. In particular it allows functions as entries
+of the list. A consequence below gives **two fixed closed
+normal functions** that differ only by a permutation of inputs.
+
+### Proof of (45)
+
+Cofinal sorting of ΠZ.E implies that of P. After any request
+on the declarations get an R-sorted response for ΠZ.E and
+peel its products to obtain an R-valid further telescope.
+Close e over it with the mixed rules. Conversely this ability
+to find an R-valid telescope below any request follows from
+cofinal sorting of P. The same condition is equivalent to
+cofinal sorting of S by product inversion and formation.
+If it fails both conditions in (45) hold vacuously on their
+respective tests. Assume it holds.
+
+Suppose first that (44) holds. Let Πx:S.b meet the premise
+of the unary test. In Γ,Z use
+
+    r = λk:P.k Z            E = e→b[r/x] .
+
+Here k Z uses just the variables of Z. This E has a D sort.
+We show that ΠZ.E is cofinally sorted. Given a request,
+choose an R-valid Z′ below the requested declarations using
+P. In Γ,Z′ the very same r has ordinary type S and handles S.
+For any reduction inside r, the only changes are to the
+annotation P. Continue it to an R-sorted ΠZ″.e. Supply the
+variables of Z′ in order to k by joining domains. At each
+step the two declarations reduce from the same one in Z.
+This returns e, giving the lambda at (ΠZ″.e)→e in R.
+
+Weaken the original product test on b to Γ,Z′. Cofinality
+survives weakening because any reduction out of a weakening
+lifts from the original expression. By §47 at r on these
+neutral inputs, b[r/x] is cofinally sorted there. This gives
+a reply to the body part of our request on ΠZ.E. Wrap with
+the unused e binder and close over Z′, using the mixed rules.
+Apply (44). We get cofinal sorting of e→b[q/x]. Invert a
+response at any requested body and substitute e for the
+unused variable. This proves the unary test.
+
+Conversely let ΠZ.E meet the premise of (44) and put
+
+    d = λZ.e→E              b = x d    under x:S .
+
+Then d:P in D and d handles P. Indeed any request on d can
+be made on ΠZ.E. Invert its R-sorted response and use the
+mixed rules to sort the last e→E′ at e. Rebuild the lambdas
+at the corresponding reduct of P. Thus Πx:S.b is cofinally
+sorted. On a request choose an R-sorted P′→e for x and an
+R-typed d′ at P″ independently. Join P′ with P″ for the
+application, keeping e as return. The unary test gives
+cofinal sorting of q d, which reduces to e→E[a].
+Remove the unused binder as before. This proves (45).
+
+### Proof for the two application tests
+
+We use one fact about a neutral input. Suppose f and a are
+ordinary at Πx:X.B and X respectively and handle those types.
+If a has no lambda reduct then f a handles B[a/x]. If f also
+has no lambda reduct, repair the two components and join their
+domains. Otherwise take a lambda reduct λx:Y.w of f. Ordinary
+generation gives Y ≡ X. A reduction request on w[a/x] can
+be continued to (dⁿ w)[dⁿ a/x] by (34), writing d here for
+complete development. Repair dⁿ a and join its assignment
+with Y at Y₀. Now ask handling of f at λx:Y₀.dⁿ w. Invert
+the returned R lambda typing. Its annotation is below Y₀,
+so the chosen argument can be substituted exactly. Its body
+assignment after substitution is convertible to B[a/x] by
+product comparison and the reductions of a. Join once at the
+end. This proves the fact since handling is invariant under
+conversion.
+
+Assume (44) and let d:P handle P. In any R-valid Z′ reducing
+from Z, d applied to those variables handles e. Weaken d
+and apply the fact successively. Each variable has an R
+assignment below the required declaration. Thus
+
+    ΠZ.Πk:(e→e). k (d Z)
+
+is cofinally sorted. As in the forward proof above, first
+repair the declarations using P, then solve the request on
+d Z there. Apply (44) to get cofinal sorting of
+Πk:(e→e). k (d a). Since k has normal declaration, inversion
+forces an R proof at **exactly e** for the argument of k.
+Remove k, for instance by supplying I(e). This gives handling
+of d a, hence of q d. No uniqueness of sorts was used.
+
+For the converse take d=λZ.e→E from the reverse proof of
+(45). Test 1 gives handling of q d, hence (44). This establishes
+test 1 for any list. Apply it to the one-entry list q at S.
+Its test asks for handling of (λk:S→e.k q) f, equivalently
+of f q. Use (45) and cofinal sorting of S→e. This gives test 2.
+
+### Composition and the closed comparison
+
+If L(Z,a) and L(W[a],c) hold, so does L((Z,W),(a,c)) for
+ordinary data as in (44). First put an unused e binder around
+the final body E in ΠZ.ΠW.E. This preserves cofinal sorting
+by inverting responses and reclosing at sort e. Also ΠW.(e→E)
+now has a D sort in Γ,Z. Apply the two assertions in order
+and remove the dummy binder. This argument works even if the
+original rules would prevent forming ΠW.E at the original
+declarations.
+
+When A handles e, v handles A and both have those ordinary
+typings, we always have
+
+    L((T:e,z:T),(A,v)) .                                         (46)
+
+Indeed neither generic declaration exposes a product. For a
+request on E[A,v], the typed (34) of §50 lets us continue to
+(dⁿ E)[dⁿ A,dⁿ v]. First repair v. Then repair A below both
+the prescribed development and the returned assignment of v
+using a join. This gives exact R images for T,z. A response
+to the request on the generic E uses the original declarations
+since they are normal. Substitute exactly. This proves (46)
+even if v can expose lambdas of unbounded complexity.
+
+In Ω⁺ or ★ now take **closed** terms in the empty base.
+
+    D = G→e                   c = λg:G.g i         j = λg:G.e
+    P = ΠT:e.T→D→e            S = P→e
+    q₀ = λk:P.k D c j         q₁ = λk:P.k D j c .
+
+Both functions are normal and have R type S. For q₀, (46)
+handles D,c. The last argument j passes
+[C087 Ready](../research/claims/C087.md) since it has normal
+annotation and returns a constant. By composition and (45),
+q₀ passes the unary test and **both** application tests.
+In particular every handled d:P yields handling of q₀ d,
+and every handled f:S→e yields handling of f q₀.
+
+For q₁ each of these three conclusions is equivalent to the
+corresponding historical EP. To see necessity use test 1 on
+
+    d_g = λT:e.λz:T.λu:D.u g
+
+for a closed normal g:G of §1. This is normal with R type P.
+After five head contractions q₁ d_g reaches g i. Thus the
+tests recover the whole handling question. Conversely EP
+gives the two application tests by ordinary typing and
+subject reduction at e. The same argument with one entry
+shows that **c alone** at D would already test all of EP,
+since c g contracts to g i. In q₀ the generic z:T can hold
+this very c without passing that test on c alone.
+
+The [closed controls](../experiments/overnight-identity-r2/protected.py)
+take g=λt:H.t e e. They check the five-step paths to e
+and g i respectively. The full reduction graphs have six
+and nine vertices, all at e in R. This example checks the
+positions and the typings. It supplies no failing loop.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -8849,6 +9172,7 @@ python3.12 -B experiments/overnight-identity-r2/signed.py
 python3.12 -B experiments/overnight-identity-r2/views.py
 python3.12 -B experiments/overnight-identity-r2/selector.py
 python3.12 -B experiments/overnight-identity-r2/openinput.py
+python3.12 -B experiments/overnight-identity-r2/protected.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
