@@ -148,6 +148,16 @@ gives a second finite test at a hidden product. Each
 application constrains two sets of possible arguments.
 Either of two parity checks can suffice.
 
+[§45](#45-comparing-only-the-changes-of-type)
+separates uses of a product by the labels of its inputs.
+It also proves a limit on the two graph tests. Used
+alone, they imply weak normalization.
+
+[§46](#46-two-labels-at-the-hidden-product)
+tests the comparison on two normal projection inputs and
+on a hidden product that uses a separate handling proof
+for a nonnormalizing tower.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -7911,6 +7921,275 @@ both a multivalued system and a nonnormalizing input already settled
 by §4. A pair of odd returns means **unknown**. Extra identifications
 can turn a success into that answer.
 
+## 45. Comparing only the changes of type
+
+In §44 the test on u H i failed because it compared different
+uses of a polymorphic function. Here is a test with **no comparisons**
+for that example. It allows an assignment to depend on which
+argument a function receives. The last part proves a limitation
+that applies to every choice of labels.
+
+### A rule for a given derivation
+
+Keep the candidates of §44. Choose a nonempty finite set of labels.
+Assign an expression a label by these rules.
+
+* Assign labels to variables in the environment and fix a label for
+  each sort.
+* At application use a fixed function of the two labels.
+* At a binder use a fixed function of the domain label and the
+  table of body labels for **all** choices on the bound variable.
+  Use separate functions for lambda and product if desired.
+
+For each sort and each ordered pair of labels choose a candidate.
+Give a variable both a label and an arbitrary candidate. Define
+the interpretation [M] of an expression as a candidate.
+
+* At a variable use its chosen candidate and at a sort its fixed one.
+  At a lambda use ⊤.
+* At f a use the chosen candidate of the ordered pair of labels
+  of f and a, before computing the application's own label.
+* At Πx:A.B use
+
+      [A] ⇒ meet of [B] over all pairs (label,candidate) for x.
+
+There is no circularity. The lattice of §44 was defined on syntax,
+independently of this evaluation. Evaluating M[N/x] gives the same
+label and candidate as evaluating M with the pair of N assigned to x.
+The label assertion follows by structural induction, using the
+same table entries beneath each binder. The candidate assertion
+uses the label assertion at applications and identical quantifiers
+beneath products. Neither assertion uses beta conversion.
+
+**Theorem.** Take an ordinary decorated proof m:T. At each conversion
+from X to Y require
+
+    [X] ⊆ [Y] .                                                 (30)
+
+As in §44 use just the subject proof at conversion, and omit validity
+proofs for variables and weakenings. Use the chosen values of the free
+variables and allow all values at surrounding proof binders. At a
+lambda keep the proofs of the domain, body and stored sorting, as
+before. With these comparisons the conclusion after any ordinary
+substitution into an R-valid context belongs at its instantiated type
+to [T], provided every image belongs at its instantiated declaration
+to the interpretation of that declaration.
+
+The **chosen pair** for a variable and the **membership required**
+of its image are distinct. In a context x:A the pair determines how
+to read x *in an expression*. Its image a has to be admitted by [A].
+It need not be admitted by the candidate in the pair.
+
+Prove the assertion by induction as in §44. At an application f a
+the interpreted product gives its implication with [A] as domain.
+Use in the meet the pair obtained by evaluating the *written* a.
+Substitution gives [B[a/x]]. At a lambda the empty test uses the
+domain, body and stored sorting proofs with a fresh neutral variable.
+For the arrow implication take an ordinary admitted argument and
+test **every** pair for the new variable. The argument already meets
+the declaration requirement, independently of that pair. The body
+induction proves exactly the required memberships. Sort and product
+subjects remain neutral. At conversion change the actual type by
+invariance and the candidate by (30). This proves the assertion.
+The empty test still yields handling and §44 still explains the extra
+tests for immediate recovery and final expansion.
+
+There is a second way to end a branch. A subproof may be omitted if
+its interpreted conclusion under all the required substitutions is
+known separately. In particular, a **closed term at a sort** with
+handling in the empty context suffices. Weaken it. It cannot reduce
+to a lambda, since a response to that reduction would give an R
+typing of a lambda at a sort, contrary to generation. Thus every
+candidate admits it. Retain the written expression for computing
+labels and comparison constraints, including when a conversion
+depends on its computation.
+
+### Projection inputs of §1
+
+Use a normal common-rule proof E:e in Z as in §1, with
+
+    zⱼ : Cⱼ → Yⱼ            Cⱼ = Π Z₍<ⱼ₎.Xⱼ
+    qⱼ = λk:Cⱼ.k q₁ … qⱼ₋₁ .
+
+Keep all the §1 typing, sorting and conversion hypotheses, in
+particular Xⱼ(q) ≡ Yⱼ(q) in the previous supply. Choose just **one**
+pair per zⱼ. A sufficient condition for E(q) to handle e is
+
+    [Xⱼ] ⊆ [Yⱼ] in those previous pairs, for each j.               (31)
+
+Prove the declaration memberships in order. Each qⱼ is normal and
+has an R assignment convertible to the specialized declaration.
+This gives its empty test by a join. In a future, take any admitted
+ordinary input k in [Cⱼ]. By product injectivity and conversion put
+it at Cⱼ. Apply it to the previous q's in order. At each step use
+the previously proved membership and select the chosen pair of zᵢ
+in the meet. The result belongs to [Xⱼ] at Xⱼ(q). By (31) it belongs
+to [Yⱼ] at Yⱼ(q). The test at any convertible displayed product
+follows by projection of conversion and invariance. The binder of
+Cⱼ → Yⱼ is unused, so this is the entire implication for qⱼ.
+Apply the theorem to E. In particular g i handles e by §1.
+Nothing here asserts the R judgment of every individual reduct.
+
+### A finite check of the comparisons
+
+Call the outer part of a type a tree if, stopping at any application,
+it consists of products, sorts and those application leaves. Any
+syntax may occur *inside* the leaves. Such an interpretation depends
+on free labels and the chosen table of candidates, and never on a
+variable's candidate. Create a slot per used sort or pair of labels.
+An application is its pair slot. A product is a slot with one domain
+child d and an array of return children cₜ, one for each label t.
+The array suffices because its entries are independent of the new
+variable's candidate. Impose the comparisons (30) or (31) on these
+slots. Identical types, even outside this grammar, can be skipped.
+
+Use §44 with one modification. Replace the binary operation by
+
+    K_d ⇒ meet over t of K_(cₜ).
+
+In decomposition compare domains backwards and corresponding
+return children forwards, for **every** t. Give each return edge
+positive sign. The proof of §44 used only these variances and
+therefore proves this version verbatim. A finite certificate by
+either graph now supplies all the chosen candidates at once.
+
+### A limit on both graph tests
+
+**Without separately established branches**, the successful graph
+tests in §§44–45 prove more than handling. In an R-valid context
+under the identity substitution they imply the subject has a beta
+normal form. This applies also to E(q) via (31) with the specified
+normal projections.
+
+To see this, replace handling throughout the candidate construction
+by existence of a normal form of the subject, ignoring its assigned
+type. This property persists under weakening and conversion.
+Neutral application preserves it by normalizing both parts. The
+same two graph arguments therefore construct solutions in the new
+lattice. In the proof induction the empty test of a binder now just
+normalizes its two fields under the appropriate ordinary images.
+Adjoin a fresh variable at the original domain. Here is why
+an R sorting of that domain is unnecessary.
+
+For this second interpretation take **all D-valid contexts** as
+worlds, with ordinary weakenings. The lattice and arrow proofs
+are unchanged. The ordinary substitution supplies the sorting of
+the instantiated domain in D. The fresh variable is normal and
+neutral. The arrow test uses the same body induction as before.
+For (31) normality gives the empty test of every qⱼ. This proves the
+limit. The same conclusion holds if all omitted branches are also
+justified in this second interpretation.
+
+Thus no refinement of the labels alone in this test will cover
+the nonnormalizing projections of §5. This argument concerns
+the two *structural solvers*. Arbitrary solutions of the handling
+inequalities need not transfer to the second lattice. Section 46
+uses this distinction.
+
+## 46. Two labels at the hidden product
+
+Use ★, with e the unique sort. In the two-label test e and all
+applications have label 0. A lambda takes the label of its body
+when its parameter has label 1. A product takes one minus the
+label of its domain. Compare with collapsing both labels to 0.
+The candidate at an application can still depend on the labels of
+both operands, even though the resulting label is always 0.
+
+### Normal projection controls
+
+Write I = λx:e.x. Start with u:e→e supplied by I, a projection
+with X₁=Y₁=e. For the first example take
+
+    P = e→e       Q = P→e         X = P→Q       Y = u P → u Q.
+
+In the second example also take v:(Πu:(e→e).e)→e supplied by
+λk:(Πu:(e→e).e).k I. Here X₂=Y₂=e. In context x:e use
+
+    L = u x       P = L→L       Q = P→L       V(A) = v (λt:e→e.A)
+    X = Πx:e.P→Q                Y = Πx:e.V(P) → V(Q).
+
+In each example write Z for the prefix just built and C = ΠZ.X.
+Extend Z by w:C→Y with projection λz:C.z q where q lists the
+previous inputs. Use
+
+    E = Πk:C.Πl:(Y→e). l (w k).
+
+All generic premises are normal common-rule proofs. Applying
+z to q gives the exact assignment X(q), which is R-sorted by
+formation and the displayed applications. Thus the last projection
+has R type C→X(q). Contracting the calls to u or v on the right
+gives Y(q) ↠ X(q). The **expanded** assignment C→Y(q) is impossible
+for the projection. By lookup and application inversion its return
+must reduce from X(q). In the first example X(q) is normal. In
+the second its only redexes are five disjoint I x calls, each of
+which removes a redex and creates none. Y(q) contains two further
+redexes at v's calls. This verifies the mismatch in both examples.
+
+Use label 0 on u and 1 on v. The labels of P and Q are 1 and 0.
+In both cases the two outer applications in the return of Y then
+receive separate slots. In the dependent example, at either label
+on x, u x uses a different row of the table from both calls to v.
+The comparison [X] ⊆ [Y] passes (31). No comparison for E is needed.
+For one label the two outer slots coincide. The reverse domain and
+forward return comparisons force [Q] below that slot below [P] in
+the constraint order. Since Q has domain P, the lower graph at P
+already contains a negative self edge. Decomposition puts the leaf
+of P below P, giving the upper graph a negative self edge too.
+
+### A nonnormalizing first product in (22)
+
+Write S for the closed identity tower of §4. It has R sort e and
+handles e there. It has no beta normal form. Use E₀=J→J′, L₀=J→J
+and r=λs:J.s from §40. Under p:E₀ and x:e put
+
+    L = (λj:L₀.(λt:e.x) e) p
+    P = S→L       Q = P→L       X = P→Q       Y = I P → I Q
+    M = Πk:((X→Y)→e). k (λz:X.z)                 F = λx:e.M .
+
+Use A=e in (22). Take both hidden products of §40 with this F,
+
+    (λp:E₀.Πw:e.F (I w)) r        (λp:E₀.Πw:e.F w) r .
+
+They have R sort e. Reduce the assignment of p to L₀, form X and Y,
+and lower the assignment of k using Y ↠ X for the argument of
+k. The lambda at z can use X→X. Finally reduce the domain E₀ to
+L₀ in the outer function assignment to accept r. The two first
+products have the displayed bodies with r for p. The same R argument
+also types each first product directly using r:L₀.
+
+Here is a different check of handling at each first product. In the D
+proof of M with p replaced by r give the inner lambda X→Y by changing
+the assignment of z from X to Y. The comparison is required at every
+label of x. Use the closed sorting of S from §4 as a separately
+established branch each time S occurs as a subject. Keep its written
+syntax for labels. In particular S has an application at its root,
+so P again has label 1 and Q label 0. Both S and L use row 0 of
+the application table. I has label 1. Thus I P and I Q have separate
+slots in row 1. These comparisons pass and §45 proves handling
+of both products. The sole redex in I w can be retained or
+contracted. None of this supplies a normal form. In the
+k-declaration the annotation X retains a copy of S after contracting
+the displayed outer calls. A normal form would normalize this copy,
+contrary to §4 and confluence.
+
+The [checker](../experiments/overnight-identity-r2/views.py) gives
+the following counts. It rechecks the projection inputs and whole
+calls, and independently checks ordinary typings and head paths
+for both hidden products. It uses the earlier §4 proof of handling
+as an input to the mathematical argument. It does not decide
+handling by running the tower.
+
+| Comparison | Slots with one label | Odd returns, lower and upper | Slots with two labels | Odd returns, lower and upper |
+| --- | ---: | --- | ---: | --- |
+| First projection example | 6 | 1, 1 | 7 | none |
+| Dependent example | 7 | 1, 1 | 14 | none |
+| First products with S | 7 | 1, 1 | 11 | none |
+
+This last control uses a separate handling proof inside the test.
+The remaining question is how to admit a computation that returns
+to the **very sorting still being checked**. Treating it as a
+separately solved branch would assume the missing conclusion.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -7939,6 +8218,7 @@ python3.12 -B experiments/overnight-identity-r2/fork.py
 python3.12 -B experiments/overnight-identity-r2/nested.py
 python3.12 -B experiments/overnight-identity-r2/concealed.py
 python3.12 -B experiments/overnight-identity-r2/signed.py
+python3.12 -B experiments/overnight-identity-r2/views.py
 python3.12 -B scripts/check.py
 git diff --check
 ```

@@ -29,6 +29,16 @@ class Bounds:
             self.facts += 1
             assert self.facts < 100000
 
+    def parts(self, i):
+        a, b = self.arrow[i]
+        return a, (b,)
+
+    def require(self, i, j):
+        a, b = self.parts(i)
+        c, d = self.parts(j)
+        yield c, a
+        yield from zip(b, d, strict=True)
+
     def saturate(self):
         while self.todo:
             i, j = self.todo.popleft()
@@ -37,17 +47,14 @@ class Bounds:
             for k in list(self.hi[j]):
                 self.le(i, k)
             if i in self.arrow and j in self.arrow:
-                a, b = self.arrow[i]
-                c, d = self.arrow[j]
-                self.le(c, a)
-                self.le(b, d)
+                for s, t in self.require(i, j):
+                    self.le(s, t)
         for i in range(len(self.lo)):
             for j in self.hi[i]:
                 assert i in self.lo[j] and self.hi[j] <= self.hi[i]
                 if i in self.arrow and j in self.arrow:
-                    a, b = self.arrow[i]
-                    c, d = self.arrow[j]
-                    assert a in self.hi[c] and d in self.hi[b]
+                    for s, t in self.require(i, j):
+                        assert t in self.hi[s]
 
     def shortest(self, sides):
         # A shortest directed return of odd parity, or zero when absent.
@@ -55,8 +62,9 @@ class Bounds:
         for i, qs in enumerate(sides):
             for q in qs:
                 if q in self.arrow:
-                    a, b = self.arrow[q]
-                    edges[i].update([(a, 1), (b, 0)])
+                    a, bs = self.parts(q)
+                    edges[i].add((a, 1))
+                    edges[i].update((b, 0) for b in bs)
         best = None
         for start in range(len(edges)):
             seen = {(start, 0)}
