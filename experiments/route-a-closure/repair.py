@@ -162,15 +162,16 @@ def finite(tables):
                 m = next(w for w in (*sorts, *(arr(a, b) for a, b in product(names, repeat=2)))
                          if set(sorts) <= v.types(prefix, w))
             for j in ([q, p] if exclusive else [q]):
-                # W=Xs -> J, U=Xs. Compare J and B through an explicit join.
+                # W=U -> J. Compare J and B through an explicit join.
                 left, right = hide(t, m, j), hide(t, m, q)
                 if j == q:
                     right = m
                 assert v.types(prefix, left) == {sorts[j]}
                 assert m in ref['closure'](left) & ref['closure'](right)
                 domain = names[next(i for i in labels if t.ru[i, j])]
-                full, src, dst, out = probe(prefix, domain, arr(domain, left),
-                                            names[s], lift(right), e)
+                # Keep N fresh, even if U or J already refers to a variable of sort s.
+                full, src, dst, out = probe((sorts[s],) + prefix, lift(domain),
+                                            lift(arr(domain, left)), x, lift(right, 2), e)
                 if j != q:
                     assert not v.sorted(prefix, arr(names[s], left))
                     assert left not in ref['closure'](right) and right not in ref['closure'](left)
@@ -217,17 +218,19 @@ def gates(t, s, q):
 
 
 def auxiliary(t, s, q, u, v):
-    """Above prefix extend by k, x:U, f:W. Return the unique assignment of f x."""
+    """Add independent domains, k, x:U and f:W. Predict the assignment of f x."""
     pad, e = next(gates(t, s, q))
-    d = arr(names[s], v)
-    arg = lam(lift(names[s], 2), y)  # under k,y:V
+    domains = (sorts[s],) if pad is None else (sorts[s], sorts[pad])
+    u, v = lift(u, len(domains)), lift(v, len(domains))
+    d = arr(x, v)
+    arg = lam(lift(x, 2), y)  # under k,y:V
     if pad is not None:
-        d = arr(names[pad], d)
-        arg = lam(lift(names[pad], 2), lift(arg))
+        d = arr(y, d)
+        arg = lam(lift(y, 2), lift(arg))
     k = arr(d, sorts[e])
     # k, y:V  |- k (lambda ... . y)
     w = pi(lift(v), app(y, arg))
-    full = (lift(w), lift(u), k) + prefix
+    full = (lift(w), lift(u), k) + domains + prefix
     return full, app(x, y), app(var(2), lift(arg)), pad
 
 
@@ -352,8 +355,8 @@ def streams():
             a = head_step(a, inst)
         assert a == first and head_step(right, ref['beta']) == endpoint
 
-        full, src, dst, out = probe(prefix, names[0], arr(names[0], left),
-                                    names[1], right, 1)
+        full, src, dst, out = probe((ONE,) + prefix, lift(names[0]),
+                                    lift(arr(names[0], left)), x, right, 1)
         ctx, call, result, pad = auxiliary(t, 1, 1, left, right)
         assert pad is None and not list(steps(result))
         blind.clear()
@@ -368,7 +371,7 @@ def streams():
         assert blind.ep(ctx, call, result) == yes
         assert blind.ep(full, src, out) == yes
         for env in (ctx, full):
-            assert blind.ep(env, arr(lift(names[1], 3), endpoint), ONE) == yes
+            assert blind.ep(env, arr(var(3), endpoint), ONE) == yes
         # A common reduct witnesses the joins in the two calls and at k.
         # A missing result here means only that the general search ran out.
         obs = []
