@@ -31,6 +31,9 @@ shows that even the minimum cost on every later reduct can jump
 arbitrarily far without any loss of typability. [§16](#16-one-exact-substitution-before-the-hidden-declaration)
 reduces the remaining question to a single exact substitution of
 the fixed identity with one later, weakly normalizing declaration.
+[§17](#17-one-root-redex-and-two-fixed-identities) gives a single
+root redex with a fixed domain family and a fixed argument. In the
+self-loop only one argument varies, at a fixed normal type.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -1877,6 +1880,302 @@ W always has a sortable return when the last argument is retained
 in this manner. It is insufficient to sort the normal return in the
 open declaration or to sort its exact instance m(i).
 
+## 17. One root redex and two fixed identities
+
+**Question.** Does §16 need an unbounded outer spine, a domain
+depending on the problem, or a bound variable used as a function
+inside that spine? No. There is also a version of the §1 self-loop
+with **two fixed arguments and a third of fixed type**. The obstacle
+left by both tests is a change in the speed of reduction of two
+copies of the same declaration. The following is an ordinary proof
+in Ω⁺ for the universal historical question, and separately in ★
+for that system. In particular it does not assume Six.
+
+Write J, J′, D, D₀, a as in §13. Use t:H to form
+
+    J[t] = ΠX:e.ΠF:X→e.Πx:X.F (t X x)
+    S[t] = J[t] → J[t]        a[t] = λs:J[t].s
+    K    = Πt:H.S[t] → e      r    = λk:K.k i a .
+
+These are fixed normal expressions. In R we have S[t]:e, a[t]:S[t],
+K:e, a:D₀ and r:K→e. Indeed J[i] reduces first to J′, then to J.
+Thus S[i] reduces to D by two steps on the left and **one** on the
+right, then to D₀. Reduce the assigned domain of k i to D₀ when
+typing r. No eta rule is used.
+
+Let T vary over closed normal terms with T:K in R. For p:H set
+
+    m(p) = p K T p a[p]
+    X(p) = (λh:S[p]. e → p K T p h) a[p]
+    g    = λp:H.p (K→e) r T .
+
+The application to h has **constant return e**. There is just
+one h in this open declaration. The operator does not mention h.
+The argument a[p] meets the domain exactly. There is just the one
+redex, at the root, contracting directly to the normal e→m(p).
+There are four occurrences of p in X(p). The single occurrence of
+p in §16 was a different restriction. We also have g:H→e in R.
+Here p occurs once in g and nowhere in its three arguments.
+
+### Equivalent tests
+
+Historical EP is equivalent to each universal assertion below.
+In the second test quantify over every displayed reduction and b.
+
+1. Every reduct of g i has a further reduct of R sort e.
+2. Suppose
+
+       T i ↠ λh:D.b(h)       h:D ⊢R b(h):e .
+
+   Put W = (λh:D.e→b(h)) a. In y:W the normal λd:e.y e has
+   some R typing.
+
+Both equivalences still hold if one tests **only** T upper at K
+as in §1 with a rank zero R proof as in §12. Then the three
+arguments of p in g are upper, and X(p) and m(p) have rank zero
+proofs. In test 2 one may additionally require b(h) to have **no**
+R-sorted reduct under h:D₀. An equivalent test without this extra
+requirement asks for some R-sorted reduct of b(a).
+
+To see the links to the original problem, all of
+
+    X(i) ↠ W → e→b(a)         g i ↠ T i a ↠ (λh:D.b(h)) a → b(a)
+    X(i) → e→m(i)             m(i) ↠ T i a
+
+are raw reductions. On the path to W keep the outer redex.
+Reduce S[i] to D and a[i] to a. Under the binder reduce
+i K T i h to T i h, then use the given path and apply to the
+still free h. W:e in R by the stated sorting of b and D ↠ D₀.
+No R sorting is needed at interior points of the path.
+
+The **first** product of W returns b(a). By
+[C068](../research/claims/C068.md#which-product-is-relevant)
+every assignment of y e reduces from b(a). An introduction forces
+a sorted reduct, after removing d and y by
+[unused-variable removal](../formal/FrontierResearch/Thin.lean#L116-L128).
+Conversely a sorted reduct at any s suffices by (e,s,e).
+The ordinary typing of this lambda at e→m(i) follows from
+X(i):e, m(i):e and conversion, exactly as in §16. Either historical
+ending supplies some R typing. At g i and all its reducts the
+ordinary sort is e. Both endings require R sort e there by §1.
+This proves necessity and accounts for the sort premise of the last
+expansion. The [printed direction](../research/claims/C001.md)
+remains separate.
+
+### A common way to force loss
+
+Suppose historical EP fails. We construct one T and one b for
+which both assertions fail. In both constructions b begins with
+Πs:J. In a checker argument it contains a lambda of the form
+
+    λd:e.h s A L v e         L = λw:A.e→C(w) .
+
+Here A:e, C(w):t₀ under w:A in R, and v has an R assignment
+convertible to A. Write I_A for λw:A.w. Under h:D the prefix
+ending at v has assignment L (I_A v), reducing to e→C(I_A v).
+Keep the output A when typing I_A v and join just the domains.
+Thus C(I_A v):t₀ by exact substitution. This gives the lambda
+type e→C(I_A v). Its sort is e even when t₀ differs from e.
+
+Now change h to type D₀ or substitute a. In either case **every**
+assignment of **every** reduct of the body reduces from C(v).
+Indeed h s or a s cannot become a lambda, and tracks J in the
+sense of [C106](../research/claims/C106.md#why-allowing-any-typed-reduct-does-not-help).
+With a s this includes leaving the identity redex intact. For each
+argument, application inversion and weak-head product factorization
+give the instantiated codomain followed by reductions, allowing
+reductions in every copy of the argument. After A, L, v the bound
+is L v. Its first product is e→C(v), so the last e forces the
+stated bound. This is precisely the use of
+[Track.neutral](../formal/FrontierResearch/FixedPredicateTrack.lean)
+and does not require that v be a variable.
+
+A sorted reduct of the whole checker product would type a reduct of
+the lambda. Invert the products and the application headed by the
+bound checker variable, which is never replaced. Reopen reduced
+declarations at the original sorted ones by assigning each old
+variable its reduced type. Then inversion at the lambda supplies
+a sorted reduct of C(v). Remove d and the checker variable by
+Thin.drop. With v closed, remove s and any remaining h the same way.
+With v bound after s, remove the older variables by packing the
+closed telescope as in
+[C095](../formal/FrontierResearch/SingleChangePack.lean#L76-L106),
+using e→C(I_A v) as the sorted precursor of e→C(v), and strip
+the dummy binder. In each case below this is impossible. This
+proves simultaneous loss in h:D₀ and after substitution of a.
+
+### Constructing T if the representation finishes
+
+By [C095 and C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types)
+choose closed A:e and Y:e in R with A ≡ Y, and w:A ⊢R C(w):t₀
+with C(z) lost under z:Y. Use L as above. In t:H,h:S[t] take
+
+    V(t,h) = Πs:J[t].Πz:Y.Πk:((e→C(t A z))→e).
+                 k (λd:e.h s A L z e) .
+
+The occurrence of t in the return is important. The domain join
+gives t A z:A, and h s:J[t] gives the assignment L (t A z) after
+the next three arguments. Thus V(t,h):e in R. Define b(h) by
+replacing J[t] here by J and t A z by I_A z. Then V(i,h) ↠ b(h),
+and b(h):e under h:D by the common calculation with v=z.
+The checker matches exactly. The required loss is C(z) under z:Y.
+
+Apply the [C088 construction](../research/claims/C088.md#3-normal-representatives-of-ordinary-judgments)
+as in §§1 and 13 to this ordinary judgment of V. Start with the
+literal normal **local suffix** t:H,h:S[t], not two new
+parameters to be supplied by closed projections. Its formation
+proofs are normal. Insert Z before both variables. Keep the first
+unsuccessful cast alternative below. On success we have a normal
+derivation of Z,t:H,h:S[t] ⊢ E:e and closed normal projections q
+with E(q,t,h) ↠ V(t,h). Put
+
+    K₁ = ΠZ.K           B = λZ.λt:H.λh:S[t].E
+    T  = λt:H.λh:S[t]. t K₁ B q t h .
+
+In this notation q stands for a list of arguments. Both occurrences
+of t after the two lambdas are necessary in this construction.
+The outer head t makes T normal. In R, B:K₁ and K₁:e. The q fit
+successively by the joins in §1, giving T:K. Reduce T i under
+the remaining binder, with the annotation S[i] reduced to D.
+The body reaches B q i h, then E(q,i,h), V(i,h) and b(h).
+
+### Constructing T if the representation stops
+
+At the first unsuccessful cast we have Z′ ⊢ X:e in a normal
+derivation with X(q′) lost. All declarations of Z′ are the
+projection requests of §1. Use the **shorter product** induction of
+[C104](../formal/FrontierResearch/NormalLossThree.lean#L47-L65).
+If the product over the last variable still has a lost instance
+at the preceding list, replace the problem by that shorter one.
+All the new generic products have normal proofs at e. Empty lists
+succeed. Hence at some last variable we have
+
+    Z,x:A₀ ⊢ E₀:e             q = τ,c              E₀(τ,c) lost
+    A₀(τ) ↠ A                E₀(τ,w) ↠ C(w)
+    ⊢R A:e                    w:A ⊢R C(w):t₀ .
+
+Here A₀ and E₀ have normal formation proofs and Z,x:A₀ is the
+part of Z′ retained. The second line and the last two sortings
+come from a sorted reduct of (Πx:A₀.E₀)(τ) by product inversion.
+There is a small extra point about e. The last declaration A₀ is
+P→Y₀ for a **closed normal** P with normal proof P:e.
+Thus A is P→Y₁ with P unchanged. Whatever sort the inversion
+found on the right, we can reform this product at e. There is
+no change of the last projection c, which has an R assignment
+convertible to A. This avoids the recoding for general supplies
+in [C104](../research/claims/C104.md#two-adjacent-rounds-independent-of-telescope-length).
+In particular all members of q still have the §1 upper evidence.
+
+Use L as before, now with this A and C. Let
+
+    Eₜ       = E₀(Z,t A₀ x)
+    Yₜ       = ΠZ.Πx:A₀.e→Eₜ
+    Pₜ       = ΠZ.Πx:A₀.(e→Eₜ)→e
+    L₀       = λw:A₀.e→E₀(Z,w)
+    N(h,s)   = λZ.λx:A₀.λd:e.h s A₀ L₀ x e
+    u(t,h)   = Πs:J[t].Πk:Pₜ. k τ c (t Yₜ N(h,s) τ c)
+    T        = λt:H.λh:S[t].u(t,h) .
+
+Z in an expression denotes the formal variables. L₀ is formed
+over Z. The substitution in Eₜ uses a normal neutral of exact
+assignment A₀, hence preserves the normal proof. The calculation
+at h s gives e→Eₜ from L₀ (t A₀ x), justifying N(h,s):Yₜ.
+The two spines receiving τ,c match at the very same e→Eₜ(τ,c).
+Thus T:K in R, normal. Crucially **λd is inside** the generic
+lambda list. It does not require a sorting of the specialized
+Eₜ(τ,c). Putting it outside would introduce an extra return to
+check for arbitrary lower inputs t.
+
+Take P₀ here to mean Pₜ with E₀ in place of Eₜ. Use
+
+    b(h) = Πs:J.Πk:P₀. k τ c (λd:e.h s A L c e) .
+
+After T i reduce S[i] to D, the binder of s to J, and Pᵢ to P₀.
+Reduce i Yᵢ N(h,s) to N(h,s) and supply τ,c. Under λd reduce
+A₀(τ) to A, and both parts of L₀(τ) to the corresponding parts
+of L. This yields λh:D.b(h). There is **no** appeal to R subject
+reduction. Type b from scratch. In h:D the common calculation
+with v=c gives the argument type e→C(I_A c). The checker expects
+e→E₀(τ,c). Both reduce to e→C(c), so the application returns e.
+The sorted assignment used for introduction is the former,
+before the join. Under h:D₀ or after supplying a, the common
+argument forces a sorted reduct of C(c), already a reduct of
+the lost E₀(τ,c).
+
+### Rank and the positive argument tests
+
+Both terms T are normal and all introduction returns in the
+displayed open constructions are normal. This includes Eₜ at d
+in N(h,s). The reductions of assigned products in applications
+have no cost in §12. For each closed projection use the actual
+R sorting and the rank calculation of §13, including §12's
+exception only at a closed normal introduction. This gives
+rank zero. No rank bound on b is needed.
+
+For clarity, the upper claim is about C033's **unbounded** tests.
+The normal formation proofs give upper arguments by §1. Products
+at sort e with these proofs are also lower. The closed projections
+are upper at their requested assignments by §1. They retain this
+property under the permitted renamings and conversion. Use the
+following abstraction argument throughout. For a nonempty list
+of lower arguments use its first argument as the image of the
+bound variable and continue on the body. For the empty test
+repair the domain at its sort, use the fresh lower variable at
+the old domain by conversion, and repair the body assignment
+and its sorting as in §1. This needs handling of the codomain
+sorting under the lower images. Here it is supplied by normal
+proofs or a literal e. It does not require any of the projections
+to be lower.
+
+* In the finished case with t,h lower, t K₁ B q t h has a
+  lower head and upper arguments. Its final assignment e suffices.
+* In the stopped case take t,h lower. For the products first
+  repair J[t] and Pₜ, with s,k fresh lower variables in the
+  repaired extensions. With lower images also for Z,x,d, the
+  call h s A₀ L₀ x e has lower head and upper arguments.
+  Its assignment is convertible to Eₜ, whose sorting is handled
+  by the normal proof. Thus N(h,s) is upper by the abstraction
+  argument, including every partially supplied prefix. Then
+  t Yₜ N(h,s) τ c is lower at its ordinary assignment. This
+  makes the final call at k lower at e. In particular the
+  assignment e→Eₜ(τ,c) of the checker argument only needs an
+  **ordinary** sorting for this list test. One cannot simply
+  assert it has a cofinal R sorting.
+
+This proves T upper in both cases. Also r is upper since a lower
+k takes the two upper identities, and K→e has a normal formation
+proof. Hence g is upper by the same argument. The §1 test at
+(∅,i,H) now has the list K→e,r,T. All three types and the first
+two terms are fixed. The last term T is the only input. With
+the lost b(a) this gives the claimed self-loop and completes
+both reverse implications, conditionally on historical EP failure.
+No failing T has been exhibited.
+
+### Checks and remaining issue
+
+[fixed.py](../experiments/overnight-identity-r2/fixed.py)
+checks two positive instances. Both use two actual projections.
+The first supplies a neutral generic family before converting
+its application result. The second has a last domain depending
+on the first projection and reduces the domain and the predicate
+after the shorter list. Both check the forward paths to the exact
+operator, W and its first product, and both succeed even in the
+changed context. The script also types W with D formed at a
+different output sort and uses a mixed rule. Its selected proof
+for a[i] keeps the nonnormal J[i] return and costs one. This
+does not give a lower bound. One can instead lower the variable
+assignment to J and use J[i]→J, joining just the input at the
+outer application.
+
+Synchronous complete development of S[i] goes through J′→J′
+to D₀. It skips D. An argument relying on synchronizing both
+copies would have to handle the requested reduct at a different
+speed. In particular, an R sorting of (λh:D₀.e→b(h)) a would
+already sort b(a) by exact substitution. The proof gives a
+sorting only with the right copy still delayed. These finite
+checks establish neither the upper tests nor a negative typing
+judgment. Can loss be excluded at the delayed declaration itself?
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -1886,6 +2185,7 @@ packages, random inputs or proof search.
 python3.12 -B experiments/overnight-identity-r2/check.py
 python3.12 -B experiments/overnight-identity-r2/arguments.py
 python3.12 -B experiments/overnight-identity-r2/returns.py
+python3.12 -B experiments/overnight-identity-r2/fixed.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
