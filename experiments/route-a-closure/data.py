@@ -9,8 +9,9 @@ from challenge import raw
 from checker import Batch, check_term, support
 from dependency import CAST, D, I, Y, programs
 from feedback import nf, run
+from functions import develop
 from loops import S as E, app, arr, lam, loop, pi, x, y, z, w
-from predicate_loss import check_cell, observation, selectors, under
+from predicate_loss import cell, check_cell, observation, selectors, under
 
 
 @lru_cache(20000)
@@ -166,6 +167,26 @@ def clocks(q):
         assert run(t, 6+2*i) == under(G, nxt)
         assert q.ep((), check_cell(i, P, G), P).yes == q.all
         counts['cells'] += 1
+
+    # F_k for n = 0. From oldest to newest the context is marker:e,g:P.
+    # The open replacements retain g at index 0 and the marker at index 1.
+    dg = G
+    f = app(x, numeral(0), numeral(0), y)
+    for k in range(4):
+        supply = cell(k, P, dg)
+        assert not support(supply) and supply[0] == '@'
+        assert run(supply, 5)[0] == 'lam'  # Only initial visibility matters.
+        u = f
+        for _ in range(k):
+            u = develop(u)
+        assert nf(u) == app(x, numeral(0), numeral(k), y)
+        assert support(u) == 2 and support(under(u, supply)) == 1
+        counts['factor_endpoints'] += 1
+        dg = develop(dg)
+        if not k:
+            # Plain instantiation deletes g and would identify the two names.
+            assert support(under(f, dg)) == 1
+        f = under(lift(f, 1, 1), dg)
 
     # On the actual loop, compare weak-head traces. The 600-step prefix
     # alone can say nothing about permanent survival at n = 0.
