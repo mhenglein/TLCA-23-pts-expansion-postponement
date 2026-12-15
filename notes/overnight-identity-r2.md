@@ -20,6 +20,13 @@ argument only after a single contraction. [§10](#10-which-discarded-uses-are-sa
 proves a sufficient erasure condition. [§11](#11-one-exact-contraction-inside-the-hidden-product)
 tests a single exact step inside an identity annotation.
 
+**Return bounds.** [§12](#12-counting-only-the-returns) gives two
+lower bounds for the proof in §7. [§13](#13-a-hidden-product-with-a-closed-identity-as-its-old-return)
+puts the closed identity and the hidden product on two paths from
+one R-sorted declaration. [§14](#14-exact-costs-at-the-hidden-product-and-the-fixed-declaration)
+gives matching counts **if** historical EP fails. These are ordinary
+arguments with separate finite controls and a narrow Lean test.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -695,7 +702,11 @@ It suffices even to exclude immediate bodies x c₁ … cₙ, n ≥ 0,
 throughout that proof. A path through another lambda would have an
 innermost such lambda. This test inspects inferred types too.
 
-The exact-function rule here is the Same case of
+[C055](../research/claims/C055.md) already checks exact heads on
+a finite proof when the image types are reducts. Here compatible
+images can first use joins. The path through nested introduction
+bodies localizes the question of §7. The exact-function rule is the
+Same case of
 [C076](../research/claims/C076.md#the-finite-proof-test). The
 localization also uses the path decomposition of the [actual applications draft,
 tests 1 and 4](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-actual-applications.md#first-test-can-neighboring-choices-be-separated).
@@ -1223,6 +1234,414 @@ A sorted common annotation and any number of safe later erasures
 are insufficient evidence for such transport. No instance of No
 has been established.
 
+## 12. Counting only the returns
+
+Here is a bound for §7 and, conditionally, its sharpness. I use the
+[earlier one-round argument](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-bounds-under-substitution.md#eighth-test-an-unconditional-obstruction-with-no-substitution-left).
+That argument charges both formation premises of a lambda. We can
+give *every* domain visit zero cost, keep a temporary declaration without
+an R sorting, and distinguish one change from an arbitrary reduction.
+The measure here is on a given R proof. The cycles of §2 concern
+ordinary decorations across arbitrarily many subsequent steps.
+
+Write ⇒ for one parallel beta step, including the identity. Use
+[parallel projection](../research/claims/C006.md#parallel-projection).
+If T ⇒ U and T ↠ V, then for some J we have V ⇒ J and U ↠ J.
+It is the step **out of V** that costs at most one round.
+
+Work first in any PTS. Present R on R-valid contexts with lookup and
+axiom leaves, product, application, assignment reduction and the
+following introduction, using a rule (p,q,s).
+
+    Γ ⊢ A:p       Γ,x:A ⊢ b:B       Γ,x:A ⊢ B:q
+    -------------------------------------------
+                Γ ⊢ λx:A.b : Πx:A.B
+
+This is equivalent by weakening and product inversion. Proofs of
+ambient validity are required separately. Measure this tree as follows.
+
+* All branches cost zero except the edge from an introduction to
+  **B:q**. This edge costs one if B is not beta-normal, zero otherwise.
+  Continue counting below a zero edge too.
+* At an introduction obtained by weakening an introduction of a
+  **closed normal lambda in the empty context**, omit the B:q branch
+  from the count altogether. The closed introduction must actually be
+  supplied. Its domain and body branches still count, including all
+  introductions used to type arguments in the body. This convention
+  is optional for the lower bounds. It will matter for the projections
+  in §13.
+* The rank is the maximum cost of a remaining path. Assignment
+  reductions are free. A tree can use a different judgment for each
+  occurrence of a term. No functional choice of sorts is implicit.
+
+**Two bounds.** Suppose Γ ⊢R m:T by such a tree and Δ is R-valid
+with the same names in order.
+
+1. At rank zero, if corresponding declarations are convertible and
+   m ⇒ n, then Δ ⊢R n:U for some T ↠ U.
+2. At rank at most one, if each declaration changes by ⇒ and the
+   subject stays m, then Δ ⊢R m:U for some **T ⇒ U**.
+
+Thus a failure at an exact sort cannot first occur within these bounds.
+The second assertion constrains the actual assignment, including at
+nonliteral types. For both assertions the final sort premise of
+historical EP is a separate obligation at a general target T.
+
+### A temporary declaration
+
+Use the displayed proof system also on D-valid ambient contexts,
+calling it R′. A lookup there uses the given declaration. Both local
+sortings in the introduction rule are still compulsory, as are the
+sortings for products. No constructor builds a product or abstracts
+over an unchecked declaration. In an R-valid ambient context these
+trees give R, by induction, using the recovered domain proof before
+entering the extension. Every R′ tree gives D by the usual soundness
+proof for R. For assignment reduction use ordinary type correctness
+and subject reduction, or the identity reduction of a bare sort.
+
+Exact substitution works in R′. Given a D-valid target and R′ images
+at the **exact** substituted declarations, induct on the tree. For a
+local binder first substitute in its domain sorting, extend at that
+sorted instance and lift the old images by weakening. The fresh variable
+has the exact assignment. At application use composition of substitution
+and at assignment reduction use compatibility. This use of R′ never asks
+for an R sorting of the temporary declaration itself.
+
+### Proof of the bounds
+
+Prove 1 by induction on the tree, allowing D-valid Δ and R′ outputs.
+Use a declaration join for lookup. Reuse axioms. For a trailing
+assignment reduction join the answer with the requested assignment.
+At a product recover both exact sorts in order. A retained application
+uses a join on the domain alone, then compatibility on the return.
+
+At a retained lambda the closed exception permits the original
+introduction by weakening, since its subject cannot change. Otherwise
+B is normal. Recover the exact domain sort at A′ and pass to Δ,x:A′.
+Recover b′ at a reduct of B, necessarily B, and recover B:q on its
+identity step. Introduce with the original rule.
+
+At a contracted application write the original premises as
+
+    λx:L.b : Πx:D.E         a:D          L ↠ D,  B ↠ E
+    x:L ⊢ b:B                             b ⇒ b′, a ⇒ a′ .
+
+The body proof comes by inversion through assignment reductions.
+It has rank zero even in the closed exception. Obtain a′:V by induction,
+where D ↠ V. Now Δ,x:V is **D-valid** by the original sorting of L,
+ordinary context conversion and ordinary subject reduction. Induction on
+the old body proof gives b′:F there, B ↠ F. Join F and E at J, lower
+the assignment to J and substitute a′ exactly in R′. This gives
+
+    b′[a′/x] : J[a′/x]          E[a/x] ↠ J[a′/x].
+
+There is no appeal to R subject reduction. In particular the missing
+R sorting of V cannot by itself stop this induction.
+
+For 2 again use induction, with the same allowance for Δ. A lookup
+uses the new declaration as it stands. A trailing reduction uses
+parallel projection in the direction above. At application join the
+two domains by ordinary reduction. Keep the function's returned
+codomain, which differs from the original one by ⇒. Substitution of
+the **unchanged** argument preserves this relation. Products recover
+the two sorts. At introduction recover A:p and b:V under the new
+declarations with B ⇒ V. The closed exception works as before.
+If B is normal, use induction at B:q with V=B. Otherwise the proof
+of B:q has rank zero. Apply **1** to B ⇒ V under the new extension.
+We have V:q and can introduce at Πx:A.V. This is the required
+parallel assignment. This proof would break if we only obtained an
+arbitrary reduct of V.
+
+The distinction is substantive. In [C106](../research/claims/C106.md)
+even a change of the declaration h:D to h:D₀ is a single ⇒. Thus a
+failure there needs at least two counted edges in **every** R proof
+of the old term. We next show that two would suffice if the surrounding
+context may contain two more variables.
+
+## 13. A hidden product with a closed identity as its old return
+
+Use Ω⁺ with its new e for the universal question, and separately ★
+with e = ★ for the one-sort question. Fix any natural number n.
+Write
+
+    H = ΠX:e.X→X       i = λX:e.λx:X.x        G = H→e .
+
+**Conditional sharpness.** Failure of the corresponding historical
+EP is equivalent to the following data. All types in the first two
+rows are closed. Write ⇀* for weak-head reduction, stopping at the
+first product.
+
+    ⊢R V:e         ⊢R W:e        V ↠ W
+    V ⇀* e→M       W ⇀* e→N     M ↠ N
+    M = g i        ⊢R g:G        g closed normal
+    no reduct of N has any R type.
+
+One may require rank zero proofs of V:e and M:e, and R sort e at all
+complete developments of M through round n+4, including round zero.
+The rank of a proof of W:e is unrestricted. The new content is the
+**same two paths** out of V with these bounds, including R validity
+at W. [C092](../research/claims/C092.md) already gives late loss in
+a closed identity problem and [C100](../research/claims/C100.md)
+gives arbitrarily long delays. A bad reduct of some g i alone does
+not supply W with the required first product.
+
+**Why this would refute EP.** In the one-variable context v:V,
+reduce the assignment of v to e→M. This gives v e:M and a rank at
+most one proof of λd:e.v e at e→M. In v:W that same subject has
+the ordinary typing by context conversion. But every assignment of
+v e in R reduces from N by [C068, head factorization](../research/claims/C068.md#which-product-is-relevant).
+An introduction would sort a reduct of N. Remove d and v by
+strengthening. This contradicts the exclusion, whatever rule or
+sort the new introduction tries. Both historical endings require
+some R typing of the exact subject. Also N:e in D by M:e and
+ordinary reduction. There both endings would require N:e in R.
+
+There is a lower bound for **all paths**, including those that change
+the head computation. If V reaches an R-sorted V′ in j ≤ n+4 parallel
+rounds, project them against V ↠ e→M. Then V′ reduces to e→M′ with
+M ⇒ʲ M′. By [C007](../research/claims/C007.md), M′ reduces to the j-th
+complete development of M. Use that sorted return to type the same
+lambda under v:V′. Thus no such path can already reach W. No R
+validity of the intermediate declarations is needed.
+
+### Getting the two paths
+
+Suppose historical EP fails. Use [C106](../research/claims/C106.md)
+and §9 with its closed unary identity. To keep the two identities
+distinct, write
+
+    J  = ΠX:e.ΠF:X→e.Πx:X.F x
+    J′ = ΠX:e.ΠF:X→e.Πx:X.F ((λv:X.v) x)
+    D = J→J′      D₀ = J→J      a = λs:J.s .
+
+Take h:D ⊢R b(h):e with no R-typable reduct of b(a). The C106 loss
+of all sorts implies this by ordinary reduction and recovery of
+[some sort](../formal/FrontierResearch/ProductHead.lean#L51-L59).
+In particular this use of C106 does not assume its subject normal.
+
+Run the [C088 representation](../research/claims/C088.md#2-a-change-of-type-in-normal-syntax)
+on D and then b(h), with the normal derivations of §1. Use the
+**first unsuccessful cast** alternative of §1. We recall the
+precise split because assuming that every closed supply has a
+sorted reduct would assume [Six](../research/claims/C103.md).
+
+* Keep a normal telescope Z with normal proofs of all declaration
+  sortings. Its closed normal actuals q have R assignments convertible
+  to the successively specialized declarations. Each new actual is
+  a projection λz:C.z q with C=ΠZ.X, referring only to the previous
+  list. The generic X:e is normal with a normal proof and has a
+  product at its root, including at least the dummy binder. At the
+  proposed cast, if X(q) has an R-typable reduct T, product inversion
+  supplies a sort t for T. The spine z q has assignment X(q) by
+  successive domain joins, so one can introduce the projection at
+  C→T by (e,t,e). This is convertible to its desired declaration.
+  If there is no such T, stop with E=X and N=E(q).
+* If all needed casts succeed, the normal local declaration h:D′
+  satisfies D′(q) ↠ D. The normal E:e under Z,h:D′ satisfies
+  E(q,h) ↠ b(h) with h still a variable. Both generic sortings have
+  normal proofs. Take N=b(a). The closed list q,a fits Z,h:D′ up to
+  conversion since a:D₀ in R and D ↠ D₀.
+
+This is a finite case distinction using classical logic. At no point
+is absence of a reduct being decided by search.
+
+For either list write L for the generic telescope (Z or Z,h:D′),
+and c for the actual list (q or q,a). Use n unused initial binders
+of type e before L, with actuals e. For any fitting list t in the
+ambient context put
+
+    K = Π(_:e)ⁿ.ΠL.e                 B = λ(_:e)ⁿ.λL.E
+    r(t) = λz:K.z e … e t           g(t) = λp:H.p (K→e) r(t) B
+    M(t) = g(t) i .
+
+Here t is a list of terms, and z receives exactly n padding
+arguments before that list. As in §1, B:K and r(t):K→e by R,
+hence g(t):G and M(t):e. In the generic requests below all members
+of t are normal. The first four complete developments of M(c) give
+
+    i (K→e) r(c) B,    (λx:K→e.x) r(c) B,    r(c) B,    B e … e c .
+
+Each is R-typed at e, including the last by successive domain joins.
+The next n developments remove one unused binder each. The rest of
+the list has not yet been supplied by contraction. Each intermediate
+application still sorts by the same joins. This delay only uses the
+unused binders. It does not change the rank calculation.
+
+Set M=M(c). The declarations are as follows. In the first line use
+the variables of Z as the list in the generic M. In the second keep
+the previous q **closed** and supply only the last variable generically.
+
+    stopped    V = (λZ. e→M(Z)) q           W = (λZ. e→E) q
+    finished   V = (λh:D. e→M(q,h)) a       W = (λh:D. e→b(h)) a .
+
+In the stopped case Z cannot be empty on a failure. In the finished
+case h:D fits the open request because D′(q) ↠ D. The outer supply
+of a uses D ↠ D₀. Thus both declarations have R sort e. For V ↠ W
+compute the identity call **before** supplying the outer variables.
+This reaches E in the first line, and E(q,h) then b(h) in the second.
+For the first product of V do the opposite. Supply the outer variables
+by head contraction and stop at e→M. The same calculation for W
+stops at e→N. Computing inside M gives N. Nothing here asserts that
+all intermediate declarations between V and W are R-sorted.
+
+### Checking the rank
+
+Normal derivations cost zero since all their return types are normal.
+Each projection in q has a closed normal introduction. Its written
+domain C has a normal proof. Its **body** uses only a lookup,
+applications, earlier projections, and assignment reductions, hence
+costs zero by induction on the list. The possibly expensive proof
+of T:t at this closed introduction is where §12 omits a branch.
+The unpruned proof really does require that sorting. The identity
+a has a normal proof.
+
+The construction of M(t) uses B and K with normal proofs. The open
+or closed r(t) and g(t) both have literal return e. Thus M(c),
+M(Z) and M(q,h) have rank zero proofs. The same holds for D:e,
+including the identity at X. The outer abstractions of V return
+e or normal products ending in e. This proves both rank bounds.
+
+For the upper tests of §1 the extra actuals are harmless too. A
+padding e accepts no argument. At the requested type convertible
+to D₀ the closed a accepts a lower first argument by returning it,
+then uses its lower test. The empty test uses its closed R typing
+and an assignment join. Thus the earlier projection argument for
+r still works, and the three arguments of p in g remain upper.
+This does not assert that any such loop has been found.
+
+## 14. Exact costs at the hidden product and the fixed declaration
+
+Continue with the hypotheses of §13. **All rows below are conditional
+on failure of the relevant EP.** The table gives the least possible
+rank of an input R proof exhibiting the stated failure. Only the
+proof of the judgment is counted, with context validity separate.
+The exclusions are for *all* R assignments, regardless of rank.
+
+| Allowed change | Least rank | Witness |
+| --- | ---: | --- |
+| Arbitrary pointwise reduction of declarations, unchanged subject | 1 | §13, one variable |
+| One beta contraction of the subject, fixed context | 1 | A direct call below |
+| One beta contraction of one declaration, unchanged subject | 2 | A bound variable under an identity |
+| The fixed change h:D to h:D₀ of §7, unchanged subject, two other variables allowed | 2 | The fixed predicate below |
+
+For the first two lower bounds use §12 part 1, and for the last two
+use part 2. The subject in the first three rows can be normal at
+the end. In the fourth row even recovery on a further reduct fails.
+The first row was proved above. Here are the remaining upper bounds.
+
+In the R-valid context
+
+    y:W,    k:(e→M)→e
+
+write b(z)=k (λd:e.z e), using fresh names. This is new notation
+local to this section. Under z:V one has b(z):e at rank one by the
+old return M. But b(y) is normal and untypable by §13 and strengthening.
+In particular
+
+    (λz:V.b(z)) y  →  b(y)
+
+has input sort e at rank one. The domain proof V:e has rank zero,
+the stored type e is normal and V ↠ W suffices to apply. This gives
+the second row and the [C029 substitution failure](../research/claims/C029.md)
+for this pair. Typing the argument is lookup. Validating its
+declaration W is a separate, unbounded cost.
+
+### A single step with a bound variable
+
+Use Iᵥ = λz:V.z and put
+
+    P = (λu:V. e→b(Iᵥ u)) y       Q = (λu:V. e→b(u)) y .
+
+These have R sort e. The change P → Q contracts just Iᵥ u with
+the bound variable at its **exact** declaration. In particular no
+contraction in V is part of the step. Under u:V or at the actual
+y:W the identity can keep its output V. Hence b(Iᵥ y) has R sort e
+at rank at most one. At the identity the return proof V:e has rank
+zero. At the lambda under k the return proof M:e has rank zero.
+These visits are on different branches.
+
+Extend by z:P. At its first product use the assignment b(Iᵥ y)
+for z e. This gives λd:e.z e at rank at most two. Change only z
+to z:Q. The first product is now e→b(y). Any R introduction would
+sort a reduct of b(y), impossible. This proves the third row with
+an R-valid context on each side. The same calculation recovers the
+single exact step of §11 without needing any unused arguments.
+
+### The fixed declaration
+
+Use the **same** D,D₀,J,a as in §13. Extend the two-variable context
+by h:D. Define
+
+    F = λz:V. e→b(z)            U = λs:J.λd:e.h s V F y e .
+
+Here F:V→e has a rank one proof, and h s:J′. The call up to y has
+assignment F (Iᵥ y), via a join at V for y:W. Reduce that assignment
+to e→b(Iᵥ y) and apply to e. Its rank one sorting from above licenses
+both introductions in U at rank at most two, using the mixed product
+rules. The two stored types are b(Iᵥ y) and e→b(Iᵥ y). Each sorting
+has rank at most one. Count the body branch of the outer introduction
+at cost zero.
+
+After h:D₀, every reduct keeps h s as operator and uses some reduct
+of V and a reduct of F. After supplying a for h, the operator is
+a s or s. Its assignments in all cases reduce from J, by lookup
+or by inversion of the identity. It cannot become a lambda. The
+arguments y and e do not change. As in [C106](../research/claims/C106.md#why-allowing-any-typed-reduct-does-not-help),
+project each product assignment at application. After y, every
+assignment reduces from F y. This remains true when the two copies
+of V in the subject reduce differently. The first product of F y is
+e→b(y). Thus every assignment after e reduces from b(y). The lambda
+at d would sort that normal term. Strengthen past the extra variables
+to contradict the same exclusion. This proves the last row and the
+additional loss after the closed unary identity. The lower bound in
+this row concerns the **open change**.
+
+In every row the new judgment has an ordinary proof by context
+conversion, ordinary reduction or substitution with ordinary conversion.
+At a sort either historical ending would recover the sort exactly.
+At a product assignment even the weaker necessary typing fails.
+This is a conditional reduction for the historical question alone.
+
+### Checks and limits
+
+[Positive examples](../experiments/overnight-identity-r2/returns.py)
+use the two constructions in §13 with 0 and 7 padding binders.
+They obtain ranks 1, 1, 2, 2 in table order and check both sides
+of all four changes. The examples **all succeed** after the change.
+The first has a projection at C→((λx:e.x) e) whose requested
+codomain is the twice delayed e. Reducing the given assignment
+cannot reach it. Counting the omitted branch really changes the
+rank here. The second uses a normal representative D′ with
+D′(q) ↠ D. A separate formation uses the second product output
+and then the mixed rule. These calculations check selected trees,
+never minimality or failure. An initial control mistakenly tried
+to supply λw:(e→e).w e at Πw:(e→e).w e. Its codomain is e. The
+checker rejected it. The test now uses a variable at that product.
+
+**Lean question.** Can a competing path of j rounds reach a bad
+declaration if the j-th complete development of the old return is
+sorted? A Lean 4.33.1 stdin test `noEarlyChange` gives the five-node
+term an R typing from
+
+    V ↠ e→M,    V ⇒ʲ W,    W:e in R,    devʲ(M):t in R,
+
+assuming e:e, (p,e,e) for every p, and (e,t,s) for some s.
+It uses [project](../formal/FrontierResearch/Parallel.lean#L35-L41),
+[bound](../formal/FrontierResearch/Delay.lean#L11-L20) and
+[applyAtSort](../formal/FrontierResearch/SortArgument.lean#L22-L27).
+The development of e→M is e→devʲ(M) by renaming. Reduce the
+assignment at W to that arrow and introduce at the available sort.
+The reported axioms were `propext` and `Quot.sound`. This one
+calculation used existing imports at
+[the earlier revision](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+It does not certify the rank theorem, witnesses, exclusion of R
+typings or any historical EP result.
+
+**Next test.** Could one iterate the rank-one result by finding
+another low-rank proof, perhaps after further reduction, after each
+change? A test must consider *every* proof, including ones that
+lower the return at an identity introduction.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -1231,6 +1650,7 @@ packages, random inputs or proof search.
 ```sh
 python3.12 -B experiments/overnight-identity-r2/check.py
 python3.12 -B experiments/overnight-identity-r2/arguments.py
+python3.12 -B experiments/overnight-identity-r2/returns.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
