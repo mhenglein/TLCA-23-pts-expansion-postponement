@@ -133,16 +133,22 @@ def fixed():
     return [], ar(j0, j1), ar(j0, j0), identity(j0), b
 
 
-def exercise(data):
+def exercise(data, variable=False):
     ds, a, a0, v, b = data
     z = identity(a0)
     i = ap(lam("w", a, b("w")), v)
-    karg = lam("_", S, v)
+
+    def h(w, y):
+        return ap(lam("_z0", ar(S, a), b(ap("_z0", b(w)))), lam("_", S, y))
 
     def u(w):
-        return ap(lam("_z0", ar(S, a), b(ap("_z0", b(w)))), karg)
+        return h(w, v)
 
     def c(w):
+        if variable:
+            domain = pi("_u", a, h(w, "_u"))
+            body = ap("k", lam("d", S, ap("_c", v)))
+            return ap(lam("_c", domain, body), "j")
         return ap(lam("_c", u(w), ap("k", lam("d", S, "_c"))), ap("j", v))
 
     q = ap("k", lam("d", S, ap("j", v)))
@@ -222,6 +228,59 @@ def exercise(data):
     return counts
 
 
+def stacks(data):
+    """Four selected stages per identity. Other annotation paths are left open."""
+    ds, a, _, v, b = data
+    witness = ap(lam("u", a, ar(S, b("u"))), v)
+    i = ap(lam("w", a, b("w")), v)
+    prefix = ds + [("g", witness), ("k", ar(ar(S, i), S)),
+                   ("p", pi("X", S, ar("X", a))), ("X0", S),
+                   ("eta", "X0"), ("theta", "X0")]
+    env, ns = context(prefix)
+    infer, _ = checker({})
+
+    def choices(x):
+        w = ap("p", "X0", x)
+        op = lam("_", S, "u")
+        h = ap(lam("t", ar(S, a), b(ap("t", b(w)))), op)
+        hp = b(ap(op, b(w)))
+        d = ap(lam("u", a, ar(S, h)), v)
+        dp = ap(lam("u", a, ar(S, hp)), v)
+        # Check the chosen contraction at the exact open domain.
+        gg = extend(env, raw(a, ns))
+        us = ("u",) + ns
+        arg = infer(gg, raw(op, us))
+        fun = infer(gg, raw(h[1], us))
+        assert arg == fun[1] == raw(ar(S, a), us)
+        assert root(raw(h, us)) == raw(hp, us)
+        assert one_step(raw(d, ns), raw(dp, ns))
+        assert one_step(raw(dp, ns), raw(witness, ns))  # one copy here
+        for p in (d, dp, witness):
+            assert infer(env, raw(p, ns)) == S
+        return d, dp, witness, None
+
+    left, right = choices("eta"), choices("theta")
+
+    def wrap(d, m):
+        return m if d is None else ap(identity(d), m)
+
+    def make(l, r):
+        op = wrap(left[l], wrap(right[r], "g"))
+        return raw(ap("k", lam("d", S, ap(op, S))), ns)
+
+    edges = 0
+    for l in range(4):
+        for r in range(4):
+            term = make(l, r)
+            assert infer(env, term) == S
+            assert normal(term) == make(3, 3)
+            for i, j in ((l+1, r), (l, r+1), (3, r), (l, 3)):
+                if i < 4 and j < 4 and (l, r) != (i, j):
+                    assert one_step(term, make(i, j))
+            edges += (l < 3) + (r < 3) + (l < 2) + (r < 2)
+    return {"selected_states": 16, "selected_edges": edges}
+
+
 def controls():
     # A bare variable at a normal reduct cannot be assigned the expansion.
     delayed = raw(ap(identity(S), S))
@@ -260,5 +319,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
     controls()
-    print(json.dumps({"hidden": exercise(hidden()), "fixed": exercise(fixed())},
+    print(json.dumps({name: {"initial": exercise(data), "variable": exercise(data, True),
+                             "identities": stacks(data)}
+                      for name, data in [("hidden", hidden()), ("fixed", fixed())]},
                      indent=2, sort_keys=True))

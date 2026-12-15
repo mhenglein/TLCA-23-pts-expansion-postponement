@@ -16,7 +16,9 @@ return even for a dependent application. [§9](#9-one-use-and-two-ways-back)
 shows where this fails to extend to the written term. One occurrence
 as an independent argument still tests all of historical EP if a
 declaration stores it or one later call has a return that forgets its
-argument only after a single contraction.
+argument only after a single contraction. [§10](#10-which-discarded-uses-are-safe)
+proves a sufficient erasure condition. [§11](#11-one-exact-contraction-inside-the-hidden-product)
+tests a single exact step inside an identity annotation.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -693,7 +695,9 @@ It suffices even to exclude immediate bodies x c₁ … cₙ, n ≥ 0,
 throughout that proof. A path through another lambda would have an
 innermost such lambda. This test inspects inferred types too.
 
-This uses the path decomposition of the [actual applications draft,
+The exact-function rule here is the Same case of
+[C076](../research/claims/C076.md#the-finite-proof-test). The
+localization also uses the path decomposition of the [actual applications draft,
 tests 1 and 4](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-actual-applications.md#first-test-can-neighboring-choices-be-separated).
 Here the subjects change by compatible substitution, and the exact
 answer is literal substitution in the old assignment. There is no
@@ -893,7 +897,7 @@ it at e before introducing the lambda. Reduce its assigned product
 and f's domain to e→Q by the displayed contraction. Therefore
 T(x):e in R. The single use of x is in Z x, followed on the way out
 by the exceptional dependent argument of r and finally the independent
-argument of f. Even the function side of each call is x-free.
+argument of f. The function side at every such edge is x-free.
 
 On Yes, Q:e in R by assigning V to j a and using the available
 product rule at the lambda. For T(a) reduce C(Z a) to Q *before*
@@ -958,7 +962,7 @@ exactly after the change. By inversion the new return can only be e.
 Thus the exact function premise in §8 matters. All these controls
 succeed on the historical question.
 
-**Residual.** An argument cannot change the exact return locally.
+**Where §9 stops.** An argument cannot change the exact return locally.
 Following the written uses loses the formation proofs. In the
 second construction even a normal, parameter-free target Q can
 lack every R typing if the hidden test fails. The next question
@@ -967,6 +971,257 @@ through the earlier declarations. A useful descent must compare the
 open proof of the return **before** the actual argument is inserted
 with the later proof demand, including the case where copies of the
 argument occur only in discarded annotations.
+
+## 10. Which discarded uses are safe?
+
+**Positive result in every specification.** In §8's check on the
+written term one can replace literal absence by absence after
+[C074](../research/claims/C074.md#rules) reductions. This distinguishes
+an ordinary discarded argument from a discarded annotation. It also
+isolates a single change *inside* the hidden product on which this
+method would have to improve.
+
+Write P ⇝ Q for the **Chain** of C074. It is contained in ↠, is
+reflexive and transitive, and is closed under the constructors and
+substitution. From P ⇝ Q and P ↠ V obtain V ⇝ Y with Q ↠ Y.
+Every R sort of P is an R sort of Q. See [projection and sorting](../formal/FrontierResearch/DelayedTreeChain.lean#L16-L51).
+A path out of a product projects to paths on its two fields. In a
+single round the only possible outer constructor in the [rules](../formal/FrontierResearch/DelayedTree.lean#L43-L65)
+is structural product, with the lifted identity under the binder.
+Iterate. In particular ⇝ permits contracting a call whose parameter
+is unused, even in an annotation and even when its supplied operand
+lacks the written type. Use the skip rule and retain every other
+variable of the body.
+
+Take a single mark x as in §8. Say a term can omit a variable if
+it has a ⇝ reduct without that variable free. Impose the following
+conditions on the chosen R proof, ignoring inferred product subtrees.
+
+1. All context declarations other than x and all written binder
+   domains can omit x.
+2. Every lambda body path misses x, and **its introduction codomain
+   can omit x**.
+
+Then mσ has an R assignment below Tσ. If its path misses x, we
+obtain the stronger answer mσ:Vσ with T ⇝ V. The second half of
+condition 2 follows, for example, if at each application either the
+written argument can omit x or the chosen codomain can omit the
+formal argument.
+
+### Proof
+
+First recall how to carry an arbitrary R proof when every supplied
+image has assignment Vσ for a declaration T with T ⇝ V. In this
+paragraph there are no marks or omission conditions. The same
+conclusion holds for every judgment. For lookup use the hypothesis,
+and for weakening restrict it. At a product the two original sorts
+are exact. Extend at the exact specialized annotation, lifting earlier
+images. At application project the function path on the product,
+join domains and retain the codomain. Its path survives insertion
+of the **original written argument**, then apply σ. At assignment
+reduction use projection against the old reduction, then specialize.
+At introduction obtain the exact specialized product sorting by
+induction. The body answer uses a ⇝ reduction of the old codomain.
+Apply that reduction inside the specialized product by substitution
+and congruence. Its R sort is preserved, so introduce. This is the
+same proof pattern as [C076](../research/claims/C076.md#the-finite-proof-test)
+with the substitution-closed relation of C074. In particular the
+exact-function calculation of §8 is already its Same application
+case.
+
+Now let P:q in R in a local source context and P ⇝ P₀ with P₀
+omitting x literally. Under condition 1 **P₀σ:q** in R. To see
+this, replace each unmarked declaration by a chosen ⇝ reduct
+omitting x and leave x's own declaration in place. The new source
+context is R-valid. In declaration order, carry the original
+sorting into the already changed prefix by the preceding paragraph
+and apply preservation along ⇝. Carry P:q the same way and obtain
+P₀:q. Now every variable except x is stable. Each unmarked image
+can take its new declaration by assignment reduction, so §3 part 1
+applies. This argument works also under local binders.
+
+Induct on the written proof. Carry strong answers along paths missing
+x as above, using just a weak argument answer at applications. On
+other paths use §8's weak answer construction. A lambda uses the
+preceding paragraph as follows. For its domain A:p first obtain
+Aσ:p by induction on the written domain. Its body under that binder
+has an answer at Vσ with B ⇝ V. Take B ⇝ B₀ omitting x. We have
+B₀σ:q by the preceding paragraph in the extension. Project **B ⇝ V
+against B ↠ B₀**, obtaining
+
+    B₀ ⇝ Y        V ↠ Y        B ⇝ Y .
+
+The first path preserves the required sorting. The second decreases
+the body's assignment. Introduce using the original rule, which also
+gives the strong answer on the product by the third path. Projecting
+in the other direction would give only a raw reduction on the side
+whose **sort** must be preserved.
+
+For the optional application check, induct on the old proof to show
+that every result on a path missing x can omit x. At a variable use
+condition 1. At a lambda use that condition and induction on the
+body. Product and sort subjects need no change. A trailing assignment
+reduction preserves the property by projection. At application the
+function has a product Πz:A.B with a ⇝ reduct omitting x, hence
+B ⇝ B′ omitting x. If the operand a can omit x, combine the two
+paths inside B[a/z]. Otherwise use B ⇝ B₀ omitting z. Project this
+against B ↠ B′. This gives B′ ⇝ F with B₀ ↠ F. Thus F omits both
+x and z, and the instantiated path ends at F. This proves the check.
+
+**Targeted Lean test.** Does this order of projection suffice at
+the lambda with an arbitrary substitution and prescribed sort?
+Yes. A Lean 4.33.1 stdin check with the existing compiled
+[DelayedTreeChain import](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/d5ffc42d26658f9278216e1efcda4b8c745dfef3/formal/FrontierResearch/DelayedTreeChain.lean)
+accepted `jointReturn`. With B ⇝ V, B ⇝ B₀, b:Vσ in the extension
+by L, and ΠL.B₀σ:s, it returned Y with the three paths displayed
+above, ΠL.Yσ:s and λL.b:ΠL.Yσ, all typings in R. The check used
+`cv.project cx.red` for cv : B ⇝ V, cx : B ⇝ B₀, then
+`((Chain.refl L).pi (xy.sub σ)).sorting` on the product proof
+and `vy.sub σ` at the body reduction. The axiom report was
+`[propext, Quot.sound]`. This tested only the join at introduction,
+using cached imports at the linked revision. It was not a build of
+this branch or a verification of the rest of this argument.
+
+### The annotation may already have a sorted constant reduct
+
+Use either instance of §9. Define
+
+    H(w,u) = (λz:(e→A). b(z (b(w)))) (λ_:e.u)
+    L(w)   = Πu:A.H(w,u)          L₀ = Πu:A.b(u)
+    C′(w)  = (λz:L(w). k (λd:e.z a)) j .
+
+Under w:A,u:A the term H(w,u) has R sort e by **exact** application
+at e→A. It reduces to b(u). Hence L(w):e, L₀:e and L(w) ↠ L₀.
+The actual argument j is a variable of precisely that reduced type.
+Nevertheless C′ can replace C everywhere in the second restriction
+of §9. It contracts in one step to the same Q, with w occurring
+only in the discarded L(w).
+
+Indeed z a has assignment H(w,a)=U(w) by the domain join at A,
+so the old introduction works. On No the contracted Q has no R
+type. In a reduct retaining the call in C′(Z a), the annotation may
+have reduced all the way to L₀. The body is normal. **Every**
+assignment of z a still reduces from H(Z a,a)=U(Z a) by product
+and application inversion. The inner introduction would sort a
+reduct of U(Z a). This contradicts §9 even though the annotation
+itself has the sorted constant reduct L₀. All later uses of C in
+§9 depend only on its old sorting, the root contraction and this
+loss. In contrast, in the one-step condition of that restriction a
+call with unused parameter would meet the ⇝ test above.
+
+## 11. One exact contraction inside the hidden product
+
+This also answers the [question about variables retained only in
+annotations](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/d487902d982ed8580037df509776a849b44699b9/notes/2026-12-15-recognizing-a-demand-for-a-sorted-assignment.md#limits-and-next-question)
+as a conditional reduction. Use either input of §9, not the optional
+declarations j,k,r,f. Put
+
+    W  = (λu:A. e→b(u)) a          I = (λu:A.b(u)) a
+    D(w)  = (λu:A. e→H(w,u)) a
+    H⁺(w,u) = b((λ_:e.u) (b(w)))
+    D⁺(w) = (λu:A. e→H⁺(w,u)) a .
+
+Here H is from §10. Introduce fresh g:W, k:(e→I)→e. For w:A in R,
+
+    D(w) → D⁺(w) ⇝ W
+
+and all three terms have R sort e. The single step contracts the
+call on λ_:e.u **at its exact domain** under the still open u:A.
+For the middle sorting the new argument of b has exact type A.
+The last path discards unused arguments, one per copied call. The
+only application requiring a domain join in each construction of
+D is the outer supply of a, apart from calls inside the given data.
+
+Consider k (λd:e.(Id(D(w)) g) e), with Id(P)=λz:P.z. Give the
+identity its introduction product. Reduce just the assigned input
+to W. Then Id(D(w)) g has assignment D(w). Its next call has
+assignment H(w,a), with an R sorting by §9. Reduce the lambda's
+assignment and k's domain to e→b(a). Thus the displayed expression
+has R sort e.
+
+**The very first step in the annotation is decisive.** On No,
+replacing D(w) by D⁺(w) makes **every reduct** of the expression
+untypable in R. After contracting the identity we need only examine
+g e, whose assignments all reduce from b(a). If the identity stays,
+its applied result has only assignments reducing from D⁺(w).
+The operator before e never becomes a lambda. By head factorization,
+every assignment after e is below H⁺(w,a). But H⁺(w,a) ⇝ b(a).
+Project that path against any alleged sorted reduct. This gives
+a ⇝ path from the sorted reduct to a reduct of b(a), preserving the
+sort. Drop all extra variables to contradict No. Here w may be any
+normal term of the indicated type, so no calculation in w is needed.
+On Yes reduce the body's assignment to V, as in §9. The original,
+changed and fully unwrapped expressions have R sort e.
+
+### Two independent omissions
+
+Add p:ΠX:e.X→A after g,k, then X:e,x₁:X,x₂:X. Use distinct fresh
+names. Take wᵢ=p X xᵢ. In the **written subject** the xᵢ occur
+only in the displayed annotations.
+
+    Dᵢ = D(wᵢ)           Rᵢ(q) = Id(Dᵢ) q
+    M(q) = k (λd:e.q e)
+    S = M(R₁(R₂(g)))     S₁ = M(R₁(g))     S₂ = M(R₂(g)) .
+
+S contracts to each Sᵢ in one step. Each of the three has R sort e.
+Indeed the inner application can take type W by reduction, and the
+outer identity supplies its own Dᵢ as above. Each individual Dᵢ
+even has the **same R-sorted reduct W**, mentioning neither xᵢ.
+The expression M(g) is normal.
+
+**Pointwise test.** An R-typable reduct of S omitting both xᵢ exists
+exactly on Yes. The forward direction from Yes uses M(g) itself.
+For the other direction allow arbitrary reductions inside the
+annotations interspersed with either deletion.
+
+* The surviving operators form a sublist of the two applied identities
+  around g. Their annotations are independent reducts of the respective
+  Dᵢ. An identity contraction returns its operand, with no effect
+  on any other surviving annotation. Neither g nor a retained
+  application to an operand can be a literal lambda.
+* In each surviving annotation track the neutral occurrences p X xᵢ.
+  These have no internal step and cannot supply a head redex.
+  A step above them can copy or discard them. Replacing each tracked
+  copy by a commutes with such a step, since the added p,X,xᵢ are
+  fresh for Δ and a has only variables in Δ. Thus if xᵢ is absent,
+  no copy survives and the resulting annotation is also a reduct
+  of D(a). This simulates **syntax**. No typed substitution of a for
+  a variable of type A is being assumed.
+* If the list is empty, g e has assignments below b(a). Otherwise
+  the outermost surviving identity gives assignments below D(a)
+  before applying to e, hence below H(a,a)=U(a) afterwards. Either
+  conclusion excludes the inner lambda by §9 on No, after dropping
+  the extra declarations. This covers any R assignment of the whole
+  reduct, regardless of reductions used in that proof.
+
+Ordinary reduction types M(g) at e. Thus the two omissions have
+the stated equivalence with the hidden test and both historical
+endings still require exact recovery at that sort. The same argument
+works with any positive number of nested identities, taking any
+nonempty sublist in the positive premises. This does not bound
+computations in their annotations. The [separate bounds on finite
+reduction graphs](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7729613739)
+use other hypotheses. The [earlier one-redex construction](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-14-sole-redex.md)
+already exploits the distinction between the domain and return
+of an applied identity. Here it is the **change within the same
+annotation**, with every intermediate annotation R-sorted, that
+isolates the failed demand.
+
+The [same finite check](../experiments/overnight-identity-r2/arguments.py)
+replays C′ on both positive inputs, checks equality at the exact
+open call, and checks 16 selected expressions and 40 one-step edges
+per input for two identities. Each can have its old, middle or
+common annotation, or be deleted. Additional reductions inside
+data are deliberately not counted. These numbers describe selected
+paths only.
+
+**Remaining question.** In D(w) → D⁺(w) the call has generic operand
+λ_:e.u. The later supply u:=a changes the assignment it can actually
+take. An argument for transporting that **first** step through the
+call to e must account for the sorting of the assignment of g e.
+A sorted common annotation and any number of safe later erasures
+are insufficient evidence for such transport. No instance of No
+has been established.
 
 ## Evidence and limits
 
