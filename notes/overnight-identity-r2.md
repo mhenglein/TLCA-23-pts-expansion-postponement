@@ -110,6 +110,11 @@ handles later products under Six. They can become
 visible one by one as each argument arrives. This
 gives a test at a first failed lambda in §7.
 
+[§37](#37-keeping-the-instance-itself) gives a case
+where the same choice works for all later arguments.
+Under Six in ★ it gives the exact types of the
+projection arguments and the unreduced output of §1.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -6123,6 +6128,207 @@ ordinarily sorted. More generally the §7 argument
 still needs the declaration and argument hypotheses
 and the open assumption Six.
 
+## 37. Keeping the instance itself
+
+The question at the end of §36 has a positive answer
+when the **inputs used to present the type** meet the
+two conditions below. In particular in ★ this includes
+the entire sequence of projection arguments of §1, with
+agreement required only after the earlier inputs arrive.
+The reason is that we can keep the unreduced instance
+of a normal expression, even if it is no longer normal.
+
+### A sufficient test at the original lambdas
+
+Use Six in Ω⁺ with the mixed rules at e, or Six in ★
+with e = ★. Let Γ be R-valid with (9) at zero on e→A:e
+for each declaration A in its prefix. A normal R-valid
+Γ suffices. Let Δ be normal, Δ ⊢D L:T with L normal
+and σ:Δ → Γ an ordinary substitution in the notation
+of §27. Require the following of its inputs.
+
+* Each a = σ(j) has an R assignment D convertible
+  to its specialized declaration and meets (9) at
+  zero there. In particular a need not be normal.
+* For a head j of a body **λx:A.j b₁ … bₙ** in L,
+  including n = 0, require in addition that **e→D:e**
+  meets (9) at zero in Γ. Count the written lambdas
+  also in annotations. This condition is only on
+  supplied heads. A different D may be used at
+  different sites.
+
+In the ordinary typing of L require that each written
+lambda domain can use a sort p for which **every** q
+admits a rule (p,q,r) for some r. It is enough that
+p = e. There is no such restriction on product domains.
+
+Then **Γ ⊢R Lσ:U with U ≡ Tσ**. In particular this
+is the exact requested judgment at a literal sort.
+For a sorted assignment of the entire expression
+when T is sortable, also check the second condition
+at its own head if L is a variable spine.
+
+**Proof.** Keep the locally bound variables as variables.
+Every ordinary normal subterm at a sortable assignment
+meets (9) after substitution in the respective prefix.
+Indeed, replace the inputs by their G witnesses in
+order. The comparisons of types hold by conversion
+after substituting the earlier witnesses. Use the
+same normal template on this list and on the original
+one. The walks to the common instance follow by
+structural congruence, weakening each W₀ through the
+binders above its occurrence, as in §32. The other
+paths use ordinary reduction. A new variable is a
+normal G input in the extended base. For a local
+declaration A use the normal template e→A:e, even
+when the sort of A itself has no axiom. This supplies
+the required declaration condition in each prefix.
+
+Induct by ordinary generation on the normal subject.
+A product requires its two exact sorts. Recover the
+first before extending the context for the second.
+A sort uses the indicated axiom. At a variable spine,
+apply induction to the arguments. Join domains and
+keep the instantiated returns as in §36. The return
+is convertible to the ordinary one by generation
+at the original head. At a site needing its sorting,
+start §36 with e→D and one extra argument e. This
+works also for local variables by the preceding
+paragraph. For a nonnormal base, transport to Θ,
+lift the resulting reduction and reflect the sorting
+as at the end of §36. Lower to this sorted assignment.
+
+At a lambda recover the domain at p, then obtain
+the sorted body assignment. A body which is a
+lambda supplies its introduction product. A body
+assigned a literal sort supplies its axiom when
+needed, since the ordinary introduction codomain
+is sortable and converts to that sort. A variable
+spine was treated above. The rule at p now accepts
+the actual recovered sort. This gives the required
+introduction, since its codomain converts to the
+ordinary one. No sorting is requested on a join of
+two arbitrary types. In particular no hypothesis on
+an inferred sorting proof inside L was needed.
+
+**Other tables.** Six in ★ also suffices for this
+conclusion in each [Reforms](../research/claims/C015.md)
+table, with the two input conditions and the base
+condition checked after erasure to ★. No domain
+restriction is needed there. Keep the original
+ordinary judgment in an R-valid target. Apply the
+one-sort result and C015's exact restoration to
+obtain U with precisely the erased assignment found
+and U ≡ Tσ. When that assignment was sorted and Tσ
+ordinarily sortable, U has an ordinary sort by
+correctness of types or the axiom argument above.
+Restore the erased sorting a second time. At an
+original literal target the erased literal assignment
+forces exactly that target. Reforms includes all
+functional tables and all tables admitting every
+input pair. [C016](../research/claims/C016.md)
+explains why the erasure argument cannot just be
+used on every partial table. Its unsimplified return
+has an R sort which the abstraction rule cannot use.
+
+### One choice for every later use
+
+In the mixed setting take §36 data H W₀ T₀ and
+T ↠ T₀ in normal Γ, where H = Lσ:p has the
+presentation just proved sufficient. Then we may
+choose **U = T₀**, before any argument list is
+specified. Indeed H has R sort p and C075 preserves
+that very sort at U. Crucially U itself has §36
+data, using the same H, the same walk and U ↠ U.
+Apply §36 part 1 starting at U for every finite
+list meeting its hypotheses. This is stronger than
+choosing one U for finitely many first arguments.
+
+If T is a product then so is U. For a hidden T one
+can get a common sorted **product** if the hypothesis
+holds at the first product of H instead. Use the
+product projection in §36 to that product before
+applying this argument. In §36 part 3 the single
+introduction can now serve all the later applications,
+by lowering its assignment to U. We do not claim
+that every R-sorted reduct of H admits the same uses.
+
+The input conditions themselves admit composition.
+Suppose a has both conditions and b has the first.
+Given a legal ordinary application a b, this term has
+both conditions. The subject path uses the application
+rule of G and congruence. Starting at the actual R
+assignment of a, keep the exact principal return for
+b, using its compatible R typing. That assignment
+has data by §36, starting again at the arrow with
+extra input e. To see the second condition, in the
+normal base put e→ around a data witness, using a
+normal template e→L for a terminal sort. Lift the
+two paths by congruence. This composition assertion
+uses a **normal base**, so there is no need to
+extract a G witness from an inverted neutral map.
+
+### At the fixed identity
+
+Take the normal projection list of §1. In ★ assume
+Six. In Ω⁺ assume Six there and the lambda domain
+condition above in the normal expressions Xⱼ and E.
+As in §1 assume the specialized declaration for the
+next variable converts to Cⱼ→Xⱼ(q₍<ⱼ₎). Then
+
+    ⊢R Xⱼ(q₍<ⱼ₎) : e
+    ⊢R qⱼ : Cⱼ → Xⱼ(q₍<ⱼ₎)
+    ⊢R E(q) : e .                                              (19)
+
+Induct on the list. The preceding inputs have both
+conditions, so the first assertion follows by the
+template test. The formal z:Cⱼ accepts the earlier
+actuals by successive domain joins and retains this
+very return. Introduce λz:Cⱼ.z q₍<ⱼ₎ using the
+first assertion. This is the second assertion.
+The new input is normal. Its displayed assignment
+is itself a normal template on the previous G values,
+since Cⱼ is closed normal. It thus has both input
+conditions, continuing the induction. Finally use
+the test on E. No original R sort on a reduced
+alternative to Xⱼ(q₍<ⱼ₎) has been assumed.
+
+There is also a consequence before the last step
+of B q ↠ E(q) in §1. After any prefix of head
+contractions on B keep the remaining generic
+lambdas. The test applies to λZ₍>ⱼ₎.E after the
+first j inputs if those binders too meet the domain
+condition. Its assignment converts to the residual
+telescope ending in e. Apply to the remaining
+actuals by joins. The result at e is literal.
+This proves the R sorting along this particular
+path. It leaves arbitrary internal reductions open.
+
+**Check.** [literal.py](../experiments/overnight-identity-r2/literal.py)
+uses k:(e→e)→(e→e), supplied by the identity at e→e.
+Let X(k) = k (λv:e.v) e and Y(k) = k (λv:e.e) e.
+The second projection at C = Πk:((e→e)→(e→e)).e→X(k)
+takes assignment C→e→X(q₁) and the request is
+C→e→Y(q₁). Enumeration verifies that neither
+assignment reduces to the other. The normal expression
+
+    Πu:C.Πf:((e→Y(k))→e). f (λd:e.j u d)
+
+uses j, the second supplied variable, at the head
+of a lambda body. The script checks its generic
+and specialized R sortings, the six head steps from
+the fixed identity call and the third projection
+at the exact result. Two redexes are still present
+there. These finite proofs use no assumption Six.
+
+**Limit.** No argument here says an arbitrary
+normal value has an R assignment with the second
+condition. Six alone directly provides some sorted
+assignment, with no such constraint on its syntax.
+And (19) does not transfer the sort from E(q) to a
+chosen reduct after the casts inside E are removed.
+Thus it does not decide the loss in §34 or §35.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -6145,6 +6351,7 @@ python3.12 -B experiments/overnight-identity-r2/shared.py
 python3.12 -B experiments/overnight-identity-r2/marked.py
 python3.12 -B experiments/overnight-identity-r2/one.py
 python3.12 -B experiments/overnight-identity-r2/late.py
+python3.12 -B experiments/overnight-identity-r2/literal.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
