@@ -10,6 +10,14 @@ fourth test. It also proves preservation of the *chosen* sort throughout
 the delayed example of #139. No new Lean verification or independent
 review of this note is claimed.
 
+**Follow-up.** [§8](#8-can-the-assignment-escape-from-the-argument)
+answers the local question in §7. The function can keep the exact
+return even for a dependent application. [§9](#9-one-use-and-two-ways-back)
+shows where this fails to extend to the written term. One occurrence
+as an independent argument still tests all of historical EP if a
+declaration stores it or one later call has a return that forgets its
+argument only after a single contraction.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -609,8 +617,356 @@ does not mention the formal argument. Can an assignment change still
 pass out of that application into the required codomain? Follow
 function positions and type reductions also in the stored sorting
 proofs. An earlier changed lookup on the function side would defeat
-a test based only on the written argument. I stop this route at the
-seven tests above.
+a test based only on the written argument. The first pass stopped here.
+
+## 8. Can the assignment escape from the argument?
+
+15 December 2026 · [follow-up claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7728902533) · [previous version](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/1432a7a0f0f4dee281800d14af2d2650ce90c08b/notes/overnight-identity-r2.md)
+
+**Locally, no.** Even a dependent return works. The two ways back
+into a later sorting premise are different. The declaration of a
+variable can store the written argument. A dependent return can also
+copy it. [§9](#9-one-use-and-two-ways-back) shows that *each alone*
+retains the full problem, even if there is only one written use of
+the changed variable. These are conditional obstructions, not examples
+of a failed EP judgment.
+
+Take any specification, a proof Γ ⊢R m:T and a simultaneous substitution
+σ into an R-valid Δ. Give each variable an R image at an assignment
+convertible to its specialized declaration. Mark those for which we
+are not supplying the exact assignment. Extend under a binder with
+a fresh **unmarked** variable at the exact specialized annotation.
+A weak answer is a proof Δ ⊢R mσ:V with Tσ ↠ V. An exact one takes
+V=Tσ. These are answers on the unchanged instance mσ.
+
+Suppose the original application uses f:Πz:A.B and a:A. An **exact**
+answer for f and a weak answer aσ:L give the exact answer
+
+    fσ : Πz:L.Bσ       aσ : L
+    fσ aσ : Bσ[aσ/z] = (B[a/z])σ .
+
+Reduce only the domain, using Aσ ↠ L. No sorting of L is required.
+Independence of z is irrelevant. With a weak answer for f, join the
+two reduced domains. The unchanged argument expression still goes
+into the reduced codomain. This gives a weak answer for the application.
+
+### Which lambdas still need §7?
+
+Starting at a body go into the function of an application and the
+body of a lambda. Stop at a variable, product or sort. Do not perform
+a beta step. Check **all** introduction inferences, including ones
+in the inferred product premises. Suppose that whenever this path
+from the body ends at a marked variable, the introduction can be
+repaired once both its premises have weak answers. Here repair means
+a weak answer at the introduction. Then the whole proof has a weak
+answer, exact if its own path ends elsewhere.
+
+Induct on the R proof. A variable has its supplied answer, using a
+join at a marked one. Weakening restricts the map. Assignment reduction
+composes with an exact answer and uses confluence with a weak one.
+An axiom or product gives the exact sort, using the first sorting to
+extend the context in the product case. Application was just proved.
+At introduction the product proof gives the **exact specialized product
+at the original sort**, because a literal sort has no proper reduct.
+Invert it to extend the context. If the body path ends elsewhere, the
+body has the exact specialized assignment and we have the original
+introduction. Otherwise use the stated repair. No hypothesis is needed
+at a lambda whose path stops at its own bound variable.
+
+For §7 the one changed declaration h alone is marked. Later declarations
+still have their exact lookup assignments, even if they mention h.
+Thus one need only check §7's open decorations at introductions on the
+paths **from h**. Equivalently descend to a first failure, counting
+product premises. Its body path must end at h. Otherwise the exact
+body and the recovered product would type the lambda. In particular a
+body using h solely in an argument cannot itself be that first failure.
+It can have an earlier failure in the argument or in a formation proof.
+The same conclusion for specialization does not require grafting the
+§7 open decorations onto arbitrary images.
+
+For the hidden W of §6, generation at its R application gives a:L
+with A ↠ L. The literal product Πu:o.t has a literal sort, necessarily
+o since the application has sort o. Product inversion in Ω and
+strengthening give Γ,x:A ⊢R t:o. If no introduction in this last
+proof has a body path to x, the lemma gives **t[a/x]:o in R**.
+It suffices even to exclude immediate bodies x c₁ … cₙ, n ≥ 0,
+throughout that proof. A path through another lambda would have an
+innermost such lambda. This test inspects inferred types too.
+
+This uses the path decomposition of the [actual applications draft,
+tests 1 and 4](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-actual-applications.md#first-test-can-neighboring-choices-be-separated).
+Here the subjects change by compatible substitution, and the exact
+answer is literal substitution in the old assignment. There is no
+restriction on the syntax of the images.
+
+### A check using only the chosen inferences on the written term
+
+For a single mark x, assume all other declarations and **all binder
+domains** of m omit x. At each lambda require the body path above
+to miss x and the actual introduction codomain B to omit x. Then the
+same conclusion holds **without inspecting the inferred product
+proofs**. Indeed A and B use only stable variables. Use §3 part 1 to
+transport their product sorting exactly and induct on the written
+body. For products use the written fields. The other cases are as
+above. Check the actual B before any final reduction of the lambda
+assignment.
+
+Here is a sufficient way to check the absence condition on B.
+For each application f a in the chosen inferences on m with x free
+in a, require the codomain used for that application literally to
+omit its formal argument. Retain the condition on the lambda paths.
+By induction every subexpression whose path misses x then has an
+x-free assigned type. At application its function has an x-free
+product. No x enters on instantiation, by the condition or because
+the argument is x-free. A reduction cannot introduce x. A lambda
+uses the induction for its body and the x-free annotation. Products
+and sorts have literal sort assignments. This proof also explains why
+checking just the **nearest** argument occurrence loses information.
+
+## 9. One use and two ways back
+
+**Theorem.** In the restricted hidden-product test of §6, each of
+the following restrictions on the new t **separately** still tests
+universal historical EP. The earlier context does not mention x.
+In either case x occurs just once in t, as a whole argument to a
+function whose assigned return ignores its formal argument.
+
+1. Every argument edge above x has this independence property.
+   The occurrence is in one product domain. After the domain exposes
+   a product, even the use of its variable has independent return.
+2. All binder domains omit x. Just one more argument edge uses a
+   dependent return. **That return contracts at its root in one
+   step to a fixed normal expression omitting the formal argument.**
+   Every other argument edge above x has literal independence.
+
+Here an argument edge goes from a subexpression a to its parent f a,
+and the returns are those of the selected R proof of the open t.
+The conclusion is pointwise for each original §6 input. There is
+also a closed version with C106's single fixed change, proved below.
+The purpose of the one-step clause is to distinguish literal absence
+from absence even after a very simple type reduction.
+
+### Common data and the two instances
+
+Use e:e and (e,e,e). For the following argument in a valid Δ take
+
+    A:e, A₀:e, a:A₀ in R,    A ≡ A₀,    a normal,
+    Δ,w:A ⊢R b(w):e,        Z = λz:A₀.z .
+
+Use the following dichotomy for the particular input.
+
+* Yes means b(a) reduces to V with an R sort s and a rule (e,s,u).
+* No means **neither b(a) nor b(Z a)** has any R-typable reduct.
+
+We need the dichotomy only for these two instances.
+
+**From the hidden product.** In §6 take e=o, Δ=Γ,v:W,k₀:L→o,
+A=L, A₀=W, a=v and b(w)=k₀ (λs:o.w o). This b(v) is normal.
+By §6 the old test succeeds exactly when b(v):o in R.
+For clarity, a typing of λs:o.v o gives an introduction product
+o→V up to reduction, where J ↠ V by [C068](../research/claims/C068.md#which-product-is-relevant).
+Reduce k₀'s domain and apply. Conversely invert and drop k₀.
+If a reduct of b(Z v) has an R type, the inner operator in the
+lambda is v or (λz:W′.z) v with W ↠ W′. In the second case **every**
+assignment of this operator reduces from W′, by introduction and
+application inversion. Give v that very assignment instead. The
+application to o and the introduction still type, so the original
+test succeeds too. This proves the dichotomy, without normality of W.
+
+**From the closed identity.** In [C106](../research/claims/C106.md)
+take Δ empty, A=D, A₀=J→J, a=i and any b with the indicated open
+sorting. Work in Ω⁺ at its new e, or separately in ★. Every sort s
+allows (e,s,e). Any R-typable reduct of b(i) has an R sort by
+[ordinary reduction and someSort](../formal/FrontierResearch/ProductHead.lean#L51-L59).
+For b(Z i) use the following special case of [marked identity deletion](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-actual-applications.md#fourth-test-follow-the-identity-through-the-entire-proof).
+
+Mark any copies of the **closed** redex Z i. Write m ▹ n for deleting
+the marked copies, retaining all other constructors. If m ↠ p then
+p ▹ q for some n ↠ q. For a step above marks copy or discard them by
+substitution. At a marked root contraction is the deletion itself,
+and there is no internal step since A₀ and i are normal. Iterate.
+Also if Γ ⊢R m:T, m ▹ n and Γ ▹ Γ′ with Γ′ valid, there is T ▹ U
+with Γ′ ⊢R n:U. Induct on the proof. At the extra application rule
+Z i has only assignment A₀ by inversion and normality, and i:A₀
+by weakening. At ordinary application use substitution of related
+arguments, at assignment reduction use the projection just proved.
+Lookup, weakening, axioms and formation use the changed declarations
+and the recovered literal sorts. At introduction first replay the
+smaller product proof changing the annotation alone. Invert to extend
+the context. Replay the body, then the same product proof changing
+also the codomain according to that body answer. Thus an R-typable
+reduct of b(Z i) gives one of b(i). This proves the dichotomy. In
+particular the argument does not delete identities at arbitrary
+convertible annotations.
+
+### Making the old assignment reduce to a constant
+
+The key step is to have an old sorting while the parameter is
+visible, and a *constant* reduct even before supplying it. Write
+
+    I = (λw:A.b(w)) a               K = λ_:e.a
+    U(w) = (λz:(e→A). b(z (b(w)))) K .
+
+Both I in Δ and U(w) under w:A have R sort e. For the latter,
+z (b(w)):A gives **exact** substitution in the outer b. Apply the
+lambda to K:e→A₀ by joining the domains. In particular
+
+    U(w) → b(K (b(w))) ↠ b(a)
+
+even with w free. The last path contracts each displayed copy of
+the constant function. We use no subject reduction for R.
+
+**Loss lemma.** On the No side neither U(a) nor U(Z a) has an
+R-typable reduct. Fix c=a or Z a. While the outer lambda survives,
+follow each occurrence of z (b(c)) in its body. These applications
+are neutral. A beta step outside them can duplicate or discard them.
+Inside, only the argument can reduce. Since b(c) has free variables
+only in Δ, no surrounding substitution changes it. If even one copy
+survives, inversion down to that subterm types a reduct of b(c).
+Drop all extra declarations by [R strengthening](../formal/FrontierResearch/Thin.lean#L116-L131).
+If all copies disappear, the body is a reduct of b(a), seen by
+replacing the tracked calls with a throughout. Drop z as well.
+
+On contracting the outer lambda the remaining marked calls become
+K P, with b(c) ↠ P. K is closed relative to Δ and normal. Continue
+the same argument. A contraction of K P yields a, which agrees with
+the replacement. Other reductions are simulated on replacing marked
+calls by a, since a marked application cannot supply a literal lambda
+until it is contracted. Thus if no copy survives the **whole** result
+reduces from b(a). If any survives, its argument is still required by
+R generation. This proves the lemma for every finite reduction,
+including steps under either binder and reductions in annotations.
+Confluence alone would not show it.
+
+### First restriction. One occurrence in a declaration
+
+Extend Δ by fresh variables in order, using the following declarations
+also for the second restriction.
+
+    j : Πw:A.b(w)           k : (e→I)→e .
+
+Both are R-valid. We already have j a:b(a) by a domain join.
+For the first restriction put
+
+    E(x) = (λw:A.e→U(w)) x
+    N(x) = Πy:E(x). k (λd:e.y e) .
+
+Under x:A we have E(x):e. Its assigned return e ignores w. Reduce
+y's assignment to e→U(x). The call y e has return U(x), independent
+of its argument. Introduce λd:e.y e using U(x):e. Reduce its
+assignment and k's domain to e→b(a). This gives N(x):e in R.
+Also E(a):e in R by the domain join, on **both** sides.
+
+On Yes give y e assignment V by reducing U(a) and use the given
+(e,s,u) to introduce the lambda. Reduce k's domain to e→V. Thus
+N(a):e itself. On No any R typing of a reduct of N(a) must type
+λd:e.y e. All assignments of y e reduce from U(a). Indeed the
+first product of E(a) is e→U(a), and [head factorization](../formal/FrontierResearch/TwinStream.lean#L42-L49)
+controls even a reduced declaration. The introduction would sort
+a reduct of U(a), contradicting the loss lemma after strengthening.
+The earlier failure is in a sorting proof. E(a):e survives.
+
+### Second restriction. No occurrence in a declaration
+
+Use an intermediate expression whose **one root step** forgets w.
+
+    C(w) = (λz:U(w). k (λd:e.z)) (j a)   →   Q = k (λd:e.j a)
+    I₁ = (λw:A.C(w)) a .
+
+Here Q is normal. In the old context U(w):e, so λd:e.z can be
+typed at e→U(w). Meet k at e→b(a) as before. Reduce U(w) in the
+assigned domain of the outer lambda to b(a) and apply to j a.
+This gives C(w):e, hence I₁:e by a domain join. On No, Q has no
+R typing, since every assignment of j a reduces from b(a). Nor can
+any reduct of C(Z a) have one. With the outer redex retained it
+would sort a reduct of U(Z a). With it removed only Q remains.
+
+Now extend by two more **literal products** and choose the written t.
+
+    r : Πw:A.C(w)              f : (e→I₁)→e
+    T(x) = f (λd:e.r (Z x)) .
+
+Here Z x:A₀ in R by joining the input of Z with the assignment of x.
+It has this **same exact assignment** after supplying a. In the old proof use a domain
+join at r, keeping C(w) as return. Reduce C(Z x) to C(x) and sort
+it at e before introducing the lambda. Reduce its assigned product
+and f's domain to e→Q by the displayed contraction. Therefore
+T(x):e in R. The single use of x is in Z x, followed on the way out
+by the exceptional dependent argument of r and finally the independent
+argument of f. Even the function side of each call is x-free.
+
+On Yes, Q:e in R by assigning V to j a and using the available
+product rule at the lambda. For T(a) reduce C(Z a) to Q *before*
+introduction. Thus T(a):e in R. On No, a purported typing of any
+reduct of T(a) must still type its lambda since f is a variable.
+The body assignment reduces from C(Z a) by variable and application
+inversion, allowing separate reductions in the declaration and
+argument. The introduction sorts this reduct, which was excluded.
+In this argument use the original r and f declarations if a closing
+prefix has reduced. Each old variable can take the reduced declaration
+by assignment reduction. Equivalently reopen that prefix by exact
+substitution in order.
+
+### What this says about the two endings
+
+For t=N or T take
+
+    W₁=(λx:A.Πu:e.t(x)) a       I₂=(λx:A.t(x)) a .
+
+Both have R sort e, by reducing only the assigned domains to meet a.
+They contract at their roots to e→t(a) and t(a) respectively.
+For g:W₁ the call g e is already R-typed at t(a). Ordinary subject
+reduction on I₂ sorts t(a) at e in D. Hence D types λd:e.g e at
+e→t(a). On Yes both this exact judgment and the target sorting are
+in R. On No any R typing of this lambda would sort a reduct of t(a),
+by the same first-product argument and strengthening. So **both**
+the direct and the final-expansion endings fail. This is pointwise
+equivalence to the original §6 input in Ω. No failing input is known.
+
+In the closed C106 instance one may close t(x) by prefixing products
+over j,k and, for T, r,f. The declarations are x-free. The same
+proof works by reopening them. Thus W₁,I₂ are closed and the only
+supply is the fixed i. The closed-up t(x) also tests the fixed change
+from x:D to x:J→J. On No any R-typed reduct there could be supplied
+the **exact** i to contradict the loss at t(i). On Yes the proofs
+above work with x:J→J itself in place of the supplied occurrence
+of i, keeping a=i fixed in the definitions. In both cases the ordinary
+sorting at e follows by conversion of x. The only reduct of e is e,
+so an optional final expansion cannot conceal failure at this sort.
+
+By [C106](../formal/FrontierResearch/FixedPredicateTests.lean#L35-L39) a failure of
+universal EP would supply a No input in Ω⁺. The separate statement
+in ★ tests only ★. These conditional implications concern historical
+EP. They do not change the printed answer.
+
+### Controls and the remaining question
+
+The [finite replay](../experiments/overnight-identity-r2/arguments.py)
+uses one-sort derivations in a table with multiple axiom and rule
+outputs. It checks the two open shapes, the changed declaration,
+supply, both precursor arms and the exact wrapper. The first example
+uses W=(λu:e.e→u) e and I=(λu:e.u) e. The second uses C106's actual
+D and i with a small positive b. In each the actual declared type
+cannot reduce back to the old one. The checks force the indicated
+choice at the critical introduction, reject a reverse assignment
+step and compare the two available product outputs on a small
+separate formation. They establish no negative typing claim.
+
+For another control take h:e→((λu:e.u) e), changing to h:e→e.
+The old return of h e is independent of its argument but unavailable
+exactly after the change. By inversion the new return can only be e.
+Thus the exact function premise in §8 matters. All these controls
+succeed on the historical question.
+
+**Residual.** An argument cannot change the exact return locally.
+Following the written uses loses the formation proofs. In the
+second construction even a normal, parameter-free target Q can
+lack every R typing if the hidden test fails. The next question
+is whether an actual failure can keep forcing a new such sorting
+through the earlier declarations. A useful descent must compare the
+open proof of the return **before** the actual argument is inserted
+with the later proof demand, including the case where copies of the
+argument occur only in discarded annotations.
 
 ## Evidence and limits
 
@@ -619,6 +975,7 @@ packages, random inputs or proof search.
 
 ```sh
 python3.12 -B experiments/overnight-identity-r2/check.py
+python3.12 -B experiments/overnight-identity-r2/arguments.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
