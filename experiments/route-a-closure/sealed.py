@@ -234,6 +234,53 @@ def inside():
     print('Early reductions inside the outer box:', count, 'extra result after one step:', extra)
 
 
+def incomparable():
+    # Context a:V, g:L. Both types reduce to E, neither reduces to the other.
+    l, v = app(lam(E, E), E), app(lam(E, x), E)
+    assert l not in ref['closure'](v) and v not in ref['closure'](l)
+    lit = Literal(1, 3)
+    ctx = (l, v)
+    assert lit.types(ctx, y) == {v, E}
+    b = cut(l, y, 1)
+    # The function keeps its exact output while only its input is reduced.
+    assert arr(arr(E, E), l) in lit.types(ctx, b[1])
+    assert arr(E, E) in lit.types(ctx, b[2])
+    assert lit.types(ctx, b) == {l, E}
+    for k in (1, 2):
+        assert lit.types(ctx, run(b, k)) == {v, E}
+    q = Batch(2, ROW, cap=10)
+    for i in range(3):
+        assert q.infer((E, v), stage(y, i, l)).types[l] == q.all
+        assert q.infer(ctx, cut(l, y, i+1)).types[l] == q.all
+    print('Incomparable input types:', len(ROW), 'tables, three stages and cuts')
+
+
+def single_steps():
+    # Every proper redex on each head prefix after h and before b.
+    observations = Counter()
+    for l, g in examples():
+        for i in range(2):
+            normal = tuple(nf(p) for p in parts(stage(g, i+1, l)))
+            t = stage(g, i, l)
+            for k in range(i+2, 2*i+5):
+                r = run(t, k)
+                assert expose(r) == g
+                for path in redexes(r):
+                    if not path:
+                        continue
+                    trial = take(r, path)
+                    after = expose(trial)
+                    if g == after:
+                        observations['same'] += 1
+                    else:
+                        assert after in steps(g)
+                        observations['step'] += 1
+                    while trial[1][0] != 'lam':
+                        trial = run(trial, 1)
+                    read_next(run(trial, 1), after, normal)
+    print('All single internal steps:', dict(observations))
+
+
 def open_types():
     # The ordinary unmarked C018 stream generates one more product on the left.
     stream = loop(arr(x, E))
@@ -271,3 +318,5 @@ if __name__ == '__main__':
     inside()
     partial()
     open_types()
+    incomparable()
+    single_steps()

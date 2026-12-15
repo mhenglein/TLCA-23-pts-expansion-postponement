@@ -62,7 +62,14 @@ In R invert down to the **written** h₀ inside hᵢ. Its last body has some ass
 
 The actual type supplied for hᵢ converts to the displayed product. Each precomposition λx.hⱼ(d x) substitutes d x into the preceding codomain up to reduction. Thus T with these first parameters instantiated converts to L, by product injectivity. Map c to the raw constant function of three arguments returning g and the other machine variables to e. The neutral calls reduce to g and the map fixes Γ,L. This gives V ≡ L.
 
-**Sufficiency at each leaf.** With the two requirements, B(G):L by joining e→V with e→L at the input domain only. Iterate by [exact substitution](../formal/FrontierResearch/Regular.lean#L77-L97). For Wᵢ use the same counter typing. In h₀ the neutral call has exact L by the usual joins. Substitute it in G:V and V:q. The last introduction uses (e,q,e), and the preceding ones use (e,e,e). Precompose as above. The handler assignment converts to the required domain. Join there and at cᵢ₊₁, leaving **exactly L**. No step reduces an R subject.
+**Sufficiency at each leaf.** Choose L ↠ K ↞ V. The two introductions give
+
+    λp:(e→L).p e : (e→L)→L    then (e→K)→L
+    λd:e.G       : e→V        then e→K.
+
+Thus B(G):L **exactly**. The left reduction leaves the second occurrence of L alone. No sorting of K is needed. For instance let L = (λz:e.e) e and V = (λz:e.z) e. Neither reduces to the other. In a:V,g:L take G = a. In ★ the R assignments of B(a) are L,e, whereas both (λd:e.a) e and a have only V,e. Inferring the assignment of the intact application from its contractum would miss L.
+
+Iterate B by [exact substitution](../formal/FrontierResearch/Regular.lean#L77-L97). For Wᵢ use the same counter typing. In h₀ the neutral call has exact L by the usual joins. Substitute it in G:V and V:q. The last introduction uses (e,q,e), and the preceding ones use (e,e,e). Precompose as above. The handler assignment converts to the required domain. Join there and at cᵢ₊₁, leaving **exactly L**. No step reduces an R subject.
 
 ## From the cut back to the call
 
@@ -115,6 +122,7 @@ Run `python3.12 -B experiments/route-a-closure/sealed.py` and [the earlier repla
 * Over all 1,024 two-sort tables containing 0:0 and 000 the extra sort in the first example was available in 0, 452, 456 and 458 tables at the initial call, just after supplying h, just before supplying the final argument and just after it. This repeated at indices 0,1,2. The outer wrapper gave 0 and after both contractions there were 458. The entire theorem assumes the specified row.
 * In the 512 tables also containing 010, test all 834 raw G of size ≤5 over both sorts and g with L = 0. Compare W₀ and depths 1,2 at sort 0. All three said yes 43,451 times and no 383,537 times. Twenty raw queries were UNKNOWN, all with G = λu:1.λv:g.v. The open test rules out even D there by lambda inversion. The [literal checker](../experiments/route-a-closure/audit.py) on G agreed with both cuts in all 427,008 tests. Only 74 bodies depended on the table.
 * Six fixtures test 380 inner reducts counted per input. In 370 cases the first wrapper contraction admitted an additional assignment. Each was also available after the dummy contraction, as required in case 3. Separately the script sampled 162 partially evaluated handlers (seed 230165) at indices 0–2. Of their next steps 160 kept the exposed body and two contracted one redex in it. Thirty-six typing checks per table include open declarations, a divergent result type and an operator with only a convertible assignment. Six checks over four sorts ensure that neither 2 nor 3 is mistaken for the private marker. The original and three finite forms of the following example passed. The first cut also passed the literal checker.
+* The literal checker verifies the incomparable example including the intermediate assignments. The batch checker verifies exact L for three calls and cuts over all 512 tables. In the six fixtures at indices 0 and 1 take every head prefix from consumption of h up to but excluding consumption of the final b. Try **every proper redex position** in each. Of 988 steps, 960 left the exposed program fixed and 28 gave one open step. After supplying b the script compares the four operands of each surviving call with the next stage by normalizing each operand separately. This last test uses terminating pieces only.
 
 Take 0:0, 1:0, r:r and rules 000,001,010,0r0,r10. With the first example write Tᵢ = Wᵢ 0. Test
 
