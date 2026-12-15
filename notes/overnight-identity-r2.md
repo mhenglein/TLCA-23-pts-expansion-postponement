@@ -59,6 +59,13 @@ the last question to one variable with a fixed normal declaration.
 how to locate the exposed product before supplying the inputs.
 Any loss here is already visible in the closed call on v.
 
+**Prior work for §§27–30.** [Issue 124](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/124)
+already gave the [program delivering an exact value](2026-12-14-head-delivery.md),
+[reflection through neutral images](2026-12-14-neutral-reflection.md)
+and the [binder construction](2026-12-14-binder-capture.md).
+The arguments below reuse those ideas. The ordinary proofs here
+have a different scope from the earlier Lean results.
+
 [§27](#27-exposing-the-exact-value-after-several-substitutions)
 proves a conditional exclusion for the hidden product. Under Six,
 normal pieces assembled by applications and compatible substitutions
@@ -3851,6 +3858,20 @@ Here is a class for which the answer is **no**. This is a
 conditional ordinary proof. It does not assume that Six settles
 arbitrary declaration changes.
 
+**Comparison with the earlier proof.** Send is the G of
+[head delivery](2026-12-14-head-delivery.md#why-the-exact-term-matters).
+See [Program](../supplements/head-delivery/HeadProgram.lean)
+and [Closure.program](../supplements/head-delivery/HeadClosure.lean).
+The earlier proof works in covered contexts, allows normal actuals
+in the target, and already handles dependent application and
+repeated substitutions. Its substitution rule has a normal,
+R-typed template **and a normal R-sorted assigned type**.
+Rule 3 below starts with an ordinary normal template at a
+possibly nonnormal type. This proof uses two normal pieces
+and specializes them by prefix induction. It also tests an
+arbitrary delivered value at a sortable type by K. No strict
+inclusion between the presentation classes is asserted.
+
 ### The class and result
 
 Use e:e and the mixed rules throughout. Fix a **normal**, ordinarily
@@ -4164,6 +4185,15 @@ proof, including a bare target sort without an axiom. In
 particular [C089 Five and Seven](../research/claims/C089.md)
 succeed with these target contexts.
 
+**Scope of the argument.** The reflection used here is a
+special case of the earlier [neutral reflection theorem](2026-12-14-neutral-reflection.md#why-the-substitution-reflects-typing)
+and [Lean proof](../supplements/neutral-reflection/NeutralReflect.lean).
+The fresh spine construction is a way to meet that theorem's
+hypotheses. We give the proof with distinct fresh heads to
+specify what happens on the §27 inputs. The raw closure under
+weak-head steps and an obstruction under a binder were studied
+for [Made](2026-12-14-binder-capture.md#why-templates-cannot-give-w).
+
 ### Construction and reflection
 
 Replace Γ in order by a normal R-valid context Θ. Map each
@@ -4262,6 +4292,18 @@ of that boundary. One can require *every* redex of *every*
 reduct of the closed declaration to have a function mentioning
 the same outer binder. The mentions need only be inside binder
 domains. Nontermination alone would not prove this.
+
+**Credit and distinction.** The very same extra binder
+X→X and argument λv:X.v occur in the
+[earlier ★ construction](2026-12-14-binder-capture.md#why-the-class-is-strictly-larger)
+with a [kernel-checked instance](../supplements/binder-capture/CaptureSeed.lean).
+Its [tag argument](../supplements/binder-capture/CaptureMark.lean)
+and [Hard comparison](2026-12-14-binder-capture.md#why-the-full-question-remains-here)
+already obstruct representation even in the full C107 problem.
+Here we apply the modification to the **entire potentially losing
+term**, prove reflection on residuals in the indicated tables,
+and use it at a single identity step on the closed declaration.
+The earlier checked example does not certify (8) or §30.
 
 ### An unused parameter after each ordinary one
 
