@@ -202,6 +202,11 @@ in the inferred codomains. [§57](#57-how-many-inputs-remove-the-obstruction)
 uses the last marked input to classify the predicates
 that test the whole question conditionally.
 
+[§58](#58-getting-the-requested-reduct-itself) strengthens
+the two comparison graphs. They can give R typing at each
+reduct, including for both nonnormalizing hidden products
+of §46. A rule discarding unused type proofs is important.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -10223,6 +10228,269 @@ their inputs. Only one index has a mark, at depth two. Each
 control checks the five individual steps and all six R
 sortings in a case where N=e. They do not test failure.
 
+## 58. Getting the requested reduct itself
+
+This strengthens the structural tests of §§44–45. The input
+can head applications, including calls made after substitution.
+For instance g=λp:H.p H p e e uses its parameter twice and
+applies the result to two more arguments. All its matches
+are literal, as are those of g i. The result below gives
+**every** reduct of g i at e without computing its normal form.
+
+**Theorem.** Take a decorated D derivation m:T in an R-valid
+base Γ in any PTS. Suppose either comparison graph in §44
+passes, or (30) in §45 is established by its structural
+comparisons and graph test. Then
+
+    for each m ↠ n there is T ↠ V with Γ ⊢R n:V .                (64)
+
+With no omitted branches the subject is also strongly
+normalizing. In particular both results hold if the input
+uses only common rules. Those rules need no normality of
+the syntax. Changing the type of a free variable by ordinary
+context conversion in an R-valid replacement context still
+permits (64). For (64) at T itself, keep the final sort premise
+of the historical rule as in §44. At a literal T=e the result
+already has the exact type.
+
+**Omissions.** One may stop at a subproof which is a weakening
+of a base judgment u:U, where u has no lambda reduct. Require
+(64) for that base judgment and give it a plain slot as for
+a sort. It need not normalize. If this position is reached only
+through a stored edge, it suffices that u handles U. A change
+of base context requires the omitted premises there too. Keep
+the syntax for all label computations. The measured reductions
+ignore steps inside these pieces.
+
+For projection inputs (31) proved by the structural solver,
+without omissions, the same conclusions hold for E(q) **and**
+the corresponding g i. No assertion here upgrades an arbitrary
+solution by semantic inclusions, or handling of a term merely
+convertible to the input, to (64).
+
+### Dropping the store at its call
+
+Record the chosen codomain at a lambda as a third field C
+under the same binder, as in §2. Use ordinary compatible
+reductions in all fields, with the single root rule
+
+    (λx:A.(b | C)) a  →  b[a/x] .
+
+In particular **do not keep C[a/x]**. An omitted piece is
+a single inert symbol for the reduction test. In the actual
+typing we remember its current subject, its assignment and
+its base witness. Call the resulting finite tree ignoring
+these payloads the skeleton.
+
+Suppose the skeleton is strongly normalizing. This alone
+suffices for (64). Here are the details of the inference.
+They adapt the [C017 proof](../research/claims/C017.md#following-ordinary-reductions).
+
+* A reduction of the typed subject has a new decoration at
+  the original D assignment. On the skeleton it takes zero
+  or more steps. A reduction inside an omitted piece updates
+  the payload by ordinary subject reduction, preserving its
+  witness. Such a piece never supplies a lambda for an outer
+  contraction. At a contracting call, compare products and
+  convert the argument to the actual domain in D. Substitute
+  its decoration in the body, skipping the discarded store.
+  The old assignment is restored by ordinary conversion using
+  the sorting of the application result. This sorting follows
+  by ordinary product correctness and substitution. Under a
+  binder whose domain changes, use ordinary context conversion
+  in both fields. Weakening and ordinary conversions do not
+  change the skeleton. These operations preserve the omissions
+  because they are weakened from the fixed base. No piece
+  reached only through a store becomes written.
+* On a strongly normalizing skeleton use induction on the
+  maximum reduction length followed by tree size. There are
+  finitely many next steps. Every child decreases this measure.
+  Prove two conclusions together. With the stated omissions
+  obtain immediate recovery, meaning an R assignment below
+  the given type. With just handling at **all** omitted pieces
+  obtain immediate recovery of *some reduct* of the subject.
+  At a given node prove the first assertion from the assertions
+  on smaller measures. Then for the second, move each written
+  omitted occurrence separately to a reduct with immediate
+  recovery, using handling. This leaves the skeleton unchanged.
+  The first assertion just proved applies to this decoration,
+  taking the immediate witness only at the **current** payload.
+  More precisely the first assertion in this induction needs
+  immediate witnesses only at current written payloads and
+  handling on stored paths. On the initial tree (64) at written
+  omissions ensures this for any requested reduct.
+* For the first assertion use those current witnesses at leaves.
+  Strip ordinary conversions by joining assignments. Products
+  recover their exact sorts, and applications join domains
+  before applying the unchanged argument. At λx:A.(b | B)
+  first recover the domain's sort. Under x:A recover b:V
+  with B ↠ V. Follow that path on the stored proof B:q.
+  The resulting skeleton is below a proper child. Use the
+  **second** assertion there, getting some V ↠ W with W:q
+  in R. Reduce the assignment of b to W and use the original
+  product rule. This proves the simultaneous induction and
+  hence (64).
+
+Here ordinary conversion of the base declarations affects
+only variable generation and validity, neither of which
+requires a new skeleton. At a variable start with the actual
+R declaration in the new base and join with the ordinary
+assignment. With no omissions each written one-step reduction
+takes at least one skeleton step, giving the normalization
+claim as well.
+
+### Why the graphs certify this stronger fact
+
+Use the usual reducibility candidate argument. For the method
+see [Donnelly and Xi, 2007, §5, pp. 120–122](https://www.sciencedirect.com/science/article/pii/S1571066107002356/pdf#page=12)
+on Curry-style System F. The reduction with the third field
+and the following use of the two graphs are specified here.
+
+A candidate consists of strongly normalizing skeletons, is
+closed under one step, and contains any non-lambda whose
+immediate reducts all belong to it. Thus every variable and
+inert symbol belongs. These sets form a complete lattice.
+Use intersections and the top set of all strongly normalizing
+skeletons. For a join take the intersection of upper bounds,
+since a raw union need not be closed under the last clause.
+
+Let K ⇒ L consist of t such that t a belongs to L for all
+a in K. This is a candidate, with the variances in §44.
+Apply to a variable to infer normalization. Closure is by
+reduction in operator position. For a non-lambda t with
+all its successors in the arrow, prove t a belongs to L
+by induction on the reduction length of a in K. The
+operator steps use the assumption, the argument steps use
+induction, and there is no root step.
+
+To put a lambda into the arrow, it suffices that A, b, C
+normalize and b[a/x] belongs to L for every a in K. For a
+fixed a apply the non-lambda clause to the whole call.
+Induct on the sum of the four lengths. At the root use
+b[a/x]. If a field or argument steps, the new contractum
+is a reduct of that term, by substitution or by reducing
+all changed copies. This induction needs no assertion that
+C[a/x] normalizes. It therefore respects the **separate**
+slot of x in the store in §44.
+
+Use these candidates in the equations of §§44–45. The two
+signed fixed point constructions use only completeness,
+arrow variance and, in §45, meets. Thus the same successful
+structural graphs, with the same signs, solve the new
+inequalities. In §45 compute labels on the original syntax
+and use an arbitrary candidate with each variable label
+as before. The substitution identity for the interpretation
+of an assignment holds by the same raw calculation. The
+actual skeleton substituted for that variable need only
+belong to the candidate of its declaration.
+
+Induct on the decorated proof with such skeletons for the
+free variables. Variables, applications and conversions use
+the inequalities exactly as before. A product belongs to
+every candidate since its children normalize, using a fresh
+variable for the second. Prove this by induction on their
+lengths. At a lambda the three fields normalize by induction
+with fresh variables. For an argument in the domain candidate,
+use it in the body induction. In §45 one gets every factor
+of the return meet since the label and candidate for reading
+the bound variable in an expression are arbitrary. Use the
+arrow introduction just proved. At omitted branches use the
+inert symbol. Taking variables for the initial substitution
+proves normalization of the skeleton. Common rules alone
+need no comparisons (30), so already one label suffices.
+
+For (31) decorate qⱼ=λk:Cⱼ.k q₍<ⱼ₎ using the actual codomain
+Xⱼ(q₍<ⱼ₎). Its stored sorting exists in D by substitution,
+using ordinary conversions on the earlier q. It need not be
+the sorting used in the R introduction. The generic N proofs
+of Cⱼ and Xⱼ give normalizing fields after the earlier supplies
+by the same candidate induction. With k a variable, k applied
+to the earlier inputs normalizes. With any k in [Cⱼ], the
+chosen prefix pairs give the result candidate [Xⱼ], included
+in [Yⱼ] by (31). Thus the decorated projection belongs to
+the candidate of its prescribed declaration. This proves
+the induction on the list. Apply it to E. For g i use the
+same argument at r=λk:K.k q with result e, then use the
+literal rules on the remaining term in §1. This proves
+both projection assertions.
+
+### A direct check by type erasure
+
+A second sufficient certificate is a Curry-style System F
+typing of the following untyped term, with fresh δ, Iₐ
+(the inert symbols) and K=λu.λv.u. Preserve variables and
+applications. Use δ for sorts, Iₐ for inert symbols and
+
+    |Πx:A.B|           = K (K δ |A|) (λx.|B|)
+    |λx:A.(b | C)|     = K (K (λx.|b|) (λx.|C|)) |A| .            (65)
+
+This commutes with substitution. A root step uses the two
+discards and then beta. Each field occurs as a subterm, so
+any skeleton step gives a nonempty beta path. Strong
+normalization in System F implies the required one here.
+
+For clarity the common rules always give such a typing.
+In **types** read a term variable x as a type variable X
+and a product as ∀X.(⟦A⟧→⟦B⟧). Read all other constructors
+as O=∀W.W. Give δ type O in an open System F context and
+x type ⟦A⟧ at a declaration x:A. These type readings
+commute with substitution by structural induction, since
+an application stays an application under substitution.
+At application instantiate the quantifier by the reading
+of the written argument, then apply. At lambda generalize
+over the fresh X. The discarded terms in (65) are typed by
+their own premises. Products give O since K returns its first
+argument. This proves the translation on the common rules,
+including all stored sortings, without translating any rule
+of arbitrary PTS conversion.
+
+### Checks at the hidden product
+
+Return to §46. **Every reduct of each of the two hidden
+products there has R sort e**, including paths that retain
+the outer call. For the first products use the two-label
+comparison in that section. Omit S only as a subject, with
+(64) from §4. No reduct of S can be a lambda by that very
+result. This proves the assertion after the initial head
+step. If the outer redex survives, its domain can only be
+E₀ or L₀. Work under p at that actual domain. The same
+comparison works in the product body. Use p:L₀ as a base
+leaf, since its declaration reduces to L₀. In particular
+the application L still has label 0. Invert no unproved
+sortings of reducts of S. The theorem gives R sort e at
+the requested product body. Close the lambda and lower
+its domain to L₀ to accept r. These cases exhaust the paths
+since r is normal. The two-label projection comparisons of
+§46 also now give (64) for their g i.
+
+[The check](../experiments/overnight-identity-r2/discard.py)
+reuses the two-label comparison with the actual tower,
+and checks six distinct expressions at or just after the
+outer call with the tower represented by a variable. For
+the g i at the start of this section it checks the exact
+common-rule derivation and all six reducts including the
+input. The two graphs of §44 have odd walks of length two
+there. The common-rule argument needs neither graph.
+
+A raw control explains the choice of root step. Put
+d=λx:e.(x x | e) and apply λx:e.(e | x x) to d.
+The separate slots pass §44. The skeleton contracts to e.
+Keeping the store after substitution would permit reduction
+of d d indefinitely in the discarded branch. These raw
+self-applications are **not** claimed typed in the PTS.
+The theorem concerns the new immediate discard rule. It
+does not infer strong normalization of all the
+[C017 marked terms](../formal/FrontierResearch/Marks.lean#L7-L24)
+with their original two steps.
+
+For the hidden product of §7, a graph on a convertible
+representative still need only provide handling to find a
+sorted join. The new conclusion (64) instead recovers the
+specific V when the successful graph is on the old B:q
+itself, with the stated base conditions. This cannot justify
+a comparison through a still unproved occurrence of the same
+sorting.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -10259,6 +10527,7 @@ python3.12 -B experiments/overnight-identity-r2/projection.py
 python3.12 -B experiments/overnight-identity-r2/observe.py
 python3.12 -B experiments/overnight-identity-r2/predicate.py
 python3.12 -B experiments/overnight-identity-r2/lamstore.py
+python3.12 -B experiments/overnight-identity-r2/discard.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
