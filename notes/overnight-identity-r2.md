@@ -43,6 +43,11 @@ a class of mismatches at the shorter product in §18.
 [§20](#20-checking-the-actual-uses-of-a-bound-identity) handles
 bound identities by checking the original proof. If postponement
 fails, a single comparison in a stored return can carry the loss.
+[§21](#21-why-a-uniform-path-out-of-the-operator-is-too-much-to-ask)
+shows why one uniform way of repairing that comparison would require
+historical EP. [§22](#22-a-hidden-product-reached-with-only-lower-arguments)
+gives two fixed subjects. The full question persists even when every
+argument and every application prefix in their bodies is lower.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -2903,6 +2908,274 @@ assumes that an R-sorted application has an R-sorted first
 product. The printed rule and its [counterexample](../research/claims/C001.md)
 are unaffected.
 
+## 21. Why a uniform path out of the operator is too much to ask
+
+Here is a **positive** instance of §20. Even matching the returns
+*after* the call on e by the same kind of path would require a
+global result. This is an obstruction to the method. It says
+nothing negative about the typing.
+
+Work with e:e and the mixed rules as in §18. Put
+
+    L = ΠX:e.ΠF:X→e.Πx:X.(λz:X.F z) x
+    J = ΠX:e.ΠF:X→e.Πx:X.F x
+    V = (λ_:e.e→L) e           W = (λ_:e.e→J) e .
+
+In y:W the two lambdas
+
+    λd:e.((λz:V.z) y) e        λd:e.y e
+
+have R assignments e→L and e→J respectively. Indeed L and J have
+R sort e by direct formation. Use V ↠ W at the first identity's
+input and keep V at its output. Both assignments can be reduced
+to e→J. There is no hidden failure.
+
+Suppose P is any raw subrelation of beta reduction satisfying the
+[C011 hypotheses](../research/claims/C011.md), with component
+projection on products as in §20. Suppose also that P preserves
+R sorts. A path matching the operator as in (3), **or** matching
+the displayed old return L to any assignment of y e by the
+corresponding comparison, implies historical EP in the test
+settings.
+
+In fact E V = e→L. Every assignment of y erases to e→J, which
+is normal. Every assignment of y e is J by product factorization.
+Both L and J are fixed by E. Thus either match gives L P J,
+possibly after peeling a product. Peel three more products to get
+
+    (λz:X.F z) x  P  F x .
+
+This is exactly the open probe of C011, with three distinct
+variables. It forces cofinality on **all raw reductions**. In
+particular every reduct of an R-sorted term would have a further
+reduct at the same R sort. Applied to the hidden W of §13 at
+its first product, this contradicts any failure in Ω⁺ or in ★.
+Conversely if the corresponding EP holds in that table, full beta
+reduction preserves R sorts and meets these comparisons.
+
+For a test without product projection one can leave X,F,x free in
+the context with the displayed declarations and use just the two
+innermost expressions as L,J. Matching the returns then gives the
+same probe directly. The argument uses the **raw** substitution
+law of C011. It does not exclude a test restricted to the actual
+typed calls. Section 22 gives a separate restriction on such tests.
+
+## 22. A hidden product reached with only lower arguments
+
+There is a limit even to a successful analysis of **every prefix**
+of the actual application. Use the original lower and upper classes
+of [C033](../research/claims/C033.md), denoted L and U in §1.
+Lower is the stronger test. A lower function must handle lists of
+upper inputs. An upper function need only handle lower inputs.
+Handling asks for an R answer below each reduct at a reduct of the
+assignment. It does not require that assignment to be R-sorted.
+
+**Result.** In Ω⁺ for the universal historical question, and in ★
+for that question in ★, it suffices to test the two fixed subjects
+
+    λd:e.h r⁺ e          λd:e.h r e
+
+under a single closed R-sorted declaration of h. The first reduces
+to the second by its only beta step. The second is normal. The
+operator h, both closed arguments r⁺ and r, the argument e, and
+both nonempty application prefixes in each body are **all lower**.
+Both bodies share an R assignment and both shorter prefixes
+even share an R-sorted assignment. Nevertheless requiring
+any R typing of the second lambda on the inputs below is equivalent
+to the full historical question. No bad input is known.
+
+Compare [C107](../research/claims/C107.md) and the
+[single-declaration test in the Route B draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/5f18f8258853f017c37050d8ff03d2b901fdfe4a/notes/2026-12-15-testing-the-first-supply.md#a-second-fixed-test-using-only-one-declaration).
+The latter already uses this outer syntax with different inputs.
+The earlier operator returns F x for a supplied predicate and
+a supplied value. Here the only calls made on a supplied function take a fresh
+variable and a literal sort. This makes **both** inputs lower, without
+assuming EP or any solution of the identity test.
+
+### Fixed inputs
+
+Use e:e and (s,e,e),(e,s,e) for every s. Write I(T)=λz:T.z.
+In A:e,T:e,f:A→e→T put
+
+    K (A,T,f) = Πk:(A→T)→e.k (λx:A.(f x) e)
+    K⁺(A,T,f) = Πk:(A→T)→e.k (λx:A.I(T) ((f x) e))
+    Q = ΠA:e.ΠT:e.(A→e→T)→e
+    r  = λA:e.λT:e.λf:A→e→T. e→K (A,T,f)
+    r⁺ = λA:e.λT:e.λf:A→e→T. e→K⁺(A,T,f) .
+
+Both have the **same normal type Q** in R. In the generic context
+(f x) e has exactly type T. In either version form A→T and use k.
+The sole step r⁺ → r is at that exact input. The letter K here
+is a local abbreviation, unrelated to the terminal type of §17.
+
+**Why both are lower.** Work after any allowed renaming into an
+R-valid context. By the ordinary typings we may compare assignments
+up to conversion in the argument tests. Handling is invariant under
+conversion by confluence and assignment reduction. It suffices to
+test r. No list has more than three entries, since the return is e.
+
+With no inputs use the closed normal R typing. With just the first
+one or two, the supplied types have the upper property at e. They
+therefore have a further R sorting at e after any reduction. Contract
+the initial calls. In the remaining lambda, the supplied terms occur
+only as type parameters, never as operators. All reductions are in
+their copies. Join the finitely many copies of each parameter and
+take a further R-sorted term at e. At these common choices repeat the
+generic introduction. The resulting assignment is a reduct of the
+specialized product, which suffices by handling up to conversion.
+
+With all three inputs write them A,T,f again. It suffices to handle
+e→K(A,T,f) at e. Take any reduct. It still has the two products,
+the k application and the lambda at x. Join the copies of A in the
+two domains and choose a further A′:e in R. In the extension x:A′,
+the variable x is lower at A by lookup and ordinary conversion.
+The literal e is lower at e. Hence the upper input f at A→e→T
+handles **f x e at T** there. Use its reply below the present
+body reduct. This gives n:B in R with T ↠ B. We can work without
+k because neither the original body nor any reduct mentions it.
+
+Join B with the copy of T in the domain of k. Choose a further
+T′:e in R by the upper test at T. All these type paths are in
+the earlier context. In particular a reduction of the weakening
+of T cannot introduce x, and dropping the extra name gives a
+path on T itself. Lower n's assignment to T′. Now introduce
+λx:A′.n at A′→T′. Weaken past k:(A′→T′)→e, apply k and form
+both products, also weakening past the unused binder of e→.
+This is a further reduct at e. Thus r is lower, and so is r⁺.
+The argument uses no functionality, normalization or R subject
+reduction. In particular it does not infer that f accepts arbitrary
+upper arguments.
+
+### The one declaration and the pointwise answer
+
+Let W,M,N be closed. Assume precisely
+
+    ⊢R W:e             ⊢R M:e
+    W ⇀* e→N           M ↠ N ,
+
+where ⇀* stops at the first product. Put
+
+    a = I(W)           Dₕ = Πw:Q.w W M a
+    Y = r W M a        Y⁺ = r⁺ W M a
+    Z = K(W,M,a)       Z⁺ = K⁺(W,M,a) .
+
+Then Dₕ,Y,Y⁺ have R sort e. In each case a:W→W and the required
+input W→e→M meet at W→e→N. The last step is an application
+after lowering just the needed assignments. No R sorting of N
+has been used. The first products of Y and Y⁺ are e→Z and e→Z⁺,
+respectively, after exactly three head contractions.
+
+In h:Dₕ we have these *common* assignments in R.
+
+| Subjects | Assignment | Reason |
+| --- | --- | --- |
+| r⁺, r | Q | The introductions above |
+| h r⁺, h r | Y | Lower Y⁺ to Y |
+| h r⁺ e, h r e | Z | Expose each first product and lower Z⁺ to Z |
+
+All are also lower at the displayed types. Indeed h is lower by
+neutrality. Apply the lower-head rule of §1 using the proved inputs
+and e. For legality the last assignment has an ordinary sorting
+at e by ordinary reduction from Z⁺:e, proved next. Taking Z as
+assignment does not presume that Z has an R sort.
+
+**Old introduction.** Work under x:W. The term (a x) e has
+assignment N by exposing W. Reduce the input alone of I(M):M→M
+to N. Hence I(M) ((a x) e) has type M in R. Abstract at W→M,
+use k and form Z⁺:e. Thus λd:e.h r⁺ e has R assignment e→Z⁺
+and also e→Z by reduction.
+
+**New introduction.** The following are equivalent on each input.
+
+1. Some reduct of N has an R sort.
+2. Z has R sort e.
+3. λd:e.h r e has R assignment e→Z.
+4. λd:e.h r e has any R assignment.
+
+For 1 ⇒ 2 take N ↠ N′ with N′:s in R. Lower the assignment of
+(a x) e to N′. Use (e,s,e) for W→N′ and reduce the input of k
+from W→M to W→N′. This gives the literal sorting Z:e. The table
+of common assignments gives 2 ⇒ 3, and 3 ⇒ 4 is immediate.
+
+For 4 ⇒ 1 invert the introduction, including its product proof.
+Every assignment of h r reduces from Y by lookup and application
+inversion. By [first-product factorization](../research/claims/C068.md#which-product-is-relevant)
+every assignment of h r e reduces from Z. Thus some reduct of Z
+is R-sorted. The product and the application headed by k survive.
+Their inversions require an R typing of a reduct of
+
+    λx:W.((λz:W.z) x) e .
+
+The two copies of W may reduce **independently**. If the inner
+identity fires, x has only assignments below W. If it remains,
+inversion of the identity forces every assignment of its call
+to reduce from W too. Neither x nor the identity applied to x can reduce to a lambda.
+Applying to e therefore gives only assignments below N. The inner
+introduction forces an R sort on one such assignment. It reduces
+from the closed N. Drop the extra declarations by strengthening.
+This proves 1.
+
+### Scope, evidence and next question
+
+Take Ω⁺ for universal historical EP and separately ★ for EP in ★.
+On a failure, §13 supplies M,W,N with 1 false. Alternatively in
+[C106](../research/claims/C106.md) take the lost b(a) there and
+use its declaration D and actual a to form
+
+    M = (λh:D.b(h)) a       W = (λh:D.e→b(h)) a       N = b(a).
+
+In this display only, D,a refer to C106. Both head computations
+use a single root step and both inputs have R sort e by lowering
+the domain. Thus even this subclass suffices.
+
+Conversely the old lambda is ordinarily typed and reduces to the
+new one in the very same context, including its binder annotations.
+Ordinary subject reduction gives the new lambda at e→Z. Both
+historical endings require an R typing of it, so EP implies 4.
+At the closed ordinary sorting Z:e either ending would require
+Z:e exactly in R, since e is irreducible. This proves the claimed
+equivalence, independently of the [printed replacement](../research/claims/C001.md).
+
+**Narrow Lean check.** Does the last inner call still track N when
+its lookup declaration has already changed? Lean 4.33.1 accepted
+`fixedCall` on stdin with `propext` and `Quot.sound`, using the
+[existing imports](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+Root, Pair and TwinStream. For any lookup x:U, W ↠ U, first
+product A→N of W, any argument v, reduct n of (I(W) x) v
+and R typing n:T, it concludes N ↠ T. It uses
+[application and variable inversion](../formal/FrontierResearch/Pair.lean#L17-L40)
+and [head factorization](../formal/FrontierResearch/TwinStream.lean#L41-L49).
+Only this implication was checked. The surrounding proof, including
+lower membership, is informal.
+
+[lower.py](../experiments/overnight-identity-r2/lower.py) checks
+the positive instance of §21, the two observer terms, their
+single step and normal endpoint, and three positive instances
+of this construction. It replays both possible formation outputs
+on Z, verifies the three head steps and checks one assignment
+for each of 32 combinations of lookup and call reducts. It does
+not decide lower membership or absence of an R typing.
+
+**Where the missing information sits.** On a failure all inputs
+to h in the written calls are lower, but the arguments **inside
+its declaration** are different. M cannot handle e, since it
+reaches N. W cannot handle e, since sorting a reduct of e→N
+would also sort a reduct of N. Even I(W) cannot handle its own
+type. Request the reduct I(e→N) and invert any further introduction.
+And Dₕ cannot be cofinally sorted. Reduce just the indicated M to
+N inside w W M a. The normal declaration Q of w forces the second
+operand at e in any R-sorted reduct. This would give a reduct of
+N at e after strengthening. These are tests in the original C033
+contexts. They do not put this context in the more restrictive
+[closed-world class](2026-12-14-closed-world.md).
+
+So lower membership of the whole spine omits the needed
+regularity of its **assignment**. A sharper question is whether
+one can still force the loss with a cofinally sorted declaration
+of the receiver. The current Dₕ cannot do so. A proof using only
+the strength of the external operands would already have to solve
+the hidden-product problem here.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -2916,6 +3189,7 @@ python3.12 -B experiments/overnight-identity-r2/fixed.py
 python3.12 -B experiments/overnight-identity-r2/boundary.py
 python3.12 -B experiments/overnight-identity-r2/anchors.py
 python3.12 -B experiments/overnight-identity-r2/erase.py
+python3.12 -B experiments/overnight-identity-r2/lower.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
