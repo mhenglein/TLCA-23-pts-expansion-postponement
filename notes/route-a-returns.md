@@ -113,6 +113,18 @@ Start with L empty. Thus the conclusion is already over Γ,Y:e. No declaration f
 
 Apply this extraction to Wᵢ(b′) for each b ↠ b′, first continuing b′ to a join with the d(b) witness. We get a further R-typable reduct of ordinary sort e. This gives r(b) in [the universal specification](../research/claims/C068.md#which-product-is-relevant) by sort recovery and separation of e, in functional systems by uniqueness and in [Θ](route-a-consumer.md#a-nonfunctional-table) by the e/q product rule.
 
+## A callable return breaks the test
+
+In Θ take Bit = e→e→e, true = λu:e.λv:e.u and A = Bit→e. Replace only the final e in Δ by A. Use the wrapped operator λY:A.b with
+
+    b = λs:Bit. s J (r→Y true),      J = e→e  or  e→L,
+
+where L is the closed identity loop from the [one-sort construction](2026-12-14-loop-body.md#controls-and-boundary). No reduct of b in Y:A has any D typing. The surviving r→Y true needs Y true:q, impossible for this variable application. Yet for **every** stage,
+
+    Wᵢ ↠ λs:Bit. s J (r→Wᵢ₊₁ true) ↠ λs:Bit. s J (r→J).
+
+Unfold Wᵢ₊₁ once and true selects J, erasing the bad branch. Both J have R sorts e and q. Hence r→J:e and the endpoint has exact R type A. For J = e→e the open body was normal. For J = e→L even the stage has **no normal form**, since the endpoint retains L under a variable head. The script checks both paths at stages 0 and 1 with two independent implementations of substitution. Thus rejecting a callable loop on its open body alone can discard an ordinary witness. Neither example refutes EP.
+
 ## Checks and limit
 
 Run `python3.12 -B experiments/route-a-closure/returns.py` (3.12.5, deterministic). Six bodies including erasure, copying and divergence, with and without the guard, at stages 0 and 1, gave 24,576 successful stage/unfolding pairs over 1,024 two-sort tables. In Θ all 12 guarded returns went from UNKNOWN at cap 3 to an exact R assignment at cap 10. The forced example checks the exact next call under two binders at stages 0–2. Two erased bad arguments show why d uses a reduct. A literal e used as a function prevents initial typing.
@@ -121,4 +133,4 @@ For each of those six unguarded bodies at both stages the script marks the inner
 
 The separate neutral test uses a shorter three-argument variable with the same literal result. For terms of size ≤5 over e and the available variables it checked 4,098 inputs over six tables, 1,566 R assignments, 5,460 projected steps and 524 ordinary inputs in Θ. Changing the result to a redex reducing to e breaks exact R projection. Supplying two unrelated images back can break dependent typing. These tests do not establish the general proof. Bounded misses are UNKNOWN.
 
-**Next test.** Can a recursive value of product type that supplies an actual lambda across the substitution boundary force a loss? The splitting argument above would then fail.
+**Next test.** Seek a callable return where ordinary typing survives specialization but every reduction-only proof must keep the recursive branch.

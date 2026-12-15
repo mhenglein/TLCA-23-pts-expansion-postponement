@@ -197,6 +197,30 @@ def obstruction():
     return 3
 
 
+def callable_control():
+    # Returning a function defeats ordinary reflection. The true argument
+    # selects J before the next copy of the bad branch needs a typing.
+    bit = arr(E, J)
+    true = lam(E, lam(E, y))
+    fn = arr(bit, E)
+    b = Batch(3, [code(BASE)], cap=4)
+    found = 0
+    for j in J, arr(E, loop(x)):
+        body = lam(bit, app(x, j, arr(R, app(y, true))))
+        assert b.ep((fn,), body, fn).no
+        target = lam(bit, app(x, j, arr(R, j)))
+        assert b.infer((), target).types.get(fn) == 1
+        for i in range(2):
+            t = loop(body, i, result=fn)
+            child = loop(body, i+1, result=fn)
+            u = advance(t, 6+2*i)
+            assert u == ref['beta'](body, child)
+            assert u == lam(bit, app(x, j, arr(R, app(child, true))))
+            assert advance(app(child, true), 11+2*i) == j
+            found += 1
+    return found
+
+
 def sharpness():
     # Some reduct is essential. A literal e cannot itself be a function.
     b = Batch(3, [code(BASE)], cap=4)
@@ -220,4 +244,5 @@ def sharpness():
 if __name__ == '__main__':
     bodies = templates()
     print(json.dumps(dict(neutral=neutral(), tags=tags(bodies), returns=returns(bodies),
-                          forced=obstruction(), controls=sharpness()), sort_keys=True))
+                          forced=obstruction(), controls=sharpness(),
+                          callable_cases=callable_control()), sort_keys=True))
