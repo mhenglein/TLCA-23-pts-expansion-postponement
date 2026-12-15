@@ -221,6 +221,12 @@ gives a closed identity which can take only neutral inputs.
 The full obstruction still arises when it is used as an
 argument. No counterexample is known.
 
+[§63](#63-what-joint-recovery-implies-after-a-substitution)
+and [§64](#64-finite-composition-with-a-joint-template)
+show what a positive answer to §24 would give. Even nested
+calls with nonnormal templates would admit a sorted
+assignment on some reduct. The assumption is open.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -11199,6 +11205,430 @@ typing in ★ only. The path proof, graph argument,
 comparison of classes and conditional equivalences are
 informal. No loss of a typing has been exhibited.
 
+## 63. What joint recovery implies after a substitution
+
+In §62 one declaration is not jointly recoverable. The
+question is what a failure can look like if we exclude
+that source. This section and the next relate the open
+question in §24 to the hidden product of §7. They give
+a consequence for arbitrary finite compositions, including
+the use of an intermediate result without a recovery proof. The assumption
+below is **open**. This is not an unconditional recovery
+argument.
+
+Use any table with e:e and the two mixed rule schemes. All context
+reductions in these two sections are pointwise in the
+declarations. Call an ordinarily valid Γ recoverable if after any
+request on it there is a further R-valid Γ′. Write
+joint for the following property of an ordinary m:T there.
+
+    For every request on Γ and m there is a further R-valid Γ′
+    and a further m′ with some Γ′ ⊢R m′:U, U ≡ T.                  (73)
+
+This includes recoverability of Γ. An extra telescope over Γ
+can be part of the context. In the empty context (73) is
+handling, with the ordinary typing understood. All assertions
+about (73) are unchanged by conversion of the requested
+assignment. Its initial context need not be R-valid.
+A finite list of joint judgments in one context has simultaneous
+answers. Get one answer in Γ₁, then answer the next request
+starting at Γ₁. Lift the later R proof back to Γ₁ by using
+its variables at their reduced declarations. Iterate. No
+narrowing of an R proof is being assumed. Whenever we refer
+to a reduced R-valid context it has the original names, and
+ordinary context conversion applies.
+
+Consider the following statement, called J here. Require
+the **initial Γ to be R-valid** in (74).
+
+    If m:T is joint and Γ ⊢D T:e, some reduct n of m has
+    Γ ⊢R n:U and Γ ⊢R U:s for some U ≡ T and sort s.             (74)
+
+This is precisely the open property of §24, universally
+quantified. In one direction take M=q b. In the other
+use (47) on T:e. With its normal locals Λ representing Γ,
+parameters Z and normal E:e representing T, set
+
+    B = ΠZ.ΠΛ.e      q₀ = λf:B.f q Γ      b₀ = λZ.λΛ.E .
+
+The variables denoted by Γ are supplied in order. As in
+§25 the three normal inputs have the required R typings in
+every R-valid reduct of Γ by domain joins. The term q₀ b₀
+reduces to T. If m initially lacks a compatible R assignment,
+first take a joint answer, use §24 on that answer and lift
+back to Γ. Joint recovery persists after such a choice.
+This proof uses neither Six nor sorting of T by R.
+
+### Two consequences of J
+
+The first concerns a variable followed by arguments. Suppose
+Δ is recoverable, F:C is a fresh last variable at a
+closed normal type of R sort e, and
+
+    Δ,F:C ⊢D F v : U          Δ,F:C ⊢D U:e .
+
+Take joint arguments v with the required successive ordinary
+types. Then λF:C.F v is joint at ΠF:C.U. Indeed F v is
+joint, by simultaneous answers, variable inversion and domain
+joins. On any requested reductions of Δ and v take an
+R-valid context response and apply J **there** to the
+remaining joint call. Its sorted assignment has some sort s.
+To introduce the lambda we need the formation rule with
+that s. Since C has R sort e, (e,s,e) suffices.
+There is no cofinality premise on U. This argument also
+allows the variable to have no arguments.
+
+For the second consequence take an ordinary telescope Z over Γ
+with E:e in D there and ΠZ.E joint at e in Γ. Let ρ be a
+list of joint values for Z in R-valid Γ. Each value needs
+its ordinary type only **after** the earlier values have
+been supplied. Suppose
+
+    E[ρ] ⇀* e→N         Γ ⊢D N:e .                                (75)
+
+Then **some reduct of N has an R sort**. In Γ,o:S, with
+S=ΠL:e.L as in §25, use
+
+    w = o (ΠZ.E) ρ e .
+
+Take simultaneous responses on ΠZ.E and ρ after any
+request, in a common R-valid context below Γ. Lower the
+assignment of the first argument to e using its joint
+response. Starting with the resulting ΠZ′.E′ as the
+assignment of the first application, join each domain
+with the corresponding argument assignment and keep the
+return. The assignment E′[ρ′] still reaches a product
+with domain e and return below N by confluence.
+This proves joint recovery of w at N. In every R typing of
+every reduct of w, variable inversion bounds the penultimate
+assignment by E[ρ′] for the then current list ρ′, hence
+by E[ρ]. The last argument and first-product factorization
+bound every final assignment by N. Now apply J and remove
+o by strengthening. The R-sorted assignment itself is below
+N. This proves (75). Here and below the path ⇀* uses only
+weak-head steps and stops at the first product.
+
+### A first instance of the composition result
+
+Suppose Γ is R-valid, Γ,Δ is recoverable, b:T joint
+there, and T has some ordinary sort. Take any ordinary supply a for Δ by
+joint values in Γ. Under J **some reduct of b[a] has
+an R assignment convertible to T[a]**.
+
+Indeed take Q and O for Γ,Δ and T as in (51). Use
+
+    P = ΠΔ.e             H = Πf:P.ΠΔ.f Δ
+    B = O((Γ,Δ),b)       F = λΔ.e→B .
+
+Here H has joint sort e in Γ. After arbitrary changes, join
+both copies of the telescope and choose a common R-valid
+response with Γ. The variable f then takes the exact
+variables. Similarly F is joint at P by (73) and the
+exact test of §53 applied in the recovered context. Use
+(75) with ΠZ.E=H and ρ=(F,a). The first product in
+F a is exactly e→O((Γ,a),b[a]). The return has ordinary
+sort e. Invert a sorted response to it by (51). Reductions
+on the extra written copies of a change none of the
+required comparisons. This proves the assertion. If Δ
+is empty read F a as the displayed product itself.
+
+If T:e in D, apply this also to λd:e.b, joint by applying
+J to b after each joint request. The argument at the end
+of §23 then gives a **sorted** assignment on a reduct of
+b[a]. In particular we do not have to infer the cofinal
+sorting of T. Section 64 removes this last restriction on
+the sort of T and allows **composition even when b[a] is
+not known to be joint**.
+
+## 64. Finite composition with a joint template
+
+Here is the nested version. The assumption is exactly J
+from (74). Unlike §27, **none of the input terms, contexts
+or templates need be normal**. What replaces normality for
+a template is joint recovery, including requests on its
+declarations.
+
+Use recoverable contexts Γ and ordinary judgments m:T
+with an ordinary sort for T, in the same mixed table.
+Define the following class by finite derivations.
+
+1. Use joint m:T.
+2. Allow ordinary conversion and application at dependent
+   products.
+3. Take any recoverable Δ, joint Δ ⊢ b:B and ordinary
+   Δ ⊢ B:s. For each variable in Δ, give a value in the
+   class in Γ at the corresponding declaration with the
+   preceding values supplied. Call the list σ. Include
+   b[σ]:B[σ].
+
+The telescope in 3 can contain a copy of Γ supplied by
+its own variables. As in §27, there is no requirement of
+generic agreement before the earlier values are supplied.
+
+**Theorem.** J is equivalent to the following assertion.
+
+    For every m:T in this class in R-valid Γ, some m ↠ n
+    has Γ ⊢R n:U and Γ ⊢R U:p for some U ≡ T and sort p.         (76)
+
+Moreover the class is closed under weak-head steps, keeping
+the ordinary assignment. Only the base Γ in (76) must
+be R-valid at the start. Thus one may first prescribe any
+finite number of such steps in (76). The conclusion can
+also be applied to each requested change of a joint template
+or joint input **before** composing. This does not assert
+recovery after arbitrary reductions inside a composition.
+
+For example, under J in R-valid Γ take a hidden product
+exposed by
+a program in the class at sort e. If its first product is
+e→N, **some reduct of N has an R sort**, even without a
+specified ordinary sort on N. Use closure at the exposed
+product and invert its recovered typing. This also works
+for a dependent product retaining its binder, with the
+reduced domain in the answer. The nonnormalizing product
+of §29 belongs by rule 1 in ★, although none of its
+reducts satisfies the syntax test in §28 for the older
+class.
+
+### Codes with joint actuals
+
+Necessity of J follows by rule 1. Assume J. Work in R-valid Γ.
+Use a code as in §27 with one change. Over a closed normal R-valid
+telescope Z use a normal N judgment
+
+    b:X         with X:s also in N ,
+
+and take a list ρ of **joint values in Γ** supplying Z
+in the ordinary sense. The value of the code is b[ρ].
+We say it is at T if X[ρ] ≡ T. All the comparisons of
+types here are ordinary. Independent telescopes can be
+concatenated. By (47) every ordinary m:T as above has
+a code at T with value reducing to m. Use Z and the
+normal locals of (47) together, supplying q and then
+the variables of Γ. The latter are joint by recoverability
+and lookup. When representing T itself at a sort s without
+an axiom, allow the normal expression at s from (47)
+as a **type** without requiring any sorting of s.
+
+**Change of type.** Given also normal Y:r in N over Z
+with X[ρ] ≡ Y[ρ], take
+
+    C = ΠZ.e→X                       q_c = λF:C.F ρ
+    c:C→(e→Y)                        b* = c (λZ.λd:e.b) e .
+
+Here c is added at the end of Z. Then q_c is joint at
+its required specialized declaration. Indeed C is closed
+normal of R sort e. The call F ρ has ordinary assignment
+e→X[ρ] of sort e. Use the first consequence of J in §63
+to abstract F. The assignment C→(e→X[ρ]) converts to
+the required one. This is the step that allows already
+supplied terms without a normality or cofinality assumption
+on the specialized X. The normal neutral b* has the
+literal generic assignment Y in N. Its new value reaches
+the previous one by weak-head steps alone.
+
+**Application.** Two codes for compatible ordinary operands
+give a code for the application up to these head steps on
+the operands. Represent the ordinary product by a normal
+one in N using (47) on its formation premises, over a
+fresh block with its own joint supply. This gives a
+generic Πx:A′.B′ with the same rule and with the two
+fields reducing to the required fields after supply.
+Change the first code to that product and the second to
+A′. Apply the resulting neutrals. Substituting a neutral
+into the normal return gives a normal N-sorted assignment
+as in §52. Thus the new value is f₁ a₁, where f₁
+and a₁ reach the two previous values by head steps.
+This is **not** yet exact delivery of the argument.
+
+### Delivering an unchanged argument
+
+Use Send(T,m)=ΠR:T→e.(Πv:T.R v)→R m as in §27.
+We construct for each judgment of the class a code at
+Send(T,m) whose value c has
+
+    c R k ⇀* k m                                                     (77)
+
+for fresh R,k, stopping before using k. The prefix still
+works at arbitrary replacements for R,k and with further
+arguments on the stack. For a joint value m, represent
+T by T′ as above and add one variable y:T′ with actual
+m. The normal term λR:T′→e.λk:(Πv:T′.R v).k y gives
+(77) directly. Conversion preserves (77).
+
+Here is the proof for rule 3, given (77) for all actuals.
+First take any **joint** t:U over Δ with U of ordinary
+sort e. There is a code reaching literally t[σ] by
+weak-head steps. Induct on the length of Δ. At zero,
+the value itself works as a joint input at a represented
+type. For Δ=Δ₀,x:A, σ=ρ,a, apply the preceding length
+case to
+
+    λx:A.λd:e.t        : Πx:A.e→U        in Δ₀ .
+
+The judgment is joint. A request on the two annotations
+and body gives a request on Δ,t. Take a joint response
+and apply J at t:U there. Its R-sorted assignment gives
+the introduction at d by the mixed rules, then the one
+at x, with final product sort e. The prefix Δ₀ is
+recoverable by restriction.
+
+Apply the sender for a to a code with value convertible
+to λx:A[ρ].e→U[ρ] and to the code given by induction
+for the displayed lambda. Finally supply e. In (77) the
+family is discarded. The other input is called as head,
+so any delays from the application construction are
+consumed. The last dummy is also discarded. The resulting
+head path reaches exactly t[σ]. These applications are
+ordinarily typed by comparing the sender family with the
+displayed product after ρ. No step is needed in a or
+inside the lambda body.
+
+For the actual template b:B, do not assume B has sort e.
+Represent the declarations Δ by normal locals Λ over Z
+with closed q as in §52 and B by B′ at its ordinary sort.
+Form
+
+    D = ΠZ.ΠΛ.Πv:B′.ΠR:B′→e.Πk:(Πw:B′.R w).R v
+    j = λZ.λΛ.λv:B′.λR:B′→e.λk:(Πw:B′.R w).k v
+    l = λh:D.h q Δ b .
+
+All the indicated products ending at the displayed predicate
+form by the mixed rules. D and j are closed normal with
+R typings D:e, j:D. In Δ the ordinary target for l is
+D→Send(B,b), of sort e. By the first consequence in §63
+it is joint. Indeed the actual variables of Δ are joint
+and b is joint by hypothesis. This avoids requiring B
+itself to recover under Δ.
+
+By the length induction a code can now reach l[σ] by
+head steps. Apply it to a code with value j itself, using j
+as a joint input. The head contracts l and then the lambdas of j
+accepting q, the supplied values and b[σ]. On R,k this gives k (b[σ]) with b[σ] **unchanged**.
+A delay on j disappears since l uses it as head. This is
+(77) for the template.
+
+For ordinary application, use the normal representative
+Πx:A′.B′ above. Extend its telescope by f:Πx:A′.B′,u:A′
+and use the normal template f u at B′[u/x]. This judgment
+is joint by normality and its R typing. Give the original
+block its joint actuals with their senders, then give f,u
+the two values with senders by induction. They have the
+required ordinary types after the preceding supply. The
+template construction just proved gives (77) for the
+**literal application**, even if applying the two operand
+codes directly would have left delays in the argument.
+
+### Reading a sorted assignment
+
+As at the end of §27 take a normal representative m′:T′
+with T′ sorted in N, on an independent block. Change the
+code of (77) to an exact generic assignment Send(T′,m′).
+Use this neutral with the two normal arguments
+
+    λu:T′.e          λu:T′. e→τ(T′,u) .
+
+After the first argument reduce the assignment to
+(T′→e)→e. Thus the expression E after both arguments
+is normal of R sort e, even though the first application
+can have a nonnormal intermediate assignment. Close over
+the whole normal telescope. For the combined supply ρ,
+
+    E[ρ] ⇀* e→τ(T′[ρ],m) .
+
+Apply (75). Invert a sorted reduct of τ through its
+variable-headed call and λd:e as in §23. This gives
+precisely (76), since T′[ρ] ≡ T. We have not reduced
+a response at an earlier term across arbitrary beta steps.
+
+### What can be demanded in advance
+
+An exposed lambda in the class can be opened as a joint
+template with its earlier inputs already supplied. To see
+this, treat a joint term as a template on its own context
+with identity supply. Pass conversions and chase a template
+that is just a variable into its supplied class derivation.
+Otherwise a literal lambda must be a template lambda
+λx:A.b. Its ordinary product converts to the indicated
+type after supply. By requesting reductions in A and b
+in the joint judgment and inverting the R response, its
+context extended by x:A is recoverable and b is joint
+at the ordinary return. Importantly, A need only
+have an ordinary sort at the start. The extended telescope
+is used in rule 3. Only (76) needs an R-valid base.
+At a root contraction append the argument to the list by
+ordinary product comparison. Its type need only fit after
+supplying the earlier slots.
+
+For a step within the operator in rule 2
+use closure on the smaller derivation. For a template,
+a head step already present in it preserves joint recovery.
+If the step first appears after substitution, the generic
+template is a variable with a nonempty list of arguments,
+or just a variable. All those generic arguments are joint
+at the successive ordinary domains. Request each change
+in that argument and context, recover the whole spine
+and use variable inversion. Each assigned domain converts
+to the one read from the declaration at the earlier
+arguments, so it also converts to the ordinary one. Use
+the substituted argument templates in order with the
+supplied head. When this head is a lambda use the
+opening just proved, otherwise follow its own head step
+in its smaller derivation.
+
+This proves weak-head closure. It also shows that in
+a variable-headed spine in the class each argument is
+itself in the class. Split applications from rule 2 and
+then use the same template argument, chasing any variable
+image. Hence one may also follow steps inside arguments
+of such a spine by reapplying rule 2 with ordinary
+conversion for later inputs.
+
+The result does **not** permit a new call below a lambda
+to be contracted just because its supplied operator is
+joint. Opening the lambda gives a body in a larger context.
+After a new contraction we have a composition there.
+It may lack the joint property needed to abstract the body again.
+If J holds but historical EP fails, in particular a lost
+reduct of the closed g ι of §55 has **no** reduct in this
+class at e. The initial call belongs, as do all its head
+reducts. A remaining problem is to handle reductions that
+leave the class, specifically the use of a reassembled
+binder as data in a further call.
+
+### Checks
+
+[The controls](../experiments/overnight-identity-r2/nestedjoint.py)
+use Δ=X:e,y:I(e) X and b=I(I(e) X) y. Supply I(e) e and
+I(e) (I(e) e). The second value has type e. This does not
+convert to I(e) X before supply, nor reduce back to the
+specialized written declaration after supply. The script
+checks all six states of a closed selector template including
+its annotations. For the first observation it checks all
+144 combinations of independent reductions of the written
+inputs to o, and membership of their inferred returns in
+the 60 reducts of the original observation. In the nested
+test the first product appears after 15 head steps, or 16
+with an extra delay on the operator, still 16 when delaying
+the discarded family too. All five redexes of the intended
+payload remain. An extra identity on the payload changes
+the first product despite conversion. These are positive
+controls in ★.
+
+I checked the critical bound used in (75) on stdin in
+Lean 4.33.1 with the earlier Pair and TwinStream imports.
+Start at a variable with its lookup type. For an arbitrary
+list expose each successive product by Head, instantiating
+its return at the written argument. If the last exposure
+gives e→N then for **every reduct** of the variable call
+with final additional argument e, **every** R assignment
+reduces from N. The proof used (in the terminology of the
+library) Pair.appInv, Head.factor and reduction under
+instantiation. It allowed any specification. The axiom
+report for this implication was `propext`, `Quot.sound`.
+Neither J nor the general composition theorem has a Lean
+certificate here.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -11238,6 +11668,7 @@ python3.12 -B experiments/overnight-identity-r2/lamstore.py
 python3.12 -B experiments/overnight-identity-r2/discard.py
 python3.12 -B experiments/overnight-identity-r2/tags.py
 python3.12 -B experiments/overnight-identity-r2/closedhead.py
+python3.12 -B experiments/overnight-identity-r2/nestedjoint.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
