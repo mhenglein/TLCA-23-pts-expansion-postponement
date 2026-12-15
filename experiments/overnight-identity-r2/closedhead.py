@@ -9,7 +9,7 @@ from returns import bind, redexes, under, weak_step
 from selector import cone, tree
 
 
-def make():
+def make(q=ar(e, e)):
     # Reuse the C018 components of tower. Change Delta's output and remove F.
     (_, (_, (_, c, delta), h), sc) = tower("identity")
     u, body = h[2:]
@@ -18,7 +18,6 @@ def make():
     assert delta == lam("x", u, ar(diag, e))
     assert body[2] == ap(sigma, delta)
     assert call == ap("c", delta, "y", call[2])
-    q = ar(e, e)
     alt = lam("x", u, ar(diag, q))
     head = lam("x", u, lam("y", ap(sigma, alt),
                lam("c", diag, ap("c", alt, "y", call[2]))))
@@ -28,8 +27,8 @@ def make():
 K = make()
 
 
-def head_paths():
-    _, two, sc = raw(K)
+def head_paths(operator=K):
+    _, two, sc = raw(operator)
     _, one, h = two
     _, c, delta = one
     _, pu, (_, _, (_, (_, hv, omega), plus)) = c
@@ -40,7 +39,7 @@ def head_paths():
         return "lam", pu, ap(d, plus)
 
     assert sc == step(c)
-    t = raw(K)
+    t = raw(operator)
     lengths = []
     for i in range(3):
         c1, h1 = step(c), replace(plus, 0, h)

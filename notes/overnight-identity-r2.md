@@ -227,6 +227,14 @@ show what a positive answer to §24 would give. Even nested
 calls with nonnormal templates would admit a sorted
 assignment on some reduct. The assumption is open.
 
+[§65](#65-closing-variables-without-fresh-tags) reflects R
+typing through closed substitutions, even with identical images.
+[§66](#66-one-identity-change-strictly-inside-a-closed-neutral-input)
+puts the first change inside a closed input that can never become
+a lambda. [§67](#67-what-the-two-closed-identity-tests-decide)
+shows exactly which joint recovery question the closed versions
+of the two specific indexed identity tests decide.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -11629,6 +11637,484 @@ report for this implication was `propext`, `Quot.sound`.
 Neither J nor the general composition theorem has a Lean
 certificate here.
 
+## 65. Closing variables without fresh tags
+
+This gives a way to take **any** instance of the first
+failure in §7 into closed syntax. It also gives a closed
+test for J. No positivity assumption on either problem is
+needed. The inputs used for closing never become lambdas.
+Even two variables of the very same type can receive
+**identical** closed terms.
+
+The first part uses any PTS. Compare the
+[earlier reflection argument](2026-12-14-neutral-reflection.md#why-the-substitution-reflects-typing).
+That result uses normal images and a raw map back to the
+variables. Here we use an ordinary typing on the source side.
+We will recover an R assignment convertible to the requested
+one, and exact sorts. The direction of assignment reduction
+will matter separately.
+
+### Cancellation for two assignments
+
+In any specification, for any raw substitution σ,
+
+    Γ ⊢D m:T       Γ ⊢D m:U       Tσ ≡ Uσ
+    imply T ≡ U .                                                  (78)
+
+Use [SortPaths](../formal/FrontierResearch/SortPaths.lean#L23-L97).
+Its comparison on T,U has three possibilities. They convert
+already, or they convert to literal sorts, or they convert to
+products with convertible domains and compared codomains.
+For completeness the comparison follows by induction on m.
+Lookup agrees. Axioms and formations end in sorts. Lambda
+introduction adds the same domain. At application, two
+compared product assignments have compared codomains by
+product injectivity and exclusion of a sort. The comparison
+is stable under substitution and conversion on either
+side. Substitute the same argument in those codomains.
+This is all the information needed here from SortPaths.
+
+Induct on the comparison. In the sort case substitution
+cannot make distinct sorts convertible. In the product
+case conversion after substitution gives conversion on
+the returns after lifting σ. Use induction there, then
+the original domain agreement. This proves (78). It would
+be false for unrestricted terms T,U.
+
+### A projection of R proofs
+
+Let Δ be R-valid. For its variables xᵢ:Aᵢ take terms
+σᵢ in a target Θ with these properties, also after
+weakening under additional binders.
+
+* Every reduct of σᵢ is an application or a variable.
+* Every R assignment of every reduct of σᵢ reduces from
+  Aᵢ[σ]. Only the earlier images are needed here.
+
+A representative of t is t with each xᵢ replaced by an
+independently chosen reduct of σᵢ. Keep any extra local
+variables. Assume local declarations in the target
+represent those in the source. The two contexts including
+their locals must be R-valid. If t is ordinarily typable in
+the source, then
+
+    any R proof of a representative at W gives an R typing
+    of t at some V such that W represents V.                       (79)
+
+There is no assumption that the representation is injective.
+Every reduct of a representative represents a reduct of the
+original. Indeed a step inside an image changes the image,
+and a step outside projects to an original step. Images cannot
+become lambdas at a boundary. Substitution for a local binder
+respects representation, also when an image is copied or
+erased. Literal products and sorts reflect their constructors.
+
+Use local R trees as in §59. Induct on the actual tree with
+the chosen source t. If t=xᵢ, use the second assumption
+and project the assignment reduction starting at Aᵢ[σ].
+Use lookup at xᵢ and reduce to the projected assignment.
+A local variable uses its represented declaration. An axiom
+or a formation uses the same sorts, since a representative
+which is a sort reflects that sort. Assignment reductions
+project as above.
+
+At an application t=f a, inversion and induction give R
+typings of f at Πx:X.Y and of a at L. The **same actual
+domain** represents X and L. Thus Xσ ≡ Lσ. We cannot
+simply infer X=L. In the original ordinary typing let
+the domain be D. Then X ≡ D by the common-domain result
+of SortPaths on f. Hence Lσ ≡ Dσ. Now a has both L and
+D in ordinary typing, so (78) gives L ≡ D. Join X and L
+by reducing the domain alone on the function side, and the
+argument assignment on the other. Keep Y unchanged. The
+result Y[a/x] is represented by the actual instantiated
+return, as needed.
+
+At λx:A.b, first reflect formation of its domain and enter
+at A. The ordinary typing supplies typability of b. Induction
+gives a body assignment V represented by the actual return
+in the introduction. We must also reflect its R sorting.
+V is ordinarily sortable by regularity unless it is a
+literal sort. In that case the actual return is that same
+sort, so its sorting in the introduction gives an axiom.
+Thus the induction applies to **this chosen V** as source
+for the return sorting. Use its exact sort and the original
+formation rule to introduce the lambda. This completes
+(79), including all stores and the potentially ambiguous
+application case.
+
+If t:T in D and W ≡ Tσ, (78) now gives V ≡ T. If W is
+a literal sort, V is that very sort. Neither assertion
+needs functionality.
+
+### A single closed replacement rule
+
+Now use e:e and the mixed rules. In §62 change Q to
+S=ΠL:e.L. Call the resulting term O. All the typing
+calculations and the head paths there use only the
+closed result type. The same finite graph check gives
+R type S on every reduct. In particular O has no lambda
+reduct. Define, for any written A,
+
+    c(A) = O (e→A) e .
+
+If A has an R sort, the mixed rules give e→A:e, hence
+c(A):A exactly in R. The same implication holds in D.
+Every reduct of c(A) is an application. For (79) we need a stronger
+bound, even if A has no R sort.
+
+**Product bound.** For a literal product P, every product
+assigned in R to any reduct of O P reduces from P. Invert
+the application at O′ P′. Every product assignment of O′
+converts to S. Indeed compare it with S as above. At the
+end of S the bound variable cannot convert to a sort or
+product. Thus the return B of that assignment reduces to
+its bound variable. We must bound a product reduct of
+B[P′]. Since P′ is a product, this reduct is a representative
+of a reduct of B, representing the bound variable by
+reducts of P′. A product at the root can only come from
+the variable. A generic product would contradict B reducing
+to the variable. Thus the requested product is below P′
+and hence below P. Applying this result to e→A and then
+inverting the application to e shows that **every** R
+assignment of every reduct of c(A) reduces from A. All
+these facts persist under weakening.
+
+For any ordinary Δ=(xᵢ:Aᵢ) put
+
+    σᵢ = c(Aᵢ[σ₍<ᵢ₎]) .
+
+The images are closed. They give an exact ordinary substitution
+by prefix induction, and an exact R substitution when Δ is
+R-valid. Every image meets (79) by the product bound.
+
+**Consequences for an ordinary t:T in R-valid Δ.** The
+following tests are unchanged on passing to the empty
+context with tσ,Tσ.
+
+* Existence of an R assignment convertible to T.
+* The same test requiring that assignment itself to have
+  an R sort.
+* Existence of an R typing at a prescribed literal sort,
+  when that is the ordinary target.
+
+Each equivalence also holds when asking about **some
+reduct** of t. Forwards use exact substitution. Backwards
+project the reduct, use ordinary subject reduction, then
+(79) and (78). For the sorted version reflect the sorting
+of the chosen assignment as in the lambda case above.
+Even unqualified existence of an R typing reflects.
+Nothing here says that a specified nonliteral T can be
+recovered exactly.
+
+### Requests on the declarations
+
+Now allow Δ to start merely ordinarily valid. The following
+statements hold in both directions.
+
+1. Δ is recoverable iff all σᵢ handle their declared images
+   Aᵢ[σ] in the empty context.
+2. For recoverable Δ, t:T is joint iff tσ handles Tσ in
+   the empty context.
+
+Suppose first that t:T is joint. A request on tσ can
+be continued to dⁿ(tσ), for some n. By
+[C042](../research/claims/C042.md) and neutrality this is
+dⁿ(t) with the closing substitution for dⁿΔ using dⁿO
+in all copies. Indeed complete development commutes with
+the neutral substitution and acts componentwise on
+O (e→A) e. Request dⁿΔ and dⁿt together. Take the R-valid
+reply Δ′ and the R-typed further term t′ of (73). Close
+at Δ′ using dⁿO as above, which still has type S in R.
+The new list reduces from the developed list by prefix
+induction. This gives the required response after the
+original request, joining its assignment with Tσ.
+For a recoverable Δ each variable is joint by lookup.
+This also proves the forward direction of 1.
+
+For the reverse of 2 request changes on Δ and t. Continue
+the former to a valid Δ′ by recoverability. Write σ′
+for its closing images using O. They reduce from σ.
+Ask for handling at the requested term with σ′ supplied.
+Project the response to Δ′ by (79). The assignment converts
+back as in (78). This is (73).
+
+For the reverse of 1 induct on the prefix. For a last
+x:A choose a valid response on the preceding declarations
+and use its images σ′. Given also A ↠ A′, request
+O (e→A′[σ′]) e on the last image. Any typed response
+sorts a reduct of A′[σ′], by inversion of the two
+applications and the product, removing its unused binder.
+Project the reduction and the R sorting in the recovered
+prefix by (79). This gives the last valid declaration.
+
+In particular J of §63 is equivalent to its **empty-context
+restriction**, without §25's extra variable. For the reverse
+implication close any joint input of (74) by 1 and 2,
+apply the closed test and reflect its sorted assignment.
+
+### Tests and limits
+
+The earlier Lean 4.33.1 imports were used on stdin for
+three questions. The changed C018 term passed
+`Certify.sound` at 28 for the exact type S in ★. For
+any B reducing to variable zero, every product reduct of
+B[P] reduces from the literal product P. This latter check
+used weak-head standardization and lifted each head step
+back through the product substitution. The check of (78)
+used the comparison proof in
+[SortPaths](../formal/FrontierResearch/SortPaths.lean#L1-L85)
+with a separate induction on the comparison. Both general
+checks allow arbitrary specifications or raw syntax as
+appropriate. Each report listed only `propext` and
+`Quot.sound`. The projection and closing arguments are
+informal.
+
+[The controls](../experiments/overnight-identity-r2/closecontext.py)
+check the graph for O and eight reducts in a small
+synchronization test. For the finite assignment checks use
+o:S, then exact substitution by O. The table of §52 permits
+both e and the top sort at X→p for X:e, before and after
+closing. To see the limit put
+
+    L(u) = (λv:e.e) u          x:e, y:e, w:L(x) .
+
+The assignment L(y) of w is ordinary but unavailable in R.
+Its only possible R assignments are L(x) and e. Closing
+makes L(x) and L(y) identical because the two images are
+identical. The closed judgment holds exactly. In the open
+one the allowed last expansion works through e and the
+R sorting of L(y). Thus requiring an exact return in (79)
+in place of representation and conversion would be wrong.
+
+## 66. One identity change strictly inside a closed neutral input
+
+Use Ω⁺ for universal historical EP, or separately ★ for
+EP there. Return to the first declaration test of
+[C106](../research/claims/C106.md). To keep the name J
+for (74), write
+
+    L₁ = ΠX:e.ΠF:X→e.Πx:X.F (I(X) x)
+    L₀ = ΠX:e.ΠF:X→e.Πx:X.F x
+    r₁ = O (e→L₁) e             r₀ = O (e→L₀) e .
+
+Both rᵢ are closed and never expose a lambda. The change
+r₁ → r₀ is one step **in an argument to an operator that
+never exposes a lambda**. Every reduct of r₁ has type L₀
+in R. Until the indicated step it also has type L₁.
+Indeed every reduct of O keeps S and both products have
+R sort e, with L₁ ↠ L₀. No reduct of r₀ has type L₁
+in R, by the product bound of §65 and normality of L₀.
+Both inputs handle L₀ and belong to the lower class of
+C033 there by neutrality, even on all further lists of
+handled arguments. Both satisfy L((h:L₀),–) of §51 by
+the neutral input fact. Thus it is the **surrounding
+expression** that needs attention.
+
+**Theorem.** Historical EP is equivalent to the following
+claim. For every h:L₁ ⊢R b:e with just one occurrence
+of h, some reduct of the closed b[r₀/h] has an R typing.
+In this test b[r₁/h] already has R sort e. It keeps that
+sort under arbitrary reductions inside the displayed O
+before the indicated step. No condition is imposed on
+reductions of b.
+
+Indeed b has ordinary sort e under h:L₀ by context
+conversion. Close by r₀. Both historical endings would
+give R sort e at this literal target. On the other hand,
+even **one** R typing on a further reduct reflects by §65
+to an R typing on a reduct under h:L₀.
+
+Here are the one-use data for the converse. On an EP
+failure take the closed X,Y and C(z) of
+[C095 as used in C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types).
+X,Y have R sort e and convert. C(z) has R sort q at z:X
+and no R-sorted reduct at z:Y. Set
+
+    F = λz:X.e→C(z)             M(z) = C(I(X) z)
+    b = Πz:Y.τ(M(z), h X F z e) .
+
+At z:Y join the input domain but keep the output of I(X).
+Thus M(z) has sort q by exact substitution. Under h:L₁
+the call has assignment M(z) by reduction. The formation
+of τ uses (e,q,e) at e→M(z) and then the mixed rules.
+Under h:L₀ any R typing of a reduct of b would yield an
+R-sorted assignment for a reduct of h X F z e, by the
+λd:e premise inside τ. Reopen z:Y at its original
+declaration as in §23. Variable inversion bounds every
+penultimate assignment by F z, whose first product is
+e→C(z). Thus the sorted assignment is below C(z).
+Remove the extra binders as in §55, a contradiction.
+This proves the converse.
+
+No failure is claimed. If λh:L₁.b handles its product
+assignment in such a test, the neutral input fact solves
+the test straight away. The theorem does not promise that
+property of the enclosing abstraction.
+
+## 67. What the two closed identity tests decide
+
+We can remove the extra variable of §62 **for the precise
+question J in §63**. A pointwise statement explains the
+difference. Use the mixed rules and either family
+
+    A(X)=X              or              A(X)=K X .
+
+Here G=H→e and H=ΠX:e.X→X as in §1.
+Let g:G be closed normal in R. Write ι for the identity
+of §1 and M=g ι. Let u be closed, ordinarily of type A(M)
+and handling it. Use (72) with a **direct** argument u in
+place of v and a direct variable z in place of z e. Thus
+
+    J_p = Πj:G.Πw:H.Πz:A(j w).Πr:(e→e). r τ(A(j w), p (j w) z)
+    l₁  = λs:e.e→s                     l₂ = λs:e.(e→s)→e
+    m   = λd:e.h g ι u l₁ e             b = h g ι u l₂ m
+    D(g,u) = λp:P_A.Πh:J_p.b             : P_A→e .                 (80)
+
+All terms including D(g,u) are now closed after the displayed
+binders. Both copies of u can change independently. D(g,u)
+handles its indicated type. The following two statements
+are equivalent for each such pair.
+
+1. D(g,u) i_A handles e.
+2. λd:e.u handles e→A(M).
+
+Thus even the apparently simpler requirement on an unused
+binder is a test of the sorting of an inferred assignment.
+
+**Proof.** Condition 2 says exactly that after any request
+on u some further u′ has an R assignment U convertible to
+A(M) with U:s in R. Use introduction at e and (e,s,e)
+or invert the lambda and substitute e for d. The same
+reasoning works without requiring requests if we ask only
+for a suitable reduct.
+
+For D(g,u) itself join the two copies of u below any
+request and get a compatible R assignment by handling.
+For the K family align any copies of K by confluence.
+These are all changes. In the specialized assignment of
+h, A(M) has R sort e since M:e in R. Lower only the
+domain of p M to accept the recovered u, keeping the
+return A(M) exactly. Thus τ(A(M),p M u) has sort e,
+and m and b type as in §61. The generic uses are exact.
+This also gives the starting R typing when u already has
+a compatible R assignment.
+
+The call on i_A reduces to the product with τ(A(j w),z)
+in the declaration. By confluence and invariance of
+handling we can work at this product. For necessity request
+any chosen reduction of u in both written copies. Invert
+an R-sorted response through the introduction of m. By (72)
+it sorts a reduct of τ(A(M),u′) with u′ below the request.
+Changes in the copy of K specialize to reductions of A(M).
+In that τ the variable-headed call to the inner k survives.
+At the lambda it takes, the introduction must have a
+sorted body assignment convertible to A(M), by comparison
+with k's domain. Drop the unused variables as before.
+Conversely, align the two copies of u and any copies of K.
+Use 2 for the common u request. With U as above, type the
+inner lambda at e→U and join with e→A(M) at the call
+to k. Thus the specialized τ has R sort e. The two
+occurrences of h can use the same reply for u. Form m,
+then b and the product exactly as in §55. This proves
+the pointwise equivalence. A lost product request has
+ordinary sort e, so neither historical ending could repair it.
+
+### Universal strength
+
+**Theorem.** For each of the two families separately the
+universal assertion 1 for (80) is equivalent to J. One
+may also require u initially to have an R assignment
+convertible to A(M). For the K family one may further
+restrict u to closed neutral terms.
+
+If J holds, apply it to every requested reduct of u. Each
+still handles A(M) and this type has ordinary sort e.
+This gives 2. For the converse, by §65 we need only
+closed handled u:T with T:e in D. We can first choose
+a reduct with a compatible R assignment. Use (47) as
+in §55 to obtain a closed normal g:G with M=g ι ↠ T.
+Thus u also handles M. In the first family 1 immediately
+gives the sorted assignment required in (74).
+
+Here is how to change the type to K applied to an index
+without assuming that T or M handles e. It is useful even
+when u can itself expose a lambda. With Z below denoting
+a list of generic binders put
+
+    Z = j:G, w:H, z:j w             B = ΠZ.e
+    R₀ = Πf:B.ΠZ.f j w z
+    F = λZ.e→K (τ(j w,z))          N = τ(M,u)
+    ν = O R₀ F g ι u e .                                          (81)
+
+R₀ and B are closed normal of R sort e. F has type B in R,
+also after every reduction, since only K changes. The
+first product of F g ι u is e→K N. The new ν is closed
+neutral and has ordinary type K N. In R one may supply
+u at a compatible assignment by lowering the domain
+M to a join. The same calculation under independent
+changes proves that ν handles K N. The actual assignment
+uses the then current copies of K and u. Importantly,
+
+    every R assignment of every reduct of ν is below K N.
+
+Use the product bound of §65 at O R₀ when supplying F.
+Thereafter use the variable-spine argument with that
+first bound. The penultimate assignment is below F g ι u,
+and first-product factorization gives the result.
+
+Now obtain a closed normal g′:G with g′ ι ↠ N, using
+(47) on the **ordinary** N:e. Only conversion is needed
+here. Apply 1 and 2 to g′,ν for the K family. A sorted
+assignment below K N sorts a reduct of N by application
+inversion, since K never becomes a lambda. Inverting
+that τ gives a sorted assignment convertible to T for
+some reduct of u, proving J.
+
+The reduction also preserves the demand after *every*
+request. For necessity request that reduction in the
+single u of (81) and repeat the bound with that u.
+Conversely, after a request on ν choose a further u′
+with a sorted compatible assignment. Then τ(M,u′)
+has R sort e. The call with that u′ has an R-sorted
+assignment K′ (τ(M,u′)) using the current K′ in F.
+We used the initial R sorting of M. No cofinal sorting of
+M is needed.
+
+### Scope and controls
+
+For either family, success of **all** the particular closed
+applications (80) is now exactly J. Success for **all**
+closed handled operators of that type would imply J.
+The converse is open. Allowing all R-valid contexts for
+the latter test gives historical EP by §61. In particular
+§66 does not fill the gap. There the term to be supplied
+always handles its type, but the abstraction containing the
+changed declaration need not be available as a joint input.
+
+[The finite checks](../experiments/overnight-identity-r2/closedtests.py)
+work at o:S and c:e→e, before exact substitution of O and
+K. Counts refer to those open calculations only. For §66
+use X=Y=e and C(z)=z. All four states reachable from the
+initial term pass, including both states reachable from the
+changed term. For (80) use
+
+    g = λp:H.p e e         M = g ι           u = M
+    t = p G g p            N = τ(M,M) .
+
+Here M:e in R and M:M in D by conversion. A proposed
+g′=λp:H.τ(t,t) fails. In the generic context t has type e,
+and its normal variable-headed expression cannot convert
+to e. The second argument needs type t. Instead take
+g′=λp:H.τ(e,t) for (81). Then g′:G in R and g′ ι and
+N meet at τ(e,M). Neither reduces to the other. This
+tests genuinely delayed agreement at the changed index.
+Each application (80) gives 64 states, of which 16 are
+reachable from the product after the identity calls in
+its declaration. All have R sort e. These positive controls
+do not exhibit a loss. The results of §§66–67 are
+ordinary arguments only.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -11669,6 +12155,8 @@ python3.12 -B experiments/overnight-identity-r2/discard.py
 python3.12 -B experiments/overnight-identity-r2/tags.py
 python3.12 -B experiments/overnight-identity-r2/closedhead.py
 python3.12 -B experiments/overnight-identity-r2/nestedjoint.py
+python3.12 -B experiments/overnight-identity-r2/closecontext.py
+python3.12 -B experiments/overnight-identity-r2/closedtests.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
