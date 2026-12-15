@@ -1,4 +1,4 @@
-"""§§84–86. Sorts reachable on small instances. No completeness claim from search."""
+"""§§84–88. Sorts reachable on small instances. No completeness claim from search."""
 import json
 from functools import cache
 
@@ -111,5 +111,35 @@ def hidden():
     return dict(before=sorted(types(rg, m)), after=sorted(types(actual, ins)))
 
 
+def replay():
+    # d:0, h:Πg:L.B(g), with a temporary f:L in the open calculation.
+    l0 = ("pi", "1", "0")
+    l = ("pi", "1", ap(("lam", "a", "0"), "t"))
+    assert types((), l) == {"1"} and head(l[2]) == "0"
+    assert types((), ap(("lam", "0", "0"), "a")) == {"0", "1"}
+    base = ("0",)
+
+    def rhs(m):
+        p = ("lam", "1", ap(lift(m), "0"))
+        return ap(("lam", "1", 0), ap(("lam", l0, "0"), p))
+
+    h = ("pi", l, rhs(0))
+    assert types(base, h) == {"0"}
+    g = extend(base, h)
+    j = ("lam", "1", 2)
+    assert types(g, j) == {l0} and l not in cone(l0)
+    for ctx, f, op, d in [(extend(g, l), 0, 1, 2), (g, j, 0, 1)]:
+        u = rhs(f)
+        assert types(ctx, u) == {"1"} and cuts(u) == {u, "0"}
+        assert u in types(ctx, ap(op, f))
+        lam = ("lam", d, ap(lift(op), lift(f)))
+        answers = types(ctx, lam)
+        assert {p[2] for p in answers} & cuts(lift(u)) == {"0"}
+        assert ("pi", d, lift(u[2])) in answers
+        assert len(answers) == (2 if f == 0 else 3)
+    assert len(cone(rhs(j))) > len(cone(rhs(0)))
+    return [len(cone(rhs(0))), len(cone(rhs(j)))]
+
+
 if __name__ == "__main__":
-    print(json.dumps(dict(depths=[depth(n) for n in range(7)], hidden=hidden())))
+    print(json.dumps(dict(depths=[depth(n) for n in range(7)], hidden=hidden(), replay=replay())))
