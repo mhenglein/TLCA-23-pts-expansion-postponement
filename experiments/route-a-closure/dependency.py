@@ -132,6 +132,7 @@ def guard():
         assert trial.valid((h0,)) == (3, 0)
         source = arr(U, arr(U, arr(S, inst(t, CAST))))
         assert trial.sorts((), source).types.get(2) == 3
+        joint = arr(U, arr(U, arr(S, inst(t, I))))
         for v in (CAST, I):
             raw = app(f, v)
             expanded = arr(S, inst(t, v))
@@ -153,7 +154,6 @@ def guard():
                 assert trial.ep((h,), m, source).yes == 3, name
                 out['trials'] += 1
                 # Check the common reduct used by the final expansion.
-                joint = arr(U, arr(U, arr(S, inst(t, I))))
                 assert trial.ep((h,), m, joint).yes == 3
                 if name in {'base', 'live'}:
                     old = Literal(4, gap(False))
@@ -168,6 +168,24 @@ def guard():
                     out['literal'] += 1
                     old.types.cache_clear()
                     yes.types.cache_clear()
+        # Close both calls at the literal 0. Also change k's domain alone,
+        # contracting all copies of the supplied cast there, then test both.
+        for requested in (source, joint):
+            def close(v):
+                return pi(H, pi(arr(requested, S), app(x, lam(U, app(z, f, v)))))
+
+            left, right = close(CAST), close(I)
+            assert right in ref['steps'](left)
+            for closed in (left, right):
+                check_term(closed, 0, 4)
+                assert trial.ep((), closed, S).yes == 3
+                out['closed'] += 1
+                if name in {'base', 'live'}:
+                    for enabled in (False, True):
+                        spec = Literal(4, gap(enabled))
+                        assert spec.ep((), closed, S)
+                        out['closed_literal'] += 1
+                        spec.types.cache_clear()
         out[name] += 1
     return dict(out)
 

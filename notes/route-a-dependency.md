@@ -41,12 +41,12 @@ Extend P to Q with fresh 1,2,3. Add just the axioms e:1 and 1:3. Keep all old pr
 | 2,3 | absent |
 | all other new pairs, including 3,3 | e |
 
-Let Q⁺ fill {2,3} with e. Mapping all three fresh sorts to e preserves all rules of both tables into P. The new sorts 2 and 3 are terminal (no outgoing axioms). Over ★ this gives a symmetric four-sort table with a single missing pair. In general old gaps remain.
+Let Q⁺ fill {2,3} with e. Replace each fresh sort in a derivation by e, fixing old syntax. The new axioms become e:e. Each new product rule maps to one of P's mixed rules. This map preserves substitution and reduction. It adds no axioms to either table. The new sorts 2 and 3 are terminal (no outgoing axioms). Over ★ this gives a symmetric four-sort table with a single missing pair. In general old gaps remain.
 
     h : Πp:(Y→e).Πu:Y.1→p u           M(v) = λd:1.h F v
     T = 1→1→e→b[j]                    U(v) = 1→1→F v
 
-The context is fixed and normal. Its declaration has R sort e. For v = j or i the calls h F v have R assignment 1→F v of sort 2. To type M(j), contract F j in the assignment. The product e→b[j] has sort 3 using e:1. The next two products give e and 2. Hence M(j):T and T:2 in R. Contract j at its root to get M(i):T in ordinary D. Alternatively specialize h to Πu:Y.1→F u and use λd:1.h v. This gives a **normal target subject** and the same argument, with a varying declaration.
+The context is fixed and normal. Its declaration has R sort e. For v = j or i the calls h F v have R assignment 1→F v of sort 2. To type M(j), contract F j in the assignment. The product e→b[j] has sort 3 using e:1 and b[j]:e. Form 1→(e→b[j]) by (3,3,e) and the outer product by (3,e,2). Hence M(j):T and T:2 in R. Contract j at its root to get M(i):T in ordinary D. Alternatively specialize h to Πu:Y.1→F u and use λd:1.h v. This gives a **normal target subject** λd:1.h i. Only the declaration now contains F.
 
 **Exact test.** In Q the following are equivalent for either presentation.
 
@@ -62,11 +62,21 @@ For (2) ⇒ (3) take b[i] ↠ L with L:s in P. The product e→L has sort 3 in Q
 
 Q⁺ always gives M(i):U(i) by the added rule. Both U(i) and T reduce to 1→1→e→b[i]. Thus T:2 supplies the final expansion. If (2) fails, every such introduction on every reduct must use the new rule at its outer product. In fact Z cannot have sort 2 or 3 even in Q⁺. Either would force a product and the same projection. All remaining sorts give 1→Z only sort 2. Exact M(i):T is then impossible even in Q⁺, since it would require F i ↠ e→b[j], giving (2) by b[j]:e.
 
+## A closed target with only one possible sort to check
+
+Write H for the fixed normal declaration of h. No specialization here. Take a fresh k and form
+
+    K(v) = Πh:H.Πk:(T→e).k M(v).
+
+We have K(j):e in Q by R. Use T:2 and (2,e,e) to sort the declaration of k, then M(j):T and two uses of (e,e,e). The single step K(j) → K(i) gives K(i):e in D. Either historical ending here needs K(i):e in R, since the requested e cannot contract.
+
+Even **some R typing of any reduct** of K(i) implies (1). H is normal and the two product binders stay. Independently reducing T in the second declaration still leaves a variable-headed call of k on a reduct of M(i). Its R proof needs an R proof for that actual argument. Drop k by strengthening. Conversely (3) types K(i):e. If the ending uses an assignment below T, reduce just the assigned domain of k to meet it. This argument also types K(i):e in Q⁺. If (2) fails, the compulsory use of the added pair persists inside every Q⁺ proof on any reduct of K(i).
+
 **Scope.** The universal question is equivalent to success of this test for all finite P as above. A failure directly refutes EP in Q. If EP holds in P itself, ordinary substitution at i followed by EP at the literal e gives (2). Conversely [C106's simultaneous loss](../research/claims/C106.md#a-single-development) in Ω⁺ supplies z:A ⊢R b:e with b[i] lacking every R sort on every reduct. Retain the finite proof support, e and all mixed rules with e on those sorts. A recovery in this subsystem would work in Ω⁺. The same argument for ★ makes the restricted family over that one base equivalent to ★ EP, without asserting EP for all four-sort inputs. The remaining problem is to construct such a b or rule it out.
 
 ## Checks and limits
 
-Run `python3.12 -B experiments/route-a-closure/dependency.py` with Python 3.12.5. The four-sort test uses nine bodies, including three [C018](../research/claims/C018.md) streams and four depths of nested dependent calls. Both argument forms and both contexts recovered in all 36 tests. The [literal checker](../experiments/route-a-closure/audit.py) checked eight finite instances. Two needed the final expansion even with the pair filled. The batch limit was 18 assignments per lambda and 40,000 queries.
+Run `python3.12 -B experiments/route-a-closure/dependency.py` with Python 3.12.5. The four-sort test uses nine bodies, including three [C018](../research/claims/C018.md) streams and four depths of nested dependent calls. Both argument forms and both contexts recovered in all 36 tests. The [literal checker](../experiments/route-a-closure/audit.py) checked eight finite instances. Two needed the final expansion even with the pair filled. The batch limit was 18 assignments per lambda and 40,000 queries. Both tables also typed all 36 closed terms at e. These include both v choices under T and under the independently reduced declaration using 1→1→e→b[i]. The literal checker repeated 16 finite table and term combinations. This does not assume the changed declaration stays sorted for arbitrary b.
 
 As a negative control replace F by λz:A.W with W the C018 stream for X ↦ X. Its successive weak-head runs take 6+2n steps to the next call, by expanding the [definition](../experiments/route-a-closure/loops.py). There is never a product by head standardization. The script checks the first four transitions. A cap of four reports UNKNOWN in Q. In fact even D cannot type the lambda in Q. Join any proposed body assignment with 1→F i by confluence and preserve its ordinary product sorting by subject reduction. The same table forces an ordinary sort 3 below F i, hence an impossible product. The control violates the input requirement on F.
 
