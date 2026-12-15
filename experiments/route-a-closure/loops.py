@@ -3,7 +3,7 @@ from pathlib import Path
 import runpy
 
 from beta import lift, head_step
-from checker import Batch, Decision, check_term
+from checker import Batch, Decision, check_term, support
 
 S = ('s', 0)
 x, y, z, w = (('v', i) for i in range(4))
@@ -35,10 +35,14 @@ def frame(t):
     return pi(power(arr(t, t)), app(x, lam(lift(t), x)))
 
 
-def loop(body=None, index=0):
-    """The body sees X at index 0 above any surrounding parameters."""
+def loop(body=None, index=0, *, result=S):
+    """The body sees X at index 0. The requested result type is closed."""
     if type(index) != int or index < 0:
         raise ValueError(index)
+    if support(result):
+        raise ValueError("the result type must be closed")
+    if result != S and body is None:
+        raise ValueError("a new result type needs its own operator body")
     body = frame(x) if body is None else body
     u = pi(S, arr(arr(power(power(x)), x), power(power(x))))
     tau = lam(power(power(u)), lam(S, lam(arr(power(power(x)), x),
@@ -63,14 +67,14 @@ def loop(body=None, index=0):
         return pi(power(u), arr(app(sigma(lift(t)), x), app(x, shift(lift(t)))))
 
     omega = app(tau, lam(power(u), ind(x)))
-    delta = lam(u, arr(diag(x), S))
+    delta = lam(u, arr(diag(x), result))
 
     def call(c, h):
         return app(c, delta, h, step(c))
 
     c = lam(power(u), lam(ind(x), app(x, omega, plus(x))))
     # h binds three variables between the operator and its parameters.
-    operator = lam(S, lift(body, 3, 1))
+    operator = lam(result, lift(body, 3, 1))
     h = lam(u, lam(app(sigma(x), delta), lam(diag(y), app(operator, call(x, y)))))
     for _ in range(index):
         c, h = step(c), plus(h)
