@@ -164,6 +164,12 @@ neutral inputs, even at dependent types. [§48](#48-the-next-call-of-the-same-se
 changes just one use at a fixed selector. A second
 argument already tests the entire handling question.
 
+[§49](#49-three-steps-in-an-arbitrary-context) gives the whole
+historical question at the last of three forced contractions.
+The function is normal, with just one use of p:H. An open
+normal argument carries every local variable exactly once.
+Their declarations need not have normal forms.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -8633,6 +8639,185 @@ on a normal, ordinarily typed source when the second call is
 allowed. The checker still obtains R sort e at all six reducts
 of q D i. A failed comparison gives no loss of typing.
 
+## 49. Three steps in an arbitrary context
+
+Here is a reduction of the **full historical question** to a
+normal open function with just one use of p:H. The context is
+R-valid. Its declarations may have no normal forms. The last
+step changes a fixed declaration from [C107](../research/claims/C107.md).
+The body of the function has no other redex at any point. An extra
+normal argument lets the [§7](#7-a-smaller-place-to-check-in-the-original-r-proof)
+obstruction occur at the **second** computed product in the type of
+a variable application.
+
+Work in Ω⁺ for universal EP, or separately ★ for EP in ★.
+Recall H,i,G from §1. Write I(T)=λx:T.x. Put
+
+    B    = ΠT:e.(T→e)→T→e
+    ρ_p  = λT:e.λF:T→e.λx:T. F (p T x)
+    ρ_i  = ρ_p[i/p]
+    ρ′   = λT:e.λF:T→e.λx:T. F (I(T) x)
+    ρ    = λT:e.λF:T→e.λx:T. F x
+    J(r) = Πl:(B→e). l r .
+
+These four operators have R type B, the first under p:H.
+All four declarations have R sort e. Only the argument of F
+changes. Consider these two assertions, universally quantified
+over R-valid Δ.
+
+* For any normal g:G in R in Δ of the form λp:H.Πh:J(ρ_p).b,
+  with p absent from b, the normal form of g i has an R type.
+* In Δ,h:J(ρ′), suppose m=λd:e.h l a e has an R type.
+  Then in Δ,h:J(ρ) the same m has an R type. Here l:B→e and
+  K:e are closed normal R inputs. The first bound variable of l
+  occurs just once. The normal a:K→e in Δ is typed by R and
+  has the form λk:K.k c₁ … cₙ v₁ … vₘ. The c's are closed
+  normal terms. The v's are exactly the variables of Δ, once
+  each, in order. Neither l nor a refers to h or d.
+
+**Each assertion is equivalent to EP** in the indicated sense.
+In the first assertion one may even restrict b to h l₂ a m, for m
+as in the second assertion and l₂ satisfying the same conditions
+as l. The assignment of g i starts at e. It takes exactly three
+single steps to reach normal form. The only possible first step
+supplies i, and then the inner argument goes i T x → I(T) x → x.
+In the second assertion the extra argument a comes **after** l.
+The bound of [C108](../research/claims/C108.md) concerns the
+comparison with no such input.
+
+**Easy implications.** Under EP, ordinary subject reduction
+gives a D proof at e for the first endpoint, so it has R sort e.
+For the second test ordinary context conversion applies since the
+two declarations are sorted and convertible. Postponement gives
+an R assignment. In both cases EP supplies an R proof with the
+same subject, irrespective of the allowed ending.
+
+### Building both tests from failure
+
+Use [C095](../research/claims/C095.md), specifically
+[markedUniversal and markedSingle](../formal/FrontierResearch/SingleChangeCriterion.lean#L51-L72)
+with lower bound zero. By
+[AtBoundary](../formal/FrontierResearch/SingleChangeBoundary.lean#L21-L32)
+we have a normal R-valid telescope Z,y:A with Z ⊢R A:q,
+a normal E of R sort e in Z,y:A, and a
+[block substitution](../formal/FrontierResearch/NormalTelescopeBlocks.lean#L13-L34)
+σ from Z into an R-valid Γ. Its oldest images are closed normal
+terms. Its last images are all variables of Γ in order. Each image
+has an R assignment convertible to its specialized declaration.
+There are Y,X,U such that
+
+    Γ ⊢R Y:s              Y ≡ Aσ
+    Aσ ↠ X                Γ ⊢R X:t
+    E[σ,y] ↠ U(y)         Γ,y:X ⊢R U(y):t′
+    E[σ,y] has no R-sorted reduct in Γ,y:Y .                     (39)
+
+The two middle lines follow by inverting the provided R-sorted
+reduct of (Πy:A.E)σ. We need neither equality of t and s nor an
+R assignment of y at X in Γ,y:Y.
+
+Make the following definitions with fresh binders.
+
+    V = e→A                 K = ΠZ.Πz:V.e
+    Δ = Γ,v:(e→Y)           a = λk:K.k σ v
+    D₁(M) = e→M             D₂(M) = (e→M)→e
+    fⱼ = λu:V. Dⱼ(E[u e/y])
+    lⱼ = λr:B. Πs:(K→e). s (λZ.λz:V. r V fⱼ z)
+    m = λd:e.h l₁ a e       b = h l₂ a m
+    g = λp:H. Πh:J(ρ_p).b .                                      (40)
+
+The notation k σ means the list of applications in declaration order.
+V and K have sort e by the mixed rules. All these displayed terms
+are normal. In particular u e is neutral and has the exact type A.
+So the inner substitution in fⱼ is normal and R-typed. The lambda
+supplied to s has type K, giving lⱼ:B→e. The only occurrence of r
+is the head of r V fⱼ z. At each argument of k in a, join the actual
+assignment and the requested domain. Reduce only that domain of the
+function product, retaining the return. This gives a:K→e, also at the
+last argument since e→Y ≡ Vσ. The only use of a nonclosed input in
+(40) outside the displayed binders is through the arguments of k.
+
+**Before the last step.** With h:J(ρ_p), h lⱼ has assignment
+lⱼ ρ_p. Expose the product on s, then apply a. Reducing the assignment
+feeds σ and v to the lambda in (40). The resulting type reduces to
+
+    Dⱼ(E[σ,(p (Vσ) v) e]) ↠ Dⱼ(U(M))       M = (p (e→X) v) e .
+
+Indeed use (39) under substitution and reduce the occurrences of
+Vσ separately. The argument v can be accepted at p (e→X) by
+joining e→Y with e→X in the **input** alone. Thus M has exact
+R type X, and U(M) has R sort t′ by exact substitution. This
+sorts e→U(M) at e. It is the R assignment needed to introduce
+m, and h l₂ a accepts m at that assignment. Consequently b:e,
+then g:G, in R. The same calculation with I(e→X) in place of
+p (e→X) proves the result under J(ρ′). Under J(ρ_i) use exact
+substitution of i. Thus both steps preceding the last one
+actually preserve R sort e.
+
+**After the last step.** With h:J(ρ), the weak-head path of
+l₁ ρ reaches the product on s. Substituting a in its body gives
+
+    a (λZ.λz:V. ρ V f₁ z)   ⇝   e→E[σ,v e] .                      (41)
+
+Here ⇝ stops at the first product. Every R assignment of
+h l₁ a e reduces **from** E[σ,v e]. To see this, invert from
+the outside back to h. Its assignment reduces from J(ρ).
+Substituting l₁ into that codomain gives the bound l₁ ρ for
+the next assignment. Every product reduct of this bound reduces
+from its first weak-head product by
+[head factorization](../formal/FrontierResearch/TwinStream.lean#L42-L49).
+Substitute a and repeat at (41), then substitute e in the unused
+binder. The argument allows all intermediate assignment reductions,
+including ones underneath a binder before supplying its input.
+
+If m had any R type, lambda inversion would supply an R sorting
+of such an assignment under d:e. Substitute e for d and
+[drop h](../formal/FrontierResearch/Thin.lean#L118-L131), since the
+bound E[σ,v e] is weakened from Δ. In Γ,y:Y substitute λ_:e.y
+for v **at exactly e→Y**. We would obtain an R-sorted reduct of
+E[σ,(λ_:e.y) e]. To get a contradiction to (39), use the
+[unwrap walk](../formal/FrontierResearch/NormalLossLift.lean#L17-L44)
+to E[σ,y]. Its discarded argument has literal domain e. By
+[projection and sorting along the walk](../formal/FrontierResearch/PrefixCalls.lean#L42-L68)
+the competing sorted reduct walks to an R-sorted reduct of E[σ,y].
+Ordinary confluence alone would lack that last R sorting.
+
+This excludes every R type of m. Any R proof of b requires one,
+by application inversion. Product inversion now excludes every R
+type of the normal endpoint Πh:J(ρ).b. Ordinary subject reduction
+still gives D at e. Both the direct ending and the final historical
+expansion require R at e, since e cannot reduce further. This proves
+both equivalences. No failing instance is assumed to exist, and
+the [printed question](../research/claims/C001.md) is separate.
+
+### Checks and limits
+
+The [finite control](../experiments/overnight-identity-r2/openinput.py)
+uses ★ with Z=(j:e→e,w:e), A=j w, Γ=(t:e), σ=(I(e),t),
+X=I(e) t and E=Πb:(A→e).b y. It takes Y=t or Y=(λu:e.t) e.
+Neither Y reduces to X, even though they are convertible. The
+checker constructs R proofs at all four states, checks every
+single step, and computes the two weak-head paths of lengths
+one and eight for both views before and after the change. These
+positive controls omit the loss premise of (39).
+
+There is also a positive instance with a declaration having no
+normal form. In ★ use the closed normal g₀:G from §5 and take
+Z=(j:G,w:H), A=j w, σ=(g₀,i), Γ empty, X=g₀ i and Y=T₀
+from that section. Keep the same E. Now X ↠ Y and both have
+R sort e. In Δ the product E[σ,v e] has R sort e by joining
+the input domain X with Y in the call to b. This types m at
+the last stage as well. The sole declaration e→Y in Δ has no
+normal form. Normality of g places no such condition on Δ.
+
+A single-thread Lean stdin check with the existing
+[Pair](../formal/FrontierResearch/Pair.lean) and
+[TwinStream](../formal/FrontierResearch/TwinStream.lean) imports
+proved the two-product bound for an arbitrary PTS. Given lookup
+h:Πl:A.C, C[l] ⇝ Πs:X.Y and Y[a] ⇝ Πd:Z.U, an R assignment T
+of h l a b implies U[b] ↠ T. The axiom report for this lemma was
+`propext`, `Quot.sound`. The construction and both equivalences
+are draft mathematical arguments.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -8663,6 +8848,7 @@ python3.12 -B experiments/overnight-identity-r2/concealed.py
 python3.12 -B experiments/overnight-identity-r2/signed.py
 python3.12 -B experiments/overnight-identity-r2/views.py
 python3.12 -B experiments/overnight-identity-r2/selector.py
+python3.12 -B experiments/overnight-identity-r2/openinput.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
