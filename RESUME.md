@@ -1,13 +1,13 @@
-# Test joint omission in a normalizing expression
+# Separate the proposed equality from the existing loop arguments
 
-15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-recognizing-a-demand-for-a-sorted-assignment.md)
+15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-equality-at-a-head-display.md)
 
-Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f96ad25393c8831648d65ecc7c7ed09f25e8312a) with research through `560b2fcce0afc73c87c03eb74c1b68ff02a1278b`.
+Main reference [f06691b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f06691b5d62729577d035c0a941127c3d1af80c0) at `f06691b5d62729577d035c0a941127c3d1af80c0`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d487902d982ed8580037df509776a849b44699b9) with research through `0853b61dbcfb3724ab6f02c36d1d4e38f7a0fd43`.
 
-In the stated systems two separately sorted reducts may each omit a different variable. The informal proof reduces historical expansion postponement to finding a sorted reduct omitting both, even when the expression has a normal form. Infrastructure passed. The unrestricted question and Six remain open.
+The sketch excludes computing the C039 equality using only the existing C018 parameters. Even recovering a sorted display for the two-step reflexivity example would settle historical expansion postponement. Infrastructure passed. The focused Lean tests described in the note do not verify the full argument.
 
 ## Next test
 
-Check whether a finite reduction graph of the subject suffices for joint omission and distinguish the reduction graphs of the assignments.
+Test whether changing admissible arguments forces the two-branch head display. Check when the result of the head variable must already reduce to a sort before application. Historical postponement remains open.
 
-Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
+Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
