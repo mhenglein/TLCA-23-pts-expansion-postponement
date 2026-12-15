@@ -218,17 +218,20 @@ def partial():
 
 def inside():
     lit = Literal(2, pack(2, BASE | {(1, 0), (0, 0, 1)}))
-    count = 0
+    count = extra = 0
     for l, g in examples():
         t = inst(lift(g, 1, 1), cut(l, g, 1))
         for r in ref['closure'](t):
             k = box(l, r)
             assert lit.types((l,), k) == {l}
             d = ref['beta'](k[1][2], k[2])
-            assert lit.types((l,), d) <= lit.types((l,), r)
+            after = lit.types((l,), d)
+            assert after <= lit.types((l,), r)
+            extra += bool(after - {l})
             assert ref['beta'](d[1][2], d[2]) == r
             count += 1
-    print('Early reductions inside the outer box:', count)
+    assert extra > 0
+    print('Early reductions inside the outer box:', count, 'extra result after one step:', extra)
 
 
 def open_types():
