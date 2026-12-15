@@ -6,6 +6,7 @@ import json
 from audit import Literal, ref
 from beta import inst, lift
 from checker import Batch, relations
+from challenge import raw as terms
 from functions import spine
 from loops import S as E, app, arr, lam, pi, x, y
 from specialize import Binding, Closure, expose, lookup, read, trial
@@ -33,11 +34,11 @@ def chain(heads, kinds, delay=False):
     return v
 
 
-def outside(n):
+def outside(n, fresh=False):
     # Each next y binder comes from outside the product that contains it.
-    wrap = pi(E, y)
+    wrap = pi(app(x, E) if fresh else E, ('v', 2))
     end = arr(E, E)
-    put = lam(end, lam(E, app(y, pi(H, marker(lift(wrap), app(x, lift(wrap)))))))
+    put = lam(end, lam(E, app(y, pi(H, marker(wrap, app(x, wrap))))))
     t = lam(E, x)
     for _ in range(n):
         t = app(x, t)
@@ -65,6 +66,7 @@ def replay(t, n, batch, exhaustive=True):
     decl = [Closure(H, (), 'h')]
     born = [-1]
     c, tick, rows, stats = Closure(t), 0, [], Counter()
+    sites, outputs, ages = [], [], []
     for i in range(n+1):
         depth = len(decl)
         p, tick = expose(c, tick)
@@ -73,7 +75,7 @@ def replay(t, n, batch, exhaustive=True):
         ctx = tuple(read(decl[k], k) for k in reversed(range(depth)))
         assert batch.ep(ctx, raw, E).yes and batch.ep(ctx, raw, Q).yes
         if i == n:
-            assert raw in (U, pi(E, U), pi(arr(E, E), app(x, E)))
+            assert raw in (U, pi(E, U), pi(app(('v', 2), E), U), pi(arr(E, E), app(x, E)))
             break
         scope, site = {}, p
         while p.term[0] == 'pi':
@@ -110,8 +112,33 @@ def replay(t, n, batch, exhaustive=True):
             tick += 1
             c = q.child(2, Binding(a, None, q.child(1), tick))
             assert t == read(c, depth)
+        if args:
+            assert t == pieces[1]
+            sites.append(d)
+            outputs.append((necessary if exhaustive else free)(t, depth))
+            ages.append(max((born[j] for j in free(t, depth)), default=-1))
         stats['arity_' + str(len(args))] += 1
         rows.append((h, born[h], scope.get(h), depth, pieces, t))
+
+    # In these controls every nonempty call projects its first argument.
+    # Track only runs consisting entirely of projections.
+    if len(outputs) == n:
+        for end in range(1, n+1):
+            alive = [k for k in range(end) if min(ages[k:end]) >= k]
+            for ix, k in enumerate(alive):
+                first = sites[k]
+                for l in alive[ix+1:]:
+                    later = sites[l]
+                    if later.height() < first.height():
+                        stats['older_image'] += 1
+                        break
+                    assert later.address.startswith(first.address) and later.address != first.address
+                    stats['nested_lambda'] += 1
+        for i, (h, _, _, _, _, _) in enumerate(rows):
+            for j in range(max(0, born[h]), i):
+                # A later use forces h to persist continuously after birth.
+                assert h in outputs[j]
+                stats['retained'] += 1
 
     # Test cuts in every finite prefix. Compare the source sites of cuts
     # up to the first later cut of smaller height.
@@ -185,6 +212,89 @@ def guards():
     return {'tables': 16, 'relaxations': 48}
 
 
+def independent_inputs():
+    # C is open under p, x_1,...,x_m. Keep one group fixed at a time.
+    # Some actuals still use p. They must not be repeatedly substituted.
+    counts = Counter()
+    const, ident = lam(E, U), lam(E, x)
+    assert spine(inst(app(x, E), const)) == U
+    assert spine(app(x, E))[0] == '@'
+    stuck = app(y, x)
+    assert spine(inst(stuck, ident, 1)) == x
+    assert spine(inst(stuck, U))[0] == '@'
+    assert spine(inst(inst(stuck, U), ident)) == U
+    assert spine(stuck)[0] == '@'
+    for m in (1, 2, 3):
+        for size in (1, 3, 5, 7):
+            for c in terms(size, m+1):
+                counts['symbolic'] += 1
+                for fn, arg in ((ident, U), (const, const), (ident, arr(E, x))):
+                    actual = c
+                    for i in reversed(range(m)):
+                        actual = inst(actual, lift(arg if i == 0 else U, i))
+                    if spine(actual, inst)[0] != 'pi':
+                        continue
+                    given = spine(inst(c, fn, m))
+                    if given[0] == 'pi':
+                        assert spine(c)[0] == 'pi'
+                        counts['two_products'] += 1
+                    elif given[0] == 'v' and given[1] < m:
+                        assert spine(c) == given
+                        counts['projection'] += 1
+    return counts
+
+
+def partial_heads(b):
+    # y takes k parameters, then A:e and a predicate on A. It returns A.
+    # p receives y applied to just the k parameters. t is bound afterwards.
+    stats = Counter()
+    a = arr(E, x)
+    p = pi(E, pi(arr(x, E), y))
+    call = app(y, a, lam(a, E))
+    layer = pi(E, marker(a, call))
+    origin = layer[2][2][2]
+    assert spine(origin[2][1][2]) == lift(a, 2)
+
+    def many(k, ty):
+        for _ in range(k):
+            ty = arr(E, ty)
+        return ty
+
+    for k, delay, hide in product(range(5), (False, True), (False, True)):
+        result = app(lam(E, x), y) if delay else y
+        decl = many(k, pi(E, pi(arr(x, E), result)))
+        source = app(lam(E, p), E) if hide else p
+        term = app(lam(source, layer), app(x, *([E]*k)))
+        b.clear()
+        ctx = (decl,)
+        assert b.ep(ctx, term, E).yes
+        c, tick = expose(Closure(term), 0)
+        out = read(c, 1)
+        assert out == spine(term, inst) == spine(term)
+        assert b.ep(ctx, out, E).yes and b.ep(ctx, out, Q).yes
+        d = c.child(2, 1).child(2, 2).child(2)
+        assert d.term == origin and d.height() == tick
+        t = lookup(d.child(2, 3))[0]
+        args = []
+        while t.term[0] == '@':
+            args.append(t.child(2))
+            t = lookup(t.child(1))[0]
+        assert len(args) == k+2 and read(t, 4) == ('v', 3)
+        assert free(read(args[1], 4), 4) == {1}
+        # The literal closure and each earlier reduction of the declaration
+        # must give the same first product.
+        for ty in ref['closure'](decl):
+            computed = ty
+            for arg in reversed(args):
+                q = spine(computed)
+                assert q[0] == 'pi'
+                computed = ref['beta'](q[2], read(arg, 4))
+            assert spine(computed) == read(args[1], 4)
+            stats['partial_returns'] += 1
+        stats['partial_calls'] += 1
+    return stats
+
+
 def run():
     b = Batch(3, [code(BASE)], cap=32, queries=90000)
     literal = Literal(3, code(BASE))
@@ -206,10 +316,16 @@ def run():
         row = replay(outside(n), n, b)
         assert row['lower'] == n*(n-1)//2 and not row['inside']
         stats.update(row)
+        fresh = replay(outside(n, True), n, b)
+        assert fresh['older_image'] == n*(n-1)//2
+        stats.update(fresh)
     for heads in ((0,)*7, range(7)):
         row = replay(chain(heads, (0,)*8), 7, b)
         assert row['same' if heads[1] == 0 else 'newer'] == 6
         stats.update(row)
+    # Use a new head after a delay. Some calls pass no current binder.
+    for heads in ((0, 0, 1, 1, 3, 3, 5), (0, 0, 0, 1, 1, 1, 4)):
+        stats.update(replay(chain(heads, (0,)*8), 7, b))
     for modes in product(('bare', 'cast', 'direct', 'hidden'), repeat=3):
         stats.update(replay(trial(modes), 3, b, False))
 
@@ -221,6 +337,8 @@ def run():
     b.clear()
     assert b.ep(CTX, t, E).no
     stats['raw_loop'] += 1
+    stats.update(independent_inputs())
+    stats.update(partial_heads(b))
     boundary(literal)
     stats.update(guards())
     return dict(stats)
