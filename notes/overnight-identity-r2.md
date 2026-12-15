@@ -53,6 +53,11 @@ recovery of the declaration and isolates the extra sorting needed
 at the final product. [§24](#24-how-much-recovery-is-needed)
 separates the normal case, the unrestricted case and the open
 question for declarations that can always recover.
+[§25](#25-one-variable-suffices-even-for-joint-recovery) reduces
+the last question to one variable with a fixed normal declaration.
+[§26](#26-pull-the-first-product-back-before-the-activation) shows
+how to locate the exposed product before supplying the inputs.
+Any loss here is already visible in the closed call on v.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -3537,6 +3542,284 @@ of the inner K and its context. These finite positive checks do
 not establish a class inclusion, a lack of other R proofs or
 a solution of either question. The [printed formulation](../research/claims/C001.md)
 is separate throughout.
+
+## 25. One variable suffices even for joint recovery
+
+The conditions on Γ,m in §23 allow invalid intermediate contexts
+and impose no bound on the number of dependent declarations.
+The following reduction removes that bookkeeping. It also shows
+why preserving **every subject reduction step** from the original
+context would not settle the question about stored types.
+
+Keep V,v,Y,Y₀,P of §23. Fix
+
+    S = ΠL:e.L                    o:S
+    a = o Y₀                     H = Πp:P.Πz:V.Πy:Y(z).p z y
+    G = λp:P.Πo:S.p v (o Y₀) .
+
+The four closed expressions S,Y₀,H,G are normal. S,Y₀,H
+have R sort e and G has R type P→e. In the one-variable context,
+a has R type Y₀. This is the normal form of Y(v), so the domain
+join at a is legal. In particular a is lower at Y(v) by ordinary
+conversion and neutrality. Also G is lower. Given an upper p:P
+test it in the extension by o on the lower list v,a. The answer
+at e allows product formation, as in §23. The empty test of G
+uses its normal typing.
+
+**Theorem.** In a table with the mixed rules, each of the following
+is equivalent to the question of §24 for declarations D handling
+e. The equivalence compares the universal statements. A failure
+in one test can give data of different size for another.
+
+1. For the inputs in §23, joint recovery implies (4).
+2. For every **closed** p:P in R handling P, in just o:S ask
+
+       p v a ⇀* e→U     implies     some reduct of U has an R sort.
+
+   For now require that U has **ordinary** sort e in o:S.
+   Section 26 removes this premise for the handling test.
+   Here ⇀* stops at the first product. Equivalently inspect G p.
+   Its first product after one head step has domain S. Open it
+   with the bound variable still fresh and use the indicated test.
+3. In the two fixed normal declarations z:V,y:Y(z), let B have
+   R sort e and handle e. Does some reduct of B[v/z] have an R
+   sort in y:Y₀? One may instead ask this of B[v/z,a/y] in o:S.
+
+One may **omit** joint recovery, handling P and handling e,
+respectively, and obtain another set of equivalences. That set
+tests the full historical question in Ω⁺, or EP in ★. These
+parallel statements do not identify the two sets.
+
+### Proof
+
+**1 ⇒ 2.** Let p and its head path be given. In o:S take
+
+    m = o H p v a e .
+
+This is a variable-headed term. It has assignment U in R. Indeed
+o H p v a has assignment p v a. Expose its first product and
+apply to e. We will use the separate premise on U. In a
+non-functional table, inversion of e→U:e alone might only supply
+a different sort on U.
+
+Every assignment of every reduct of m reduces from U. Only p
+can reduce. Invert lookup and the first four applications. At
+a changed p′ every such prefix assignment at o H p′ v a reduces
+from p′ v a and hence from p v a. First-product factorization
+at the last application gives the assertion. No assumption on
+which R derivation typed p′ is needed.
+
+If p handles P, then m handles U. After a request on p take a
+further reply p′ exactly at P, since P is normal. Join p′ v a
+with e→U. The join still has domain e and a return below U. Now
+apply the last argument again. Thus the only variable needed
+has **normal** declaration S. In particular every reduct of this
+context is itself.
+
+To apply 1 we need the three normal terms coding U. Either
+version of 1 gives Six by §24. Thus the sorted-supply premise
+of [C088 §§2–3](../research/claims/C088.md#2-a-change-of-type-in-normal-syntax)
+holds. Represent the ordinary U:e under the already normal o:S.
+This gives a normal Z with closed normal supply σ and normal
+Z,o:S ⊢R E:e with Eσ ↠ U. In o:S put
+
+    B₀ = ΠZ.Πo:S.e           b₀ = λZ.λo:S.E
+    q₀ = λs:B₀.s σ o .
+
+The binders in the first line are fresh copies. Joining domains
+as in §24 gives q₀:B₀→e, b₀:B₀ and B₀:e, all in R. Now
+q₀ b₀ ↠ U. Apply 1 to m in this conversion class. By the bound
+on **all** assignments the resulting sorted assignment itself
+reduces from U. In the version without joint recovery omit the
+argument about replies and keep the same bound.
+
+**2 ⇒ 3 with a.** Close B as
+
+    p = λz:V.λy:Y(z).e→B .
+
+It has R type P. When B handles e, each reduct of p recovers
+P by the same introductions. The first product of p v a is
+e→B[v/z,a/y]. The return has ordinary sort e by ordinary
+substitution, using Y(v) ≡ Y₀. This supplies the premise and
+2 gives the result.
+
+**1 ⇒ 3 with y.** Run the same argument as for 2 with two
+independent variables y:Y₀,h:H and use m=h p v y e. The same
+proof works with this normal context in the representation,
+abstracting and supplying both variables instead of o. This
+yields the version retaining y directly from 1. Conversely its
+conclusion implies the version with a by weakening and exact
+substitution of a:Y₀. Thus we do not assume that typing reflects
+an arbitrary substitution.
+
+**3 ⇒ 1.** Take B=A(z,y) of §23. Joint recovery gives handling
+of B at e by joining the two copies of m. In the version without
+handling we use only its R sort. Under y:Y₀ this is precisely
+the last product calculation of §23, now with y free. The same
+calculation works with a in place of y. Indeed a has no step and
+every assignment of a is Y₀ by lookup at S and normality.
+The assignment under the dummy lambda must still descend from
+K(M,m), with m now the input of §23. Obtain (4) as there and
+drop the fresh variable. This completes both cycles of implications.
+
+### How little of the substitution is visible
+
+In 3 it suffices to test the shape used for **3 ⇒ 1**. There is
+only one occurrence of z in the subject. It is the first argument
+of j, bound by a product. There is only one occurrence of y,
+as the head of the last call. Neither is used in Γ or m. The
+open declaration of y, by contrast, uses z as a function.
+
+For every input of this shape the **entire raw reduction graphs**
+before and after the simultaneous substitution are isomorphic.
+All steps are inside Γ or one of the two copies of m. Every
+such step is available on both sides. The surrounding products,
+neutral heads j and y or a, and the inner dummy lambda persist.
+The inserted v is normal and j cannot pass it on. The two slots
+can be read back at their fixed positions even if there are
+equal subterms elsewhere. This holds for unbounded computations.
+For comparison, the active occurrence z e e acquires two head
+steps on replacing z by v.
+
+So in this family the problem persists with no interaction of
+the substitution with **subject** reduction. The two new steps
+are in the declaration Y(v) of y. In a test on the original
+proof as in §7 it is the sorting of the return of y B q b m e
+that must respond to them.
+
+## 26. Pull the first product back before the activation
+
+Consider any p of test 2 handling P. Suppose p v a reaches
+e→U as first product. We do **not** assume U has sort e, even
+in D. Here is a reason for using the literal e at the domain
+of the requested product.
+
+**Origin.** For fresh z,y, the open call p z y reaches e→C
+by head steps, with
+
+    C[v/z,a/y] = U
+
+literally up to bound names. Indeed follow the head path back
+through substitution as in
+[PredicateHead.openHead](../formal/FrontierResearch/PredicateHeadSplit.lean#L14-L25).
+Until a substituted variable is demanded as head each step
+lifts. A demand for y gives o Y₀ with a stack, which stays
+variable-headed. A demand for z gives v with a stack. With zero
+or one arguments it stops at a lambda, with two it stops at K
+whose domain is a product, and with more it stops at a product
+in function position. None reaches a product of domain e.
+Neither substituted variable is itself a product or e. Thus
+the open head result is already a product with domain e.
+The unused binder is still unused since substitution for the
+other names cannot remove an occurrence of that binder in this
+literal result.
+
+Both stack entries z,y must have been consumed. The reductions
+of the operator before consuming each fresh variable can instead
+be made under the corresponding lambda in p. Consuming that fresh
+variable just renamed the binder. Hence
+
+    p ↠ λz:L.λy:N.e→C .
+
+The displayed result need not be R-typed at this point.
+
+**Recover the open context first.** Handling supplies some further
+R reply at P itself. The two lambda annotations of the reply
+reduce to V and Y(z) by introduction inversion. Thus L ↠ V
+and N ↠ Y(z). Return to the displayed reduct, change **only**
+these annotations to the normal ones, and request any reduction
+of C there. Handling still applies. Inverting the two lambda
+introductions and product formation gives some further C′
+with an R sort under z:V,y:Y(z). The dummy variable can be
+removed by exact substitution of e. The sort may vary.
+
+**Consequence.** The handling version of test 2 in §25 is
+unchanged by removing the ordinary U:e premise. Indeed take
+one such C′. In the open context B=e→C′ has R sort e and
+handles e. Every later request on its return gets the same
+calculation with some sort t and rule (e,t,e). Use test 3 to
+recover a sorted reduct of e→C′[v/z,a/y] and invert the product.
+This sorts a reduct of U. The other direction is immediate.
+In Ω⁺ or ★ the unrestricted versions also imply the test with
+no such premise by the corresponding historical EP, using
+ordinary reduction at whatever codomain sort is available.
+
+**Where to look on a failure.** Every open reply C′ above would
+fail after the simultaneous substitution. Yet putting v for
+z alone is exact in R, giving a sorting under y:Y(v). Hence
+C′ must use y, and every proof of this sorting must fail the
+§7 test for the change Y(v) ↠ Y₀. Otherwise it would give a
+sorting under y:Y₀ and exact substitution would finish. This
+restricts the return of **any** failing program in the handling
+test, independently of how it was obtained. If p is upper at P
+the loss is impossible, since the list v,a is lower and handling
+the result at e would answer the first-product request. The gap
+is whether handling P alone suffices.
+
+### The failure would already be visible in p v
+
+In fact every failure of the handling test has the following
+**closed** witness below that very call p v, without supplying a.
+With the C′ just obtained,
+
+    p ↠ p′ = λz:V.λy:Y(z).e→C′
+    p′ v → λy:Y(v).e→C′[v/z]
+         → λy:Y₁.  e→C′[v/z]
+         → λy:Y₀.  e→C′[v/z] .
+
+Here Y₁ is from §23. The first line has an R typing of p′ at P
+by construction. The first call contracts at the exact argument
+v. The next step has the closed normal domain e, so
+[C074](../research/claims/C074.md) preserves an R typing under
+this change of annotation. The **last step alone** would lose
+every R typing on every reduct. Indeed an introduction below
+the last lambda requires some sorted reduct of C′[v/z] under
+y:Y₀, by product inversion. A reduct of the declaration cannot
+help since Y₀ is normal. Remove the dummy binder and substitute
+a to contradict the failure at U. The indicated steps leave
+the return expression untouched. They need not be the only
+available reductions in the subject.
+
+Conversely for p of this literal form, if the indicated last
+lambda has no R-typed reduct, then C′[v/z] has no sorted
+reduct under y:Y₀. Otherwise the two mixed rules would rebuild
+the lambda on that reduct. This is a failure of the version of
+test 3 with y retained when C′ has R sort e and handles e.
+If only p′:P and handling of P are given, use B=e→C′ in
+test 3. Its sorting at e follows from inversion at p′ and
+lowering the body assignment to e. Handling follows from the
+same inversion on replies to reductions of C′. No change of
+a recovered codomain sort to e is inferred from functionality.
+
+This gives a concrete choice for attacking the gap. Start at
+the generic two-variable proof, where all requests have replies,
+and change Y₁ to Y₀. A proof that assumes p upper would already
+assume success on the very list we need to test.
+
+### Evidence
+
+**Lean question.** If p reduces before the variable-headed
+observation is typed, must every assignment still reduce from U?
+Lean 4.33.1 accepted `oneReceiver` on stdin with `propext` and
+`Quot.sound`, using [the same earlier imports](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+Root, Thin and TwinStream. The statement permits any lookup o:S,
+any three domains in H with the displayed bound-variable return,
+arbitrary p,v,a and last argument, and a first product of p v a
+with arbitrary domain and unused binder. Given a reduct of the
+five-argument observation and any R typing of it, the conclusion
+is reduction from the original return to that assignment. No
+typing of the unreduced observation or handling premise was
+assumed. This checks the bound only.
+
+[receiver.py](../experiments/overnight-identity-r2/receiver.py)
+also tests these fixed types, both head exposures and the
+unchanged reduction graph. For the moving example it checks
+eight vertices and twelve edges by direct comparison of the
+two independently generated graphs. It checks a selected
+assignment below the return on every reduct of the observation.
+The active control z e e does create a redex. The universal
+tests, the open head lift and their implications are informal.
+No negative instance of either test is known.
 
 ## Evidence and limits
 

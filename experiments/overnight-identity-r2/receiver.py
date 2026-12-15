@@ -4,7 +4,7 @@ import json
 from anchors import all_reducts
 from arguments import identity, normal
 from boundary import steps
-from check import S, P, ap, ar, head, lam, one_step, pi, raw
+from check import S, P, ap, ar, head, lam, lift, one_step, pi, raw, replace
 from fixed import down
 from returns import bind, make_checker, redexes, under, weak_step
 
@@ -51,6 +51,42 @@ def fixtures():
     # j has type 0, not the literal requested type (lambda a:0.a) 0.
     yield [("i", ar(S, S)), ("j", ap("i", S))], [identity(S), S], (
         pi("c", ar(ap("i", S), S), ap("c", "j")))
+
+
+ANY = pi("D", S, "D")
+Y0 = bind(pi, DELTA, ar(S, cell(QB, "m")))
+HIT = pi("p", PROG, pi("z", V, pi("y", y("z"), ap("p", "z", "y"))))
+ATOM = ap("o", Y0)
+OBS = lam("p", PROG, pi("o", ANY, ap("p", v, ATOM)))
+
+
+def fixed_context(body, program):
+    # Drop z first. The remaining variable is y, then o.
+    def image(t):
+        return replace(replace(t, 1, raw(v)), 0, raw(ATOM, ("o",)))
+
+    tree = make_checker()
+    old = raw(body, ("y", "z"))
+    new = image(old)
+    call = raw(ap(program, v, ATOM), ("o",))
+    assert weak_step(weak_step(call)) == ("pi", S, lift(new))
+    assert head(call) == ("pi", S, lift(new))
+    assert head(raw(ap(OBS, program))) == ("pi", raw(ANY), call)
+    anchor = raw(ANY)
+    applied = raw(ap("o", HIT, program, v, ATOM, S), ("o",))
+    assert tree((anchor,), applied)[0] == new
+    old_ctx = (lift(raw(y("z"), ("z",))), raw(V))
+    states = all_reducts(old)
+    assert len({image(t) for t in states}) == len(states)
+    assert {image(t) for t in states} == all_reducts(new)
+    assert len(all_reducts(applied)) == len(states)
+    for t in states:
+        assert {image(u) for u in steps(t)} == steps(image(t))
+        assert tree(old_ctx, t)[0] == S
+        assert tree((anchor,), image(t))[0] == S
+    for t in all_reducts(applied):
+        assert tree((anchor,), t)[0] in all_reducts(new)
+    return [len(states), sum(len(steps(t)) for t in states)]
 
 
 def run_one(ds, actual, expr):
@@ -123,6 +159,7 @@ def run_one(ds, actual, expr):
             assert result == expected
             assert head(raw(ap(w(guarded), ap(pick, code), value), ("a",))) == (
                 raw(ar(S, cell(ap(pick, code), value, guarded)), ("a",)))
+    assert fixed_context(generic, program) == [1, 0]
     return len(ds)
 
 
@@ -154,6 +191,7 @@ def moving():
         for p in cs:
             assert tree((domain,), p)[0] == S
     results["cell_with_domain"] = len(cs) * len(all_reducts(raw(typ)))
+    results["context_graph"] = fixed_context(body("y", "z"), prog)
     return results
 
 
@@ -161,10 +199,15 @@ def run():
     if not __debug__:
         raise RuntimeError("assertions required")
     base = under([], make_checker())
-    for t in (V, X, J, PROG):
+    for t in (V, X, J, PROG, HIT, Y0, ANY):
         assert not redexes(raw(t))
         base(t, S)
     base(v, V)
+    base(OBS, ar(PROG, S))
+    assert not steps(raw(OBS))
+    # Active use of z does create steps, unlike the two fixed slots.
+    assert not steps(raw(ap("z", S, S), ("y", "z")))
+    assert steps(raw(ap(v, S, S)))
     assert not steps(raw(v))
     requested = raw(y(v))
     for guarded in (False, True):
