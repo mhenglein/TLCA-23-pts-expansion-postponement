@@ -1,0 +1,78 @@
+# One changed argument and one missing product rule
+
+15 December 2026 · [Route A](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/136) · [Search](../experiments/route-a-closure/dependency.py) · Informal. [Historical EP](../research/problem.md) remains open.
+
+**If universal EP fails, it fails on a single argument change where both arguments have the same exact R type, both dependent calls have R-sorted assignments, and the requested target is R-sorted.** Filling just one missing unordered pair between terminal sorts restores the final expansion. Every R proof of any reduct in that enlarged system must use the added rule at the outer lambda. This locates the check without assuming that arbitrary untyped terms can be detected by a bounded search.
+
+## First try to break preservation
+
+Use 0:0, 0:1, 1:1 and just 000, 111 (two inputs then output). Write I(t) for λv:t.v, A = I(0) 0 and B = I(1) 0. All the following declarations and the term p w are normal.
+
+    k : Πt:(1→1).t 0
+    g : (0→0) → 0
+    p : ΠW:(Πf:(0→0).0→f 0→0). g (W I(0) (k I(1)))
+    w = λf:(0→0).λz:0.λx:f 0.z
+
+The assignment of p w reduces to g (λx:A.k I(1)). The lambda has exactly the R assignments A→0 and 0→0. In fact k I(1) starts at B, which has only sort 1. A has only sort 0. Reduce B to 0 before introducing x. The assignment 0→B would be valid if we could reduce A before checking the pair. That exact answer is impossible. But 0→B itself has sort 1 and contracts to 0→0. The second historical ending works.
+
+## Which argument changes to skip
+
+**In any PTS**, take equally long application chains in the same context, each with some R typing. Require the heads to be mutually convertible, and likewise the arguments in each position. Choose a head and mix the arguments independently across the chains. The result has exactly the R assignment classes of the chain with that head, where classes identify convertible types. In particular the literal R sorts agree. There is no requirement that argument types normalize.
+
+Induct on the number of arguments. Retain any assignment on the chosen chain. At the last application invert it to a product assignment on the prefix. Induction gives the mixed prefix an assignment convertible to that product. By confluence reduce it to an actual product. Its domain converts to the domain used at the supplier of the last argument. Indeed both prefixes convert. Join them in D by ordinary subject reduction, then apply [C026's comparison](../research/claims/C026.md#why-the-test-works) to the two product assignments on the common subject. Join their domains in R by reducing just the function's assigned domain and the supplied argument's assignment. Apply. Substitution gives a result convertible to the retained assignment since the last arguments convert. This proves inclusion and gives a typing of the mixed chain. Add it to the family and mix back for equality. Literal sorts are normal, so a convertible assignment reduces to the requested literal.
+
+Thus if F L and F V are both R-typable and L ≡ V, replacing F V by F L as a product codomain under the same binder cannot lose a sort. This covers the **uncontracted** application. It says nothing about the sorts acquired after contracting its head. Changing the head can also change the answer. In the full two-sort table the bodies 0 and I(0) 0 have different sort sets. Put either under λX:0.λv:X and apply to 0 twice.
+
+## Force the decision at one lambda
+
+Let P have e:e and (s,e,e), (e,s,e) for every old sort s. Take the [C106](../research/claims/C106.md) declarations, writing A for its D. Arrows use fresh unused binders.
+
+    J′ = ΠX:e.Πf:(X→e).Πx:X.f (I(X) x)       J = ΠX:e.Πf:(X→e).Πx:X.f x
+    A  = J→J′              Y = J→J              i = I(J)           j = I(A) i
+
+Take **any** P proof z:A ⊢R b:e. Denote substitution by b[v]. Put F = λz:A.e→b. All four displayed types have R sort e. A contracts to Y in one step. Reduce only the input of I(A)'s assignment to Y, so j:A. Thus j and i both have exact R type Y, F has both A→e and Y→e, and F j and F i both have R sort e. Exact substitution gives b[j]:e.
+
+Extend P to Q with fresh 1,2,3. Add just the axioms e:1 and 1:3. Keep all old product entries. On unordered pairs with a new input use the following table, where s is old.
+
+| Inputs | Output |
+| --- | --- |
+| 1,s | 3 |
+| 3,s or 3,1 | 2 |
+| 2,3 | absent |
+| all other new pairs, including 3,3 | e |
+
+Let Q⁺ fill {2,3} with e. Mapping all three fresh sorts to e preserves all rules of both tables into P. The new sorts 2 and 3 are terminal (no outgoing axioms). Over ★ this gives a symmetric four-sort table with a single missing pair. In general old gaps remain.
+
+    h : Πp:(Y→e).Πu:Y.1→p u           M(v) = λd:1.h F v
+    T = 1→1→e→b[j]                    U(v) = 1→1→F v
+
+The context is fixed and normal. Its declaration has R sort e. For v = j or i the calls h F v have R assignment 1→F v of sort 2. To type M(j), contract F j in the assignment. The product e→b[j] has sort 3 using e:1. The next two products give e and 2. Hence M(j):T and T:2 in R. Contract j at its root to get M(i):T in ordinary D. Alternatively specialize h to Πu:Y.1→F u and use λd:1.h v. This gives a **normal target subject** and the same argument, with a varying declaration.
+
+**Exact test.** In Q the following are equivalent for either presentation.
+
+1. Some reduct of M(i) has any R typing.
+2. Some reduct of b[i] has an R sort in P.
+3. M(i):T admits a historical ending.
+
+For (1) ⇒ (2), inversion at the lambda requires sorting 1→(1→Z) where F i ↠ Z. Indeed the only head is h, its application assignments reduce from its instantiated codomains, and reducing F earlier only reduces the instance. No change of its assignment can remove a product binder. Since 1 has only sort 3, the inner product must have a sort other than 2. The table then forces Z:3. An application cannot have a terminal sort as its type by [ordinary correctness for applications](../research/claims/C019.md#1-applications). The closed Z uses old syntax only. No old literal has axiom output 3. A lambda requires a product type. So Z is a product. Every product reduct of F i lies below e→b[i], since the root must contract and earlier internal steps are reproduced by substitution. Project the proof to P, remove unused h,d by [strengthening](../research/claims/C027.md), invert this product and remove the unused arrow binder. This gives (2).
+
+For (2) ⇒ (3) take b[i] ↠ L with L:s in P. The product e→L has sort 3 in Q using e:1 and (1,s,3). Reduce the body assignment and introduce at 1→1→e→L. T reduces to this type by contracting the copies of j then reducing b[i]. Use T:2. Implication (3) ⇒ (1) just drops the possible last expansion.
+
+## Effect of filling the pair
+
+Q⁺ always gives M(i):U(i) by the added rule. Both U(i) and T reduce to 1→1→e→b[i]. Thus T:2 supplies the final expansion. If (2) fails, every such introduction on every reduct must use the new rule at its outer product. In fact Z cannot have sort 2 or 3 even in Q⁺. Either would force a product and the same projection. All remaining sorts give 1→Z only sort 2. Exact M(i):T is then impossible even in Q⁺, since it would require F i ↠ e→b[j], giving (2) by b[j]:e.
+
+**Scope.** The universal question is equivalent to success of this test for all finite P as above. A failure directly refutes EP in Q. If EP holds in P itself, ordinary substitution at i followed by EP at the literal e gives (2). Conversely [C106's simultaneous loss](../research/claims/C106.md#a-single-development) in Ω⁺ supplies z:A ⊢R b:e with b[i] lacking every R sort on every reduct. Retain the finite proof support, e and all mixed rules with e on those sorts. A recovery in this subsystem would work in Ω⁺. The same argument for ★ makes the restricted family over that one base equivalent to ★ EP, without asserting EP for all four-sort inputs. The remaining problem is to construct such a b or rule it out.
+
+## Checks and limits
+
+Run `python3.12 -B experiments/route-a-closure/dependency.py` with Python 3.12.5. The four-sort test uses nine bodies, including three [C018](../research/claims/C018.md) streams and four depths of nested dependent calls. Both argument forms and both contexts recovered in all 36 tests. The [literal checker](../experiments/route-a-closure/audit.py) checked eight finite instances. Two needed the final expansion even with the pair filled. The batch limit was 18 assignments per lambda and 40,000 queries.
+
+As a negative control replace F by λz:A.W with W the C018 stream for X ↦ X. Its successive weak-head runs take 6+2n steps to the next call, by expanding the [definition](../experiments/route-a-closure/loops.py). There is never a product by head standardization. The script checks the first four transitions. A cap of four reports UNKNOWN in Q. In fact even D cannot type the lambda in Q. Join any proposed body assignment with 1→F i by confluence and preserve its ordinary product sorting by subject reduction. The same table forces an ordinary sort 3 below F i, hence an impossible product. The control violates the input requirement on F.
+
+A separate search uses h:Πf:(d→r).Πv:d.f v, subject λu:a.h F L, and target a→Z, with Z either F V or its root contractum. Require h valid, F:d→r, L:d and the target sorted in R. Paths from L,V to a common term certify ordinary conversion. Try reducing F L along the displayed path until the product forms, then join with the target. Independently test every witnessed target sort at the common product after firing F. D preserves that exact sort, so a certified R loss there alone would refute EP.
+
+* All 4,096 two-sort tables, 1,024 [cyclic samples](../experiments/route-a-closure/hunt.py) each at sizes three and four, and the [256 tables](../experiments/route-a-closure/completion.py) around {2,3}. Loop runs require 0:0 and 000. Seeds 230139 and 230140. The [batch checker](../experiments/route-a-closure/checker.py) uses 10 assignments per lambda and 50,000 queries per family.
+* Of 3,464,394 trials after the declaration and function checks, 958,611 had ordinary certificates. All recovered. The argument result excludes all 361,581 cases with Z = F V before contraction. The 944 blocked initial products all used an exposed target. The longest displayed repair took eight steps. All 7,339,963 witnessed target sorts survived at the join, including tests without a valid L:d. Counts include overlapping trials. No queried recovery was left undecided.
+* Across the two-sort tables, 4,352 pairs of typed two-argument calls gave 26,112 other choices of head and arguments. Full finite assignment sets modulo conversion agreed for each fixed head. In 560 pairs they differed between heads.
+* Full finite assignment sets on 110 selected two-sort inputs confirmed 70 cases requiring expansion. The literal closure limit is 5,000. Neither a cutoff nor the absence of a counterexample in these families decides EP.
