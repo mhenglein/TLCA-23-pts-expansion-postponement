@@ -207,6 +207,13 @@ the two comparison graphs. They can give R typing at each
 reduct, including for both nonnormalizing hidden products
 of §46. A rule discarding unused type proofs is important.
 
+[§59](#59-allowing-arbitrary-r-proofs-in-the-forward-test)
+removes the normality assumption in one direction of §56.
+[§60](#60-a-universal-test-using-fresh-variable-heads)
+extends the predicate test to arbitrary ordinary E. A single
+normal function suffices to detect the relevant failures
+if EP fails.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -10491,6 +10498,360 @@ itself, with the stated base conditions. This cannot justify
 a comparison through a still unproved occurrence of the same
 sorting.
 
+## 59. Allowing arbitrary R proofs in the forward test
+
+The sufficient half of (59) needs **no normality**, even of
+the assignments. The proof can use any number of assignment
+reductions. The following converse in §60 uses proposals for
+all R proofs of future terms, since changing the proof or the
+subject can change the marks.
+
+Allow a fixed R-valid base Δ before Z in (58), and extend
+Δ to any R-valid Γ for the actuals. Take Δ,Z ⊢R E:e,
+retaining θ and (59). Extract the same marks on an R proof.
+At an assignment reduction visit its premise. At a lambda
+use the domain and codomain formation subproofs of its
+introduction, before reducing its assignment. Here and below
+one can use a tree with lookup and axioms directly in the
+current context. Push weakening to the leaves. A product
+sorting at a literal sort in such a tree gives its two
+formation premises with their actual sorts, since a sort
+cannot reduce. Conversely, rebuild R from such a tree in
+an R-valid context, first using the domain premise to extend
+the context. Thus no sort or validity premise is omitted.
+
+**Theorem.** If (59) holds on this tree then Γ ⊢R Eθ:e.
+In particular if no marks occur, each uᵢ needs only an R
+assignment convertible to Aᵢ, with Aᵢ:e as before. There
+is no requirement that an assignment of uᵢ can be sorted.
+This also holds with a literal conclusion sort other than e.
+
+### The path fixes the end of an assignment
+
+Use the path of §8. Go to the body at a lambda, to the
+operator at an application, and otherwise stop. If it ends
+at a free zᵢ, **every** R assignment has the shape
+
+    ΠY.Tᵢ                                                        (66)
+
+with Y a possibly empty telescope. The terminal variable is
+weakened under Y. Invert along the path. The initial lookup
+has exactly Tᵢ. Introduction prepends a product, application
+removes a product and substitutes into the rest, and assignment
+reduction keeps the spine of products down to the variable.
+This works for an arbitrary PTS. A targeted Lean 4.33.1
+stdin check proved (66) from the path, a lookup at a variable
+and an R typing, using `Pair.varInv`, `Pair.appInv` and
+`Repair.generation`. The checked theorem `terminal59` reported
+`propext` and `Quot.sound`. The following transport argument
+is informal.
+
+As a consequence, a node assigned a literal sort never has
+such a path. A lambda with such a path has a **written** mark
+somewhere on the path. Indeed the last edge into zᵢ must
+be from a lambda. A bare zᵢ cannot be an operator.
+
+### Two supplies in one proof
+
+As in §56, let θ⁺ reduce only the inputs with stored marks
+but no written ones to their selected witnesses. In
+particular θ ↠ θ⁺ entrywise and all type entries stay Aᵢ.
+Write Vᵢ for the chosen assignment of the original uᵢ,
+using its sorted witness at a written mark.
+
+First use only θ⁺, for which every marked input has a sorted
+witness. Next use θ on written subjects with θ⁺ on the type
+side. The common induction statement for this second pass is
+
+    mθ : Xθ⁺                                     off the paths (66)
+    mθ : Π(Yθ⁺).Vᵢ                               on a path (66).     (67)
+
+Here m:X is the node of the given tree. Use R throughout.
+Local declarations after Z in the target must reduce to
+their θ⁺ instances. In the first pass replace θ by θ⁺ and
+use the assignments chosen there instead. We give the
+induction for both passes. In the first, do the full tree.
+In the second, use the first pass for the stored subtrees.
+
+1. Lookups use the supplied assignments or reduce to the
+   indicated declaration. Products recover each chosen sort
+   and extend at the written domain. It reduces to its θ⁺
+   instance. An assignment reduction on a path (66) can be
+   performed with Vᵢ replacing the terminal variable, since
+   only the domains in Y can change. Elsewhere substitute θ⁺
+   into the reduction.
+2. At application the supplied operator has its θ⁺ domain
+   in **both** cases. Join this domain alone with the
+   assigned type of the written argument, convertible by
+   (67). The codomain received the θ instance of the
+   argument. Reduce those copies to the θ⁺ instance.
+   An altered terminal Vᵢ does not use that bound variable.
+   This gives exactly the requested conclusion of (67).
+3. At λx:D.b with introduction codomain B, sort Dθ at the
+   indicated sort. In the extension x:Dθ the stored proof
+   gives Bθ⁺ at its indicated sort, using the first pass.
+   If the path ends at zᵢ, B=ΠY.Tᵢ. The first pass on the
+   **original formation proofs** of these products supplies
+   every domain at its original sort. Their last codomain
+   Tᵢ had sort e by lookup. Use Vᵢ:e instead. This is
+   available because of the written mark on that path.
+   Re-form with the original rules. Thus in either case
+   we have exactly the sorting needed for the assignment
+   obtained on b. Introduce, then lower just Dθ to Dθ⁺.
+
+This proves (67). At the starting sort it gives the theorem.
+In particular this is not an appeal to uniqueness of sorts
+of Aᵢ. The proof uses the specific *old* formation choices
+at (66). The crucial variable tail was fixed **before**
+putting in the Aᵢ, which can themselves expose products.
+
+## 60. A universal test using fresh variable heads
+
+We can now remove normality of **all** the predicate data
+in §57. This also makes precise the difference between
+failing a sufficient test on one proof and having no suitable
+proof on any future term.
+
+Use Ω⁺ for universal historical EP, or separately ★ for EP
+in ★. Take an R-valid Δ, Z as in (58), and just
+
+    Δ,Z ⊢D E:e        P = ΠZ.e        F = λZ.E .
+
+For 0 ≤ t ≤ 2n call pair i unstarted when 2i−1 > t.
+A proof is clear at t if the inspection of §59 finds no
+mark on an unstarted pair. Marks in a store count too.
+Consider
+
+    For every E ↠ E′, some E′ ↠ E″ has a clear R proof
+    at e in Δ,Z.                                                   (68)
+
+**Theorem.** The following are equivalent for this E,t.
+
+1. In every R-valid extension Γ of Δ, for every handled
+   ordinary prefix α of length t, (62) holds.
+2. Historical EP holds in the indicated sense **or** (68)
+   holds.
+
+Thus if EP fails, the precise question on the generic side
+is (68). The proof gives **one test context and one normal
+function for all E** at fixed Δ,n,t in that case. The function
+applies its argument inside a product, and uses it just once.
+No witness of failure is known. The second alternative is
+useful unconditionally for a positive answer.
+
+### From clear proofs to substitution
+
+EP implies 1 directly by ordinary substitution and reduction.
+Suppose (68). Use Q(α), S and (63) of §57, now showing the
+dependence of Q and Rα on E when needed. All new arguments
+are ordinary at the required type up to conversion. Under
+the generic declarations **no Tᵢ or zᵢ can head an application
+in E or a reduct of E**. Such a use would convert e or the
+variable Tᵢ to a product. Ordinary subject reduction keeps
+this exclusion. This is what the forward argument of §57
+needed from normality.
+
+In detail, reduction of E reduces Q and the translation in
+all copies. In (63) also change E on the right to d E.
+At a spine, one development of E filled with actuals is
+d E filled with their developments. This follows by induction
+since no replaced variable is applied, even in an annotation.
+The same calculation holds at each iterate. The forward
+substitution comparison for the translation does not require
+development of E. Its local rule only consumes the remaining
+initial lambdas. At an application past the entire list the
+ordinary sort e still excludes that case.
+
+Consequently for any product test at the canonical S, after
+joining and developing we can use dʲ E, dʲα and dʲ b, with
+one common j. By (68) continue dʲ E to E* with a clear
+R proof. Repair dʲα as in §57. Use the translated body proof
+there with E* in the residual operators. At each literal
+spine use §59 on the clear proof in place of §56. The
+completed pairs have exact witnesses. For an unpaired
+type argument A an arbitrary translated value has an
+assignment below a weakening of A and this can be sorted
+further at e by handling. If that value is still bound,
+its declaration at the repaired type suffices. The remaining
+indices have no marks. All the needed assignments are
+therefore obtained without reducing the translated arguments.
+At t=2n there is no operator to translate. Develop E[α]
+to the same joint instance and use exact substitution in
+E*, obtaining handling at e. Use the neutral input fact
+as before. This proves 1.
+
+### A conditional source of independent tags
+
+Assume now that EP fails. Fix **once** the closed g,G,M,N
+and the data giving W in §55. To avoid clashes let ι denote
+the polymorphic identity, so M=g ι ↠ N. Recall that N=c[a/h]
+has no R-typed reduct, h:D ⊢R c:e, and a has the type D₀
+below D. Write I for the set of unstarted indices.
+
+Extend Δ by the actual variables Tᵢ:e,zᵢ:Tᵢ of every started
+pair, including the value variable of a pair whose type alone
+was supplied. For each i in I add distinct fresh variables
+
+    kᵢ:e→e      vᵢ:Wᵢ       Wᵢ = (λh:D.e→kᵢ c) a .
+
+Call this Γ. The declarations have R sort e. Put
+
+    Aᵢ = kᵢ M            uᵢ = vᵢ e .
+
+We have Aᵢ:e and uᵢ:kᵢ N in R, with Aᵢ ↠ kᵢ N.
+Indeed Wᵢ first exposes e→kᵢ N. Every R assignment of
+uᵢ reduces from kᵢ N by first-product factorization.
+No reduct of kᵢ N has any R typing. Inversion would give
+a typing of a reduct of N, and [Thin.drop](../formal/FrontierResearch/Thin.lean#L118-L131)
+would remove the extension, including Δ. Thus under **any**
+additional valid binders there can be no typed lambda with
+immediate body uᵢ. This uses all possible assignment reductions
+and sorting rules.
+
+Here is a reflection argument related to the earlier
+[neutral reflection theorem](2026-12-14-neutral-reflection.md#why-the-substitution-reflects-typing).
+Its normal-image premise would be wrong for kᵢ M. Instead,
+in a generic expression replace each unstarted Tᵢ independently
+at each occurrence by kᵢ L with M ↠ L. Replace zᵢ by vᵢ e.
+Leave started pairs and later local variables fixed. Call
+the result a representative. The L are closed.
+
+* A representative has a **unique** generic expression.
+  Neither kᵢ nor vᵢ by itself is an image. Thus one can read
+  the tagged applications as single variables and all other
+  constructors structurally. In particular an actual product
+  or sort reflects that constructor.
+* Every reduction of a representative gives a representative
+  of a generic reduct. A step inside kᵢ L just changes L.
+  Neither code can become a lambda. A contracting application
+  across other nodes projects to the generic contraction since
+  representatives are preserved by substitution for local
+  variables. Different copies can reduce independently.
+
+**Reading a typing backwards.** In Γ with later local
+declarations representing their generic versions, every
+R typing of a representative yields a clear R proof of its
+generic expression. The actual assignment represents the
+generic one. Assume generic validity, initially that of Δ,Z.
+Use the local trees of §59. In this induction one may first
+produce a local tree without checking ambient validity, then
+rebuild R at the valid root. The actual nodes all have valid
+contexts by their formation premises.
+
+For kᵢ L the only possible assignment is e, by the declared
+function type. Use Tᵢ:e. For vᵢ e the assignment has form
+kᵢ L with N ↠ L. Use zᵢ:Tᵢ. Elsewhere induct on the given
+tree. Variables use the corresponding declarations. At an
+application, inversion of the two projected assignments
+gives exactly matching domains by uniqueness of decoding.
+Substitution for the product binder gives the projected
+return. Reduction of an assignment projects by the preceding
+raw calculation. For products and lambdas use the same
+formation choices. At a lambda the stored codomain projects
+to the very type obtained from the body, again by uniqueness.
+No new forbidden mark can occur at its root since that would
+be a typed lambda with immediate body vᵢ e. This proves
+reflection, including in the inferred fields.
+
+It follows, writing θ for the indicated supply with L=M,
+that
+
+    Δ,Z has a clear R proof of E:e    iff    Γ ⊢R Eθ:e .            (69)
+
+For the forward direction use §59 with the started variables
+as their own images. Also, **some** reduct of Eθ has an R
+sort iff some reduct of E has a clear R proof at e. For
+necessity project the reduct, then the proof. The generic
+sort must be e by the ordinary typing, subject reduction
+and isolation of e. For sufficiency specialize the generic
+reduction first, then apply (69). Importantly, the last
+existence equivalence is not a cofinality assertion about
+Eθ. One could request kᵢ N in a written copy and lose the
+typing of that copy permanently.
+
+### Testing all generic requests while keeping M out of the subject
+
+Take for α just the started variables in order through
+position t. They handle their types. Let S be the remaining
+suffix of P. Work in Γ. Use l₁,l₂ from (57). With j:G and
+w:H put
+
+    Zᵢ(j,w) = e→kᵢ (j w)                for i in I .
+
+Use fresh yᵢ:Zᵢ(j,w) in increasing order. Let R(p,j,w,y)
+apply p:S to the remaining slots. If t is odd begin with
+the missing value variable z of the started pair. Then
+use kᵢ (j w), yᵢ e for each i in I. An empty list gives
+p itself. Write v and y for the respective lists.
+
+    J_p = Πj:G.Πw:H.Πy.Πr:(e→e). r (R(p,j,w,y))
+    m   = λd:e.h g ι v l₁ e          b = h g ι v l₂ m
+    D   = λp:S.Πh:J_p.b             : S→e .                         (70)
+
+Here D names the tester, distinct from the older domain
+inside the Wᵢ. This term is normal. As in (57) the generic
+arguments are exact. For the calls on h, lower each e→kᵢ M
+to e→kᵢ N to accept vᵢ. The specialized R(p,g,ι,v) has
+R sort e since p takes vᵢ e after lowering kᵢ M to kᵢ N
+in its domain. Thus m and b have the required R proofs.
+All these calculations are independent of E.
+
+By 1 and §51 the call D f handles e. For any E ↠ E′
+request a reduct of this call by supplying f and consuming
+the residual arguments, then reducing the body template to
+E′. Thus R(p,j,w,y) in the declaration has been replaced by
+
+    E′ with the unstarted pairs filled by kᵢ (j w), yᵢ e .
+
+All earlier variables stay as they are. Call this product
+request B(E′). The declaration prefix and b are normal.
+Any further reduction changes only the inserted expression.
+In an R-sorted response, inversion through b and m forces
+a sorted reduct of **E′θ**. More explicitly, follow the
+assignment of h through g,ι,v by variable-spine inversion.
+Every domain adjustment only reduces the remaining
+specialized return. The resulting actual expression in the
+return reduces from E′θ by substitution into the generic
+reductions. After l₁, first-product factorization gives
+e→E′θ as the bound, and application to e forces the return
+below E′θ. Invert the introduction of m and drop h,d by
+strengthening. By the existence form of (69) this yields
+the clear proof required in (68).
+
+Conversely a clear proof at any E″ below E′ permits the
+product response B(E″). In its declaration supply the generic
+arguments exactly. In its specialized return use (69).
+This also follows from 2 ⇒ 1. Thus a single normal tester
+in a fixed conditional context detects all the relevant
+generic requests, including implicit ones. At t=2n the
+lists are empty and (69) just recovers the original proof.
+A losing product request would have ordinary sort e by
+subject reduction. Both historical endings still require
+the exact R sort e there. This proves the theorem.
+
+### Two one-step controls
+
+Over one pair define
+
+    E⁺ = τ(T,(λx:T.x) z)       E⁻ = (λl:e.e) τ(T,z) .
+
+E⁺ has a clear R proof at t=0. Its only step gives τ(T,z),
+which cannot have any clear proof because the lambda body
+is literally z. Thus the universal test for E⁺ is exactly
+as hard as EP. By contrast, E⁻ has a written mark but
+reduces to e, so (68) holds by confluence. The distinction
+is between an available typing **now** and a response after
+every generic request.
+
+[The control](../experiments/overnight-identity-r2/tags.py)
+uses N=I(e) e with a sorted future. It checks both proof
+patterns and all 20, 5 and 4 reducts respectively of the
+tagged E⁺, E⁻ and τ. Decoding gives exactly the generic
+reducts. It also checks both product states at each of
+the two steps. All endpoints succeed. The backward proof
+of absence of forbidden marks needs the hypothetical loss,
+which this control does not have.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -10528,6 +10889,7 @@ python3.12 -B experiments/overnight-identity-r2/observe.py
 python3.12 -B experiments/overnight-identity-r2/predicate.py
 python3.12 -B experiments/overnight-identity-r2/lamstore.py
 python3.12 -B experiments/overnight-identity-r2/discard.py
+python3.12 -B experiments/overnight-identity-r2/tags.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
