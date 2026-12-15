@@ -7,14 +7,14 @@ from unittest.mock import patch
 
 from audit import Literal, ref
 from beta import inst, lift, steps
-from checker import Batch, check_term, relations
+from checker import Batch, check_term, relations, support
 from colours import pack
 from dependency import CAST, I, J, Y
 from feedback import nf, parts, run
 from loops import S as E, app, arr, lam, pi, power, w, x, y, z
 
 # Alpha is a placeholder replaced by a fresh variable under all binders.
-MARK = ('s', 2)
+MARK = ('s', -1)
 BASE = {(0, 0), (0, 0, 0)}
 H = pi(E, arr(x, x))
 ID = lam(E, lam(x, x))
@@ -30,8 +30,13 @@ def bind(t, depth=0):
 
 
 @cache
-def stage(g, i):
+def stage(g, i, result=None):
+    # g sees the recursive variable, then the outer context.
     # C018 with a new first argument on U. Leave MARK constant during assembly.
+    if result is None:
+        result = arr(g[1], E)
+    check_term(g, support(g), 4)
+    check_term(result, support(result), 4)
     a, r = arr(MARK, MARK), lam(MARK, x)
     u = arr(a, pi(E, arr(arr(power(power(x)), x), power(power(x)))))
     # In the body of tau, p, f, X, dummy and t are in scope.
@@ -58,14 +63,15 @@ def stage(g, i):
         return pi(power(u), arr(app(sig(lift(t)), x), app(x, shift(lift(t)))))
 
     omega = app(tau, lam(power(u), ind(x)))
-    delta = lam(u, arr(diag(x), arr(g[1], E)))
+    delta = lam(u, arr(diag(x), lift(result)))
     c = lam(power(u), lam(ind(x), app(x, omega, plus(x))))
-    plug = app(x, delta, y, step(x))
-    h = lam(u, lam(app(sig(x), delta), lam(diag(y), inst(g, plug))))
+    plug = app(x, lift(delta, 3), y, step(x))
+    h = lam(u, lam(app(sig(x), lift(delta)),
+                   lam(diag(y), inst(lift(g, 3, 1), plug))))
     for _ in range(i):
         c, h = step(c), plus(h)
-    t = bind(app(c, delta, h, step(c)))
-    check_term(t, 1, 2)
+    t = bind(lift(app(c, delta, h, step(c))))
+    check_term(t, 1 + max(support(result), support(g)-1), 4)
     return t
 
 
