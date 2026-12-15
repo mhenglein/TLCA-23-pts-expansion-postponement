@@ -59,6 +59,16 @@ the last question to one variable with a fixed normal declaration.
 how to locate the exposed product before supplying the inputs.
 Any loss here is already visible in the closed call on v.
 
+[§27](#27-exposing-the-exact-value-after-several-substitutions)
+proves a conditional exclusion for the hidden product. Under Six,
+normal pieces assembled by applications and compatible substitutions
+can be delivered literally at the head. The pieces need not agree
+on their types until earlier inputs have been supplied.
+
+[§28](#28-replacing-a-nonnormal-declaration-by-a-normal-call)
+extends the test to reductions outside binders and to contexts
+in which normal variable applications can represent declarations.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -3821,6 +3831,422 @@ The active control z e e does create a redex. The universal
 tests, the open head lift and their implications are informal.
 No negative instance of either test is known.
 
+## 27. Exposing the exact value after several substitutions
+
+**Question.** Suppose [Six](../research/claims/C103.md) holds.
+Could the hidden product in §24 still come from an ordinary
+application of programs built from normal pieces, if the inputs
+themselves can be built by earlier calls? The issue is the *exact*
+return. A normal representative reducing to a program can expose
+a product with extra redexes still inside its return. A sorted
+reduct of that earlier return would not suffice.
+
+Here is a class for which the answer is **no**. This is a
+conditional ordinary proof. It does not assume that Six settles
+arbitrary declaration changes.
+
+### The class and result
+
+Use e:e and the mixed rules throughout. Fix a **normal**, ordinarily
+valid context Γ, possibly empty. Use the following finite derivations
+of m:T, only at ordinary judgments with an ordinarily sorted T.
+All references to types in these rules use D.
+
+1. Start with any normal m. Its assigned type need not be normal.
+2. Allow conversion and application at dependent products.
+3. Take a normal Δ, a normal L with Δ ⊢ L:B, and give the
+   variables of Δ values in the class in Γ. Require each to
+   have the corresponding type **after** the preceding values
+   are supplied. Include Lσ:Bσ for this list σ.
+
+Require Δ valid and B sortable there. Rule 3 is simultaneous.
+A later value may itself have been made by rule 3 with earlier
+values. Its unspecialized type need not fit the intended slot.
+
+**Claim.** Under Six every judgment in this class has a reduct
+n of m with an R assignment U convertible to T and an R sort
+on U, all in Γ. At T=e this gives n:e by lowering. Moreover,
+
+    m:e in the class,    m ⇀* e→N as first product
+      implies    some reduct of N has an R sort.                   (5)
+
+Neither conclusion assumes normalization. The first conclusion
+over all inputs conversely implies Six. Apply rule 3 to E and
+the ordinary conversions of the closed normal supply in
+[C103](../research/claims/C103.md), then lower to e.
+Thus allowing these finite constructions adds no strength to
+that test. The proof of (5) will give a literal head computation
+to m before looking inside it.
+
+### Calculating with normal syntax
+
+Call a normal expression in Z,Γ with a normal R assignment,
+itself R-sorted, a **code**. Use normal R-valid Z with a closed
+normal supply q as in [C088 §1](../research/claims/C088.md#1-a-normal-call).
+Its value here means its unreduced instance at q, leaving Γ free.
+A code at T has assignment specializing to a type convertible to T.
+It suffices to check this comparison, since T is ordinarily
+sorted. Use Six also to recover validity of normal contexts.
+All the calls to [C088 §§2–3](../research/claims/C088.md#2-a-change-of-type-in-normal-syntax)
+below have their closed-supply premise by Six.
+
+We use three facts.
+
+* A prescribed ordinary expression at a sortable type has a code
+  with **convertible** value, by C088. In particular we may
+  represent an arbitrary family used only for a type comparison.
+* For a **normal** L:B in Γ one can require a value reducing
+  to L by head steps. Represent B at its sort by B′. Add a
+  parameter of type ΠΓ.e→B′ with closed normal actual
+  λΓ.λd:e.L. The actual has ordinary type ΠΓ.e→B. This type
+  has sort e, so C103 gives an R assignment convertible to it.
+  Apply the parameter to the variables of Γ and to e. The head
+  steps are just the supplied lambdas. This is the
+  [closed selector of C103](../research/claims/C103.md#from-closed-supplies-to-open-normal-judgments).
+* Given codes with values f and a at Πx:A.B and A, form an
+  application code whose value is f₁ a₁, with
+
+      f₁ ⇀* f           a₁ ⇀* a .
+
+  Indeed concatenate independent parameter blocks and weaken.
+  Represent the two ordinary formation premises by normal A′,B′
+  at the prescribed input sorts under Γ and Γ,x:A′. Keep
+  the given rule. Use C088 §2 to change the two codes to normal
+  neutrals at Πx:A′.B′ and A′. Each change computes at the
+  **head** to the previous value. In the notation of C088 it
+  supplies the projection, the closed copy, q, the variables of
+  the local context and the last dummy. No step inside the copy
+  is needed. Apply the two neutrals. The assignment is normal
+  by neutral substitution, R-sorted by exact substitution,
+  and specializes to a type convertible to B[a/x]. Here a in
+  the last formula is the old value.
+
+The third fact also applies under further arguments by repeating
+it. A new wrapper on the operator disappears on the head path.
+A wrapper on an argument can stay there indefinitely. For this
+reason we arrange to call the argument or discard it before
+exposing the product.
+
+### Passing a value unchanged
+
+For m:T in Γ and T:s, write
+
+    Send(T,m) = ΠR:T→e. (Πu:T.R u) → R m .
+
+It has sort e. A **sender** for m:T is a code at Send(T,m)
+whose value c satisfies, for arbitrary fresh inputs R,k,
+
+    c R k ⇀* k m .
+
+This equality at the end of the path is literal. The same
+prefix works under substitution for R,k and with more arguments
+on the stack. Conversion of T preserves this property.
+
+First let L:B in a normal Δ with L normal.
+Represent B:s by B′:s over Z,Δ with closed actuals q. Define
+
+    J = ΠZ.ΠΔ.Πu:B′.Send(B′,u)
+    j = λZ.λΔ.λu:B′.λR:B′→e.λk:(Πv:B′.R v). k u
+    l = λh:J.h q Δ L .
+
+Inside j the occurrences of B′ use the displayed Z,Δ. The Δ
+after q in l means the free variables in order. J,j are closed
+normal and l is normal in Δ. In D, j:J and l:J→Send(B′(q),L).
+Use conversion for L in the last call. All required products
+form by the mixed rules. No normalization of B was used.
+Use the second and third facts on l and j. The operator
+exposes l, which calls its argument as head. That argument
+exposes j. After consuming q and the local variables, j receives
+**L itself** from inside l. The result on R,k is k L. Empty
+lists work the same way.
+
+### Substitution with only specialized agreement
+
+Suppose each entry of σ from a normal Δ to Γ has a sender
+at its specialized declaration. We first show that for every
+normal L:B in Δ with B sorted there, a code at Bσ can reach
+Lσ **by head steps**. Induct on the length of Δ. The empty
+case uses the second fact above. Write the last step as
+
+    Δ = Δ₀,x:A            σ = ρ,a .
+
+The earlier result gives a code reaching literally
+
+    (λx:A.λd:e.L)ρ .
+
+This expression before substitution is normal. Its type
+Πx:A.e→B is sorted at e even if B has some other sort.
+Apply the sender for a:Aρ to a code representing the family
+
+    λx:Aρ. e→Bρ
+
+and then to the code for the earlier lambda. Here ρ leaves x
+bound in Bρ. It is enough for the family to be convertible to
+the indicated one. The lambda code has the required ordinary
+type by conversion. Finally apply a code for e. By the third
+fact the value computes, omitting head wrappers, as follows.
+
+    cₐ R k d′   ⇀*   k a d′
+                 ⇀*   (λx:Aρ.λd:e.Lρ) a d′
+                 ⇀*   Lσ .
+
+The k in the first line includes any delays on that argument.
+It is used as a head. Neither R nor d′ survives. In particular
+a was delivered literally, with no appeal to a common reduct
+inside L. This proves the induction step.
+
+Now apply this result to the two normal pieces l,j above,
+using weakening for j. Compose their codes as before. The
+head run delivers k (Lσ), so it gives a **sender** too.
+
+For application of any two terms with senders in Γ, represent
+the ordinary product Πx:A.B by Πx:A′.B′ as in the third fact.
+Use the normal telescope
+
+    Z,Γ,h:Πx:A′.B′,u:A′
+
+and the normal expression h u. Supply the closed actuals of Z,
+the variables of Γ and the two given values. The first two
+groups have senders by normality. For the last two use ordinary
+conversion after supplying the earlier groups. The substitution
+result gives a sender for the application with its exact argument.
+This finishes induction over the class. No new parameter needs
+a closed normal actual containing a nonnormal payload.
+
+### Reading the result at a hidden product
+
+Take the sender and a normal generic representative m′:T′ of
+m:T from C088. Use its R sorting of T′. Change the sender code
+at the root to a normal neutral of exact generic assignment
+Send(T′,m′). This again preserves delivery by head steps.
+In generic syntax apply the neutral to
+
+    λu:T′.e            λu:T′. e→K(T′,u) .
+
+Here K is from §23. Reduce the *assignment* after the first
+application to (T′→e)→e. Both arguments are normal, so this
+gives a normal W:e in R over the combined Z,Γ. With the
+corresponding q its first product is precisely
+
+    W(q) ⇀* e→K(T′(q),m) .
+
+In Γ add g:ΠZ.ΠΓ.W, using bound copies of Γ inside the type.
+The normal subject g q Γ e has R assignment K(T′(q),m) by
+the domain joins of C088. **Every** assignment reduces from
+that one by inversion and first-product factorization, as in
+[PrincipalSupplySpine](../formal/FrontierResearch/PrincipalSupplySpine.lean).
+That assignment is ordinarily sorted by the K construction.
+C103 on the normal subject in this normal context gives a
+sorted assignment. Drop g, then use the inversion in §23.
+This gives the required reduct with a sorted assignment in
+the original conversion class.
+
+At T=e take T′=e. Instead choose the second argument to be
+λu:e.u. The resulting W(q) now reaches m by head steps.
+If m exposes e→N, the same normal spine calculation forces
+a sorted reduct below N. Ordinary product inversion supplies
+some ordinary sort on N after removing the unused binder.
+This proves (5). A third choice λu:e.e→u exposes e→m
+literally. It permits a normal spine to carry m as its greatest
+assignment, a fact used below.
+
+### Controls
+
+[send.py](../experiments/overnight-identity-r2/send.py) uses
+f:e→e,x:f e, with i the identity at e. The first value is i.
+The second is made from f e. Generically that expression has
+type e, which is not convertible to f e. At f=i the agreement
+holds. The test delivers K(i e,i e) inside e→ in fourteen head
+steps, with both occurrences of i e intact. It checks the
+normal variable spine and two possible product outputs on
+the delivered expression. A second code inserts an identity
+around the return. It has a different first product, despite
+agreement after one more contraction in the return.
+
+An open test uses y:ΠF:(e→e).F e. The normal y i has the
+nonnormal assignment i e. The two normal pieces l,j use a
+parameter p:e→e with actual i to represent this assignment by
+p e. The K test receives y i literally in seven head steps.
+These are finite positive tests, independent of the assumption
+Six. The general construction is informal.
+
+## 28. Replacing a nonnormal declaration by a normal call
+
+Two consequences pin down where a loss can still occur if
+Six holds. The first concerns *which reductions* one requests.
+The second concerns *which declarations* one can use. The
+second does not require normalization of the declarations.
+
+### Contractions outside binders
+
+The class of §27 is closed under any finite sequence of beta
+steps reached only through application nodes. This includes
+steps in arguments. Keep the same ordinary assignment.
+
+Here are the details for an arbitrary multivalued table. A
+class derivation of an application splits into class derivations
+of its operands at some product and its domain, with the result
+convertible to the stated assignment. For rules 1 and 3 use
+ordinary application generation on the normal template and
+apply the same rule to each child. A template that is just
+a variable may have received the whole application. In that
+case descend into the given derivation of that image. Rule 2
+is direct. This also proves the corresponding inversion for
+a lambda. It is
+
+    (λx:A.L)σ    with    Δ,x:A ⊢D L:B
+
+for normal Δ,A,L, class inputs σ and a sorted product Πx:A.B
+specializing to a type convertible to the assignment used.
+Use the identity list for a normal lambda and chase variable
+templates as before. These descents use the given finite
+derivations. At an application of this lambda, product
+injectivity allows converting the argument to Aσ. Append it
+to σ and use L as the next normal template. The contractum
+has the required assignment by ordinary conversion. Induct
+through surrounding applications using the splitting above.
+When an argument changes, the two dependent returns convert
+and ordinary substitution sorts them.
+
+Consequently §27 gives a sorted assignment on a further
+reduct **after every such request**, even when the program
+does not terminate. In particular, take the input p of §25
+in this class in the empty context. In o:S weaken its finite
+derivation and apply to v,a, which are normal. Equation (5)
+answers the product test. Handling P is unnecessary here.
+A failure of that test under Six needs a program outside
+the class.
+
+There is no general closure under a binder. In any member of
+the class, the function lambda of each literal redex has no
+free occurrence of a variable bound **above that redex** in
+the term. For rules 1 and 2 this follows from normality or
+by forming an application at the root. For rule 3 any new
+redex in the normal template has a lambda supplied for a
+variable. Capture avoidance proves the assertion for it and
+for all copied redexes. In ★, with i₀ = λu:e.λv:e.u,
+
+    λx:e.f x e     with f supplied by i₀
+       gives   λx:e.i₀ x e   →   λx:e.(λv:e.x) e .
+
+The first instance belongs by rule 3. The second violates
+the necessary condition. Of course one more step repairs it.
+[send.py](../experiments/overnight-identity-r2/send.py)
+checks this example including the surviving bound index.
+
+### A larger class of target contexts
+
+Allow the three rules of §27 over a possibly **nonnormal**
+R-valid Γ for the purpose of the next test. Still require
+normal templates in normal Δ. In each prefix before a
+declaration x:A of Γ ask for a reduct A′ of A such that
+
+    e→A′ : e     belongs to the class in that prefix.             (6)
+
+This suffices if A′ itself belongs at a sort with an axiom.
+Use the normal template e→u with that sort as the declaration
+of u. Alternatively a normal A′ always works by ordinary
+reduction on the old declaration and rule 1. Thus weakly
+normalizing declarations are included even at unsorted sorts.
+
+**Claim under Six.** In every such Γ the conclusion of §27 on
+sorted assignments still holds. For a **normal** subject at
+an ordinarily sorted type the subject itself gets a sorted
+assignment in its ordinary conversion class. With normal
+subject and normal type the exact ordinary judgment has an R
+proof, including a bare target sort without an axiom. In
+particular [C089 Five and Seven](../research/claims/C089.md)
+succeed with these target contexts.
+
+### Construction and reflection
+
+Replace Γ in order by a normal R-valid context Θ. Map each
+variable to a normal variable spine in Θ. Use a fresh head
+for each, and call the map ρ. Each image of x:A will have
+an R assignment below Aρ and **every** R assignment of that
+image will be below Aρ. This last property will hold also in
+extensions, with the corresponding weakening.
+
+At a prefix these properties give an ordinary substitution.
+For each next variable, the required type is ordinarily
+sorted by the substitution constructed so far, so conversion
+is legal. Also a class derivation in the old prefix becomes
+one in the normal prefix. The image of a normal subject stays
+normal by neutral substitution. Application, conversion and
+the input lists for rule 3 transport directly.
+
+Apply this to (6) and use the head construction of §27 with
+the identity consumer. Obtain a normal W:e over Z,Θ with
+closed normal q and
+
+    W(q) ⇀* e→(A′ρ) .
+
+Adjoin a fresh g:ΠZ.ΠΘ.W and choose g q Θ e for the image
+of x. Its assignment is A′ρ and every assignment in any
+valid extension reduces from A′ρ. This follows from lookup
+at g and the same first-product calculation as in §27.
+Since Aρ ↠ A′ρ, both properties hold. In particular we
+did not have to make A′ a valid new declaration in Γ.
+
+For clarity, the reverse implication on R proofs is
+
+    Θ ⊢R mρ:U    implies    U = Vρ and Γ ⊢R m:V for some V.       (7)
+
+Two raw properties matter. The map on terms is injective.
+An image headed by an old variable's fresh head has a fixed
+initial list for that variable. Remove exactly that many
+arguments, then read back any further arguments recursively.
+This uses distinct heads even if one initial list contains
+another head. Under binders map the new names to themselves.
+Also every beta reduction from an image lifts to the same
+reduction before mapping, since every inserted spine is
+normal and cannot be a lambda. In particular convertibility
+of images reflects by confluence.
+
+Prove (7) by induction on an R proof allowing a suffix of
+unchanged local names with declarations mapped by ρ, valid
+on both sides. One may use lookup and axioms in valid
+contexts and omit trailing weakenings by moving their
+premises into the larger context. This presentation follows
+by weakening the constructor premises and lifting under
+binders. For an old variable use the bound on **all**
+assignments and lift its reduction. A suffix variable uses
+lookup. Use reduction lifting at the assignment rule. A
+product has the same constructor before mapping. Recover
+its domain sorting first and extend the two contexts for
+its body. At application the recovered function assignment
+must be a product since no variable image is a product.
+Injectivity matches its domain to the argument assignment.
+Substitution commutes with ρ. At a lambda, take the domain
+sorting from the formation premise, recover the body's
+assignment under that binder, then apply induction to the
+formation premise with this recovered codomain. Its image
+is exactly the codomain in that premise. To measure this
+induction one can count the domain subproof of formation
+under any trailing assignment reductions, all below the
+introduction. This proves (7), including stored sortings.
+
+Now transport the given ordinary judgment to Θ, apply §27
+there and lift the subject reduction. Reflect the returned
+assignment and its sorting successively by (7), then reflect
+conversion. For the normal conclusions use C103 directly
+on the normal images. This proves the claim.
+
+**Limit.** In §24 with the sole declaration g:W a failure
+under Six would preclude (6) for **every** reduct of W.
+The same holds at some declaration of any failed C089 Five
+or Seven test.
+The example under a binder above does not settle whether
+every R-sorted declaration admits (6).
+
+The same [script](../experiments/overnight-identity-r2/send.py)
+uses X:e, y:i X, F:X→i X where i is the identity at e.
+Its three replacement spines are g e, h g e, j g h e. It
+checks the shortened assignments in a normal context and
+the K tests of F y before and after replacement, also with
+one extra beta step under the inner binder. This checks
+examples, not the universal bound or (7).
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -3836,6 +4262,7 @@ python3.12 -B experiments/overnight-identity-r2/anchors.py
 python3.12 -B experiments/overnight-identity-r2/erase.py
 python3.12 -B experiments/overnight-identity-r2/lower.py
 python3.12 -B experiments/overnight-identity-r2/receiver.py
+python3.12 -B experiments/overnight-identity-r2/send.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
