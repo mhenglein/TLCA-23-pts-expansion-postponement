@@ -242,6 +242,13 @@ change through a hidden assignment. [§70](#70-the-two-inputs-after-arbitrary-re
 gives a necessary condition on any failing normal g of #137
 and an open test where just one use misses the new condition.
 
+[§71](#71-two-ways-to-keep-the-exact-return) covers normal
+indices even at product returns. [§72](#72-a-single-pair-of-local-variables)
+isolates a single p X y. [§73](#73-why-that-failure-cannot-witness-the-upper-self-loop)
+shows that the resulting tester fails on ι exactly when it
+already fails on a lower argument. This rules it out as the
+upper operator in the self-loop.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -12600,6 +12607,404 @@ its stated restriction. The example has R sort e after
 specialization. No loss or counterexample to historical
 EP is claimed.
 
+## 71. Two ways to keep the exact return
+
+Work now at the original p:H with i=ι. The two rules
+below go beyond the no-product condition in §68. One
+also permits a local variable in the index and in the
+returned value. As in §68 they are tests on the written
+subject for **all** stored proofs. They use no assumption
+on historical EP.
+
+In R-valid Δ=Γ,p:H take a proof of m:T. Select any
+partial calls as in (82). At each selected full call
+p D u use one of these rules.
+
+1. D is normal and uses only variables of Δ. Replace
+   the call by the projection of u.
+2. Supply a fixed R judgment Γ,X:e ⊢R q:X and replace
+   the call by q[Φ(D)/X], where Φ denotes this projection.
+   Require the desired translation of u by (82) to reduce
+   to q[Φ(D)/X]. One can use further selections in D.
+
+In 1 no restriction is placed on u. In 2 the second input
+can use locals through the index, with p already replaced
+by i on the target side. Unselected syntax is projected
+as before. The reduction requirement is on the original
+expression at that position with its enclosing binders,
+before transporting selections. When rule 2 discards u
+there is no further proof obligation inside u beyond
+that requirement. Since (82) already discards D, the
+additional selections in D for rule 2 may be specified
+separately. Thus the projection is below the desired
+translation. In particular it converts to m[i/p].
+
+**Theorem.** Φ(m) has an R typing with assignment Φ(V)
+for V=T and some induced selections on T. Here an
+induced selection of kind 2 need only have conversion
+of the two outputs, including after any substitution for
+locals. A literal assignment is preserved exactly. At
+a further λ the assigned return itself can be used in
+the induction on its prior sorting proof.
+
+Use the proof of §69 with only its **first** answer.
+Transport labels through reductions and local substitutions.
+In 2 ignore changes in the value u and follow reductions
+inside D. The replacement q has no local free variables
+besides its slot X. Hence the projection respects every
+such reduction and substitution. Agreement by conversion
+at all the copies follows from the initial agreement.
+In 1 the generic D still cannot change. In particular
+substitution for a local cannot give it a new redex.
+
+At p D u variable inversion forces the R assignment
+of u in the application to reduce from D. Every old
+assignment of the whole call also reduces from D.
+In 1 **both are literally D**. Project the proof of u
+and use the markings it supplies on D. In 2 project the
+proof of D:e, available by inversion at p. Use exact
+substitution in q:X. Carry the labels on D forward
+to the old assignment of the call. Neither argument
+requires identifying two markings of one expression.
+At a lambda, project the old codomain sorting with the
+markings returned by the body. At application join the
+two projected domains and keep the projected return.
+Partial calls use the proof of §69. This proves the claim.
+
+If m merely handles T, the same proof gives a reply on
+some further reduct of the desired translation. Follow
+the generic reductions to the R response, carrying the
+labels as in §68. In 1 it suffices now that D **reduces**
+to a normal expression in Δ. Prepare those indices
+inside out first. For any use of 2 take the indicated
+projection at the start, before these reductions.
+In particular if the value and index then reduce at
+different speeds one need only follow the index. It
+would be wrong to require an unchanged syntactic match
+on all intermediate expressions.
+
+### A consequence for a normal operator
+
+Take a normal λp:H.m with R assignment H→e in Γ. Suppose
+p never has a third argument in m. At every p D u ask for
+one of the following, ignoring the discarded index in
+the first case.
+
+* D uses no locals. It can be a product and can contain p.
+* D is a local variable X:e and u uses no other local.
+
+Then (λp:H.m) i handles e. Invert and lower the
+introduction return to e to get m:e. Apply 1 at the
+first kind of site. For the second kind obtain rule 2 inside out.
+The old proof gives u:X by variable inversion and
+normality of X. Keep just Γ,p:H,X:e, removing the other
+locals by c of §65. This preserves the subject u and
+the assignment X. We may also move X before p since
+both declarations are closed. Project u by the result
+already proved, using the choices inside it. Equivalently
+induct on the size of u. Treating X as an older variable
+does not spoil the hypotheses at an inner call. The
+result in Γ,X:e still has exact assignment X and can
+be taken as q. Replacing at D=X gives the chosen
+translation of u itself. Here the resulting projection
+can be taken to be exactly the full (82) throughout.
+
+Since the generic subject is normal and p has no third
+argument, the full projected expression is normal. In
+a variable spine other heads are unchanged. The bare
+and partial uses of p give normal lambdas and the full
+use returns the projected second argument with nothing
+left on its application stack. Thus the R reply at e
+is a normal form of the call. Confluence gives handling.
+
+This removes the apparent obstruction of a normal product
+index **as a return alone** in §70. For example p G g p
+always admits the first erasure to g i with exact R sort
+e for a closed normal g:G in R. The third argument is why
+this observation gives no handling theorem about g i.
+
+[The checks](../experiments/overnight-identity-r2/localpair.py)
+combine the product index (e→e)→(e→e) with p X (v X)
+under X:e and an older v:ΠL:e.L. They also give the
+16 possible generic states of p M (v M), M=(λs:H.s e e) i.
+Each current first input D gives v D:D exactly in R. If
+the second copy of M has already become e and the first
+has stayed M, the actual value v e cannot reduce to v M.
+The projected value is obtained from the original v M.
+
+## 72. A single pair of local variables
+
+The next case is p X y with two locals X:e, y:X.
+That one additional variable already tests the entire
+historical question in an R-valid context. More precisely,
+the **same** normal template tests three different
+assertions depending on the inputs. Section 73 checks
+the upper-class requirement of #137 separately.
+
+Use Ω⁺ for the universal question or ★ separately.
+Use H,G,ι of §1 and τ of (56). Put
+
+    V = ΠX:e.X→(e→e)→e              a = λf:V.f
+    F_p = λX:e.λy:X.λr:e→e.r τ(X,p X y)
+    F₀  = λX:e.λy:X.λr:e→e.r τ(X,y)
+    Q(F) = Πj:G.Πw:H.Πz:j w.Πr:e→e.Πk:V→V.k F (j w) z r .       (86)
+
+All the displayed syntax is normal with p:H a variable.
+F_p and F₀ have R type V and Q has R sort e at each.
+The sole use of p is the indicated full application.
+Take a closed normal g:G in R. Put M=g ι and take any
+u:M in D in an R-valid Γ **handling** M. No handling
+of M at e is assumed. With l₁,l₂ of (80) write
+
+    c(r) = h g ι u r a                 m = λd:e.c(l₁) e
+    b = c(l₂) m                        B(F) = Πh:Q(F).b
+    D(g,u) = λp:H.B(F_p) .                                         (87)
+
+Here the notation D(g,u) is local to (86)–(87). It has
+the same inputs as the first family of (80). There is
+one extra parameter k to ensure that the identity a
+exposes **the same two local variables** whatever actual
+inputs the hidden call will use.
+
+### Pointwise result
+
+D(g,u) has ordinary type G and handles G. It has that
+R typing at the start if u already has a compatible R
+assignment. Its application to ι reduces in three steps
+to B(F₀). One contracts the outer lambda and the other
+two are inside F. Put
+
+    S(u)    λd:e.u handles e→M .                                  (88)
+
+The call D(g,u) ι handles e **if and only if** S(u).
+
+Here is the proof. Variable inversion at h bounds the
+assignment of c(l₁) by a F M u l₁, allowing changes to
+the arguments. For F=F_p or F₀, weak-head evaluation
+takes five steps to its first product
+
+    e→τ(M,p M u)              or              e→τ(M,u) .
+
+The first step uses a, the next three use F, and the
+last uses l₁. With l₂ the result instead takes a function
+with the displayed product type and returns e. All later
+product choices factor through the first one by
+[C068](../research/claims/C068.md#which-product-is-relevant).
+
+In the generic case M:e in R. Accept a compatible
+assignment of u by lowering just the domain of p M.
+The result still has type M. This sorts the first τ
+at e. At h use the same domain join for z and keep the
+return unchanged. Introduce m and then type b at e.
+The ordinary proof uses just conversion. To handle
+reductions join the two copies of u below the request
+and choose a compatible answer. These copies are the
+only possible changes in the generic operator. With
+F₀ the same calculation succeeds if S(u) supplies
+a sorted compatible assignment for the chosen u,
+as in §67.
+
+Conversely ask for the same reduction at both occurrences
+of u in B(F₀). The neutral head h and all displayed
+binders survive. Inverting a typed reply at m forces
+an R-sorted assignment below τ(M,u′) for u′ below
+the request. The lambda inside this τ forces an R-sorted
+compatible assignment for a further u″. Use the comparison
+with the domain at its k as in §67 and remove the extra
+variables. This gives S(u). Ordinary typing at the literal
+sort e holds on the requested product by ordinary subject
+reduction, so neither historical ending would avoid this
+requirement.
+
+### Three scopes
+
+* **R-valid contexts.** Universal handling at ι in
+  (87) is equivalent to historical EP. It suffices
+  to test a single variable v:W and u=v e, so even
+  D(g,u) itself can be normal. Use the W,N,M of §55
+  on failure. The input v e handles M by its R assignment
+  N and normality. S(u) fails by the first product of W.
+  The converse follows from EP and ordinary subject
+  reduction. Even the generic hidden product Πp:H.B(F_p)
+  is normal and R-sorted here.
+* **Closed inputs.** For Γ empty this test is exactly J
+  by §67, since (88) is the very same pointwise condition.
+  In general u need not be normal.
+* **Closed normal operators.** Use any normal R-valid Γ
+  of §24 in the following specific form. Take a closed
+  normal telescope Z, normal Z ⊢R E:e and closed normal
+  compatible R inputs σ for Z. Put Y=ΠZ.E, Γ=v:Y and
+  u=v σ. Bind v **by a product inside** the operator,
+  giving λp:H.Πv:Y.B(F_p). Choose g as in §55 on the
+  ordinary Eσ:e so that M=g ι ↠ Eσ. This is essential.
+  We do not assume that Eσ has R sort e. The operator
+  is closed normal of R type G. Its call on ι has exactly
+  the three steps above, one available at each stage,
+  then is normal. The first product and the next one
+  have R sort e. For the intermediate call use I(M) u:M
+  by lowering its input alone. In the last product
+  the answer at e is equivalent to S(u), by inversion
+  at v and the pointwise result. Every R assignment
+  of the normal u reduces from Eσ. Conversely u has
+  type Eσ by the domain joins. Hence S(u) is exactly
+  existence of an R-sorted reduct of Eσ, using the mixed
+  rules for the dummy lambda and strengthening past v.
+  It follows by [C103](../research/claims/C103.md)
+  that the test on just these operators is equivalent
+  to Six. The empty telescope is allowed.
+
+Consequently the unrestricted test on **all** closed
+normal g:G in R where p never receives a third input
+in the body is equivalent to Six as well. Here these
+operators are lambdas by ordinary generation in the
+empty context. Necessity uses the displayed family.
+For sufficiency observe that the full projection in
+§70 is normal when the input body is normal and there
+is no third argument, even without any independence
+condition. This is just the syntax argument of §71.
+It is ordinarily of sort e. C103 gives the R sorting
+of this normal form. No upper-class premise is used
+in this equivalence.
+
+## 73. Why that failure cannot witness the upper self-loop
+
+For the operators in (87) there is a sharp difference
+between a failure at ι and a witness at the vertex of
+#137. We can test (88) with an argument known to be
+**lower**. Thus an operator from this family that fails
+on ι already fails a required test for being upper.
+Recall [the two classes of C033](../research/claims/C033.md#2-two-classes-of-arguments).
+
+Use the settings of §72. In a fresh extension by
+
+    c : ΠX:e.(e→X)→X           put    f_c = λX:e.λy:X.c X (λd:e.y) .
+
+This is a normal R typing f_c:H. The operator c here
+is a fresh variable, distinct from the notation c(r)
+in §72. The following are equivalent, weakening the
+tester for the test at f_c.
+
+1. S(u).
+2. D(g,u) ι handles e.
+3. D(g,u) f_c handles e.
+4. D(g,u) is upper at G.
+5. D(g,u) is lower at G.
+
+The same equivalences hold for the closed normal version
+with the additional Πv:Y of §72, reading S(u) under v.
+They concern these particular testers, not all g:G.
+
+### The lower input
+
+In fact f_c accepts any list of **handled** arguments.
+The proof works after all the permitted renamings of c.
+For a first handled input T:e, work below the first contraction.
+Under y:T type c T (λd:e.y) at T. After reductions
+of T use a common further R:e response on all its
+copies to do this. Thus the first application handles
+T→T. At a second input n:T, reduce the expression
+to c T (λd:e.n). For any request on n get a further
+typing at a reduct U of T by handling. Ask for an R:e
+response on T below U, lowering the assignment of n
+to it. This introduces the unused binder. Thus
+λd:e.n handles e→T. The variable head c can take
+both arguments by domain joins. It remains neutral
+and can take every further handled list by
+[Spines.neutralStep](../formal/FrontierResearch/Spines.lean#L90-L108).
+Changes of the chosen ordinary products and ending
+types are harmless by product comparison and confluence.
+With no arguments use normality. This proves lower
+membership since upper inputs handle their types.
+
+A Lean 4.33.1 stdin check `PairProbe.dummy` verified the
+step from handling T:e and n:T to handling λd:e.n at
+e→T, for arbitrary specifications with e:e and (e,e,e).
+The axiom report was `propext`, `Quot.sound`. The full
+class comparison is informal.
+
+### Why the test is exact
+
+The equivalence of 1 and 2 is §72. Lower implies upper.
+Upper implies 3 by weakening into the fresh extension
+and using the lower input just proved.
+
+For 3 ⇒ 1 reduce the tester to the product with
+
+    F = λX:e.λy:X.λr:e→e.r τ(X,c X (λd:e.y)) .
+
+Make the same request on both occurrences of u. At the
+variable h the five head steps of §72 now force an
+assignment below
+
+    τ(M,c M (λd:e.u′))
+
+at the body of the introduction in b, for a further u′.
+Inverting a sorting of any reduct of that τ reaches the
+inner call of c. All its reducts retain both arguments.
+The second requires an R typing of λd:e.u″ at an
+assignment convertible to e→M by inversion on c.
+This is S(u) after removing the extra declarations.
+For c itself one can substitute λX:e.λk:e→X.k e
+exactly. In the closed normal version keep v and
+remove c by the same substitution weakened under v.
+
+Finally assume 1. Test the operator against **any**
+handled f:H after an allowed renaming. S(u) transports
+along that renaming by lifting the requested reductions,
+as in §62. If v is bound, first weaken into its
+unchanged declaration. In the empty test use §72.
+After supplying f there cannot be any more arguments
+at the literal sort e.
+
+After the outer contraction the variable call in Q
+prevents evaluation of the displayed F as an operator.
+Inside F, however, arbitrary reductions of f X y may
+have occurred. In the generic context X:e,y:X, f X y
+handles X by §51 on two variable inputs, since f
+weakens there. Take a further t with exact R type X.
+Thus the generic τ(X,t) has R sort e. Choose a common
+answer u′ for both copies of u with assignment U
+convertible to M and itself R-sorted, by S(u). We may
+use U:e by isolation since M:e and U ≡ M.
+
+The missing sorting is now
+
+    τ(M, t[M/X,u′/y]) : e .
+
+Apply [§59](#59-allowing-arbitrary-r-proofs-in-the-forward-test)
+to the R proof of τ(X,t). The one pair X,y has inputs
+M:e and u′:U with U:e. This meets even every written
+mark, without pretending that u′ has exact assignment M.
+We therefore have the indicated sorting in R. Use this
+answer in both specializations of the declaration of h.
+The same five head steps form m and then b. This works
+below the original request on f X y and the independent
+copies of u. All other written parts are fixed. This proves
+handling and so lower membership. No classification of
+arbitrary elements of H was needed.
+
+### Controls and scope
+
+[The controls](../experiments/overnight-identity-r2/localpair.py)
+use g=λs:H.s e e. They check both five-step head paths,
+including the first product. In the closed normal case
+Y=Πj:G.Πw:H.j w and u=v g ι. The single-step alternatives
+are checked at all four states, including the endpoint.
+The open control uses v:(λd:e.e→e) e and u=v e.
+The closed control with u=M has 64 states, including
+16 below B(F₀). The fresh c gives the required stored
+return with λd:e.u and all four states in that test
+have R sort e. The examples show positive typings.
+The implications in the event of loss are not examples
+of loss.
+
+This rules out using (87) itself as the upper g of
+the C033 self-loop. It leaves open whether **other**
+upper operators without a third argument can separate
+ι from the lower inputs, and what happens when the
+returned function is applied. Section 1 uses that
+last possibility.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -12643,6 +13048,7 @@ python3.12 -B experiments/overnight-identity-r2/nestedjoint.py
 python3.12 -B experiments/overnight-identity-r2/closecontext.py
 python3.12 -B experiments/overnight-identity-r2/closedtests.py
 python3.12 -B experiments/overnight-identity-r2/scope.py
+python3.12 -B experiments/overnight-identity-r2/localpair.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
