@@ -90,6 +90,10 @@ an earlier type. It extends the positive declaration test.
 gives a rule for binders. It reaches the loop of §29 and a
 Hard predicate outside the earlier RawCall test.
 
+[§33](#33-one-context-for-several-dependent-calls) gives a
+simultaneous test for a finite dependent context with a
+prescribed sort at each declaration.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -5066,6 +5070,248 @@ endpoint itself is normal and passes (9) by reflexivity.
 The open question is whether some different presentation
 always suffices for a hidden product with dependent binders.
 
+## 33. One context for several dependent calls
+
+There is a different way around the level obstruction at the
+end of §32 when **the binders are declarations**. Recover one
+context for a finite list of calls. Open the context in order
+before moving each declaration. Each move can now use W₀,
+even when the whole product would require a higher level.
+The same reduced declaration must work at all its uses.
+
+Here the input declarations after substitution need only
+ordinary formation. Neither R validity of this whole context
+nor separately chosen R-valid reducts are premises. In
+particular there is a conclusion about the **specific sort**
+of each recovered declaration in a nonfunctional table.
+
+### Quantifiers
+
+Assume Six in Ω⁺. The following holds in **every** PTS,
+without adding a rule to the resulting judgments. Separately
+in ★, Six in ★ suffices for the same conclusion in ★.
+
+* Let Γ and Δ be normal ordinarily valid contexts. Take an
+  ordinary substitution σ from Δ into Γ whose images are G
+  at the successively specialized declarations. G uses only
+  the three rules of §27, interpreted in the input table.
+* In Δ take a normal ordinary telescope of new names
+  x₁:H₁,…,xₙ:Hₙ with specified formation sorts p₁,…,pₙ
+  in their successive prefixes. In this context take any
+  finite list of normal subjects mᵢ with ordinary types Tᵢ.
+  The Tᵢ need not be normal. Keep the x's as variables
+  when supplying σ.
+* For each declaration give a path Hⱼσ W₀ Aⱼ in the prefix
+  before that declaration. For each subject give a path
+  mᵢσ W₀ bᵢ in the full context. Reflexive paths suffice
+  where no change is requested. An ancestor of one of these
+  endpoints can equally be the requested target, since the
+  conclusion only asks for a reduct.
+
+There are **one list** Aⱼ ↠ Uⱼ and terms bᵢ ↠ nᵢ with
+
+    Γ,x₁:U₁,…,xⱼ₋₁:Uⱼ₋₁ ⊢R Uⱼ:pⱼ       for every j.            (13)
+
+In Γ extended by that list, for each i we have
+
+* nᵢ:s in R if Tᵢ is a literal sort s, including a sort
+  without an axiom,
+* nᵢ:Vᵢ and Vᵢ:tᵢ in R for some Vᵢ ≡ Tᵢσ and some tᵢ
+  whenever Tᵢ is ordinarily sortable in the source.
+
+For a sortable literal both follow from the first and its
+axiom. Ordinary regularity covers all types. If the requested
+context Γ,x₁:A₁,…,xₙ:Aₙ was already R-valid, all these
+typings lift back to it by exact substitution. The variables take their
+reduced declarations by lowering. If a requested subject is
+normal, it stays unchanged.
+
+### Forcing a sort without imposing functionality
+
+First work with a finite input table. In the universal proof
+adjoin a fresh sort f with f:f and both mixed rules at f on
+that enlarged set. Call this table S. No old entry changes.
+We have Six in S. Indeed tag S inside Ω⁺ as in
+[C024](../research/claims/C024.md), use the normal judgment
+condition of C103 there, and reflect R on the tag. This gives
+that condition in S and hence Six there. In particular we can
+use C088 to obtain normal representatives in S.
+
+After this, add for each prescribed sort p fresh, distinct
+sorts αₚ,cₚ,dₚ with **only** the new entries
+
+    αₚ : cₚ          (f,cₚ,dₚ)          (p,dₚ,f) .
+
+Include the literal query sorts among the prescribed ones.
+For a term T of sort f in x:H, use the product
+
+    Lₚ(x:H,T) = Πx:H. Π_:T. αₚ .
+
+In D it forms at f when H:p. In **any** R sorting of any
+reduct of this product in the last table, the reduced H
+has sort p and the reduced T has sort f under that very
+declaration. Invert twice. Only cₚ can classify αₚ, only
+the middle rule accepts second input cₚ and only the last
+accepts second input dₚ. This uses no axiom for p.
+
+We shall apply §27 to an entire term of this last table
+by **tagging it afresh** inside Ω⁺. The table with the
+markers need not have all the mixed rules at f. The §27
+argument uses the ambient fresh sort of Ω⁺. Reflect the
+result on the tag **before** using the preceding inversion.
+Any R assignment of a pure tagged subject in a pure tagged
+context is pure tagged. This follows by the induction in
+§30, including the formation premise at introduction.
+Replacing the table by S and then by the original table
+uses the same argument on the remaining old judgments.
+In particular neither the auxiliary f nor any marker can
+give a new assignment on old syntax. In the separate ★
+proof use f=e and simply Lₑ(x:H,T) = Πx:H.T. Inversion
+gives the two indicated sorts since there is only one.
+
+### Constructing the normal expression
+
+For an ordinary normal query m:T with T sortable, represent
+T at the required sort by normal T′ over a normal parameter
+list Z followed by the original normal context Δ,x₁,…,xₙ.
+Use C088 in S with closed normal actuals q. Thus T′(q) ↠ T.
+Make one normal term of sort f in this context by
+
+    Q(m) = Πk:(ΠZ.((f→T′)→f)). k q (λd:f.m) .
+
+This is the [C103 test for a sorted assignment](../research/claims/C103.md#from-closed-supplies-to-open-normal-judgments)
+with a family over the unsupplied variables. It has an
+ordinary sorting by the mixed rules and conversion. The
+assignment of k q accepts f→T because the generic parameters
+have been supplied. Normality follows from the variable
+head, independently of reduction in that assignment.
+
+For a literal query m:s instead use Lₛ(y:m,f) with y unused.
+Combine the tests by arrows, ending in f. Enclose the result
+from right to left in Lₚⱼ(xⱼ:Hⱼ,−) using the actual dependent
+telescope. This whole expression is normal with ordinary sort
+f in Δ. All occurrences of an xⱼ in later clauses are bound
+by the **same** product. Normality here is before σ is supplied.
+
+Instantiate by σ and apply §27 to rule 3, inside Ω⁺ as
+explained above or in ★ directly. The type f is sortable.
+Lower the returned assignment to f, and in the universal case
+reflect on the tag. We have an R-sorted reduct of the whole
+expression in Γ.
+
+### Open before moving
+
+Peel off the first L. By inversion we have H₁σ ↠ D, an R
+sorting D:p₁, and an R sorting at f of a reduct of the entire
+rest under x₁:D. Project H₁σ W₀ A₁ against this reduction.
+It gives D W₀ U₁ with A₁ ↠ U₁. By [C075](../formal/FrontierResearch/PrefixCalls.lean)
+we have U₁:p₁ in R. Use `Walk.move` on the rest. Its
+assignment f cannot change, so its **subject stays exactly
+as it was**, with x₁ now declared at U₁. Repeat on that
+proof. There is no substitution of a value for x₁ as we
+process H₂. Hence we can start at level zero again for H₂.
+Iteration proves (13).
+
+Invert the arrows and drop their unused variables. At a
+literal query inversion gives the exact sorting of a
+reduct of mσ. Otherwise inspect a sorted reduct of Q(m)σ.
+The head k is still a variable. Every assigned input of
+k q there reduces from f→T′(q)σ by the argument of §27,
+even if parts of the declaration were first reduced.
+Introduction at λd:f.m′ with mσ ↠ m′ gives a sorted
+assignment V of m′ under d. Its product Πd:f.V and the required input share
+a reduct.
+Product injectivity gives V ≡ Tσ up to weakening.
+Remove d and k from the typing and sorting. As in §3 the
+assignment depends only on the subject's variables and
+their declarations. Alternatively apply
+[thinning](../formal/FrontierResearch/Thin.lean) first
+to the subject and then to its assignment. The latter
+avoids the removed variables by the first component of
+`Thin.move`. Finally project mσ W₀ b against mσ ↠ m′ and
+use C075 on the term and on its sorted assignment, as in
+§31. A literal assignment is unchanged. These last moves
+do not change the chosen declarations. Reflect the resulting
+old R judgments to the initial table.
+
+For arbitrary tables take the finite support of the given
+proofs, including all G witnesses. An unsorted literal
+needs no witness. Retain an ordinary sorting proof of a
+type when requesting the second conclusion. The W paths
+transfer to this finite support and to the tagged copies.
+For clarity, a stable domain at a finite level cannot use
+a substitutable variable. One may insert a term with a
+distinct reduct for that variable, then reduce one occurrence.
+For the remaining variables stability is equivalent to having
+no distinct reduct, by lifting reductions through renamings.
+This is invariant under injections of the occurring sorts.
+All other steps of a round are structural, use substitution,
+or reduce to a tree. With the initial identity map each
+recursive image is obtained from the inputs to that round,
+so no unlisted sorts are needed. Include the finite result
+in the original table.
+
+### Consequence at a hidden product
+
+Take h as the last local name and include a finite list of
+normal ordinary calls h aᵢ₁ … aᵢₖ in the source. Let the
+specialized arguments omit h. They may contain redexes
+after σ. Use identity subject paths and allow a change on
+h's declaration as above. Compute the successive first
+products from the target declaration A of h, substituting
+the **unreduced** arguments at each stage. Suppose the
+calls are nonempty and ordinarily typed. Then (13) chooses
+one U below A at the prescribed sort such that the principal
+returns computed even from **U** all have R-sorted reducts
+in the same recovered prefix before h.
+
+Indeed an application has a sortable type by ordinary
+regularity with formation premises. Get the sorted assignment
+of each recovered call. It reduces from the principal return
+at U by variable inversion and first-product factorization,
+also allowing reductions of the arguments. More precisely,
+at each stage any reduced product factors through the
+first product of the unreduced call type. Substitute the
+unchanged argument there, then reduce its copies as needed.
+Drop h from the sorting since the return omits h. The
+returns at U are below the corresponding ones at A by the
+same argument. In particular a final application to f in
+the mixed setting reads a hidden product f→N without
+allowing independent choices of U. Here f denotes the
+distinguished sort of the **input** mixed system.
+
+### Checks and limit
+
+[shared.py](../experiments/overnight-identity-r2/shared.py)
+uses the normal C107 operator r at a variable C. Over
+X:e, z:X→e, x:X take h:e→C X z x and request h e and h X.
+Supplying r gives three steps in the declaration before
+e→z x. Their domains pass the local stability test. On
+the same path under the entire prefix the last two fail it.
+The script also enumerates the two rules around the marker
+for three prescribed sorts, one without an axiom. There is
+one possible combination in each case. Imposing the old
+mixed rules again **after** introducing the markers gives
+six combinations in the negative control.
+
+Lean 4.33.1 accepted `pin33` on stdin with
+[the earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+and reported only `propext` and `Quot.sound`. It assumes
+that every axiom and two consecutive rules at the marker
+force the two required input sorts. From an R-sorted reduct
+of one L and H W₀ A it gives a reduct U of A with the
+specified R sort and an R-sorted reduct of the rest at f
+under U. It does not prove the general construction.
+
+This test still needs a **common normal source** with the
+controlled paths. In particular, if an unknown generic
+return exposes a product only after supplying σ, it may
+be impossible to write a further application to that
+return in the generic context. Ordinary convertibility
+after supplying σ alone does not justify that application.
+The next question is whether the lost return can be forced
+by a generic test even at such a late exposure.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -5084,6 +5330,7 @@ python3.12 -B experiments/overnight-identity-r2/receiver.py
 python3.12 -B experiments/overnight-identity-r2/send.py
 python3.12 -B experiments/overnight-identity-r2/dummy.py
 python3.12 -B experiments/overnight-identity-r2/bracket.py
+python3.12 -B experiments/overnight-identity-r2/shared.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
