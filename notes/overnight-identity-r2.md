@@ -128,6 +128,16 @@ historical EP. One hidden product has two sorted
 choices for the same variable. Can we use one
 choice in both places?
 
+[§41](#41-two-disjoint-changes-can-be-undone-together)
+excludes disjoint steps in ★. It proves the application
+case for all specifications and tests the binder condition
+on a four-sort table.
+
+[§42](#42-one-nested-pair-of-steps-inside-a-closed-product)
+reduces historical EP to a pair of nested steps in a
+closed product. Both uses start with the same call.
+The corresponding test at h now has no older input u.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -7093,6 +7103,405 @@ and an R answer for the changed subject. The full
 conditional construction and §39 are ordinary proofs,
 without independent review or Lean certification.
 
+## 41. Two disjoint changes can be undone together
+
+Say that two R-sorted reducts G₁,G₂ of A **conflict**
+for two tests U₁(v),U₂(v) if each Uⱼ has an R sort
+under v:Gⱼ, yet for *every* R-sorted reduct G of A
+some Uⱼ is lost under v:G. Use one fixed older context.
+This includes arbitrary further reduction of the tests.
+If A has an R sort there is no conflict. Under v:A
+its variable has both assignments by reduction, so
+exact substitution gives both tests. More generally
+any R-sorted reduct of A above both choices suffices.
+
+Here are two exclusions. In ★, for a conflict between
+two individual β steps their positions must be **nested**.
+If A exposes a product, neither step can be its
+weak-head step. In §42 this still leaves one pair of
+nested steps inside a product which tests the whole
+question.
+
+### Reconstructing a typing before two disjoint reductions
+
+Use an arbitrary PTS. From a common term m change one
+subterm by any reduction on one side and a disjoint subterm
+by any reduction on the other side. Neither position
+contains the other. Suppose the resulting terms have
+R types in the same context. Find the first node where
+the paths separate. Use these conditions just there.
+
+* At an application there is no condition. Choose the
+  side that changed the argument.
+* At a product or lambda choose the side that changed
+  the declaration. Require that the unreduced domain
+  can take the R sort of the reduced domain in the chosen
+  formation proof. This condition is automatic for a
+  functional specification. The opposite proof provides
+  an R sorting of the unreduced domain. By ordinary
+  subject reduction and uniqueness the two sorts agree.
+
+Then **m has the exact R type of the chosen side**.
+In particular we need no ordinary typing of m in
+this result. For the local condition use formation
+proofs reached by inversion down the common prefix,
+as specified below. For a lambda take the formation
+proof of its introduction product.
+
+At an application let f ↠ g and a ↠ b. Invert the
+two proofs to get
+
+    g : Πx:X.Y       a : X
+    f : Πx:A.B       b : A       B[b/x] ↠ U .
+
+Here U is the assignment of f b. In D the reduct g
+also has type Πx:A.B. By
+[commonDomain](../formal/FrontierResearch/SortPaths.lean#L88-L101)
+A and X have a common reduct. Lower the input alone
+of the assignment of f, and lower the assignment of a
+to this same reduct. Apply, then lower B[a/x] through
+B[b/x] to U. This is the part where using uniqueness
+of *all* assignments would be too strong.
+
+At a binder let A ↠ A′ be the change. Take A at
+the required sort. Transport the unchanged body proof
+under x:A′ back to x:A by exact substitution, giving x
+the assignment A′ by reduction. Do the same for the
+codomain sorting at a lambda. Form the product with the
+same rule. For the lambda, introduce and lower Πx:A.B
+through Πx:A′.B to the chosen assignment.
+
+For completeness pass back along the common prefix.
+At an application invert on each side and reconstruct
+the changed child at the chosen premise type. Use the
+other premise from that same side. When restoring the
+argument, reduce the result through the instance at
+the chosen argument before the final assignment reduction.
+Under a common binder, if the body changed, use the chosen
+domain proof and, for a lambda, its product proof unchanged.
+If the declaration changed, recurse on its two sort
+proofs and transport the chosen body and any codomain
+proof exactly as at the binder split. These inversions
+are R generation, including weakening and all trailing
+assignment reductions. Thus no assignment above the
+split needs a new choice.
+
+This proves the disjoint exclusion by taking m=A
+in the definition of conflict. A Lean stdin check
+proved the application implication for all specifications
+from `Red f g`, `Red a b`, `R Γ (g a) T` and
+`R Γ (f b) U` to `R Γ (f a) U`. It used the existing
+`Pair`, `Root` and `SortPaths` imports. The axiom report
+was `propext`, `Quot.sound`. The full argument here is
+an ordinary proof.
+
+### Why the local sort condition appears
+
+Use four distinct sorts a,b,c,d, only the axioms
+a:b, a:c, b:d and only the rules
+
+    (d,d,d)       (c,b,d)       (b,c,d) .
+
+Put Y = (λz:b.a) a. Then Y has R sort b, and Y → a.
+Changing either Y in Πx:Y.Y gives R sort d, using
+a:c on the changed side. Changing both works too.
+But the original product has **no ordinary typing**.
+Indeed any literal sort of Y must be b. Invert the
+application and lambda in D. The introduction codomain
+for a is convertible to b or c, and must itself have
+a sort. Conversion to c would imply a sorting of c by
+confluence and ordinary subject reduction, impossible.
+Thus instantiation can only give a type convertible to
+b. This argument also works under the binder. There is
+no rule on b,b. This refutes unconditional reconstruction
+from disjoint changes in the absence of functionality.
+It supplies no example with an ordinary typing at the top.
+
+### The first product
+
+Suppose A has a product reduct and one sorted choice
+Y is on its weak-head path up to and including its first
+product. In ★ there is no conflict. The same holds in
+Ω⁺ when A has ordinary sort e. Indeed Y then has R
+sort e by ordinary subject reduction and isolation of e.
+For the other choice X the first product of A reduces
+to the first product of X by
+[head factorization](../formal/FrontierResearch/TwinStream.lean#L42-L49).
+Thus Y supplies even the exact first product of X.
+Apply (20) in §38 to give its test to v:Y, while the
+test for Y already works. No R sorting of the exposed
+product was used.
+
+## 42. One nested pair of steps inside a closed product
+
+Here is a smaller test for the unknown in §7. Work
+in Ω⁺ for universal historical EP and separately in ★
+for historical EP in ★. In either setting, failure
+is **equivalent** to the following existence claim.
+
+* A closed product A₀ has ordinary sort e. It has two
+  one-step reducts G₁,G₂ of R sort e, with the redex
+  of the second strictly inside the first. Each takes
+  one step to the same G₃ of R sort e. All four terms
+  are different. All four steps in this diagram take place
+  in the codomain, with unchanged normalizable domain.
+* In the sense of §41, G₁,G₂ conflict for tests of R
+  sort e. Each test is closed except for **one**
+  occurrence of v. Both use it first as v t, with
+  t bound at the same closed normal type.
+
+For the easy direction, if EP holds then A₀ itself
+has R sort e, by either allowed ending. Hence there
+is no conflict. For the other direction we give the
+construction. It also removes the older u:U from all
+the tests in §40, including (24) and the two hidden
+products. No failing input is known.
+
+### A test with a variable in function position
+
+Use E,L,J,J′,r, I, P, G, N, πⱼ and the first test
+B₁ of §40. To specify C precisely, start with the
+[C095 data as used in C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types)
+from failure. Choose names avoiding capture.
+
+    ⊢R X:e      ⊢R Y:e      X ≡ Y
+    z:X ⊢R C₀(z):q           C₀(z) lost at z:Y
+    F₀ = λz:X. e→C₀(z)       M₀(z) = C₀(I(X) z)
+    Test(M,b) = Πk:((e→M)→e). k (λd:e.b)
+    C(a) = Πs:J.Πz:Y. Test(M₀(z), a s X F₀ z e) .
+
+The names k,d are fresh. When M has an R sort
+and b has R type M, Test has R sort e by the
+mixed rules. Conversely **any** sorted reduct of
+Test forces an R-sorted assignment for a reduct of b.
+Invert the product, the call to the bound variable
+and the lambda at e. Substitute e for d, then
+strengthen past k as in [C106](../research/claims/C106.md#why-allowing-any-typed-reduct-does-not-help).
+Assigned types of b cannot acquire a free k that
+is absent from b and its dependencies, by the R
+induction in [Thin](../formal/FrontierResearch/Thin.lean).
+
+In a:E, C(a) has R sort e. Indeed I(X) z can take
+type X by lowering only its assigned input. Thus
+M₀(z):q and F₀:X→e in R. Under s:J the call a s
+has type J′, so the body of Test can use exactly
+M₀(z). On the other hand C(a) is lost if a s
+cannot reduce to a lambda and every R assignment
+of every reduct of a s reduces from J, uniformly
+under the additional binders. Reopen any reduced
+declaration of z at Y using the variable by reduction.
+The successive applications force the final assignment
+below C₀(z), just as in C106. Concretely, the
+assignments after X,F₀,z reduce from the successive
+instances of J, ending at F₀ z. All product reducts
+of this last assignment reduce from e→C₀(z).
+Supplying e and inverting Test would therefore give
+an R-sorted reduct of C₀(z). Remove s and the older
+unrelated variables, for example by forming the
+product at z:Y using its mixed rule, strengthening
+and inverting again. This contradicts loss.
+
+This proves (26) for this C, since a:L and a=r
+both force the indicated behavior of a s. It also
+applies to a=y e with y:e→L. We use one more
+instance. Put
+
+    H₁₁ = P(E,E)       H₀₁ = P(L,E)       H₀₀ = P(L,L) .
+
+For y:P(X₁,X₂) with each Xⱼ equal to E or L, the
+expression C(y πⱼ) has R sort e if Xⱼ = E and is
+lost if Xⱼ = L. In the latter case y πⱼ has no
+head contraction. Any product assigned to it by R
+reduces from L. Indeed its assignment is below
+πⱼ X₁ X₂ by inversion, and this exposes the normal
+L by weak-head reduction. Thus (y πⱼ) s forces
+exactly J and the preceding proof applies. No
+claim is needed that every *unexposed* assignment
+is below L. Each E → L is a single β step, and
+H₀₀ is normal.
+
+### Making the two changes
+
+For y at any of the H types, define
+
+    c(y) = y π₁       V(y) = C(y π₂)       f = λz:E. e→C(z)
+    M(y) = C(I(E) c(y))
+    D(p,y) = Πs:J. Test(M(y), p s E f c(y) e)
+    O(p,y) = (λb:E.D(b,y)) p .
+
+Here D(p,y) names a term. We write ⊢D for ordinary
+typing as before. The assignment of c(y) reduces to
+E or L. Thus I(E) c(y) can take E and M(y) has R
+sort e. If p:E then D(p,y) has R sort e. Use
+p s:J′ to get M(y) as the final assignment.
+Also O(p,y) has R sort e both for p:E and for
+p=r, since the input E can lower to L.
+
+For p=r and y:H₁₁, D(r,y) still has R sort e.
+Use r s:J to get C(c(y)) as assignment, itself of
+R sort e. Lower M(y) to this term in the input of
+k. But for y:H₀₁ or y:H₀₀, D(r,y) is lost.
+As before, r s tracks J, so every final assignment
+on every reduct reduces from C(c(y)). Test would
+force an R-sorted reduct of that term, impossible by
+the first selector. Independently V(y) has R sort e
+at H₁₁ and H₀₁, and is lost at H₀₀ by the second
+selector.
+
+Use the two operations G and N in §40. Recall
+that G(B,O) contains I((q B)→E) applied to a
+bound variable of type (q O)→L. Contracting this
+identity erases the occurrence of B and gives N(O).
+Here O ↠ B. Set
+
+    B⁺(p,y) = P(G(D(p,y),O(p,y)), V(y))
+    B⁻(p,y) = P(N(O(p,y)), V(y))
+    Z±(p,w) = (λy:H₀₁.B±(p,y)) w .
+
+The desired product and its reducts are
+
+    A(p) = Πw:H₁₁. Z⁺(p,w)        A₀ = A(r)
+    G₁   = Πw:H₁₁. B⁺(r,w)
+    G₂   = Πw:H₁₁. Z⁻(r,w)
+    G₃   = Πw:H₁₁. B⁻(r,w) .
+
+From A₀, contracting the outer call on w gives G₁.
+Contracting the identity in its body gives G₂.
+Do the remaining step in either order to obtain G₃.
+The two forms of the body and the presence of the
+outer call distinguish all four corners. The outer
+argument w can take exactly H₀₁ by lowering from
+H₁₁. At the inner identity a **join** is used.
+The written declaration there differs from its input.
+
+For p:E we have A(p):e in R by formation, using
+D(p,y) and V(y) at H₀₁. Thus ⊢D A₀:e by ordinary
+substitution, using r:L and E ≡ L with E:e.
+G₁ has R sort e using the two good tests at H₁₁.
+G₂ has R sort e since D is no longer required at
+H₀₁, and G₃ similarly at H₁₁. In particular the
+common reduct itself has the desired sort.
+
+### Why even the common reduct does not work
+
+Take
+
+    Left(v)    = Πt:H₀₀. B₁(v t)
+    Right(p,v) = Πt:H₀₀. Test(Z⁻(p,t), v t) .
+
+The B₁ here is the first probe from §40, with the C
+just defined. For p:E and v:A(p), both terms have R
+sort e. Lower H₁₁ to H₀₀ in the assignment of v.
+Then v t can take Z⁺(p,t). For Left lower this assigned
+type through its outer call, leaving G intact, and
+use the first bullet on B₁. For Right, Z⁺(p,t) itself
+has R sort e. In forming this type the bound y has
+type H₀₁, and the input H₀₁ of the lambda can lower
+to H₀₀ for t. The same proof sorts Z⁻(p,t), which
+is available as the assignment of v t by reduction.
+
+Now specialize to r. Under v:G₁ the Left test
+has R sort e since v t can use B⁺(r,t) with G
+intact. This time B⁺(r,t) need not have an R sort.
+Under v:G₂ the Right test has R sort e since v t
+can take Z⁻(r,t), which has R sort e as before.
+
+Consider **any** R-sorted reduct of A₀. It is
+Πw:H′.W with H₁₁ ↠ H′. Under v at this product
+the neutral term v t in the tests cannot reduce.
+All its assignments are below W[t/w] by inversion.
+
+1. If the outer call in the codomain contracted, W
+   reduces from B⁺(r,w). Any earlier internal
+   reductions project past the contraction. Therefore
+   W[t/w] reduces from B⁺(r,t). An R-sorted reduct
+   of this pair would give an R-sorted reduct of V(t)
+   by inversion at the selector variable of normal
+   type e→e→e. This is impossible at H₀₀. Hence
+   Right(r,v) is lost, by the necessary condition
+   for Test. In removing the older v from the
+   contradiction, t has a closed type, so one can
+   also close at t and invert as before.
+2. If that call remains, its function is a lambda
+   at a reduct of H₀₁. Invert the sorting of W down
+   to its body. The body's type is a literal sort by
+   product generation. Invert the pair. This gives
+   an R-sorted reduct of G(D(r,y),O(r,y)) under y
+   at H₀₁ or H₀₀. In both cases D(r,y) is lost.
+   Thus the identity in G must have gone, by fact 1
+   in §40. The body therefore reduces from B⁻(r,y).
+   The actual argument w has no step. After applying
+   v to t, every **product** assignment reduces from
+   B⁻(r,t) by factoring through the head contraction
+   of the retained call. The second bullet on B₁
+   gives loss of Left(v). Indeed its selected first
+   component now reduces from N(O(r,t)).
+
+These arguments apply under the unused binders of
+the probes as well. This proves conflict with no
+restriction on the number of later reductions.
+In G₃ both reasons for loss apply directly.
+
+### Back to the lambda in §7
+
+Set
+
+    F(p) = λv:A(p). Left(v) → Right(p,v)
+    m = λd:e. (λp:E. h A(p) F(p)) r .
+
+The only free variable of m is h. Under p:E,
+F(p) has R type A(p)→e. At h:J′ the two arguments
+to h give Πv:A(p).F(p) (I(A(p)) v), of R sort e.
+Introduce the lambda at p and supply r by lowering
+the assigned input. In this assignment contract F(r)
+on the identity call. Erase the first copy of the
+identity, and take **one step each** in the two
+remaining copies of A₀, choosing G₁ and G₂.
+The result is
+
+    Πv:G₁. Left(v) → Right(r,I(G₂) v) .
+
+It has R sort e by the split witnesses above and
+G₁ ↠ G₃ ↞ G₂. In particular I(G₂) v takes G₂,
+by lowering the assigned input without lowering
+the output. This gives the missing sorting premise
+for the lambda at d and an R typing of m.
+
+At h:J, every reduct of the body of this last lambda
+can only receive assignments below Πv:A₀.F(r) v.
+This is the inversion at the end of §40, with no
+outer u. The product has no R-sorted reduct. Whether
+F(r) has contracted on v or remains a lambda applied
+to it, a sorting would give the two test sortings
+under the same R-sorted reduct of A₀. This contradicts
+conflict. Therefore m has no R-typable reduct in the
+new context. Its old typing transports in D by
+ordinary conversion, and each allowed ending at the
+transported judgment requires at least one R typing
+of m itself. Conversely EP gives this typing at once.
+This proves the claimed version of (24).
+
+For the hidden products, wrap each of those two
+returns under λp:E and apply to r as in §40.
+They have R sort e and differ at the single exact
+identity under Π. The earlier one exposes a product
+with the displayed split sorting available below it.
+The other exposes a lost product. The same argument
+works with the inlined pair (25). This argument assumes a
+**hypothetical failure**. The initial lost C₀
+remains to be found or ruled out. The printed rule has a
+different orientation.
+
+**Control.** [nested.py](../experiments/overnight-identity-r2/nested.py)
+uses a positive instance of the same shape with an
+available final assignment on both sides. It checks
+the four distinct terms, all four single β steps,
+the two hidden exposures, the chosen introduction
+and a successful new typing. This tests the syntax
+and positive rules only. The conflict implication
+is a draft ordinary proof, without Lean certification
+or independent review.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -7118,6 +7527,7 @@ python3.12 -B experiments/overnight-identity-r2/late.py
 python3.12 -B experiments/overnight-identity-r2/literal.py
 python3.12 -B experiments/overnight-identity-r2/expose.py
 python3.12 -B experiments/overnight-identity-r2/fork.py
+python3.12 -B experiments/overnight-identity-r2/nested.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
