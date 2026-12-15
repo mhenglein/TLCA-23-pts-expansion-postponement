@@ -115,6 +115,11 @@ where the same choice works for all later arguments.
 Under Six in ★ it gives the exact types of the
 projection arguments and the unreduced output of §1.
 
+[§38](#38-comparing-the-first-returns-of-hidden-products)
+drops Six when the new product can give the old first
+return. It allows dependent returns and arbitrary
+terms. One step on the old return already tests EP.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -6329,6 +6334,254 @@ And (19) does not transfer the sort from E(q) to a
 chosen reduct after the casts inside E are removed.
 Thus it does not decide the loss in §34 or §35.
 
+## 38. Comparing the first returns of hidden products
+
+Return to §7 without Six. Suppose the assignment
+of h changes from X to Y. They can both hide their
+first product. If the new product still supplies
+the **old first return**, we can handle arbitrary
+terms, including all the inferred sorting proofs.
+Only conversion of the two input types is needed.
+Allowing the old return to take just one step
+before the comparison would decide historical EP.
+
+### Statement
+
+Use any PTS and an R-valid target Δ. Use weak-head
+reduction ⇝* as in [C068](../research/claims/C068.md#which-product-is-relevant).
+Let Y have an R sort in Δ. Require that under every
+R-valid extension, whenever a term convertible to the
+weakened Y has ordinary sort q, that Y has R sort q.
+Two sufficient conditions are [firmness](../research/claims/C093.md#1-which-replacements-are-permitted)
+(in particular normality) and having R sort e with e
+isolated for [Joint](../research/claims/C026.md#computing-the-test)
+as in Ω⁺. The latter follows by comparing ordinary
+sortings at a join. Weakening preserves these conditions.
+
+Suppose in Δ, with open terms allowed,
+
+    X ⇝* Πz:A.B       Y ↠ Πz:L.B       A ≡ L .                 (20)
+
+There is no independence requirement on B. X need
+not have an R sort. Given Γ ⊢R m:T and a substitution
+σ into Δ, each variable image may have an R assignment
+Y as above with X its specialized lookup type. Different
+pairs are allowed, also mixed with exact assignments.
+Then
+
+    Δ ⊢R mσ:U       Tσ ↠ U .
+
+The conclusion applies to a change of declaration,
+by using the variable itself. Later variables can keep
+their exact types, including occurrences of h. Neither
+the subject nor any supplied argument has to reduce.
+A literal sort is recovered exactly. For the historical
+ending at Tσ, a final expansion when needed still
+requires its own R sorting of Tσ.
+
+**Application to §6.** Let W = (λh:X.Πu:e.t) a
+have R sort e with u unused, and t have its R sort
+in the context with h as there. Apply (20) to any
+available R assignment Y of a. In Ω⁺ or ★, when t
+has sort e this sorts t[a/h] at e itself. In particular
+there is no first failed introduction of §7 even if h
+is the function, its return uses the supplied argument
+several times and later calls retain that argument in
+their own declarations. The original sort of t matters
+in a non-functional system.
+
+### Recursive version and proof
+
+Here is a stronger rule. Use [C093](../research/claims/C093.md)'s
+passes with a fixed family of its endpoints in Δ, weakened
+under binders. A pass acts structurally, or replaces a
+whole term by a literal sort it reaches or by a convertible
+endpoint. Write P₀ for this relation. For Pₙ₊₁ allow the
+same structural and replacement rules, using Pₙ₊₁ for the
+structural children. Also allow a whole change X to Y if
+
+    X ⇝* Πz:A.B       Y ↠ Πz:L.C       A ≡ L       B Pₙ C .   (21)
+
+Y must meet the sorting condition above and be **fixed**
+in Δ. Under extra binders use only its weakening, even
+in the recursive call on B,C. In particular C can use z
+but cannot use the extra variables preceding z that are
+absent from Δ. This follows by pulling a reduction from
+weakened Y back through weakening. The old X can use
+such variables. The index counts nested uses in the
+comparison of returns only. Every pass preserves
+conversion and Pₙ is included in Pₙ₊₁, by induction.
+Equality is a pass already at zero.
+
+For each n we have the following three facts.
+
+1. **Plugging.** Substituting related terms for extra
+   variables in a pass gives another pass at the same
+   index. Use structural induction and weaken under
+   binders. A literal target survives by substitution
+   of the old inputs. A fixed endpoint survives by
+   conversion. For (21) apply the **old** substitution
+   to both B and C, leaving z bound. This preserves the
+   old head steps by [mapHead](../formal/FrontierResearch/HeadFrame.lean#L42-L45).
+   It leaves C and L unchanged apart from weakening.
+   Thus the lower index suffices by reflexivity on the
+   inserted terms, regardless of the index of the
+   changes to those terms. This proves plugging by
+   induction on the index and then the pass.
+2. **Projection.** If M Pₙ N and M ↠ M′, then
+   N ↠ N′ with M′ Pₙ N′ for some N′. Induct on n.
+   For (21), given X ↠ X′, confluence and weak-head
+   standardization give X′ ⇝* Πz:A′.B′.
+   [Head.factor](../formal/FrontierResearch/TwinStream.lean#L42-L49)
+   gives A ↠ A′ and B ↠ B′. Project B Pₙ C at the
+   lower index to obtain B′ Pₙ C′ and C ↠ C′.
+   The **same Y** works at X′ by reducing its
+   exposed return to C′. This argument needs full
+   reduction at the lower index. At the current index
+   first cross one parallel step by induction on the
+   pass, then iterate. Structural steps use the
+   induction hypotheses on the children. In a root
+   contraction cross the lambda and argument, then
+   plug their changed versions. No whole replacement
+   can change a literal lambda, since the old endpoints
+   cannot expose a lambda and (21) requires a product.
+   Literal and old endpoint changes survive by
+   confluence. This is the [C093 projection proof](../formal/FrontierResearch/DependentDomainProject.lean)
+   with the extra whole case.
+3. **Application.** From (Πz:A.B) Pₙ U and a Pₙ b
+   obtain U ↠ Πz:L.C with A ≡ L and B[a/z] Pₙ C[b/z].
+   In (21) the old head path is empty. Use plugging
+   on the return, raising its index before plugging.
+   Structural products also use plugging. A whole
+   C093 endpoint must expose an independent arrow
+   whose return is an endpoint. Use that endpoint
+   directly by conversion after instantiation. A
+   literal target is impossible.
+
+Here are the typing details. First prove that a pass
+on a subject preserves its R sort. More generally,
+start with an ordinary variable renaming into an
+R-valid extension of Δ. Require R typings of the
+renamed variables at passes from the renamed
+lookups. A pass from the renamed subject of an
+R derivation can be typed at a pass from the renamed
+assignment. Induct on that derivation as in
+[advance](../formal/FrontierResearch/DependentDomainAdvance.lean).
+
+* At a whole change (21), the renamed subject X
+  has its old assignment T in D. Join it with Y.
+  Comparing both ordinary typings at the join after
+  collapsing sort names gives T ↠ q for some literal
+  sort q by [reduceSort](../formal/FrontierResearch/DependentDomainRead.lean).
+  Ordinary regularity therefore gives X:q. The sorting
+  condition gives Y:q in R. Use the literal pass
+  on T. The old whole cases use C093's readback
+  unchanged.
+* Variables use their given assignments. Restrict the
+  renaming at weakening. Keep the axiom at a sort.
+  Use projection at assignment reduction. In the
+  application case apply fact 3 and join the new domain
+  with the actual assignment, lowering both. The return
+  still uses the actual expression. Whenever the source
+  assignment is a sort q, lower its changed assignment
+  to q by conversion and normality.
+* Form products using this exact recovery of sorts,
+  extending the renaming by the new bound variable
+  at its changed domain. At introduction first change
+  just the domain in the product premise. This permits
+  extending the renaming for the body proof. Then use
+  the **same smaller induction** on the product, now
+  with the resulting pass on the codomain as well.
+  Introduce the lambda. The renamings are ordinary
+  context maps throughout by conversion at the new
+  variable.
+
+Taking the identity renaming proves sort preservation
+and hence its iteration over walks (finite sequences of
+passes). Projection likewise iterates. For application
+along a walk from a product, keep the same argument.
+After each step project the next pass across the
+exposure of the preceding product and use fact 3,
+concatenating the return passes.
+
+Now substitute for the variables of Γ, allowing any
+R assignment reached by a walk from each specialized
+lookup. Induct on the R proof, extending σ with the
+exact variable under each binder. Use the given
+assignments at variables, the preceding application
+and projection properties, and exact sorts at product
+formation. At a lambda invert the exactly sorted
+specialized product. Transport the codomain sorting
+along the body's assignment walk by sort preservation,
+then reuse the original formation rule. This gives
+mσ at an assignment reached by a walk from Tσ.
+Join that assignment with Tσ and lower once. This
+proves the claim, since (20) is a single pass.
+
+### Separation and the one-step boundary
+
+Take J,J′,D,D₀,a from §35. In Ω⁺ or ★ set
+
+    Q(T) = (λr:D.T) a        r absent from T
+    B(z) = Πf:J→e.f z
+    X = Q(Πz:J′.B(z))        Y = Πz:J.B(z) .
+
+All these declarations have R sort e. At f z lower
+J′ to J if necessary. At Q lower the assigned input
+D to D₀. Equation (20) holds and Y is normal. **No
+C093 walk** goes from X to any reduct of Y. To get
+from an application to a product some whole change
+to an endpoint exposing a product is required.
+Such an endpoint exposes an independent arrow.
+This is impossible by confluence since normal Y
+depends on its first variable. The same argument
+works for
+
+    X₁ = Q(Πz:J′. X → B(z))     Y₁ = Πz:J. Y → B(z) .
+
+Here (21) uses the first change inside the new
+comparison. For h:X₁ or h:Y₁, v:Y and k:J→e,
+λz:J.λd:e.h z v k keeps exactly Πz:J.e→k z.
+Stopping at h z instead gives different introduction
+products. [expose.py](../experiments/overnight-identity-r2/expose.py)
+checks both and the first returns at all 6 and 36
+distinct reducts of X and X₁, counting the inputs.
+
+What if (20) compares a return **one step below**
+the first old product, even keeping its domain?
+Take the single closed pair
+
+    L = (λq:e.J) e
+    X₂ = (λq:e.L → J′) e          Y₂ = D₀ .
+
+Both types have R sort e. The first old exposure is
+L → J′. Reducing its return once gives L → J, matching
+Y₂ with convertible domains. The following implication
+for this pair alone is equivalent to historical EP in
+the respective test setting.
+
+    For every b,  h:X₂ ⊢R b:e  implies  h:Y₂ ⊢R b:e .
+
+Indeed EP gives this by ordinary context conversion
+and the literal sort. Conversely X₂ ↠ D, so any proof
+at h:D works at h:X₂ by exact substitution of that
+variable with lowered assignment. [C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types)
+supplies b:e at h:D lost under h:D₀ if EP fails.
+Even asking only for some R-sorted reduct on the right
+would then fail. In Ω⁺ use failure of universal EP,
+and in ★ use failure for ★. The example checks the
+position of the comparison. It gives no failing b.
+
+**Verification scope.** A Lean stdin check with the
+existing `HeadFrame` import proved the projection
+implication in item 2 for (21), assuming projection
+of an arbitrary relation on its returns. Its axiom
+report was `propext`, `Quot.sound`. The finite-index
+induction, typing theorem and equivalence here are
+ordinary arguments. The outstanding direction is
+when the **new** head return has already reduced
+past the old one.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -6352,6 +6605,7 @@ python3.12 -B experiments/overnight-identity-r2/marked.py
 python3.12 -B experiments/overnight-identity-r2/one.py
 python3.12 -B experiments/overnight-identity-r2/late.py
 python3.12 -B experiments/overnight-identity-r2/literal.py
+python3.12 -B experiments/overnight-identity-r2/expose.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
