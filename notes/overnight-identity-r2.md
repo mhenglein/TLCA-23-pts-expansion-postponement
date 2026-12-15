@@ -69,6 +69,12 @@ on their types until earlier inputs have been supplied.
 extends the test to reductions outside binders and to contexts
 in which normal variable applications can represent declarations.
 
+[§29](#29-when-no-reduct-can-meet-the-condition-on-declarations)
+shows the limit even on a declaration that always recovers.
+[§30](#30-a-single-identity-step-with-all-redexes-under-one-binder)
+keeps the full question when every redex function mentions
+a fixed outer binder only in annotations.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -4247,6 +4253,360 @@ the K tests of F y before and after replacement, also with
 one extra beta step under the inner binder. This checks
 examples, not the universal bound or (7).
 
+## 29. When no reduct can meet the condition on declarations
+
+The answer to the last question of §28 is **no**, even for a
+closed R-sorted declaration in ★ handling its sort. In fact
+the hidden-product problem can be confined to the other side
+of that boundary. One can require *every* redex of *every*
+reduct of the closed declaration to have a function mentioning
+the same outer binder. The mentions need only be inside binder
+domains. Nontermination alone would not prove this.
+
+### An unused parameter after each ordinary one
+
+Begin in a table S with the mixed rules at e. For the
+multisorted construction add one fresh sort α, with just
+
+    α:α       (α,s,s) for every s including α       (e,α,e) .
+
+In ★ alone one can instead take α=e and keep the table
+unchanged. Write X for a fresh variable X:α or for the
+literal α. Put H = X→X and i = λv:X.v. Both are normal
+and we have H:α and i:H. In particular H has only sort α.
+For each choice of X translate terms of S as follows. Write
+a superscript + for translation, and use fresh dummy names d.
+
+    s⁺ = s                     v⁺ = v
+    (Πv:A.B)⁺ = Πv:A⁺.Πd:H.B⁺
+    (λv:A.b)⁺ = λv:A⁺.λd:H.b⁺
+    (f a)⁺ = f⁺ a⁺ i .
+
+The added binder d is unused. The only free occurrences
+introduced of the open X are inside lambda or product domains.
+Translation commutes with substitution of the old variables.
+One beta step translates to two, first at the original argument
+and then at the unused one. In particular it preserves reduction
+and conversion. Translate a context in order under the fresh
+variable when present. Both D and R derivations translate.
+For products and lambdas the added product preserves the
+codomain sort by (α,s,s), so the old product rule still
+applies. For applications use the two arguments in order.
+
+### Reading back any R proof after reduction
+
+Use the same grammar allowing additionally
+
+    (λd:H.u) i      with d unused
+
+anywhere a translated term is allowed. Call its terms residuals.
+The old variables and sorts are the atoms. The formation clauses
+for the two binders still insert the displayed second binder.
+Application still inserts i. The extra clause is unambiguous
+because the two application shapes have a lambda and an
+application, respectively, to the left of the last i.
+Write |u| for removal of all extras, including the entire
+extra call around u in the displayed clause.
+
+Residuals are closed under substitution for the old variables
+and under arbitrary compatible reduction. An original redex
+becomes the extra call after one step. Its removal has no
+effect on erasure. The two rigid fields H and i never step.
+Thus each step erases to zero or one step, also in annotations.
+Every residual u reduces to |u|⁺ by removing just the remaining
+extra calls. In particular
+
+    m⁺ ↠ u   implies   m ↠ |u|   and   u ↠ |u|⁺ .
+
+**Reflection.** For a context of residual declarations with
+the optional X:α in front, erase those declarations and drop
+the extra parameter X. Whenever u is a residual,
+
+    u:T in R   implies   T is a residual and |u|:|T| in R
+                          in the erased context.                (8)
+
+Here X and inserted dummy names are excluded as atoms in
+residuals. They can occur in the specified extra fields. The
+same proof permits context entries d:H for the unused binders
+and drops those entries too.
+
+Induct on R, recovering erased validity on declarations in
+order. As in (7) one may use constructor proofs in valid
+contexts. Lookup of an old name and axioms are immediate.
+No new axiom starts at an old sort. Assignment reduction uses
+the projection just proved.
+
+* At Πv:A.Πd:H.B, inversion and induction recover the domain
+  sort and the sort of B. The dummy product has exactly the
+  selected sort of B since its domain has only sort α.
+  Both input sorts of the outer rule are old, so that rule
+  is available on erasure. This proves the formation case
+  including its output.
+* At λv:A.λd:H.b take the introduction before any final lowering,
+  with body assignment D. Inverting the inner lambda gives b:C
+  with D below Πd:H.C. By induction C is a residual. Hence
+  D = Πd:H.C′ with C ↠ C′. The domain cannot change. The
+  **actual formation premise** of the outer introduction sorts
+  D. As above it therefore sorts C′ at the required second
+  input. Erase the typing of b, lower to |C′| and introduce
+  using this rule. We did not presume agreement with the sort
+  used to introduce the inner lambda.
+* At f a i, invert twice. Apply induction to the typing of f
+  at a product. By the grammar that product is Πv:A.Πd:H.B,
+  and a:A. Every result assignment is below B[a/v]. Indeed
+  the assignment used for f a can be lowered before applying
+  i, but it must be below Πd:H.B[a/v]. The dummy remains
+  unused. Erase the two premises, apply and lower.
+* At the extra call, invert its application and introduction.
+  Its body assignment is a residual by induction and so
+  omits d. Every result is below that assignment. Drop d
+  and lower on the erased side.
+
+This proves (8). For the abstraction case the outer domain
+sorting is obtained first from the smaller product proof,
+as in (7). No erasure of an arbitrary untyped context is
+required. For a translated valid context the erased validity
+is already given.
+
+Consequently **loss of every sorted reduct is preserved and
+reflected** by translation. One direction uses (8) on any
+purported sorted residual. The other translates a successful
+reduct. Also, at e, handling is equivalent on the two sides.
+Respond to a request on the right by first reaching the finished
+translation of its erasure. In the other direction translate
+the request and erase the reply.
+
+The restriction on α is substantive. Take two self-typed
+sorts e,p with rules (e,e,e), (e,e,p), (e,p,e), (p,e,e).
+The product p→p has no sort. Using e for α and X=e gives
+the translated p→((e→e)→p), which has sort e. Adding
+(α,p,e) to the fresh construction would likewise admit an
+unwanted sorting. The one-sort choice works in ★ because
+there is only one possible output.
+
+### A declaration with no eligible reduct
+
+Use open X. In a residual every lambda which can be the
+function of a redex still mentions X. A translated lambda
+has λd:H as its immediate body. An extra call has H as
+its own domain. Both survive until that lambda is consumed.
+This says nothing about an arbitrary reduction **after**
+replacing X. Keep it bound by a product.
+
+Take T₀ from [C018](../research/claims/C018.md) in ★ and
+form
+
+    P = ΠX:e.T₀⁺ .
+
+This is closed and R-sorted at e. It handles e by §4 and
+the preceding calculation, applied under the normal binder.
+It has no normal form. The translated unfolding still places
+the next term strictly inside a persistent path of products,
+or one can erase a normal residual to obtain an impossible
+normal form of T₀. Thus every reduct has a redex and every
+such redex uses the outer X in its function. By §28 neither
+P nor e→P admits any reduct in the class. In particular (6)
+can fail for a declaration that always recovers. This is an
+unconditional control, not a counterexample to EP.
+
+## 30. A single identity step with all redexes under one binder
+
+The preceding control does not make (6) necessary. But removing
+the inputs that pass (6) still leaves the **full** hidden-product
+question, even when the same binder is responsible for every
+syntactic exclusion in §28.
+
+**Conditional theorem.** Failure of historical EP in some
+specification is equivalent to existence of the following
+data in a finite specification. One can instead ask for
+the data in a finite table tagged inside Ω⁺, with e and α
+the two indicated **table sorts**. Separately, failure in ★
+is equivalent to the one-sort version in ★.
+
+* V,W are closed of R sort e, both of the form ΠX:α.U.
+  The change V → W is one contraction of an identity at a
+  bound variable with its exact declared type. It changes
+  only a subterm of the declaration of g below.
+* In **every** reduct of each declaration there is a redex.
+  Every redex's function lambda mentions that same outer X.
+  Every occurrence of X lies inside a lambda or product
+  domain. In particular no reduct satisfies the necessary
+  condition of §28.
+* Under g:V the normal subject λd:e.g α e has type e→M
+  by R, with M:e in R. Under g:W it has the same ordinary
+  judgment and **no R type at all**. The same pair works
+  also for λX:α.g X e, now with a dependent return.
+  All inputs in either body are variables or literal sorts.
+  The last parameter is unused in the first product exposed
+  after supplying the first argument.
+
+The theorem requires no assumption of Six. These are
+restrictions on a hypothetical witness, not evidence of
+its existence. In particular V and W need not be normal,
+and their universal syntax condition is not a finite search
+criterion.
+
+### Construction
+
+Use [C106](../research/claims/C106.md) in its test table for
+the desired question. Temporarily call this table S. Recall
+
+    J  = ΠY:e.ΠF:Y→e.Πy:Y.F y
+    J′ = ΠY:e.ΠF:Y→e.Πy:Y.F ((λv:Y.v) y)
+    D = J→J′            D₀ = J→J             a = λs:J.s .
+
+On failure there is an h:D ⊢R b(h):e with b(a) lost. Use
+the particular b with **one occurrence of h**. In
+[FixedPredicateOnce.body and unaryLoss](../formal/FrontierResearch/FixedPredicateOnce.lean)
+the tag uses an h-free assignment and the term
+[once](../formal/FrontierResearch/FixedPredicateIdentity.lean#L17-L19)
+has h only in h s. The frame and the type of once are
+independent of h. This choice of the witness matters for
+the number of contractions below.
+
+Work over X:α with the added rule scheme of §29, or within ★.
+Binder names in the translated data avoid X. Put
+
+    B(h) = Π_:T₀⁺. (b(h))⁺         I = λr:D⁺.r
+    V(X) = (λh:D⁺. e→B(I h)) a⁺
+    W(X) = (λh:D⁺. e→B(h)) a⁺
+    V = ΠX:α.V(X)                  W = ΠX:α.W(X)
+    M(X) = B(I a⁺)                 N(X) = B(a⁺) .
+
+Here T₀ is the same closed ★ term used at e. It is included
+only to guarantee a surviving redex independently of Six.
+The implication about loss holds on deleting this extra
+product everywhere. The old h occurs once in B, since
+translation creates no copy of an old variable.
+
+We have D⁺ ↠ D₀⁺ and a⁺:D₀⁺ in R. In h:D⁺, both h and
+I h have the exact assignment D⁺. Thus both bodies B have
+sort e. The call I a⁺ also has that exact assignment by
+reducing the input domain alone in the assigned product.
+This sorts M(X) by exact substitution. The two outer calls
+sort at e by the same join, proving V:e and W:e. All
+calculations work also with literal α in place of X.
+The indicated step is just I h → h. The **first products**
+are
+
+    V(X) ⇀ e→M(X)          W(X) ⇀ e→N(X) .
+
+The domain D⁺ of the selected identity itself has just
+two steps to its normal form. Inside the argument to F,
+(λv:Y.λd:H.v) y i reduces first to (λd:H.y) i, then to y.
+There are no other redexes in D⁺. Both steps retain R
+sort e by exact substitution at the displayed arguments
+and formation of the surrounding products.
+
+The other step I a⁺ → a⁺ gives M(X) → N(X). This gives
+ordinary sort e on N(X). No reduct of N(X) has an R sort.
+Its last field is the translation of b(a). Any sorted
+reduct of the product would sort a reduct of that field.
+Drop the unused binder by strengthening and apply (8).
+The same argument works for N(α).
+
+In g:V expose the first product after applying to α,
+then supply e. This gives g α e:M(α), hence the stated
+old lambda type with M=M(α). With X bound instead, introduce
+at ΠX:α.M(X) using (α,e,e). The new ordinary judgments follow
+by context conversion. But every assignment of g α e under
+g:W reduces from N(α), by variable inversion through the first
+application and first-product factorization at the second.
+Likewise every assignment of g X e reduces from N(X).
+Inverting any introduction sorts one of these assignments.
+Strengthen away g and the unused d when present. This is
+impossible by the two losses. Both historical endings would
+require an R typing of the subject. This also proves the
+converse. The [printed rule](../research/claims/C001.md)
+is a separate question.
+
+### Why the dependence survives every reduction
+
+Before either outer call contracts, its lambda still mentions
+X through D⁺. The translated product at the top of D⁺ keeps
+its extra domain H through any reduction. The same applies
+to the inserted identity as long as it remains. Inside the
+old translated syntax every lambda still has the immediate
+extra binder, or is itself a lambda with domain H or X.
+More explicitly, before the reduction, every lambda in
+the two declarations satisfies at least one of these three
+conditions.
+
+1. It has domain H or X.
+2. Its immediate body is a lambda of domain H.
+3. Its domain is D⁺ or a reduct thereof.
+
+All are preserved for each surviving lambda. The relevant
+domains H, X and reducts of D⁺ refer to no surrounding
+variable except X. In case 2 the inner lambda cannot be
+consumed *inside the body of the intact outer lambda*, since
+the body is that lambda itself. At contraction each copied
+lambda retains its property by capture avoidance. The
+occurrences of X in inserted domains stay there, since the
+domains H and X are inert and the domain D⁺ retains its
+translated fields. In particular substitution never extracts
+a binder annotation as the result of a beta step. There is
+always at least one redex, since the product with domain T₀⁺
+is never discarded. It is inside the permanent return and
+independent of h. This proves the required property even
+when reductions inside annotations and the chosen identity
+are interleaved.
+
+### Tables and scope
+
+For the universal direction start from the supplied data
+in Ω⁺ and the fresh extension in §29. Only finitely many
+sorts and entries occur in the positive proofs, the terms
+and the displayed conversion paths. Restrict to these
+sorts and entries, retaining the mixed rules and the stated
+fresh rules on them. The losses persist by inclusion.
+Tag this finite table inside Ω as in [C024](../research/claims/C024.md)
+and include it into Ω⁺. An R typing of the new subject
+could be reflected back. On a context and subject using
+only this tag, every R assignment uses only the tag. Induct
+on typing, since no axiom on a tagged sort nor product rule
+on two inputs of this tag can introduce an external sort.
+In the abstraction case first use the body assignment to
+control the product premise. This is the same restriction
+as [Guard](../formal/FrontierResearch/Guard.lean) and
+[Universal](../formal/FrontierResearch/Universal.lean).
+No raw reduction introduces a sort. Thus no extra R typing
+appears. This argument does not identify the tagged e with
+the ambient new sort of Ω⁺. In ★ neither extension nor
+tagging is necessary.
+
+### Evidence
+
+**Narrow Lean question.** Could lowering between the calls
+f a and f a z give an assignment outside the bound in (8)?
+Lean 4.33.1 accepted `unused29` on stdin with
+`propext` and `Quot.sound` using
+[the same earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+In any table, suppose each product assigned to f in R is
+Πv:A.Πd:D.C with d unused in C. From f a z:T in R one
+gets such a product assigned to f, a:A and C[a/v] ↠ T.
+There was no assumption on z, D or the sorting of the
+product. The hypothesis about all product assignments is
+provided by induction in (8), not by this check.
+
+[dummy.py](../experiments/overnight-identity-r2/dummy.py)
+checks the table control, all three states of D⁺, both
+subjects on a positive
+one-occurrence example, and the annotation property on its
+eighteen declaration states. It checks projection and
+completion on the three states of the translated return
+and a duplicating example with 21 states, 16 edges erasing
+to real steps and 22 to equality. It follows just the first
+six head steps of the C018 term and their twelve translated
+steps. These checks do not prove reflection, nontermination
+or the equivalence. Those arguments are informal.
+
+**Next obstruction.** An occurrence test on the free variables
+of a redex function is too coarse. To improve (6), one would
+have to track which annotations matter for retyping. Here
+the extra fields can be removed by (8), but the remaining
+identity still has the original comparison from #137.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -4263,6 +4623,7 @@ python3.12 -B experiments/overnight-identity-r2/erase.py
 python3.12 -B experiments/overnight-identity-r2/lower.py
 python3.12 -B experiments/overnight-identity-r2/receiver.py
 python3.12 -B experiments/overnight-identity-r2/send.py
+python3.12 -B experiments/overnight-identity-r2/dummy.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
