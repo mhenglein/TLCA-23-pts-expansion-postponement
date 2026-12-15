@@ -18,7 +18,9 @@ Assume EP fails. [C106](../research/claims/C106.md#a-single-development) supplie
     X₀ = C₀→D₀                X⋆ = C⋆→D₀
     Γ = r:C₀, a:C₀→Y          S = λu:X⋆.C(u r).
 
-The context is R-valid. S:X₀→e in ordinary D by conversion. Any R typing of a reduct of Box(b) forces a reduct of b at e by inversion at z and [thinning](../formal/FrontierResearch/Thin.lean#L116-L131). Therefore no reduct of S types in R, due to the annotation. Nor does any reduct of S a. Before contraction S is still required. After contraction the result is below C(a r), even if the body reduced first. Replace each neutral a r by s:Y. All assignments of a r are exactly Y by lookup, and no such occurrence can expose a lambda. The [projection induction](route-a-returns.md#separate-converse-for-reduction-only-typing) applies with this one leaf. It ignores local binders, so projection commutes with substitution for locals and acts on declarations and assignments too. This would give a typed reduct of C(s), impossible.
+The context is R-valid. S:X₀→e in ordinary D by conversion. Any R typing of a reduct of Box(b) forces a reduct of b at e by inversion at z and [thinning](../formal/FrontierResearch/Thin.lean#L116-L131). In particular C(i) and C(s) have no R-typable reduct, even after adding valid declarations, by repeated thinning. Thus the annotation rules out R typing at every reduct of S.
+
+No reduct of S a types either. Before contraction S is still required. After contraction the result is below C(a r), even if the body reduced first. Replace each neutral a r by s:Y. All assignments of a r are exactly Y by lookup, and no such occurrence can expose a lambda. The [projection induction](route-a-returns.md#separate-converse-for-reduction-only-typing) applies with this one leaf. It ignores local binders, so projection commutes with substitution for locals and acts on declarations and assignments too. This would give a typed reduct of C(s), impossible.
 
 Use [C018](../research/claims/C018.md#a-loop-with-a-visible-identity) with Δ = λw:U.E w → L and the wrapped operator λg:L.G(g). Call its raw stages Tᵢ. Take
 
@@ -31,7 +33,11 @@ Here G is normal and has R type L under g:L. So Tᵢ:L in R by the [same applica
 
 The start has D sort e. On the right contract S u under the two binders. Now u r:D₀, giving C(u r):e by exact R substitution. Introduce both lambdas and reduce the assigned X₀ to C₀→Y for a. The result has R sort e.
 
-No complete call has even separately R-typable reducts of all its arguments. The first needs S. Every later one carries S a inside the last argument under permanent arrows. In fact only the pause with u,z pending permits a repair. By [spine factorization](route-a-buffer.md#where-a-finite-reduct-can-stop) every reduct lies below some weak-head prefix by separate reduction of its head and operands. Before consuming S it remains an operand. After consuming a, even under the remaining λz, the next call carries z → S a. Apply the same factorization there. Each pass retains the last argument, then puts it inside another arrow. Inversion and thinning would type a reduct of S a.
+No complete call has even separately R-typable reducts of all its arguments. The first needs S. Every later one carries S a inside the last argument under permanent arrows. In fact only the pause with u,z pending permits a repair. By [spine factorization](route-a-buffer.md#where-a-finite-reduct-can-stop) every reduct lies below some weak-head prefix by separate reduction of its head and operands. Before the step consuming S it remains an operand.
+
+After consuming a the next call under λz has last input A₀ = z → S a. With z consumed start instead at A₀ = e → S a. Set Aᵢ₊₁ = Aᵢ → (k e). Throughout a weak-head pass the last operand is Aᵢ until it is replaced by Aᵢ₊₁. This follows by substituting the four inputs into G. Factorization applies to the call inside λz too.
+
+Every independent reduct of Aᵢ still contains a reduct of S a, with the appropriate shift. At zero invert reduction of a product and take its codomain. At a successor take its domain and use induction. Invert the typing at the same positions and thin out the extra binders. This would type a reduct of S a, including when S has already disappeared by contraction.
 
 Thus sufficiency of checking whole calls even for this fixed transition, on D-sorted starts of this form, would imply EP. Conversely EP types the start itself. This is conditional. A raw bad annotation alone does not work, since (λ_:Box(e e).e) a can discard it.
 
@@ -41,7 +47,7 @@ Fix any finite table with e:e and (e,e,e). Set H = ΠX:e.X→X and I = λX:e.λx
 
 > Good(Bₚ) ⇔ every reduct of Bₚ reaches some R sort ⇔ every reduct reaches some R typing ⇔ Good(h I) or program p halts on every input.
 
-Use Church numerals N = ΠX:e.(X→X)→X→X and Bool = ΠX:e.X→X→X. Take a fixed closed normal q:Q in R where Q = N→N→N→Bool. At p,n,r it returns true for n = 0. At n = k+1 it returns true iff some s ≤ r certifies termination of p on k.
+Use Church numerals N = ΠX:e.(X→X)→X→X and Bool = ΠX:e.X→X→X. Take a fixed closed normal q:Q in R where Q = N→N→N→Bool. The code p and counters are Church numerals. At p,n,r the test returns true for n = 0. At n = k+1 it returns true iff some s ≤ r certifies termination of p on k.
 
 This is a bounded search on [Kleene's primitive recursive predicate](https://plato.stanford.edu/entries/recursive-functions/) (§2.2.2, Thm 2.3). Implement it in explicit System F by [iterating pairs](route-a-data.md#a-computation-that-keeps-its-input-until-it-stops) for primitive recursion. Take its typed normal form **in System F** by [normalization](https://pauillac.inria.fr/~remy/mpri/cours-sf.pdf#page=22) and the ordinary term and type substitution lemmas. Translate type binders as binders over e. Type arguments substitute syntactically, all translated types form at e and the typing rules translate directly to R. No R subject reduction is assumed.
 
@@ -57,9 +63,9 @@ G is normal with exact R type L under g:L. True erases a and starts the next inp
 
     Tᵢ ↠ Wᵢ = cᵢ⋆ Δ⋆ hᵢ⋆ cᵢ₊₁⋆      Wᵢ:L in R       d Wᵢ ↠ G(Wᵢ₊₁).
 
-In particular hᵢ⋆ inserts the neutral c Δ⋆ y (S c)⋆ for g in G. The only initial redex in Wᵢ is cᵢ⋆ Δ⋆. The [counter typing](2026-12-14-persistent-sorting.md#normalizing-the-operands) at zero has exact normal type K = Πb:P U.J b → b Ω⋆ in C018 notation, since J b is normal and the application of the induction hypothesis leaves b Ω⋆. K has R sort e.
+This calculation allows multiple occurrences of g under binders. A term of exact R type L is substituted at all occurrences, and the inserted neutral does not create redexes in G. In particular hᵢ⋆ inserts the neutral c Δ⋆ y (S c)⋆ for g in G. The only initial redex in Wᵢ is cᵢ⋆ Δ⋆. The [counter typing](2026-12-14-persistent-sorting.md#normalizing-the-operands) at zero has exact normal type K = Πb:P U.J b → b Ω⋆ in C018 notation, since J b is normal and the application of the induction hypothesis leaves b Ω⋆. K has R sort e. Below argsₚ stands for seven successive operands.
 
-    argsₚ = q h I p̄ 0̄ 0̄ e
+    argsₚ = (q, h, I, p̄, 0̄, 0̄, e)
     Mₚ = W₀ argsₚ
     fₚ = λu:K.u Δ⋆ h₀⋆ c₁⋆ argsₚ
     Bₚ = (λx:H.x (K→e) fₚ c₀⋆) I   ↠   Mₚ.
@@ -84,13 +90,28 @@ Suppose p first fails to halt at k, and h I reaches z with no further R typing a
 
 Every subsequent deterministic weak-head state has **the whole Box(z) as its last operand**. Raw Tᵢ takes 6+2i steps to G(Tᵢ₊₁) before consuming data. The last binder passes a unchanged to the selection. For that selection first use two fresh variables instead of the branches and omit the final operand. The term reduces to the second variable, even with unreduced counters, by confluence and the numeral computation. [Weak-head standardization](../formal/FrontierResearch/WeakHead.lean#L32-L111) at a variable reaches that very variable. Substitute the branches in those steps and append Box(z) throughout. The retry is Tᵢ₊₁ with six inputs, so this is exactly another state with the same last operand.
 
-By spine factorization every compatible reduct is an application with last operand a reduct of Box(z). No such operand has any R typing. This disproves even cofinal typability. The argument uses weak-head steps only on the **raw** stages. Conversion transfers the cofinality conclusion to Bₚ.
+By spine factorization every compatible reduct is an application with last operand a reduct of Box(z). No such operand has any R typing, since inversion would give a reduct of z **at e**. Other typings of z do not matter. This disproves even cofinal typability. The argument uses weak-head steps only on the **raw** stages. Conversion transfers the cofinality conclusion to Bₚ.
+
+### Check against erasure inside a call
+
+Lean 4.33.1 checked the following two implications by stdin over arbitrary tables and contexts. Let m ↠ n and Γ ⊢R n:T. Inspect every finite weak-head prefix from m, including length zero.
+
+* `lastBoxType`. If each endpoint has form f Box(b), some b′ below b has R type e in Γ.
+* `lastCarryType`. Suppose each endpoint has form f t. Build t from an innermost product with codomain a reduct of the shifted b, then zero or more products with the preceding tree as domain. Some b′ below b has an R type in Γ.
+
+Apply [splitSpine](route-a-buffer.md#where-a-finite-reduct-can-stop) to the given path. The final operand of n reduces from the one at the selected prefix. Use product inversion as above, [application and lookup inversion](../formal/FrontierResearch/Pair.lean#L17-L53) for Box and [Thin.drop](../formal/FrontierResearch/Thin.lean#L116-L131) on the shifted operand. This needs no typing of the function at an intermediate stage. Both axiom lists contain only `propext` and `Quot.sound`. Input SHA-256 `4d71ed9a35a35dabf68cee0411e32faaa97e19e761d90aef2fd7659552c40fac`. The two prefix hypotheses for the specific programs and the rest of the reduction are informal.
 
 ## Global consequence and tests
 
 If EP fails, C092 supplies h = λx:H.m with Good(h I) false in Ω⁺. Keep only the finite support of its R derivation and the two e clauses. Any repair over this smaller table would work in Ω⁺ too. The argument works separately for ★. For this h the set of successful p is exactly [TOT](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72) (Prop 17.4). It is Π₂-complete. For the upper bound quantify over finite reductions and ask for a finite continuation and an R proof. For hardness, a program on k can search for a witness to any computable predicate with that k and a fixed parameter.
 
-Conversely EP gives Good(Bₚ) by ordinary subject reduction at e. So even a **semidecision for positive cofinality**, allowed to depend on the fixed table and h, would suffice for EP if available for every such family. This differs from [testing one historical ending](route-a-data.md). Here all starting judgments already pass. The missing step is to find a lost reduct of h I or prove no such h exists.
+Conversely EP gives Good(Bₚ) by ordinary subject reduction at e. Thus EP is equivalent to the existence, **separately for each finite table and h**, of a computable test R₀ such that
+
+    Good(Bₚ)   iff   ∃u ∀v R₀(p,u,v).
+
+A candidate u need only survive every finite challenge v. In particular a computable sequence of guesses that eventually stays correct on each input suffices, by taking u as the stage after which all guesses are positive on a yes input. The test need not compute the stage.
+
+Indeed TOT cannot have this Σ₂ form by [strictness](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=69). To see it directly, enumerate Uⱼ(p) saying that some u makes program j reject no (p,u,v) within any finite time. Pair v with a time bound to see the Σ₂ form. Every computable test appears via a program that rejects exactly when the test fails. Its diagonal complement ¬Uⱼ(j) is Π₂. A Σ₂ test for TOT would pull back along the reduction of that complement to TOT, giving an index for the complement in the same enumeration, a contradiction. Under EP the constant true test works. This differs from [testing one historical ending](route-a-data.md). Here all starting judgments already pass. The missing step is to find a lost reduct of h I or prove no such h exists.
 
 Run `python3.12 -B experiments/route-a-closure/dependent.py` with assertions (3.12.5).
 
