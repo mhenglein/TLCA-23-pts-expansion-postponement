@@ -8,7 +8,7 @@ I do not get a failing loop. Here is a finite sufficient test against one.
 It works on nonnormalizing programs, including a closed example in the
 fourth test. It also proves preservation of the *chosen* sort throughout
 the delayed example of #139. The full note has no Lean certification or independent
-review. The two small stdin checks are identified separately.
+review. The small stdin checks are identified separately.
 
 **Follow-up.** [§8](#8-can-the-assignment-escape-from-the-argument)
 answers the local question in §7. The function can keep the exact
@@ -37,6 +37,9 @@ self-loop only one argument varies, at a fixed normal type.
 [§18](#18-a-hidden-product-with-at-most-five-contractions) isolates
 Six at a fixed lambda-free target declaration. A failure would give
 two possible first steps, both losing every future R typing.
+[§19](#19-keeping-an-earlier-argument-fixed-through-later-declarations)
+shows how to use exact arguments at nonnormal domains. It excludes
+a class of mismatches at the shorter product in §18.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -2416,6 +2419,234 @@ fact that the two normal functions q and v supply exactly the
 same list? A proof would settle Six. The nonnormalizing part of
 §17 would still need a separate argument.
 
+## 19. Keeping an earlier argument fixed through later declarations
+
+In §18 the two functions q and v feed identical actuals to
+different programs. Does that permit contraction inside a stored
+type even when the annotation of the call still reduces?
+The following sufficient condition looks at the **argument**
+and permits changes both in the subject and in later declarations.
+It also explains why an argument bound inside the moving declaration
+is a different case.
+
+### The condition and conclusion
+
+Fix any PTS and an R-valid prefix Γ. Use fresh names. Select a call
+
+    (λx:A.b) a
+
+at any depth in syntax over Γ and later variables. Require A and
+a to use only Γ as free variables and require
+
+    for every a ↠ c,    Γ ⊢R c:A .                              (1)
+
+There is no restriction on b. For instance (1) holds for a normal
+argument at its exact type or an earlier variable at a reduct
+of its declaration. There is **no stability condition on A**.
+All subsequent substitutions in this section leave Γ fixed.
+
+Write m ⇒ n for a simultaneous operation. Keep variables and
+sorts. Proceed through both children of any constructor, including
+both binders. At a selected call one may instead take
+
+    (λx:A.b) a ⇒ b′[a/x]        if b ⇒ b′ and (1) holds.
+
+In this last clause do not also operate in A or a. This is a
+reflexive subrelation of beta reduction. Paths consist of finitely
+many such operations. They can erase a selected redex inside any
+term, including below a lambda or in a dependent type.
+
+**Transfer.** Suppose Γ,Δ ⊢R m:T and apply the operation pointwise
+to Δ, giving Δ′, and to m, giving n. Then Γ,Δ′ is R-valid and
+Γ,Δ′ ⊢R n:U for some T ⇒ U. The same holds for paths. In particular
+each sort is kept exactly. Moreover for any competing m ↠ z there
+are n ↠ w and z ⇒ w, with a path on the right if we began with
+a path on the left. The competing steps require no R typings.
+
+### Proof
+
+The following argument is related to
+[C074](../research/claims/C074.md#proof) and
+[C075](../research/claims/C075.md#proof).
+Here the fixed prefix controls which arguments are still available
+when a redex is copied.
+
+**Substitution.** Given m ⇒ n, replace each later variable by
+a pair of expressions related by ⇒ in another extension of Γ.
+The resulting terms are still related. Induct on the operation,
+adding the fresh bound variable on both sides under each binder.
+At a selected root neither A nor a changes on either side. This
+also proves the required renaming and weakening statements.
+
+**Projection.** First compete with one arbitrary contraction.
+For two structural moves descend to that position. If the
+competing step contracts an application that the operation
+passes through, it still has a lambda on the left after the
+operation. Contract there and use substitution for the operation
+on the competing contractum. If the operation selects the root
+and the raw step also takes it, use substitution on the body with
+a unchanged. If the raw step is in b, project there and substitute
+a. If it is in A or a, say the surviving pair is A′,a′, the
+new root still qualifies. Every reduct of a′ has assignment A,
+which lowers to A′. Erase that root, using the same operation
+on b. On the other side reduce every inserted copy of a to a′.
+This covers erasure as well as duplication. Iterate over the
+raw steps, then over the operations to obtain the path version.
+
+**Typing.** Use an R presentation with lookup in a valid context,
+axioms there, and both formation premises explicit at introduction.
+It follows by weakening and product inversion. Conversely, form
+the product before each abstraction. One may eliminate explicit
+weakening in the former presentation by renaming a proof through
+a lookup-preserving inclusion into a valid context. The induction
+extends the inclusion at the fresh variable. Trailing assignment
+reductions commute with renaming.
+
+First assume the two contexts valid. Induct on this presentation
+of the R proof with a given operation on the subject and declarations.
+
+* A lookup gets the corresponding changed declaration, or keeps
+  the earlier one. Axioms are unchanged. A trailing reduction
+  of an assignment uses projection, then R reduction to the join.
+* At a product obtain the domain sorting, extend both contexts
+  and obtain the codomain sorting. At a lambda do the same for
+  the domain and use the body induction to get B ⇒ B′ on the
+  introduction return. Apply the induction on the **separate**
+  sorting of B to precisely that operation. Reuse its sort and
+  the same product rule. No change of a chosen sort is needed.
+* In a structural application the assigned product has changed
+  from Πx:A.B to Πx:A′.B′ with the components related, because
+  no operation contracts a product at its root. Join A′ with
+  the changed argument assignment, both below A. Lower only
+  the input of the product, retaining B′. Substitution proves
+  the operation on the instantiated return.
+* For a selected application, apply the function induction to
+  λx:A.b ⇒ λx:A.b′. Write Πx:L′.V′ for the resulting assigned
+  product. Generation supplies b′ at a type reducing to V′
+  under x:A. Weaken (1) into the target context and substitute
+  a:A **exactly**. This gives b′[a/x] at V′[a/x]. It is the
+  required operation on the previous assignment by substitution.
+
+Finally validate Δ′ in order, using the proved implication on each
+old declaration sorting with just the prefix validated so far.
+This also gives all intermediate validities for paths.
+
+**Narrow Lean check.** The critical question was whether a retained
+call at an independently reduced annotation and argument could
+keep its *exact existing assignment*. With (1), if the call
+reduces to n and Γ ⊢R n:T, one can take n ↠ d with b[a/x] ↠ d
+and Γ ⊢R d:T. The temporary stdin proof used
+[Root.fromApp and fromLam](../formal/FrontierResearch/Root.lean#L23-L49).
+If the root has gone, take n. Otherwise use
+[Pair.appInv](../formal/FrontierResearch/Pair.lean#L33-L40),
+[Repair.generation](../formal/FrontierResearch/Repair.lean#L64-L76)
+and product inversion. For the residual annotation A′ and argument
+c, lower c:A to A′ and use
+[exact substitution](../formal/FrontierResearch/Regular.lean#L91-L97).
+Reduce the resulting assignment to T. Lean 4.33.1 accepted
+`retainedCall` with `propext` and `Quot.sound` using the same
+[earlier imports](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+as §14. Only this local calculation was tested in Lean.
+
+### Applying it to the shorter product
+
+In the notation of §18 take **any** A,C in the shorter product
+reply. Work over the empty prefix. Suppose A₀(τ) can reach a term
+T by the above paths with ⊢R c:T. This suffices even though A and
+T may have been found by independent reductions. Project against
+A₀(τ) ↠ A to get A related by a path to A′ with T ↠ A′.
+Change the declaration in w:A ⊢R C(w):r₀ to w:A′. Then
+substitute c:A′. This gives **C(c):r₀ itself** and answers the
+hidden return because E(τ,c) ↠ C(c). The proof also works in
+a fixed R-valid prefix. One may interleave [C075](../research/claims/C075.md)
+walks at level zero on that one domain. Each has projection and
+transports a sorting under the changed last declaration.
+
+The calls q b and v f always qualify directly for (1), but their
+contracta still apply the whole list. For a loss, **every** route
+from A₀(τ) to **every** assignment of c must go outside these
+permitted operations. There is always a raw route to some
+assignment, by joining the convertible types and lowering the
+assignment. Equality of the two lists alone has not supplied a
+permitted route.
+
+### A closed example outside the domain test
+
+In ★, or with e:e and the mixed rules, let
+
+    Δ = X:e, f:X→e, x:X
+    D = ΠΔ.e                 r = λΔ.f x
+    G = Πz:D.z X f x
+    T(t) = ΠΔ.Πg:G.t X f x
+    a = λΔ.λg:G.g r
+    K = Πz:D.T(z)→e          L(k) = Πz:D.Πy:T(z).k z y
+    P(t,u) = Πk:K.Πg:L(k).k t u
+    F = λt:D.λu:T(t).P(t,u)
+    c = λk:K.λg:L(k).g r a .
+
+All displayed terms at variable t,u are normal. The normal
+a has R type T(r) **without reducing r X f x**. Its body has
+this assignment by the application at g and the sorting comes
+from r:D. Likewise c has normal R type P(r,a). In the one-entry
+prefix w:Πt:D.T(t)→e, use A₀ = w r a and τ = F. Then
+
+    A₀(τ) = F r a → (λu:T(r).P(r,u)) a → P(r,a) .
+
+Both steps satisfy (1) with empty prefix. The second annotation
+T(r) is nonnormal. This answers the domain test just proved
+even if the shorter product has already reduced inside T(r).
+
+For comparison, no [C075 walk](../research/claims/C075.md#paths-with-earlier-variables)
+at level zero takes A₀(τ) to an assignment of c. By generation
+at the two lambdas and the neutral g r a, every assignment of c
+reduces from P(r,a), which is normal. Before the first root
+activation, the parts F,r,a are normal. No path can go to a
+variable-free sort/product tree since the unique normal form
+contains k r a. Once r is supplied the second call must retain
+u in order to return it as the last argument of the neutral k.
+Skipping cannot replace u by a tree, since its image a is a
+normal lambda. Nor can any enclosing part of this use reduce to
+a tree. Retention requires a stable reduct of T(r) reached by
+the allowed operations.
+
+The only raw changes in T(r) are under the four binders of
+Δ,g:G. There the first step at r X has domain e. The next is
+
+    (λf:X→e.λx:X.f x) f .
+
+Even if both steps are considered in one operation, the latter
+call cannot skip its parameter. The body uses it as the head
+of f x, with its image a variable and no surrounding tree option.
+The domain X→e is normal but unstable at that level. The binder X
+is among the four variables open to arbitrary substitution there.
+Substituting a term with a redex for X witnesses instability.
+So a C075 walk cannot erase this second redex. A stable term
+cannot retain it either. This uses the same level distinction
+as the [earlier control](../formal/FrontierResearch/PrefixControl.lean#L10-L32).
+It is a separation from that particular sufficient test, not an
+exclusion of other methods.
+
+[anchors.py](../experiments/overnight-identity-r2/anchors.py)
+checks the exact typings, all four raw states of T(r), all six
+states of A₀(τ), and an open example where the earlier variable
+stays fixed under another binder. The nonexistence argument for
+the C075 walk is by the rules above, not by this enumeration.
+
+### Why the prefix restriction matters
+
+At the single redex of J₁ in §18 the argument x is a variable
+at precisely q b in the local context. But x is bound **inside**
+the declaration that we want to move. Supplying the seven terms
+replaces x by c, which is precisely where (1) can fail. Permitting
+all such variable steps through product binders would settle
+Six by §18. With the same relaxation at the redex of J′ in
+[C106](../research/claims/C106.md), transfer under a changed
+declaration would settle historical EP itself, even though the
+argument occurs just once as a bare argument to F. Thus the
+new path test helps with the independent earlier variables in
+§7, and cannot be applied to that open step by treating a
+later supplied binder as fixed.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -2427,6 +2658,7 @@ python3.12 -B experiments/overnight-identity-r2/arguments.py
 python3.12 -B experiments/overnight-identity-r2/returns.py
 python3.12 -B experiments/overnight-identity-r2/fixed.py
 python3.12 -B experiments/overnight-identity-r2/boundary.py
+python3.12 -B experiments/overnight-identity-r2/anchors.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
