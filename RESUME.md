@@ -1,13 +1,13 @@
-# Move a dependent product through a call
+# Test joint omission in a normalizing expression
 
-15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-moving-a-product-through-a-call.md)
+15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-recognizing-a-demand-for-a-sorted-assignment.md)
 
-Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/5f18f8258853f017c37050d8ff03d2b901fdfe4a) with research through `d0b07d5cd70a3caea3f2e325da5cbca345750a33`.
+Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f96ad25393c8831648d65ecc7c7ed09f25e8312a) with research through `560b2fcce0afc73c87c03eb74c1b68ff02a1278b`.
 
-The draft transfers a dependent product in one direction under a comparison condition on its domain. Dropping that condition in general would settle historical expansion postponement. The infrastructure check passed. Six and historical postponement remain open.
+In the stated systems two separately sorted reducts may each omit a different variable. The informal proof reduces historical expansion postponement to finding a sorted reduct omitting both, even when the expression has a normal form. Infrastructure passed. The unrestricted question and Six remain open.
 
 ## Next test
 
-Try protecting a sequence of arguments when erasing the operator in a whole application. Verify which intermediate products have reduction-only sorts.
+Check whether a finite reduction graph of the subject suffices for joint omission and distinguish the reduction graphs of the assignments.
 
 Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
