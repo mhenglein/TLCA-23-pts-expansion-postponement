@@ -48,6 +48,11 @@ shows why one uniform way of repairing that comparison would require
 historical EP. [§22](#22-a-hidden-product-reached-with-only-lower-arguments)
 gives two fixed subjects. The full question persists even when every
 argument and every application prefix in their bodies is lower.
+[§23](#23-when-the-declaration-can-always-recover) characterizes
+recovery of the declaration and isolates the extra sorting needed
+at the final product. [§24](#24-how-much-recovery-is-needed)
+separates the normal case, the unrestricted case and the open
+question for declarations that can always recover.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -3176,6 +3181,363 @@ of the receiver. The current Dₕ cannot do so. A proof using only
 the strength of the external operands would already have to solve
 the hidden-product problem here.
 
+## 23. When the declaration can always recover
+
+The last objection in §22 concerns the declaration itself. In the
+construction below it can recover **exactly** when the underlying
+term and context can recover together. The new question is whether one can
+recover a *sorted assignment* as well. It arises even for a fixed
+lower input that just places its two parameters into a product.
+Each parameter occurs once in the product, outside operator position.
+
+Use e and the mixed rules of §22. This argument permits terms
+without normal forms. Section 24 states separately what it gives
+for normal data, arbitrary data and the unresolved middle case.
+
+### The input and the two questions
+
+Take an R-valid telescope Γ and three normal terms B,q,b there
+with
+
+    B:e       q:B→e       b:B       M = q b .
+
+Require these three R typings also in each R-valid pointwise reduct
+of Γ. Closed normal choices suffice for the examples and for both
+reductions to known problems below. Let m have an R assignment
+convertible to M in Γ. In particular m:M in D. Neither m nor M
+need be normal. We ask two different questions.
+
+* **Joint recovery.** For every separate reduction of Γ and of m
+  can we reduce both further to an R-valid Γ′ and n with an R
+  assignment convertible to M in Γ′?
+* **Sorted assignment.** Is there some m ↠ n with, in **Γ**,
+
+      n:U      U:s      in R,       U ≡ M                         (4)
+
+  for some U and some sort s?
+
+An assignment convertible to M can always be lowered to one below M.
+In (4) keep the sorted representative itself. Lowering it need not
+preserve its sorting. Any R typing in a valid reduced telescope
+lifts back to Γ by exact substitution. Original variables take
+their reduced declarations by assignment reduction.
+
+### A fixed lower input
+
+Use the [C103 test](../research/claims/C103.md) on a term m, also
+used in [PrincipalSupplyTag](../formal/FrontierResearch/PrincipalSupplyTag.lean).
+Write
+
+    K(T,n) = Πu:(e→T)→e.u (λc:e.n)
+    V = ΠT:e.T→e
+    v = λT:e.λn:T.K(T,n) .
+
+For arbitrary m, (4) is equivalent to **some reduct of K(M,m)
+having any R typing**. Given (4), use n in the body. Introduce
+at e→U using (e,s,e), and join the input assignment of u to this
+product. This gives K(M,n):e. Conversely the two binders and the
+application headed by u survive. Inversion requires a typing of
+λc:e.n for some m ↠ n at a reduct of e→M. Its actual introduction
+return has an R sort and converts to M by product inversion.
+Strengthen away u and substitute e for c. No normality of m or M
+is used. The same argument works when their copies have already
+reduced independently.
+
+**Why v is lower.** It has the closed normal R typing v:V.
+With the first upper input T:e, recover each reduced copy at a
+common further T′:e and repeat the introduction at T′→e. With
+both upper inputs T and n:T, consider any reduct of K(T,n).
+The only changes are to T and n. Below the current copy of n obtain
+an R assignment reducing from T. Join this assignment with the
+current copy of T and use the first input again for a further
+R-sorted T′:e. Introduce at e→T′ and form the product. There
+can be no more inputs. This proves the original C033 lower test
+after all allowed maps. The same proof with an extra outer e→
+works for
+
+    w = λT:e.λn:T.e→K(T,n) .
+
+Write K⁺ and w⁺ for the versions replacing n in the body of λc
+by (λa:T.a) n. This gives one exact contraction w⁺ → w, so
+w⁺ is lower too.
+
+### What one use of v can expose
+
+Use the following **fixed normal** telescope Δ and types. Capital
+B and the other names in Δ are bound afresh. The unbound B,q,b,m
+in an actual list below still refer to the input in Γ.
+
+    Δ = B:e, q:B→e, b:B, n:q b
+    Y(z) = ΠΔ. e → z (q b) n
+    Y₀   = ΠΔ. e → K(q b,n)
+    J    = Πz:V.ΠΔ. (e → z (q b) n) → e
+    P    = Πz:V. Y(z) → e
+    X    = Πt:V.ΠΔ. t (q b) n .
+
+Here Y(z) is normal for a variable z. All these types have R
+sort e in the indicated scopes. Use the following expressions
+with names fresh for Γ. Write a for the list B,q,b,m.
+
+    A(z,y) = ΠΓ.Πj:J. j z a (λd:e.y a e)
+    F = λz:V.Πy:Y(z). A(z,y)
+    p = λz:V.λy:Y(z). e→A(z,y)
+    D = Πr:P→e.r p .
+
+The empty Γ is allowed. In R we have F:V→e, p:P and D:e.
+Indeed under y:Y(z) the call y a e has assignment z M m. At the
+input m we need only join assignments. **The same join sorts
+z M m at e**, since z is still a variable at V. Introduce the
+lambda at e→z M m and apply j. Use the mixed rules through Γ.
+
+**Joint recovery is equivalent to each of F handling V→e, p
+handling P and D handling e in the empty context.** For sufficiency
+of joint recovery, take any reduct. The only sites are in Γ and
+the two copies of m. Join those copies, use joint recovery, and
+repeat the same typing in the returned context. Conversely request
+the given reduction of Γ and both copies of m. In D the neutral r
+requires p. In p or F invert through the fixed binders to the call
+of j. Its first m must have an assignment convertible to M by
+lookup and inversion at Δ. This also gives a valid reduced telescope.
+Drop the extra declarations by §3. Neither implication needs a
+typing at an intermediate invalid telescope.
+
+Now follow three specified contractions, leaving Γ and m alone.
+
+    F v  →  Πy:Y(v).A(v,y)  →  Πy:Y₁.A(v,y)  →  Πy:Y₀.A(v,y)
+    Y₁ = ΠΔ. e → (λn':q b.K(q b,n')) n .
+
+The first two products have R sort e. The first uses exact
+substitution. For the second, at the stored return use the R typing
+of (λn':M.K(M,n')) m at e. Its introduction uses only M:e and
+the variable n':M. Join the actual domain without reducing the
+return. The declaration Y₁ itself uses the generic variable n.
+
+**The last product has an R-typed reduct if and only if (4).**
+In Y₀ the assignment at y a e is now K(M,m), before any trailing
+reductions. Given (4), use n in both copies of m. The preceding
+calculation sorts K(M,n). The input expected by j reduces from
+e→v M n to e→K(M,n). This sorts the resulting product at e.
+Conversely every assignment of the call inside the lambda in a
+reduct must descend from K(M,m), allowing the later copy of m to
+reduce separately. Inversion of the lambda forces a sorted reduct
+of that assignment. Use the K calculation, remove the fresh
+variables and transport back to Γ. This proves the equivalence.
+
+This is the marked body of §7. The syntax of y a e has not
+changed. Its old return could be sorted by a domain join. The
+new one demands the missing introduction on m itself.
+
+### The hidden products with that very declaration
+
+Use
+
+    r⁺ = λp:P.Πx:X.p v (x w⁺)
+    r  = λp:P.Πx:X.p v (x w) .
+
+In this display p is a **bound** variable. The types of x w and
+x w⁺ from lookup are ΠΔ.w (q b) n and ΠΔ.w⁺ (q b) n. Each
+converts to Y(v), since all three reduce to Y₀. This proves both
+R introductions at P→e by joining the domain. The join cannot
+simply be reversed. For example, before exposing the final e→
+the normal w is in operator position. Once that product has
+appeared its codomain is already K(q b,n). Neither choice gives
+the unreduced codomain v (q b) n of Y(v).
+
+Both r and r⁺ are **closed lower**. Test r. Its own empty test
+uses normality. Take any upper input p′:P. Below any reduction of
+Πx:X.p′ v (x w), the binder still has type X. Weaken p′ there.
+The variable x is lower, w is upper, and x w is lower at Y(v)
+by the lower-head rule and ordinary conversion. We proved v lower.
+Thus p′ handles this list at e. Rebuild the product on its reply.
+There is no further argument at e. Conversion covers r⁺.
+
+Under just h:D consider these two **fixed subjects**.
+
+    λx:X.λd:e.h r⁺ x e           λx:X.λd:e.h r x e .
+
+There is exactly one step from the first to the normal second.
+In both bodies each external argument and every application prefix
+is lower. Indeed h and x are variables, e is lower at e and the
+preceding test covers the only closed function argument. The
+ordinary sortings of the returns follow also from the old
+construction below and ordinary reduction.
+
+Write t for w⁺ or w, and rₜ for the corresponding input. The
+assignments from lookup and successive first products are
+
+    h rₜ       : rₜ p             ⇀ Πx:X.p v (x t)
+    h rₜ x     : p v (x t)        ⇀ ⇀ e→A(v,x t)
+    h rₜ x e   : A(v,x t) .
+
+Here p is the closed program above. Both shorter assignments
+have R sort e, the second by the same domain join at Y(v).
+All three assignments are shared after reduction of w⁺ to w.
+
+**Old lambda.** In A(v,x w⁺), the call x w⁺ a e has assignment
+K⁺(M,m) by exposing w⁺ M m. It is R-sorted at e. Indeed the
+identity at M accepts m by a domain join and returns M itself.
+So introduce at e→K⁺(M,m). The expected input of j and this
+assignment both reduce to e→K(M,m). This gives A(v,x w⁺):e,
+hence the old lambda at Πx:X.e→A(v,x w⁺). Lower the assignment
+to Πx:X.e→A(v,x w).
+
+**New lambda.** It has any R typing exactly when (4) holds.
+Every assignment of h r x e is below A(v,x w) by variable
+inversion and [first-product factorization](../research/claims/C068.md#which-product-is-relevant)
+at both products. The inner introduction therefore forces some
+R-sorted reduct of A(v,x w). Repeat the preceding Y₀ argument.
+This time x w has no step, and the first product of w M m is
+e→K(M,m). Thus even after reductions in Γ and in either copy
+of m, the call under the inner test lambda has only assignments
+below K(M,m). This gives (4). Conversely with the witness n of
+(4) use it in both copies in A(v,x w), obtaining sort e just
+as for Y₀. Lower the assignment of h r x e to this instance
+before forming both lambda products. No R subject reduction is
+needed.
+
+By ordinary subject reduction the last product on the path from
+F v has ordinary sort e and the new lambda has ordinary assignment
+Πx:X.e→A(v,x w). For the former any historical ending at e needs the
+literal R sort e. For the latter both require an R typing of
+the new lambda. Thus a failure of (4) suffices for a historical
+counterexample. Nothing here supplies one.
+
+## 24. How much recovery is needed?
+
+The distinction between **being able to type a term again** and
+**being able to sort the type obtained** is essential. Here are
+the precise strengths of §23.
+
+**Normal declarations.** When Γ and m are normal, F,p,D are
+normal too. The input has joint recovery by reflexivity.
+Requiring any R typing of the second fixed subject on just these
+data is equivalent to [Six](../research/claims/C103.md).
+
+Indeed Six gives the sorted assignment conclusion of C103 for m
+in the conversion class of M. Conversely use any normal telescope
+Z, normal E with Z ⊢R E:e and compatible closed normal supply σ
+as in C103. Take
+
+    Γ = a:ΠZ.E               m = a σ
+    B = ΠZ.e                 b = λZ.E
+    q = λs:B.s σ             M = q b ↠ Eσ .
+
+Here a denotes the single new variable. For empty Z these are
+a:E, m=a, B=e, b=E and q the identity at e. Repeatedly joining
+the next domain gives the stated R typings and m:Eσ. Every
+assignment of m reduces from Eσ by the
+[C088 spine calculation](../research/claims/C088.md#1-a-normal-call).
+Thus (4) gives an R-sorted reduct of Eσ after dropping a.
+This proves the closed test of Six.
+
+There is a second consequence with **no input grammar for F**.
+
+> Six holds exactly when, for every closed normal F with R type
+> V→e, the call F v has some normal form with an R typing.
+
+For the reverse implication the displayed F of §23 has just the
+three indicated steps, so the last product must have a typing.
+For the forward implication F v has a normal form even as a raw
+term. If F is a lambda, substitute v in its normal body. Induct
+over normal syntax. At a variable spine first normalize all
+arguments. A replaced head v accepts zero, one or two arguments
+without creating redexes inside the inserted terms. Both T and
+n are used once and neither is applied. Any extra arguments
+have a product in function position, so are stuck. Bindings
+and rigid heads are structural. A normal F that is not a lambda
+needs no step. Ordinary subject reduction now gives the normal
+answer sort e and Six gives exactly that R sort.
+
+In particular a failure of Six would give a closed normal F
+handling V→e but **outside the upper class**. The one-argument test
+with the lower input v fails. The first two reducts in §23 still have R
+sort e. The distinction from §1 is that the R proof of F uses
+the nonnormal q b inside an assignment. Normality of the written
+term does not make this an N proof.
+
+**Unrestricted data.** In Ω⁺ the test (4) on every input of §23
+is equivalent to universal historical EP. In ★ it is equivalent
+to EP in ★. So is the implication from the old to the new lambda
+for those declarations D. In fact only the normal inputs just
+used and the following other inputs are needed.
+
+Assume the test. We have Six by the first part. On historical
+failure take the closed W,M₀,N of §22 with W:e, M₀:e in R,
+W exposing e→N as first product and M₀ ↠ N, with no R-sorted
+reduct of N. By [C088 §§2–3](../research/claims/C088.md#2-a-change-of-type-in-normal-syntax)
+represent M₀ by a normal E:e over a normal Z with closed normal
+supply σ and Eσ ↠ M₀. The closed-supply premise used in those
+sections is available **because** the normal tests have already
+given Six. Keep B,q,b as above and take
+
+    Γ = a:W                  m = a e .
+
+Again m:N and M ↠ N, so this is an input. Every assignment of m
+is below N by first-product factorization. Now (4) would sort a
+reduct of N. This is impossible. Conversely EP gives the required
+R typing of the new lambda on every input by §23. This argument
+uses neither a claim that every loss has a normal witness nor
+an unverified premise on normal representations.
+
+Only W can be nonnormal in the last declaration D, meaning that
+all redexes in D lie inside its one occurrence of W. But W cannot
+recover a sort below the first product on a failure, and this
+prevents joint recovery. A hidden loss in this form does not
+by itself answer the question at the end of §22.
+
+**When D always recovers.** Restrict the same test to declarations
+D handling e. By §23 this is equivalent to the following question
+for the inputs there.
+
+> Does joint recovery always give a sorted assignment on some
+> reduct as in (4)?
+
+This question already includes Six. Its truth would also give
+a response with a sorted assignment **after every request** on
+Γ and m. Indeed first use joint recovery to get a valid reduced
+context and a term with an R assignment in the class. They still
+satisfy joint recovery by concatenation. Apply the proposed
+result there. Conversely the stronger response includes the
+empty request. This recovers an assignment at a convertible type,
+not necessarily the unreduced type M.
+
+For normal data the answer is exactly the Six test just proved.
+For nonnormal data even joint recovery is not an assertion that
+the types assigned to the recovered terms can be formed. Neither
+a proof from joint recovery alone nor a construction of a failure
+with it follows from the general case above. The next step is
+to force or exclude (4) in this case, without treating Γ as fixed
+when its declarations are themselves being reduced.
+
+### Checks and limits
+
+**Narrow Lean question.** Can one extract (4) from a typing of
+a reduct of K(M,m) when m can reduce too? Lean 4.33.1 accepted
+`readAny23` on stdin using [the earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+and only `propext` and `Quot.sound`. The hypotheses were just
+e:e in the table, K(M,m) ↠ t and an R assignment to t. The
+conclusion was exactly (4). The check uses
+[Root.fromApp and fromLam](../formal/FrontierResearch/Root.lean#L23-L49),
+[Thin.drop](../formal/FrontierResearch/Thin.lean#L118-L131) and
+the same introduction inversion as in
+[PrincipalSupply.readWrap](../formal/FrontierResearch/PrincipalSupplyTag.lean#L29-L43).
+There was no normalization or functionality premise. The argument
+about joint recovery and the fixed lower inputs is informal.
+
+[receiver.py](../experiments/overnight-identity-r2/receiver.py)
+uses three normal supplies, including the empty one and a dependent
+declaration where a supplied e does not have the written type
+(λa:e.a) e. It checks two choices of product output, the three
+forced steps of F v, the unique step in the fixed subjects and the
+two first products after one and two head steps respectively.
+A further example moves a declaration and the two copies of m
+independently. It checks R answers in 32 raw states of the call,
+eight each of p,D and the last product, and eight combinations
+of the inner K and its context. These finite positive checks do
+not establish a class inclusion, a lack of other R proofs or
+a solution of either question. The [printed formulation](../research/claims/C001.md)
+is separate throughout.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -3190,6 +3552,7 @@ python3.12 -B experiments/overnight-identity-r2/boundary.py
 python3.12 -B experiments/overnight-identity-r2/anchors.py
 python3.12 -B experiments/overnight-identity-r2/erase.py
 python3.12 -B experiments/overnight-identity-r2/lower.py
+python3.12 -B experiments/overnight-identity-r2/receiver.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
