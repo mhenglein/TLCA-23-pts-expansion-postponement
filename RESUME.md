@@ -1,13 +1,13 @@
-# Test permanent loss of a sort after one-step success
+# Restore only the assignments needed by a dependent application
 
-15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-bounds-under-substitution.md)
+15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-restoring-sort-names-along-products.md)
 
-Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. Extends [the previous draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/4458845e19de6ab5e081c8b641a48e23b753a454). Research tracked through `edf9078d05f8a990168902e64ad68d3297dcdc19`.
+Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/9759034b1eeebb7799b32d309cc42b7c47028d68) with research through `b301f3c296207d32c46568b8a56ebefa34b5117c`.
 
-The proposed necessary condition for historical failure requires an application that passes all single parallel steps before a later development loses its sort permanently. The separate [identity review](notes/overnight-identity-r2.md) from [1432a7a](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/1432a7a0f0f4dee281800d14af2d2650ce90c08b) is included for review. Its nine controls and the infrastructure check passed. A cycle alone is inconclusive.
+A uniform attempt to restore product fields fails already on a typable identity. The conditional construction keeps the dependent codomain exact for selected changes of the argument assignment. Two internal readings and the infrastructure check are recorded. The proof is informal.
 
 ## Next test
 
-Determine whether the extra nesting is essential when the exact proofs of the substituted arguments are retained. The historical question remains open, separately from the printed rule.
+Test whether the argument can be supplied only after the head is exposed. The historical question remains open, separately from the printed rule.
 
-Use the Global Attack Board on main. Preserve the exploration freeze and keep all pre-reset formal work archived.
+Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
