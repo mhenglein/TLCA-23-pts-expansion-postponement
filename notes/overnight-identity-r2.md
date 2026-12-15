@@ -120,6 +120,14 @@ drops Six when the new product can give the old first
 return. It allows dependent returns and arbitrary
 terms. One step on the old return already tests EP.
 
+[§39](#39-one-argument-is-safe-at-the-fixed-change) and
+[§40](#40-the-second-argument-and-the-two-copies)
+separate one from two arguments to h at the fixed
+change J′ to J. The second already tests all of
+historical EP. One hidden product has two sorted
+choices for the same variable. Can we use one
+choice in both places?
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -6379,7 +6387,8 @@ A literal sort is recovered exactly. For the historical
 ending at Tσ, a final expansion when needed still
 requires its own R sorting of Tσ.
 
-**Application to §6.** Let W = (λh:X.Πu:e.t) a
+**Application to the shape in §6.** Write e for
+the chosen sort (called o there). Let W = (λh:X.Πu:e.t) a
 have R sort e with u unused, and t have its R sort
 in the context with h as there. Apply (20) to any
 available R assignment Y of a. In Ω⁺ or ★, when t
@@ -6582,6 +6591,508 @@ ordinary arguments. The outstanding direction is
 when the **new** head return has already reduced
 past the old one.
 
+## 39. One argument is safe at the fixed change
+
+Take [C106](../research/claims/C106.md)'s two types
+
+    J′ = ΠX:e.Πf:X→e.Πx:X.f ((λv:X.v) x)
+    J  = ΠX:e.Πf:X→e.Πx:X.f x .
+
+Change h:J′ to h:J. The return in §38 goes the
+wrong way for the direct test (20). Here is an
+unconditional result for the whole proof. The next
+section shows why the number one matters.
+
+### Counting applications to h
+
+Take any R proof, with the variable h marked. Use
+§8's path from the body of each lambda introduction.
+Go down lambda bodies and the functions of applications.
+Only paths ending at h have a test. Read each such path
+backwards from h with two counters initially zero.
+
+* At a lambda add one to the first counter.
+* At an application subtract one from the first counter
+  if it is positive. Otherwise add one to the second.
+
+The first counter counts introductions still on the
+path. The second counts arguments supplied to h itself.
+Thus (λv:A.h v) a counts as **one** at the outside.
+The test requires the second counter to be at most
+one at every tested body, including introductions
+in inferred sorting premises. Arguments to h away
+from those paths need no bound.
+
+**Theorem.** In any PTS, substitute into an R-valid
+context. Give h an R image of type J and every other
+free variable its exact specialized assignment. If the
+test passes for Γ ⊢R m:T, the instance has an R
+assignment below Tσ. In particular at a literal sort
+the answer is exact. The theorem also covers the
+change of declaration in any R-valid target. It needs
+neither Six nor a bound on the number of uses of h.
+
+**Proof.** Carry §8's exact answer on a path ending
+elsewhere. Carry a weak answer once the second count
+is greater than one. This last answer cannot be the
+body answer at introduction. On every remaining path
+to h, the specialized old assignment consists of a
+prefix of products of length the first count and the
+following tail.
+
+* At zero supplied arguments the tail is J′ or J.
+* At one it is
+
+        Πf:(A₁→e).Πx:A₂.f ((λv:A₃.v) x)      or
+        Πf:(A₁→e).Πx:A₂.f x ,
+
+  with all displayed Aᵢ convertible, in the context
+  before f.
+
+The new answer uses the identical prefix and tail
+with the displayed identity application removed, if
+present. This is always a reduction. This invariant
+refers to **assignments**, even when these types have
+no known R sorts.
+
+Induct on the R proof. At h the given answer suffices.
+Restriction at weakening and lifting under binders
+preserve these data. Axioms and product formation
+keep their sorts by the usual induction, since a weak
+answer at a sort is exact. At assignment reduction
+each prefix product survives. In the tail only its
+type inputs and the identity can reduce. Reduce the
+same fields on the new side and omit any work inside
+a deleted annotation. The unmarked and weak cases
+use §8.
+
+At application join the domains and keep the return.
+If the first count is positive, the same written
+argument specializes both tails, preserving the
+description. Otherwise supplying the first argument
+starts all three fields Aᵢ at that identical argument
+(or just two fields if the cast has already gone).
+A second argument needs only a weak answer, by
+confluence and instantiation of the lowered return.
+
+At introduction the original product has been sorted
+exactly by induction. If the body answer has the
+displayed change, peel the prefix in this sorting.
+In both tails, the final application of f must have
+sort e by generation at f. Under the very same
+declarations, f x also has sort e by joining A₁
+and A₂. At zero these two types are both X.
+Reform all products with the original rules and
+introduce. This adds just the new prefix product.
+All other introductions have an exact body answer.
+This completes the induction.
+
+### Two arguments and one possible declaration
+
+Now work with e:e, (e,e,e) and isolation of e for
+Joint, as in Ω⁺ and ★. Suppose in an R-valid Δ we
+have A:e and F:A→e in D. Write I(T) = λv:T.v.
+Consider the two possible returns
+
+    T⁺ = Πw:A. F (I(A) w)        T = Πw:A. F w .             (22)
+
+Suppose T⁺ ↠ Πw:G.M with an R sort. Follow that
+particular reduction on the body, marking the initial
+I(A) w. Keep the marks on copies, remove a mark
+when its root contracts, and allow reductions in
+the annotations. Thus each survivor has the form
+I(Hⱼ) w where A ↠ Hⱼ, with Hⱼ independent of w
+and of any younger variables. Erasing these survivors
+gives M⁻ with F w ↠ M⁻. Indeed steps outside the
+markers copy, discard or move them by substitution,
+steps in a marked annotation disappear, and a
+contraction of the marker gives exactly its erasure.
+This also proves the assertion about Hⱼ by induction.
+
+All of G and the surviving Hⱼ have R sort e in Δ.
+For G invert the product. For Hⱼ follow the syntax
+to the identity annotation using R generation, then
+[drop](../formal/FrontierResearch/Thin.lean#L116-L128)
+the extra binders. Use ordinary subject reduction
+from A:e and isolation of e to recover e throughout.
+The body M also has R sort e in Δ,w:G. It has that
+ordinary sort by reduction from the original application
+and ordinary context conversion.
+
+**Sufficient condition.** If a single H satisfies
+
+    Δ ⊢R H:e      A ↠ H      H ↠ G      H ↠ Hⱼ for all j,       (23)
+
+then Πw:H.M⁻ is an R-sorted reduct of T. In particular
+(23) holds if A has its R sort already. It also holds
+when the finite list G,H₁,… has a member reducing to
+all others. There is no need for the converse reductions.
+
+To prove this, change w:G to w:H. The old derivation
+still works by exact substitution and reduction of the
+variable assignment. Now delete the remaining casts.
+Here is the needed version of §9's marked deletion.
+Keep w and its older context fixed. Allow marks only at
+I(K) w with H ↠ K, weakened under younger binders.
+Every further reduction projects as above, since the
+class allows further reductions of K. Under plugging
+at a younger binder a mark can be copied but its K and
+w are independent of that binder.
+
+Replay an R proof on a marked subject, changing any
+younger declarations by the indicated deletions in
+an R-valid target. Obtain a typing of the erased
+subject at a deletion of its assignment. At a marked
+root, **every assignment reduces from K** by lambda,
+variable and application inversion. So w:H takes
+that very assignment. For an unmarked variable use
+its changed lookup. For weakening restrict the map,
+retaining the fixed prefix. At application join the two
+deletions of the input type by confluence, retaining
+the changed return.
+Plug the changed argument into it. For reduction
+use projection. At a sort recover that exact sort.
+For a lambda apply the product induction once on the
+domain change and again also deleting the marks on
+the body's assignment, as in §38. Products keep both
+sorts. Equivalently, for weakening one can carry a
+renaming of the old variables into this target with
+their lookups changed by deletion. The newly supplied
+w:H then stays available even if a premise omits it.
+This gives M⁻:e, proving (23).
+
+The declaration G itself is included in (23) because
+the original proof can also use w:G at unmarked
+positions, including **inside assignments used for
+introduction**. Counting only the surviving written
+casts would miss that demand. Section 40 gives the
+two different uses with exactly one surviving cast
+and one bare variable. Existence of a failing example
+is conditional on failure of historical EP.
+
+## 40. The second argument and the two copies
+
+Use Ω⁺ for universal historical EP and separately ★
+for EP in ★. In each setting each test below is separately
+**equivalent** to the respective EP.
+
+* In context h:J′, if the term
+
+      λu:U.λd:e. (λp:E. h A F) r                              (24)
+
+  has an R typing, it has an R-typable reduct in
+  h:J. Here E = J→J′ and r = λs:J.s are fixed,
+  U is closed and R-sorted at e, and A,F use only
+  u,p. The final d is unused. There is just one
+  h and it gets two arguments. The stronger demand
+  of a typing of (24) itself is equivalent too.
+* In context u:U take A,F in the extension p:E,
+  of R types e and A→e respectively. Use (22) in
+  this extension. If T⁺[r/p] has an R-sorted reduct,
+  then T[r/p] has an R-sorted reduct.
+
+In the second test the declarations hiding the two
+products are
+
+    W⁺ = (λp:E.T⁺) r          W = (λp:E.T) r .
+
+Both have R sort e. They differ by contracting a
+single identity applied to w at **its exact type**
+under the product. Their first products are precisely
+the two instances in the test. The construction below
+even permits F = λw:A.B₁(w)→B₂(w) with one occurrence
+of w in each Bⱼ. Contracting the outer call of F in T⁺ duplicates
+the identity. Erase just its copy in B₁. This leaves
+one cast and one bare use. Equivalently take
+
+    Πw:A. B₁(w) → B₂(I(A) w)      versus
+    Πw:A. B₁(w) → B₂(w) .                                    (25)
+
+Use the analogous test with both Bⱼ of R sort e
+under w:A. It is again equivalent.
+
+EP implies the tests by ordinary context conversion
+or ordinary substitution, followed by EP. For (24),
+h takes J′ in D and the whole old typing transports.
+At the new ordinary judgment, either permitted ending
+requires an R typing of the unchanged subject. For
+the other tests, T[r/p] itself has ordinary sort e.
+At that literal sort a final expansion can only start
+at e. In particular these positive directions have
+the exact historical meaning of §1.
+
+### Start with the known conditional loss
+
+Assume failure of the corresponding EP. Put L = J→J.
+By [C106](../research/claims/C106.md#how-a-failed-change-reaches-these-exact-types)
+there is one C(s) with
+
+    s:E ⊢R C(s):e      C(s) lost at s:L      C(r) lost closed. (26)
+
+Here and below lost means **no reduct has any R
+sort**. We use both losses for this same C. The closed
+r has R type L and E ↠ L. All explicit products
+introduced below use only e:e and (e,e,e), apart
+from proofs already supplied in (26). The argument
+also uses isolation of e for the one-sort conclusion
+of §39.
+
+We will need that C(y e) is lost for y:e→L.
+Otherwise insert s:L and put λd:e.s for y in a
+sorting of the alleged reduct. This is exact R
+substitution. The resulting sorted subject reduces
+from C((λd:e.s) e). Deleting the calls displayed
+here gives C(s) by a [C074](../research/claims/C074.md)
+path since the domain e is fixed. Project over the
+reduction to the sorted subject and preserve the
+sort, contradicting (26). All these losses persist
+with unrelated declarations present. One can insert
+older variables by weakening and discard unused ones
+by [Thin](../formal/FrontierResearch/Thin.lean) or
+close the needed fresh variables under products first.
+
+### A declaration with two distinct uses
+
+Abbreviate S(Z)=Z→E, T(Z)=Z→L, writing S₀=S(e)
+and T₀=T(e) in this construction only. For convertible
+B,O define
+
+    G(B,O) = Πq:e→e.Πf:T(q O)→e.Πy:T(q O).
+                 f (I(S(q B)) y)
+    N(O)   = Πq:e→e.Πf:T(q O)→e.Πy:T(q O). f y
+    P(X,Y) = Πj:e→e→e. j X Y .
+
+The arrow chains in domains associate to the right.
+G(B,O) contracts to N(O) in one step. If B,O have
+R sort e then G has R sort e by joining T(q O) with
+S(q B) in the identity call and at f. For N only O
+is needed. P has R sort e when X,Y do.
+
+Two facts about G are critical.
+
+1. **Before supplying q.** If B is lost, every
+   R-sorted reduct of G(B,O) reduces from N(O).
+   Otherwise the identity survives with an annotation
+   (q B′)→E′. Invert the sorting down to q B′ and
+   its argument B′, where B ↠ B′. This argument has
+   R sort e since the bound q has the fixed normal
+   type e→e. Drop the extra binders. This contradicts
+   loss. If the identity has contracted, all remaining
+   steps project to N(O). The only contractions across
+   these displayed fields could be that identity,
+   since f and q are bound variables.
+2. **After supplying q.** To use G as an assigned
+   type we can put κ=λt:e.e for q. Both κ B and κ O
+   reduce to e. We may now retain a cast at **S₀**
+   even if B has no R typing. Only the assignment
+   reduces. If the cast in G had already gone, the
+   same calculation at N gives the bare y instead.
+
+Let π₁,π₂ be the two selectors λa:e.λb:e.a and
+λa:e.λb:e.b. Define
+
+    f₀ = λz:S₀. e→C(z e)          M(y) = C((I(S₀) y) e)
+    Bⱼ(v) = Πy:T₀.Πk:((e→M(y))→e).
+                 k (λd:e. v πⱼ κ f₀ y e) .
+
+There is just one v. We have f₀:S₀→e by (26).
+For y:T₀, reduce the input alone of S₀→S₀ so
+I(S₀) y still has type S₀. Thus M(y):e by (26).
+
+* If v has an R assignment reducing to P(X₁,X₂)
+  with Xⱼ = G(B,O), then Bⱼ(v) has R sort e.
+  Use πⱼ to select the component. After κ, reduce
+  the assigned inputs and the surviving cast
+  annotation as in fact 2. Join T₀ with S₀ at f₀.
+  The call through y can keep f₀ (I(S₀) y) as its
+  assignment. This exposes e→M(y), so the final
+  application has assignment M(y). Form the lambda
+  and apply k. This uses **no sorting** of Xⱼ.
+* Suppose v is neutral with variable head and
+  every product assigned by R to any reduct of v
+  reduces from P(X₁,X₂), with Xⱼ = N(O). Use this
+  bound also under weakening, as holds in the two
+  uses below. Then Bⱼ(v) is lost. Indeed invert any
+  sorted reduct to the lambda at d. All its body
+  assignments reduce from C(y e). To check this,
+  follow the applications from v. At πⱼ the bound
+  becomes πⱼ X₁ X₂, whose head exposes the selected
+  N. At κ the next product has return with no cast.
+  Supplying f₀ and y bounds the result by f₀ y.
+  Its first product is e→C(y e). Each bound follows
+  from product factorization as in §38 and allows
+  further reductions of the arguments in all copies.
+  The neutral head prevents a root contraction of
+  the subject applications. The introduction at d
+  requires an R-sorted reduct of C(y e), impossible.
+  Here T₀ is normal. Drop d and k and use (26) as
+  above.
+
+The two neutral inputs will be a variable and u r
+for a variable u with product type. For the latter,
+r is normal and inversion gives the bound by the
+original instantiated codomain. Reducing that
+product before applying u cannot escape the bound.
+
+### Two possible declarations for the same variable
+
+Use O(p) = (λs:E.C(s)) p, of R sort e for p:E
+and also for p:L or p = r, by lowering only the input.
+Use these abbreviations.
+
+    D(p) = G(O(p),O(p))           Z(p) = N(O(p))
+    K(p) = P(G(C(p),O(p)),D(p))   K⁻(p) = P(Z(p),D(p))
+    V(p) = P(D(p),Z(p))           Q(p)  = P(D(p),D(p))
+    U = Πp:L.V(p)                 v(p) = u p     for u:U .
+
+All four pair types are convertible. All are R-sorted at e for p:E.
+At p:L or p = r we have the same sort for K⁻,V,Q.
+The closed U therefore has R sort e. In both cases
+v(p) has assignment V(p). In particular
+
+    B₁(v(r)) has R sort e       B₂(v(r)) is lost.
+
+For **any** R-sorted reduct K′ of K(r), the first
+component of K′ reduces from Z(r). Invert P using
+the normal j and apply fact 1 to C(r), lost by
+(26). Thus in x:K′ the expression B₁(x) is lost.
+In contrast in x:K⁻(r), B₂(x) has R sort e.
+
+For any of these assignments to x put
+
+    Oⱼ(p,x) = (λt:Q(p).Bⱼ(t)) x
+    Yⱼ(p,x) = G(Bⱼ(x),Oⱼ(p,x))
+    Zⱼ(p,x) = N(Oⱼ(p,x))
+    A(p) = (λx:K(p).P(Y₁(p,x),Y₂(p,x))) v(p)
+    F(p) = λw:A(p). B₁(w)→B₂(w) .
+
+The Oⱼ are R-sorted at e, since t:Q(p) passes
+both tests and the application needs only a join.
+They reduce to Bⱼ(x). Hence Zⱼ always works and
+Yⱼ works whenever Bⱼ(x) has R sort e.
+
+For p:E both components of K(p) retain their casts.
+Thus A(p):e in R. Also F(p):A(p)→e in R. For this
+last proof reduce the **assignment** of w at the
+root of A(p). Both Yⱼ still retain their casts.
+The first bullet on Bⱼ applies, even for a component
+which would be impossible to sort after that step.
+
+Write A₀ = A(r), v₀ = v(r). Here are two R-sorted
+reducts of A₀, both of sort e.
+
+    G₁ = P(Y₁(r,v₀),Z₂(r,v₀))
+    G₂ = (λx:K⁻(r).P(Z₁(r,x),Y₂(r,x))) v₀ .
+
+For G₁ contract the outer call and erase the second
+cast. Use B₁(v₀):e. For G₂ keep the outer call,
+erase the first cast in K and the first in its
+body. Use B₂(x):e under K⁻, then join the input
+with V(r). In w:G₁ we can type B₁(w) at e.
+In w:G₂ we can type B₂(w) at e. Again use just
+the assignment at the root of G₂.
+
+**No single choice works for both.** If A₀ ↠ G
+with G R-sorted, at least one Bⱼ(w) is lost in
+w:G. Include all older variables as above.
+
+* If the root contracted, G reduces from
+  P(Y₁(r,v₀),Y₂(r,v₀)). All earlier steps can be
+  made after substitution. The second component
+  is R-sorted by inversion at j. It reduces from
+  Z₂(r,v₀) by fact 1 and loss of B₂(v₀). Thus
+  B₂(w) is lost.
+* If the root survives, its annotation is a sorted
+  reduct K′ of K(r), and its body is a sorted
+  reduct of P(Y₁(r,x),Y₂(r,x)) in x:K′. Use R
+  generation at the application, lambda and product.
+  The first component must reduce from Z₁(r,x)
+  by fact 1 and loss of B₁(x) there. After head
+  contraction of G its first component still
+  reduces from Z₁(r,v₀). The bound on assignments
+  to w after the selector follows by factoring
+  through this first product. Thus B₁(w) is lost.
+
+### Closing the two tests
+
+The first product of W⁺ reduces to
+
+    Πw:G₁. B₁(w) → B₂(I(G₂) w) .
+
+Indeed contract F(r) on its argument, erase just the
+first copy of the identity and reduce the two copies
+of A₀ independently. This product has R sort e.
+For the second component, I(G₂) w has assignment
+G₂ by the join of G₁,G₂ and its lambda is legal
+since G₂:e. Thus both Bⱼ tests succeed. The same
+reduct is available on the left of (25).
+
+The first product of W has **no** R-sorted reduct.
+Suppose one existed. Its domain gives a sorted G
+below A₀. If F(r) has contracted on w, invert the
+arrow in its body. Both Bⱼ(w) must then have sorted
+reducts at this single G. If the call remains, invert
+the application and its lambda. Its reduced annotation
+is itself a sorted reduct of A₀. Under **that**
+declaration the arrow again supplies both sorted
+reducts, since the arrow has a literal sort by product
+generation. Both cases contradict the preceding
+paragraphs. This also proves loss on the right of
+(25).
+
+For (24) use A=A(p) and F=F(p). Under h:J′ the
+two arguments give exactly T⁺. It has R sort e
+before substituting r, by direct formation with
+A(p),F(p). Introduce at p:E and apply to r using
+E ↠ L. Lower the result to the displayed sorted
+product with G₁,G₂ and introduce the two outer
+lambdas. Thus (24) has an R typing. The introduction
+product proofs need no uses of h. On its path, the
+only two applications supplied to h are A and F
+as counted in §39.
+
+Under h:J, suppose **any reduct** of (24) has any
+R type. Restore u:U if its annotation reduced, by
+exact substitution of the variable at the reduced
+type. Invert the introduction at d. Every assignment
+to a reduct of its body reduces from T[r/p].
+For a retained application, invert its lambda.
+Its body is still h A′ F′ with A,F reduced under
+p. The normal J bounds the assignment there by
+Πw:A′.F′ w. Any reduction of that assignment before
+applying to r is still a reduction after substitution.
+For a contracted application, the arguments reduce
+from A(r),F(r) and the same variable calculation
+applies directly. Thus the lambda at d needs an
+R-sorted reduct of the first product of W. Drop d
+and the unused older h, which does not occur in
+U or the product. This contradicts the loss just
+proved.
+
+This constructs the claimed failures **only from**
+a failure of the respective historical EP. In
+particular an actual counterexample still requires
+the missing C in (26). The proof does not presume
+that an absent R sorting of a chosen representative
+rules out all final expansions. The new judgment
+for (24) has the ordinary type from the old side
+and neither ending can exist if all those R typings
+are absent. The printed orientation remains separate.
+
+**Checks.** A Lean stdin test with the existing
+`DelayedTreeChain` import verified the implication
+from a sorted reduct of C(y e) to one of C(s) at the
+same sort. The inputs were e:e, (e,e,e) and an R
+sorting of L at e, with an arbitrary older context.
+Its axiom report was `propext`, `Quot.sound`.
+[fork.py](../experiments/overnight-identity-r2/fork.py)
+uses a positive C106-style C with **both** typings,
+so (26) does not hold. It checks the two head paths,
+the distinct reducts G₁,G₂, the old split introduction
+and an R answer for the changed subject. The full
+conditional construction and §39 are ordinary proofs,
+without independent review or Lean certification.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -6606,6 +7117,7 @@ python3.12 -B experiments/overnight-identity-r2/one.py
 python3.12 -B experiments/overnight-identity-r2/late.py
 python3.12 -B experiments/overnight-identity-r2/literal.py
 python3.12 -B experiments/overnight-identity-r2/expose.py
+python3.12 -B experiments/overnight-identity-r2/fork.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
