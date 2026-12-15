@@ -269,6 +269,11 @@ chain of first returns through local hidden products. In ★ any trap
 must repeatedly apply a supplied head to an argument from outside its
 code. A multivalued table can also force a change before introduction.
 
+[§82](#82-an-infinite-run-with-the-first-assignments) constructs an
+infinite sequence even when each lambda uses its first assignment.
+All requests have short exits. [§83](#83-can-the-last-argument-be-discarded-in-an-ordinary-typing)
+tests which variables a trapped return might have to keep.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -14160,6 +14165,295 @@ returning a live argument on which a later sorting
 depends, even after choosing the assignments to avoid
 that recurrence.
 
+## 82. An infinite run with the first assignments
+
+**The next test of §81 has a positive answer for first
+assignments alone.** There is a single finite R-valid
+context in ★ with an infinite sequence of ordinary sort
+requests. At each request every plan that records the
+first assignment at each lambda must list the next
+request. The same statements hold for the fresh e of
+Ω⁺. Yet **all** these requests have R proofs. A single
+contraction on an assignment breaks the recurrence.
+This rules out replacing the quantifier over plans in
+[C081](../research/claims/C081.md) by one over all plans
+that never shorten before an introduction. In contrast
+to the C081 control there is no free unfolding of a
+return on the continuing path.
+
+### Construction
+
+Use e:e and (e,e,e). This modifies the
+[Barthe–Coquand indices of C018](../research/claims/C018.md#a-loop-with-a-visible-identity).
+Use the same U, σ, d, Ω, J, plus and S, writing P here
+for the predicate constructor. For clarity the common
+definitions are
+
+    P A   = A→e                    PP A  = P(P A)
+    U     = ΠX:e.(PP X→X)→PP X
+    t     = λa:PP U.λX:e.λf:PP X→X.λp:P X.
+                a (λw:U.p (f (w X f)))
+    σ x   = x U t                  d x   = t (σ x)
+    p⁺    = λw:U.p (d w)           S c   = λp:P U.c (p⁺)
+    J p   = Πx:U.σ x p → p x       Ω     = t (λp:P U.J p).
+
+Use the following **different E and Δ**. The extra
+input to a term of type E x is a function on p(d x).
+It receives the value produced by an earlier call.
+
+    E x   = Πp:P U.σ x p → PP (p (d x))
+    Δ     = λx:U.E x → e
+    T(b)  = (λw:e.e) (Πk:((e→e)→e).k (λd₀:e.b)) .
+
+Each local dummy is fresh. For the three declarations
+below use fresh bound names at every expansion. Let Γ
+consist, in order, of
+
+    K : Πx:U.Πc:E x.Πf:(E x→e). T(f c)
+    C : Πp:P U.Πh:J p.Πl:(p Ω→e). T(l (h Ω h⁺))
+    H : Πx:U.Πy:σ x Δ.Πc:E x. T(c Δ y (K (d x) (S c))) .
+
+These three letters denote **variables**. Define
+X₀=Ω, c₀=C, h₀=H and
+
+    Xᵢ₊₁ = d Xᵢ       cᵢ₊₁ = S cᵢ       hᵢ₊₁ = hᵢ⁺ .
+    fᵢ   = hᵢ Ω hᵢ₊₁       lᵢ = K Xᵢ cᵢ₊₁
+    aᵢ   = cᵢ Δ hᵢ lᵢ
+    bᵢ   = lᵢ fᵢ
+    zᵢ   = fᵢ cᵢ₊₁ .
+
+All equalities below are up to fresh names. In §80
+notation the first assignments are **literally**
+
+    P(aᵢ) = T(bᵢ),    P(bᵢ) = T(zᵢ),    P(zᵢ) = T(aᵢ₊₁).     (104)
+
+For the first, introducing the leading lambda of S c
+assigns a product whose codomain is the result for
+c (p⁺). Applying to Δ passes the iterated plus of Δ
+to C. The body of its final T ignores p. The second
+formula is direct projection from K. For the third
+the leading lambda in h⁺ has body h (d w). Thus H
+receives d iterated i times at Ω in its assignment.
+Substitute y=hᵢ₊₁ and c=cᵢ₊₁. The remaining K gets
+exactly Xᵢ₊₁ and cᵢ₊₂. No step was taken in the
+written argument or after the last projection.
+
+### Checking all the ordinary and R premises
+
+Here are details to avoid assuming that an infinite
+formal computation starts at a well-typed expression.
+The common terms use the elementary typings of C018.
+In particular t:PP U→U, σ x:PP U, d x:U, Ω:U, and
+
+    σ (d x) p ↠ σ x (p⁺),       σ Ω p ↠ J (p⁺).
+
+Both equalities follow by applying the displayed t.
+Products in E x have sort e, and Δ:P U in R. If
+h:J p then h⁺ has an R assignment convertible to
+J(p⁺). In the body its argument is d w, giving domain
+σ(d w)p and result p(d w). Both sort directly. The
+two reductions above justify h Ω h⁺:p Ω by a domain
+join. Similarly if c:E x then S c has an R assignment
+convertible to E(d x). Its body c (p⁺) gives the
+domain σ x (p⁺) and the result PP((p⁺)(d x)). Compare
+with σ(d x)p and PP(p(d(d x))). These written types
+sort directly and the domains can be joined.
+
+Whenever b:e in R, T(b):e in R. Use e→e at the dummy
+lambda and form the product in the argument. This
+checks K and C by the preceding calculations. For H
+the assignment of K (d x) (S c) is a product with
+domain E(d x)→e and return T(f (S c)). It is
+convertible to P(Δ(d x)) since T contracts to e.
+The call c Δ y expects that domain for the last
+argument and has final return e. This checks H and
+R validity of Γ.
+
+For precision, let p⁽ⁱ⁾ denote i successive pluses
+and Dᵢ(x) denote d iterated i times. The open R
+assignments of cᵢ and hᵢ can be chosen as
+
+    Πp:P U.Πh:J(p⁽ⁱ⁾).Πl:(p⁽ⁱ⁾ Ω→e). T(l (h Ω h⁺))
+    Πx:U.Πy:σ (Dᵢ(x)) Δ.Πc:E(Dᵢ(x)).
+             T(c Δ y (K (d (Dᵢ(x))) (S c))) .
+
+The base is lookup. For the step apply to p⁺ or d x
+and abstract again. The exact codomain sortings for
+these abstractions are the generic checks of C and H
+just made with p⁽ⁱ⁺¹⁾ or Dᵢ₊₁(x) as parameter.
+These expressions have their exact R types P U and U
+by the displayed definitions. Equivalently use exact
+R substitution in those two generic product proofs.
+No recursive claim about sorting the next T is used.
+
+Now hᵢ has type convertible to J(Δ⁽ⁱ⁾) by the
+σ reduction and the contraction of T. Also cᵢ₊₁ has
+type convertible to E Xᵢ, since σ Xᵢ p reduces to
+J(p⁽ⁱ⁺¹⁾) and p⁽ⁱ⁺¹⁾ Ω reduces to p Xᵢ₊₁.
+Consequently fᵢ has assignment convertible to E Xᵢ→e
+and lᵢ has assignment convertible to P(Δ⁽ⁱ⁾ Ω).
+The applications in all three calls are therefore
+legal by domain joins. Keep the other product field
+intact. This proves the R typings (104) as well as
+their first-assignment property.
+
+### Which choice escapes?
+
+In each T(b) the dummy λd₀:e.b is written in a
+product under k. At this site the plan that keeps
+the first assignment must record the next T from
+(104) at e, weakened under k and d₀. The same is
+true of every such plan. The terminal on the body
+path is a variable, so no choice of sort changes
+that result. The formation at this site requires
+e for the assigned T in ★ and also at the fresh
+copy, where these T terms use only the isolated
+e fragment. Each requested T is a C081 request
+by the actual body typing and ordinary sorting.
+For a starting member take the entry on the first
+edge, then repeat under the growing contexts.
+
+But each assignment (104) **itself contracts to e**
+at the root, without typing the contracted argument
+as a subject. Reduce the assignment first. This
+gives the exact R proof of b:e, so the elementary
+T formation above checks every node separately.
+There is no infinite proof here. By C081 no family
+of just these requests is a trap.
+
+[The finite check](../experiments/overnight-identity-r2/continuation.py)
+uses the actual three declarations and de Bruijn
+substitution. It compares nine exact assignments
+across three successive stages, checks the one-step
+exits and constructs the R proofs of those requests.
+As a separate test I used Lean 4.33.1 on stdin with
+the existing [Certify.check](../formal/FrontierResearch/Certify.lean#L36-L59)
+at fuel 42, using the imports cached at
+[d5ffc42](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+The sort e for the three declarations in their
+successive prefixes and the three exact returns at
+i=0 all compared equal to the predictions by
+evaluation. This checks six concrete comparisons.
+It is neither a Lean proof for all i nor a fresh
+kernel replay.
+
+## 83. Can the last argument be discarded in an ordinary typing?
+
+The example suggests a test for a persistent version.
+One must prevent disappearance in **any ordinary choice**
+of return, even in an auxiliary one-sort typing. Here is
+the precise quantifier. It applies to all specifications
+including multivalued tables. It strengthens the prefix
+test of [C082](../research/claims/C082.md) in a different
+direction from the descent in §79.
+
+For a term V let supp(V) be the variables which occur
+free in every reduct of V. This ignores sort names but
+counts annotations. Some reduct has exactly this free
+set. For each dispensable free variable take a reduct
+omitting it, then join the finitely many choices.
+Further reduction cannot restore a dropped variable.
+By confluence this set is invariant under conversion.
+
+Erase just the **names of sorts** to ★, retaining all
+other syntax. Every erased reduction lifts with exactly
+that shape and those free variables, by
+[Collapse.pull](../formal/FrontierResearch/Collapse.lean#L94-L128).
+For an ordinarily typable body b in its exact context,
+all its ordinary assignments have the same supp. In fact
+compute it at **any** ordinary assignment of the erased
+body in the erased context. Ordinary derivations
+[erase into ★](../formal/FrontierResearch/Collapse.lean#L57-L75)
+and uniqueness in ★ gives conversion of all those
+assignments. No reflection of R proofs is needed.
+
+**Necessary test.** Fix any trap and any lower bound
+on context length. Among its members beyond the bound
+whose entire reduction cones stay in the trap, minimize
+the length of a prefix G covering the term as in C082.
+Take **any** reduct of such a minimum member's term.
+There is a lambda in it such that for the immediate body
+b the following two conditions hold.
+
+* Every ordinary assignment of the erased b, in its
+  actual erased scope, has **no lambda-free reduct**.
+* If G is nonempty, write G⁻ for G with its last
+  declaration removed. Some variable outside G⁻
+  belongs to the supp of **all** these assignments.
+  The same variable works at every reduct.
+
+No earlier free variable is discarded from the actual
+context. The surviving variable could be bound inside
+the term. In particular the second condition says
+nothing when G is empty.
+
+To prove this, take a [stable plan](../formal/FrontierResearch/FinitePlanCover.lean#L30-L102)
+for the chosen reduct. It has a listed entry whose
+whole cone lies in the trap. Use the lambda which
+made this entry. Its return B is an ordinary assignment
+of b. A reduct of B free of lambdas would have a plan
+with empty list by coverage, contradicting the trap.
+If any erased assignment had a lambda-free reduct,
+join with the erasure of B and lift. Lambda-free
+syntax stays lambda-free. Similarly a reduct using
+only the shorter prefix contradicts minimality, as
+the actual context of the entry is longer. Use the
+common support proved above. This proves both claims
+at the **same** site. One can more generally transfer
+any reduction-closed shape exclusion by the join and
+lift argument.
+
+### Consequence for a hidden product
+
+In particular one may type the operator of f a in ★
+at a product Πx:A.B, using ordinary conversion and
+the erased argument at A. If B has a reduct V omitting
+x, then **every** assignment of f a has a reduct whose
+free variables are contained in those of V. Indeed
+B[a/x] reduces to V. For the whole body one can keep
+going through any further applications and lambdas in
+the ordinary calculation, testing the final assignment.
+A fresh variable in a different declaration or a later
+argument can still survive. This is the qualification
+in §7.
+
+The same conclusion applies if just the **actual**
+instance B[a/x] can forget the variable. For a variable
+spine one may also stop before filling an argument.
+If a product for its prefix has a codomain convertible
+after erasure to a fixed expression independent of the
+parameter, every other product for that prefix admits
+an erasing reduction of its codomain **before** the
+argument is supplied. Compare the products in ★, use
+product injectivity, join with the independent expression
+and lift. This works uniformly on the whole open
+parameter. The arity and the time until the products
+agree need not be bounded.
+
+For example the last argument of lᵢ in (104) contains
+H, and no reduct of that argument drops H. The operator
+and its own earlier arguments use only K and C. If one
+keeps a nondependent ordinary product for lᵢ in that
+prefix, even an altered return cannot force H through
+this application into **all** reducts of the next
+request. An erased product with an H-free domain
+and H-free constant return is already sufficient.
+At a minimum with G ending in H this edge cannot
+supply the required site. The same argument blocks
+the explicit recurrence through H whenever a forced
+step must preserve that variable. For the actual
+declarations in §82 one has the stronger literal exit
+to e.
+
+This does not remove a hidden failure in another
+premise. Nor does an H-free reduct automatically
+have an R sorting. In particular [§9](#9-one-use-and-two-ways-back)
+allows a fixed one-step erasing return in a reduction
+to the full problem. What must change to keep the
+cycle in (104) itself alive is the product comparison
+at the receiving function, or the supply of H from
+a second source.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -14207,6 +14501,7 @@ python3.12 -B experiments/overnight-identity-r2/localpair.py
 python3.12 -B experiments/overnight-identity-r2/hiddenpair.py
 python3.12 -B experiments/overnight-identity-r2/onehidden.py
 python3.12 -B experiments/overnight-identity-r2/crossing.py
+python3.12 -B experiments/overnight-identity-r2/continuation.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
