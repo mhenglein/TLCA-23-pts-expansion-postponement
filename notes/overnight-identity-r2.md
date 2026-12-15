@@ -195,6 +195,13 @@ why even all nonempty lists in §54 leave a gap. A fixed
 predicate passes them all. Its use as a single argument
 in a one-variable context tests historical EP.
 
+[§56](#56-exactly-which-inputs-need-a-sorted-assignment)
+finds the exact sorting requests in a normal proof over
+generic type and value pairs. They can arise at any depth
+in the inferred codomains. [§57](#57-how-many-inputs-remove-the-obstruction)
+uses the last marked input to classify the predicates
+that test the whole question conditionally.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -9810,6 +9817,412 @@ normality of the application, codomain inversion,
 reported `propext` and `Quot.sound`. This tests that implication
 only. The equivalence and the translation above are paper proofs.
 
+## 56. Exactly which inputs need a sorted assignment
+
+Here is a finite test on an **open proof**. It tells us exactly
+what needs repair in a family of hidden products. In particular
+testing just the written lambda bodies can miss the only
+obstruction. Testing every inferred type can invent one.
+
+Use the mixed rules at e. Choose n ≥ 1 and an N proof as in §1
+
+    Z ⊢ E:e       Z = T₁:e,z₁:T₁, … ,Tₙ:e,zₙ:Tₙ .                 (58)
+
+All syntax in these common rules is normal, including the
+assignments. There is no conversion or assignment reduction in
+this proof. In particular none of the displayed parameters can
+be used as an operator. This holds throughout the proof, in
+later local declarations too. The target Γ need only be R-valid.
+Take simultaneous images θ in Γ, allowing open inputs,
+
+    Tᵢ ↦ Aᵢ     zᵢ ↦ uᵢ     Aᵢ:e, uᵢ:Vᵢ in R, Vᵢ ≡ Aᵢ .
+
+No sorting or handling of Vᵢ is assumed. This includes a call
+uᵢ=v e with v's product hidden in a declaration. Eθ has ordinary
+sort e by conversion and substitution.
+
+### Which branches to inspect
+
+Use the decoration of §2. At a lambda λx:D.b include D, b and
+the **proof of the introduction codomain B** under x:D. This
+last branch is called stored. Extract D and B from the product
+proof. Visit both written children of an application or product.
+Stop at variables and sorts. Omit weakening, transporting the
+decoration along the weakening. In particular at an application
+do **not** visit its inferred type merely because it is inferred.
+
+* Mark i whenever a visited lambda has immediate body zᵢ.
+* A mark is written if the path takes no stored edge. All others
+  are stored. A position can have both kinds of witness in a
+  proof. Keep the strongest request for that input.
+
+Ask for the following, only at marked indices. Here a sorted
+assignment means **both** judgments on the right.
+
+    written     uᵢ:U, U:e in R, U ≡ Aᵢ
+    stored      uᵢ ↠ w, w:U, U:e in R, U ≡ Aᵢ .                    (59)
+
+A written mark also meets the stored request if it succeeds.
+
+**Theorem.** Conditions (59) suffice for Γ ⊢R Eθ:e. Conversely
+any R typing of Eθ requires all the indicated witnesses if
+each marked uᵢ has a variable head and e is isolated for
+[Joint](../research/claims/C026.md#computing-the-test), as in
+Ω⁺ and ★. Thus in that case they are necessary and sufficient
+even if the requested conclusion is just *some* R typing.
+For some R-typed **reduct** of Eθ, make all requests stored.
+
+The necessity proof works more generally. In any such mixed
+system with arbitrary uᵢ, any typing forces the witnesses with
+U **of some R sort**, dropping U ≡ Aᵢ. An R typing of any
+reduct still forces these weaker stored requests at **all**
+marks. Here and below a reduct can be the term itself.
+
+### Sufficiency
+
+First suppose all marks have written witnesses, meaning the
+unreduced uᵢ has the required sorted assignment whenever i is
+marked. Take that assignment for Vᵢ there. Work also with
+additional local variables whose actual declarations reduce
+to the indicated θ instances, in an R-valid context. At an N
+node m:X we obtain
+
+    mθ : Xθ in R ,
+
+with one exception. For m=λΔ.zᵢ, including the empty prefix
+of lambdas, use Π(Δθ).Vᵢ in place of Π(Δθ).Aᵢ. Here Δ lists
+the successive written domains.
+
+Prove this by induction on the decorated tree. Variables use
+assumptions, or reduction of their declarations. For a product
+both children are assigned literal sorts, excluding the
+exception. At application the operator in N is neutral with
+a variable head outside Z, hence has its exact assignment.
+The argument gets a convertible assignment. Join the domains
+alone, keeping the codomain. This gives the exact instantiated
+return, even when it has no known sorting. At a lambda outside
+the exception, use the exact body assignment and the two exact
+formation premises. In the exceptional case with nonempty Δ,
+i has a mark. Each domain has the required R sorting and Vᵢ
+has sort e. The rules (s,e,e) form the whole altered chain
+from inside out. Weakening Vᵢ across the binders is legitimate.
+This proves the first assertion.
+
+For the full claim choose θ⁺ keeping all Aᵢ and replacing uᵢ
+by the selected w only at indices having just stored marks.
+For a written mark keep the sorted witness at uᵢ. Thus θ
+reduces entrywise to θ⁺, and at θ⁺ we can use the first
+assertion on every stored proof. Now work in the written
+context, using θ on the local declarations. The modified
+induction on written terms gives, outside the same exception,
+
+    mθ : C in R              Xθ ↠ C ↠ Xθ⁺ .                      (60)
+
+A neutral spine with head outside Z still gives Xθ exactly.
+Indeed the application argument need only have a compatible
+assignment. For variables, products and the exceptional chain
+use the previous proof. A nonempty exceptional chain reached
+on a written path has a written mark. At the other lambdas
+the body assignment reduces to Bθ⁺ by (60). Its sorting at
+the original sort is available by the first assertion on the
+stored proof, using θ⁺. **All the local variables**, including
+the latest x:Dθ, can take their θ⁺ declarations by assignment
+reduction. Thus the introduced product Πx:Dθ.Bθ⁺ lies between
+the two prescribed products. This proves (60). At the root
+the sort is literal, so the result is exact. If all requests
+are stored, just use the first assertion on Eθ⁺ itself.
+
+### Necessity
+
+We first prove the weaker stored conclusion for any R-typed
+reduct, allowing any uᵢ. Induct on the decorated proof, with
+the extra local declarations now arbitrary **reducts** of
+their θ instances. Every application in the original normal
+syntax has variable head outside Z. Under θ these heads are
+unchanged. Reductions can only change the supplied terms inside
+this syntax. This applies also in a stored proof considered
+as a new subject.
+
+Inversion reaches the corresponding typing of each written
+child, using the actual reduced domain under a binder. At a
+lambda with body zᵢ the introduction provides a typing of
+a reduct w of uᵢ and a sorting of its actual assignment, under
+the local binders. Remove them as explained below. The only
+remaining issue is how to follow a mark into the **stored**
+proof B:q for a lambda with body b:B. Inversion gives an R
+typing of a reduct of bθ at some C and an R sorting of C.
+One may not simply assert Bθ ↠ C in a multivalued table.
+
+Write b=λΔ.r, peeling all initial lambdas, and B=ΠΔ.L from
+the N proof.
+
+1. If r is a spine headed by a variable outside Z, every such
+   C is a reduct of Bθ. For the spine, the declaration is
+   available in reduced form. The original unreduced declaration
+   already has the products used at its successive arguments
+   by the **exact N** rules. Variable and application inversion
+   give the bound by substituting the actual reduced arguments
+   into the codomain reductions, as in §53. For the leading
+   lambdas use introduction inversion and compose the assignment
+   reductions. Apply induction directly to the stored proof.
+2. Otherwise r is a product, a sort, or one of Tᵢ,zᵢ. L is
+   a literal sort or Tᵢ. No mark can be in the proof of that
+   leaf. All marks in ΠΔ.L must be in its domains. Inversion
+   of the leading introductions shows that C still has those
+   product positions with domains reduced from the indicated
+   θ instances. Invert the sorting of C through the products
+   and apply induction to the corresponding domain proofs in
+   the store. This argument never compares the possible
+   terminal sorts.
+
+For the exact written claim, invert the typing of Eθ itself
+down the written path. The body of the marked lambda is uᵢ
+unchanged. The same extraction therefore works without a
+reduction in that input.
+
+**Removing the locals.** If w:U and U:s hold in an extension
+and w comes from the base, introduce λd:e.w there using
+(e,s,e). Remove the suffix from this weakened lambda by
+[Thin.drop](../formal/FrontierResearch/Thin.lean#L116-L131).
+Invert the resulting introduction and substitute e for d in
+the body and return sorting. Thus w has a sorted assignment
+in the base. It was unnecessary to assume that U omitted
+the locals. A reduct of the weakening of uᵢ comes from a
+reduct of uᵢ since reduction lifts back through renaming.
+
+For a variable-headed uᵢ all ordinary assignments of w are
+convertible to Aᵢ by variable generation, successive product
+comparison and ordinary reduction. Apply
+[SortPaths.joint](../formal/FrontierResearch/SortPaths.lean#L103-L106)
+to the recovered sorting and Aᵢ:e. Isolation gives e, proving
+(59). In particular there is no assumption of general uniqueness
+of types. For sufficiency only, a sorted assignment at e that
+is compatible with the indicated type was enough even for
+non-neutral inputs.
+
+### Every stored depth occurs
+
+Use one pair and put E₀(T,z)=τ(T,z) from (56). Given
+V(y)=Eⱼ(T,y), use fresh binders to form
+
+    Eⱼ₊₁(T,z) = Πh:(Πy:T.V(y)).Πr:(Πy:T.(e→V(y))→e).
+                    r z (λd:e.h z)
+    Cⱼ₊₁(T,z) = Πh:(Πy:T.V(y)).Πr:(Πy:T.V(y)→e).
+                    r z (h z) .                                   (61)
+
+These are N judgments at e. In both, h z has assignment V(z).
+The declarations use only V(y), with y local. In Eⱼ₊₁ the
+lambda forces a visit to V(z). In Cⱼ₊₁ no such visit occurs.
+Thus the only mark in Eⱼ is at stored depth j, and Cⱼ₊₁
+has none. This is true for arbitrary j by induction. In
+particular there is no fixed depth cutoff in this test.
+
+[The finite check](../experiments/overnight-identity-r2/lamstore.py)
+verifies the exact normal proof and the depths 0–4. It checks
+an instance with A=(λx:e.e) e and u=v e assigned I(e) e,
+so neither assignment reduces to the other. It also checks
+two rule outputs at the same product in the multivalued table
+of `arguments.py`. These are positive examples. A targeted
+Lean 4.33.1 stdin check importing `Thin` proved the single
+binder removal above for an arbitrary declaration, using
+only e:e and (e,s,e) for the input sort s. It returns a
+possibly different assignment and sort. It reported
+`propext` and `Quot.sound`. The classification is informal.
+
+## 57. How many inputs remove the obstruction
+
+Apply §56 to all predicates from (58). Write
+
+    P = ΠZ.e                  F = λZ.E .
+
+F is closed and normal. It has type P in R. Work with ordinary
+typings and handled inputs as in (55). Count the arguments
+one at a time, including type arguments. Let t range from 0
+to 2n. Write f for F applied to a list α of length t and S
+for its resulting assignment. Use the canonical suffix of P
+filled with the earlier arguments, or any ordinarily sorted
+convertible type.
+
+**Theorem.** F passes every operator test on handled inputs.
+At each prefix f handles S. For the additional conclusion
+
+    L((p:S),f) in the same R-valid Γ,                              (62)
+
+the following rule applies.
+
+* If every marked i satisfies 2i−1 ≤ t, (62) always holds.
+* If some marked i satisfies 2i−1 > t, requiring (62) universally
+  is equivalent to historical EP in Ω⁺ or ★ in the respective
+  sense. It suffices to require it just with α consisting of t
+  copies of e, in contexts v:W as in §55.
+
+Thus the threshold is zero for no marks, and otherwise 2i−1
+at the **last** marked pair. Already the type argument in
+that pair suffices. This is a conditional boundary. It does
+not say that there is a failure below the threshold. Even
+in the second case F is lower in C033.
+
+### The positive implication
+
+Use the residual form Q(α) of f. This is λ over the remaining
+parameters with the earlier ones filled in E. When t is odd,
+one remaining annotation is an already supplied A. Handling
+is invariant under conversion. To prove it here, after any
+request in Q(α) one can use a common further reduction of
+each supplied term in all copies. No application in E has
+a parameter as operator. For each completed pair repair u
+first, then choose A′:e in R below the requested A and
+the repaired assignment of u. This gives **exact** compatible
+images (reducing the assignment of u to A′). Repair a last
+unpaired A at e as well. Exact substitution in the generic
+proof of Q gives the desired response. The answer has type
+convertible to S. Successive ordinary product comparisons
+give precisely these possible inputs, with no input beyond
+2n. This proves the handling assertion, including after
+permitted renaming. As in §55 this gives lower membership.
+
+When t=2n, S=e and f has no lambda reduct by ordinary
+generation. Use the neutral input fact of §51 for (62).
+Otherwise put r=2n−t. Translate an expression m with free
+p:S by replacing each literal spine p c₁ … cⱼ, 0 ≤ j ≤ r,
+by
+
+    Q(α, Rα(c₁), … , Rα(cⱼ)) .
+
+Call the translation Rα. Treat longer spines structurally
+past r. Other clauses are structural, leaving old redexes
+at the root. Avoid capture of free variables of α.
+
+Here are the details needed when E contains many binders.
+Substitution of Q(α) for p reduces to Rα. Translating then
+substituting for another variable reduces to translating
+after that substitution, as in §55. Induct on syntax. At
+a spine keep the prefix and follow all argument reductions
+in the residual form. At an application newly exposing
+a partial spine, contract the corresponding first lambda
+in the residual form. This also proves monotonicity under
+reduction, using the substitution line at an old redex.
+These comparisons are raw. For ordinary m we have
+
+    d(Rα(m)) ↠ R_{dα}(d m) .                                      (63)
+
+At an old redex use the substitution comparison. At a spine
+through r, development enters each supplied term separately.
+Indeed no Tᵢ or zᵢ heads an application in the normal residual
+template. At an ordinary application outside these cases the
+translated operator cannot have newly become a lambda. A
+partial spine would have been included in the spine case,
+and an application past r is impossible by the literal
+return e. Develop the children and close any newly exposed
+prefix. This proves (63) by induction. No normality of α
+was used.
+
+Let Πp:S.b satisfy (44), using the canonical S. As in §55
+continue a request on b[Q(α)/p] to R_{dʲα}(dʲ b). Repair α
+below dʲα as in the handling proof, obtaining β with exact
+R inputs. Pass to Rβ by reduction. Request the corresponding
+change of S and dʲ b in the given product. Its R-sorted
+response has the form
+
+    Πp:S′.b′ .
+
+Only in the odd case can the declaration have changed. Its
+leading domain is then L below the repaired A*. We show that
+Rβ translates the body proof to **exactly** its translated
+assignment, in the translated later context.
+
+Induct on the R proof. For a literal spine through r invert
+its applications to p. At each type input the assignment
+must be exactly e. At a value input its assignment reduces
+from the corresponding type argument, or from L in the
+initial odd case. By the induction hypotheses on those
+inputs and monotonicity these same comparisons hold for
+their translations. Each remaining pair can use the fresh
+bound variables of Q. Thus all 2n parameters meet the
+compatible-input premise of §56 in the body of Q.
+
+All marked indices now meet even the written request (59).
+For completed marked pairs in β this is by the chosen exact
+images. For an unfilled value slot of the initial odd pair
+use its new bound variable at A*. If a translated argument
+has filled it instead, the recovered assignment reduces
+from the weakening of L. Continue this assignment to one
+with R sort e by handling of A, just as in §55. No later
+index is marked. Hence §56 sorts the instantiated E at e.
+Close the residual lambdas. Their domains have the required
+sortings from the translated type arguments, β and the
+generic binders. The resulting canonical suffix assignment
+reduces to the requested translated one by the spine
+inversion, including at bare p. On all other nodes use the
+structural clauses, the forward substitution comparison and
+monotonicity. The sort of b′ is preserved. This proves (62).
+
+### The other implication
+
+Fix any unstarted marked pair i. If the corresponding EP fails,
+take Γ=v:W and g,M,N as in §55, so that v e:N and λd:e.v e
+has no R typing. In particular **no reduct** of v e has an
+R-sorted assignment, since v e is normal and (e,s,e) would
+permit introduction.
+
+Fill the first t slots by e. Let S be the resulting normal
+suffix type and let Q be Q(α), now normal. In (57) replace P
+by S and replace the argument of r in J_p by
+
+    p c₁ … cᵣ
+
+where all entries are e except for j w and z e in pair i.
+This uses the generic z of (57), separate from the variables
+of Z. Each generic pair meets its declaration **exactly**.
+Thus the modified D_g is normal, and its product declaration
+is R-sorted at e. For its body calculation specialize the
+arguments j,w,z to g,i₀,v, writing i₀ for the identity of §1.
+The special pair becomes M,v e. Lower the domain M to N
+to accept v e. This gives the R typing D_g:S→e by the same
+two uses of h as in §55.
+
+There is a single reduction sequence from D_g Q to normal
+form. First supply Q, then consume the r arguments one at
+a time. All the generic inputs are normal and neutral in the
+sense of having no lambda reduct. At every prefix the residual
+template is normal and the only redex left, if any, is the
+next application. This uses the no-operator property of (58).
+Up to but **excluding** the step consuming the special value
+z e, the specialized residual operator still has an R typing
+by exact substitution of all inputs already consumed, using
+M:e if needed. The remaining inputs can be given by the same
+domain reduction as above. Thus the product itself has R sort
+e at every such state.
+
+From that step on, any R typing would force an R sorting of
+a reduct of the specialized return, by the l₁ argument of
+§55. That return has the form
+
+    (λZ′.E[earlier inputs]) e … e ,
+
+with Z′ the remaining **whole** pairs and with M,v e already
+supplied. The list may be empty. Any reduct still has this
+form with a shorter prefix of remaining binders and reductions
+in the inserted copies of M. Indeed all further arguments
+are e and neither a parameter nor the application v e can
+create a redex at a template head. Invert any remaining
+applications and lambdas. This gives an R typing of a reduct
+of E with pair i filled by M,v e and all others by e,e or
+by fresh variables at the remaining declarations. Those
+declarations are normal. The necessity in §56 now gives an
+R-sorted assignment of v e, impossible. Extra binders can
+be removed as in §56. In particular the final normal product
+has ordinary sort e by subject reduction and neither historical
+ending. Test 1 of §51 contradicts (62), using conversion
+between f and Q. Conversely EP implies (62) by ordinary
+substitution and reduction, as in §55.
+
+[The two-pair controls](../experiments/overnight-identity-r2/lamstore.py)
+put E₂ and C₁ of (61) on opposite sides of an arrow and swap
+their inputs. Only one index has a mark, at depth two. Each
+control checks the five individual steps and all six R
+sortings in a case where N=e. They do not test failure.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -9845,6 +10258,7 @@ python3.12 -B experiments/overnight-identity-r2/protected.py
 python3.12 -B experiments/overnight-identity-r2/projection.py
 python3.12 -B experiments/overnight-identity-r2/observe.py
 python3.12 -B experiments/overnight-identity-r2/predicate.py
+python3.12 -B experiments/overnight-identity-r2/lamstore.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
