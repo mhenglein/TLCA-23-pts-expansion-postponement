@@ -214,6 +214,13 @@ extends the predicate test to arbitrary ordinary E. A single
 normal function suffices to detect the relevant failures
 if EP fails.
 
+[§61](#61-which-indexed-identities-can-erase-the-hidden-loss)
+tests whether a family must retain its index in a hidden
+product. [§62](#62-a-fixed-closed-family-with-no-usable-product)
+gives a closed identity which can take only neutral inputs.
+The full obstruction still arises when it is used as an
+argument. No counterexample is known.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -10852,6 +10859,346 @@ the two steps. All endpoints succeed. The backward proof
 of absence of forbidden marks needs the hypothetical loss,
 which this control does not have.
 
+## 61. Which indexed identities can erase the hidden loss?
+
+A type family can remember its input without exposing a
+product. This matters to §7 even when a supplied identity
+returns its argument and **stops**. No use of that result as
+an operator is needed.
+
+As before take Ω⁺ or separately ★. In an R-valid Δ assume
+
+    Δ,X:e ⊢D A(X):e           ΠX:e.A(X) is cofinally sorted.
+    P_A = ΠX:e.A(X)→A(X)      i_A = λX:e.λz:A(X).z .
+
+The notation A(t) denotes substitution. Neither A nor t need
+have a normal form. Say the index persists if X occurs free in
+**every** reduct of A(X). Consider
+
+    L((p:P_A),i_A) in every R-valid extension Γ of Δ.              (71)
+
+Recall (44). The assertion concerns all ordinarily sorted
+bodies under p and all requests on their substituted instances.
+The required property of a hidden product Πp:P_A.b is cofinal
+R sorting. Ordinary subject reduction and isolation of e
+give an R:e response on A after any generic request. Thus
+P_A is cofinally sorted by joining the two copies, and i_A
+handles P_A by the same calculation. By (53), (71) tests
+application of **every handled function** to i_A.
+
+**Theorem.**
+
+1. If the index persists, (71) is equivalent to historical EP
+   in the indicated sense. A single hidden product in an
+   extension by one variable suffices if EP fails.
+2. If A(X) reduces to B without X, in each Γ the test in (71)
+   is equivalent to L((y:B→B),I(B)), where I(B)=λz:B.z.
+   This test always succeeds if B has no product reduct.
+
+In particular, for A(X) with no product reduct the answer to
+(71) is exactly **EP or an X-free reduct**. For a product
+B in part 2 the new test may still be hard, as at B=H by
+§54. No decision procedure for persistence is asserted.
+
+### A single specialized assignment
+
+Suppose EP fails. Use the closed g:G, ι:H, M=g ι ↠ N and
+h:D ⊢R c:e, a:D₀, D ↠ D₀, N=c[a/h] of §55. Choose a
+generic reduct A₀(X) with R sort e. Extend Δ by
+
+    v:V           V = (λh:D.e→A₀(c)) a .
+
+Here and below all binders are fresh. Exact substitution
+of c for X gives the R sorting inside V. Lower just D to D₀
+to accept a. Thus V has R sort e. Its first product on the
+weak-head path is e→A₀(N). Every R assignment of v e is
+below A₀(N), by variable inversion and [C068](../research/claims/C068.md#which-product-is-relevant).
+
+**No reduct of A₀(N) has an R typing**, even under further
+valid binders. Indeed N has ordinary type e, so no reduct
+of N can be a lambda by ordinary subject reduction, generation
+and confluence. In each reduct of A₀(N) we therefore have
+a reduct of A₀(X) with each occurrence of X filled by some
+reduct of N. Check a step inside a copy or project the step
+to the generic term. A projected contraction can erase or
+duplicate copies but cannot capture them. Persistence leaves
+at least one copy. An R typing of the whole would type that
+copy by subterm inversion. Since N is closed, so are its
+reducts. Remove the surrounding declarations by the
+strengthening for existence of a typing used in §13. This
+contradicts the choice of N. In particular λd:e.v e cannot
+have any R typing. This argument needs no fresh tag like
+those of §60.
+
+Use τ of (56), and l₁,l₂,m,b of (57) with ι for i. Write
+t=j w, u=z e. Put
+
+    J_p = Πj:G.Πw:H.Πz:(e→A(t)).Πr:(e→e). r τ(A(t),p t u)
+    D_g = λp:P_A.Πh:J_p.b               : P_A→e
+    m = λd:e.h g ι v l₁ e               b = h g ι v l₂ m .         (72)
+
+Here the term p t u is never applied. In particular the test
+at A(X)=X uses the very ι of #137 with two inputs, both
+variable-headed in the declaration, and no third input.
+
+To see that D_g handles the indicated type, first reduce all
+copies of A to A₀. This is allowed since handling is invariant
+under conversion of the subject. Given any further request,
+only these copies can change. For occurrences A₀(t), the
+argument j w is normal and cannot become a lambda, so the
+changes project to reductions of A₀(X). Join the finitely many
+generic changes and continue to a common R:e response A₁(X).
+Write P₁ for the corresponding product. The generic declaration
+has R sort e by exact substitution and application, since
+z e has precisely type A₁(j w). In the **specialized**
+return we need an R sorting of
+
+    τ(A₁(M),p M (v e))                 under p:P₁ .
+
+Indeed M has R sort e, hence so does A₁(M). Lower just the
+domain of p M to A₁(N), and lower the assignment A₀(N)
+of v e to A₁(N). The application still returns A₁(M)
+exactly. Consequently the displayed τ has R sort e.
+Likewise h g ι accepts v by joining at e→A₁(N). Its calls
+using l₁ and l₂ now give m and b with the typings in §55,
+using this τ as the specialized return. Thus D_g has a
+response at P₁→e. The same calculation works before the
+last contraction of the identity, with i_A or its first
+partial application in place of p or p t, after aligning
+the annotations. In particular (72) is an ordinary typing,
+also before any reductions, by direct ordinary formation
+and application with conversion.
+
+Request a reduct of D_g i_A by performing the three displayed
+substitutions. Only τ(A(t),u) remains at the argument of r.
+Any further change is inside the two written A(t). If there
+is any R typing, follow the variable h through b and m as
+in §55. Every assignment to the body of m reduces from
+
+    τ(A(M), v e) .
+
+The changes in the return copy of A(t) specialize to
+reductions of A(M). Changes in the earlier copy only affect
+the domain for v. The first product through l₁ is again
+e→τ(A(M),v e), with the return copy possibly already reduced.
+Inversion at m thus sorts a reduct of this τ. Its lambda
+λd:e.v e is normal and remains present in every reduct.
+Inversion contradicts the previous paragraph on v. The
+requested product has ordinary sort e by subject reduction,
+so both historical endings require R sort e. This contradicts
+(71) by (53). The hidden product itself can be taken to be
+Πp:P_A.Πh:J_p.b, cofinally sorted by the same alignment.
+The converse follows from EP by ordinary substitution and
+subject reduction as in §55.
+
+### Discarding an index
+
+If A(X) ↠ B without X, cofinal sorting of B at e already
+holds in Γ. Weaken the hypothesis, request the reduct B
+and any of its reducts, then remove X by substitution of e.
+Put T=B→B. We may replace P_A by e→T and i_A by
+λX:e.I(B), by conversion in (44). Necessity of the test
+at I(B) follows by (55) with the handled input e.
+
+For the converse let Πp:(e→T).b meet the cofinal premise.
+We show cofinal sorting of
+
+    Πy:T.b[(λX:e.y)/p] .
+
+After a request on T and the body, choose an R-sorted T′
+below the requested domain. In Γ,y:T′ weaken the original
+premise on p. The normal term λX:e.y has type e→T′ in R
+and satisfies Ready in [C087](../research/claims/C087.md).
+Hence the new body has a sorted response, even after the
+specified request. Form the product using the mixed rules
+(T′ can be chosen of sort e). Apply (44) at I(B). This proves
+the converse. The same argument works for any f:T in place
+of I(B) when T has cofinal R sort e.
+
+### An identity at a type with no product reduct
+
+Here are details for the last assertion, since §47 took
+n ≥ 1. Let B have cofinal R sort e and no product reduct.
+Use (44) under y:B→B. Translate a term by replacing bare y
+by I(C) for a chosen reduct C of B and each literal y u
+by the translation of u. Elsewhere act structurally. This
+is the empty input list in (36). The three forward reductions
+there still hold. A newly exposed y u may take one extra
+contraction. For (37) develop C along with the other syntax.
+The only possible new lambda in operator position outside a
+literal y u would come from (y u) v. This pattern is impossible
+in the ordinary body or any reduct by ordinary generation,
+since every assignment of y u is convertible to B. Thus
+the request calculation of §47 takes any requested instance
+further to the translation of a generic reduct, using a
+corresponding reduct of B.
+
+Continue the latter reduct to C with R sort e. Request C→C
+and that generic reduct in the original product. Its sorted
+response uses a declaration y:C₁→C₂ with C ↠ C₁,C₂. Use
+(36) to follow the further generic reduction. Now translate
+the R proof of the response, with I(C) for y. At bare y
+lower the assignment C→C to C₁→C₂. At y u the translated
+argument has an assignment convertible to B. Join this
+assignment to B, then continue the join to an R-sorted Y
+by cofinality of B. The join is a reduct of the weakened B
+and thus uses no younger variables. Lower the assignment
+to Y. This is exactly the endpoint permitted by
+[C031](../research/claims/C031.md#2-keeping-the-new-declaration-available)
+for the expected C₂. In particular it cannot expose a product.
+The rest of the induction is the no-product proof of §47
+with this one clause changed. Variables use the translated declarations,
+applications join domains and project the function endpoint,
+and introductions recover the required sort of the body
+assignment before moving its endpoint outside the binder.
+The conclusion at a literal sort is exact. This proves (44).
+
+### Checks
+
+[The controls](../experiments/overnight-identity-r2/closedhead.py)
+use the normal g of §55 with N=I(e) e, and V=(λs:e.e→A(s)) N. They check the inferred specialized assignments
+in (72) and R sort e on all four states for A(X)=X, all
+four for A(X)=c X with a fresh c:e→e, and all 52 for
+A(X)=(λu:e.e) X. In each case v e cannot obtain the exact
+initial A(M) by reducing its assignment. These N **do** have
+sorted futures, so even the last product succeeds.
+
+## 62. A fixed closed family with no usable product
+
+For A(X)=c X the parameter c:e→e is external. We can
+also take A(X)=K X for a **closed** K. This gives an
+instance of §61 in which every handled supply works for
+every nonempty prefix, even as a later input. The question
+at the empty prefix still has exactly the strength of EP.
+
+### The closed operator
+
+Use the construction and notation of [C018](../research/claims/C018.md#a-loop-with-a-visible-identity),
+with its credit to the looping construction there. Change
+the result of Δ from e to Q=e→e and omit the step F.
+
+    δ    = λx:U.E x → Q
+    h₀   = λx:U.λy:σ x δ.λc:E x.c δ y (S c)
+    c₀   = λp:P U.λh:J p.h Ω h⁺
+    cᵢ₊₁ = S cᵢ               hᵢ₊₁ = hᵢ⁺
+    Kᵢ   = cᵢ δ hᵢ (S cᵢ)     K = K₀ .
+
+Here Ω denotes the term of C018. The definitions of P, σ,
+J, E, S and the superscript + are unchanged. In particular
+P U is the type of predicates on U. The same domain joins
+give c₀:J₀ where J₀=Πp:P U.J p → p Ω, and c δ y
+in h₀ has assignment δ (d x) reducing to E (d x)→Q.
+The argument S c fits as before. The body now returns Q
+directly, so h₀ still fits J δ. Finally c₀ δ h₀ has
+assignment δ Ω reducing to E Ω→Q and S c₀ fits E Ω.
+Thus K:Q in R. The graph of §2 on the ordinary proof
+in [the script](../experiments/overnight-identity-r2/closedhead.py)
+has 8,801 nodes, 394 stores, no exemptions and rank two.
+Hence **every reduct of K** has R type Q, since Q is normal.
+The computation uses only e:e and (e,e,e) and lifts unchanged
+to Ω⁺.
+
+There is no lambda reduct of K. With ⇀ denoting one
+weak-head step, induction on i gives, for all inputs,
+
+    cᵢ p h    ⇀ⁱ⁺² h Ω h⁺
+    hᵢ x y c  ⇀ⁱ⁺³ c δ y (S c) .
+
+At zero contract the displayed binders. At the next stage
+the first step of S supplies p⁺ and that of the other
+operator supplies d x. The previous results ignore these
+two inputs. Lifting the first path past S cᵢ and using
+the second gives exactly 2i+5 steps from Kᵢ to Kᵢ₊₁.
+The paths therefore concatenate to an infinite deterministic
+weak-head evaluation.
+
+For clarity, if a term has a lambda reduct this evaluation
+must reach a lambda. Use the proof of
+[WeakHead.standard](../formal/FrontierResearch/WeakHead.lean#L28-L104).
+The simulation is unchanged. A term reducing to a lambda
+simulates that lambda by reflexivity and closure under
+parallel reduction on the right. Induct on this finite
+simulation. Only the lambda constructor (already at a
+lambda) and the prefix head step are possible. This proves
+the stated variant without a normalization hypothesis.
+Consequently **every** reduct of K t is K′ t′ with K ↠ K′
+and t ↠ t′. No such reduct is a product, sort or lambda.
+Nor can K have a normal form. Any such form would be a
+closed ordinary term of product type. It must be a lambda
+by generation, since sorts and products only have sort
+assignments up to conversion, and a normal application
+would need a free head variable. Hence K t cannot have a
+normal form either.
+
+### Every nonempty prefix succeeds
+
+Put
+
+    P* = ΠX:e.K X → K X       i* = λX:e.λz:K X.z .
+
+Work in any R-valid Γ. K X has cofinal R sort e, even
+after filling X with any handled t:e, by §51 since t
+cannot have a lambda reduct. The generic index persists.
+Thus the universal L test at i* is equivalent to historical
+EP by §61. Nevertheless the following hold unconditionally.
+
+* All ordinary argument lists have length at most two, and
+  **all their arguments are neutral**. Product comparison
+  gives domains convertible to e and K t. Neither can expose
+  a product, so generation and ordinary subject reduction
+  exclude every lambda reduct of an argument.
+* Every handled term at P* handles every handled argument
+  list by §51. This includes i*. For any nonempty such
+  list α, i* α also passes L at its final type. After
+  one input it reduces to I(K t), covered by §61. After
+  two the result is neutral and handles its type. Apply
+  §51 on a neutral input, or (53), to get L. These facts
+  are invariant under changing the assigned types by
+  conversion in the ordinary tests.
+* For legal triples with type convertible to P*, membership
+  in the lower class of [C033](../research/claims/C033.md#2-two-classes-of-arguments),
+  membership in the upper class and handling all coincide.
+  Upper implies handling by the empty test in Γ. For the
+  converse, handling transports along any allowed renaming.
+  A reduction of the renamed term lifts to the same
+  contraction before renaming, even if two variables have
+  the same image. Rename the R response and assignment
+  reduction. All upper arguments handle their types, so
+  the previous calculation gives the lower test at every
+  such renaming and every convertible ending type.
+* Even at P*→e the two C033 classes coincide. The only
+  possible argument has type convertible to P*, where
+  they coincide in every target context. Thus the defining
+  tests against the two classes are identical. If EP
+  fails, the handled D_g in (72) for this K belongs to
+  **neither** class, since it already fails against the
+  lower i*. Neither endpoint of this particular failure
+  can be incident to a C033 arrow. This does not exclude
+  the odd walk forced elsewhere by C033.
+
+The issue in §7 therefore survives even when ultimate
+function output, non-neutral inputs and differences between
+the two argument classes at these types are all excluded.
+In (72) the missing sort is needed for m under h. The
+extension v:V is R-valid but V is **not** cofinally sorted
+in this conditional construction. One cannot close over v
+and retain handling by simple abstraction.
+
+### Checks and scope
+
+The script checks the first three paths of lengths 5, 7
+and 9, and the finite graph on the initial proof. The
+unbounded path assertion uses the induction above. For a
+separate check I asked on stdin whether K itself has the
+exact R type Q. In Lean 4.33.1 using
+[the earlier imports](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3),
+`Certify.sound` at fuel 28 with the three displayed
+changes succeeded by definitional equality on the check,
+with `propext` and `Quot.sound`. This tests the initial
+typing in ★ only. The path proof, graph argument,
+comparison of classes and conditional equivalences are
+informal. No loss of a typing has been exhibited.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -10890,6 +11237,7 @@ python3.12 -B experiments/overnight-identity-r2/predicate.py
 python3.12 -B experiments/overnight-identity-r2/lamstore.py
 python3.12 -B experiments/overnight-identity-r2/discard.py
 python3.12 -B experiments/overnight-identity-r2/tags.py
+python3.12 -B experiments/overnight-identity-r2/closedhead.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
