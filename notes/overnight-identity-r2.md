@@ -235,6 +235,13 @@ a lambda. [§67](#67-what-the-two-closed-identity-tests-decide)
 shows exactly which joint recovery question the closed versions
 of the two specific indexed identity tests decide.
 
+[§68](#68-which-variables-must-a-surviving-identity-call-use)
+gives two ways to remove an identity under binders without J.
+[§69](#69-transport-through-the-stored-sortings) follows the
+change through a hidden assignment. [§70](#70-the-two-inputs-after-arbitrary-requests)
+gives a necessary condition on any failing normal g of #137
+and an open test where just one use misses the new condition.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -12115,6 +12122,484 @@ its declaration. All have R sort e. These positive controls
 do not exhibit a loss. The results of §§66–67 are
 ordinary arguments only.
 
+## 68. Which variables must a surviving identity call use?
+
+Return to §7. A new contraction under a binder was the
+obstruction at the end of §64. Here is an **unconditional**
+way to perform such contractions in the identity test. It
+applies even if a later application will substitute for
+the binder in a stored type. In particular we need neither
+J nor Six. We give the argument first for selected calls,
+then for arbitrary requests under the condition of §70.
+
+Use any table with e:e and both mixed rules, including
+non-functional ones. Take R-valid Γ, and put
+
+    Δ = Γ,p:P       A(X)=X  or  A(X)=K₀ X
+    P = ΠX:e.A(X)→A(X)         i = λX:e.λz:A(X).z .
+
+In the second choice K₀ is any reduct of K from §62.
+Thus i has R type P. In the first choice i is exactly ι
+of #137. Call binders **inside the subject** local. In
+particular p is outside these binders. Older variables
+mean the variables of Γ.
+
+### Selected calls
+
+Start with an ordinary Δ ⊢D m:T which handles T in Δ.
+Independently choose calls in m for the following changes,
+including in annotations. Unselected occurrences just get
+ordinary substitution of i for p.
+
+    p D          becomes    λz:A(D′).z
+    p D u        becomes    u′ .                                  (82)
+
+Primes apply the same instructions inside the retained
+argument. In the second line D and the partial call are
+discarded. These changes are genuine reductions after
+substitution. Do not select any *new* call that these
+instructions may expose.
+
+At each selected second line require that A(D) have
+**no product reduct in the generic syntax**, with p
+and all locals still variables. Also require **either**
+
+* D has a reduct using only older variables, or
+* u has a reduct using no locals. It may still use p.
+
+Free variables are meant in both conditions, at the
+position of the call. A term convertible to one with the
+stated restriction has such a reduct by confluence.
+There is no condition on the first line. Calls can be
+nested to arbitrary depth.
+
+**Theorem.** Some reduct of the result of (82) has an R
+assignment convertible to T[i/p] in Γ. A literal sort is
+recovered exactly. If after every request in Δ on m the
+reply can be chosen with an R assignment itself of R sort q,
+the new reply can also be chosen with an assignment of
+that very sort. Only the initial ordinary judgment and
+the indicated handling in the fixed Δ are required. The
+context after the substitution is exactly Γ.
+
+The no-product test concerns the old type. In the first
+family it can become a product after substituting i. In
+the second family the no-product test is automatic. Thus
+for the second family the uncovered calls have both a
+value which cannot get rid of its locals and an index
+which cannot get rid of p and the locals together.
+
+### What can be moved out of a binder?
+
+We need an observation slightly stronger than the instance
+of (78) obtained by closing and weakening back. In any
+specification and for arbitrary raw σ,
+
+    Θ ⊢D a:C     Θ ⊢D a:B     Cσ ≡ B     imply C ≡ B .             (83)
+
+Use the comparison of §65. If C and B convert to sorts,
+the former sort is unchanged by σ so they must agree.
+If they convert to compared products, their domains
+already agree. Product injectivity gives the hypothesis
+on the codomains with lifted σ. Induct there. This proof
+on the [comparison](../formal/FrontierResearch/SortPaths.lean#L23-L85)
+also passed a Lean 4.33.1 stdin test as `unchanged`, with
+only `propext` and `Quot.sound` in its axiom report.
+
+Suppose the second condition on u holds at a generic
+call in Δ,Σ. By ordinary inversion u has type A(D) there
+and D has type e. Reduce u to an expression independent
+of Σ. Close the Σ variables in order by c of §65 over Δ,
+then weaken back. The expression stays unchanged. By (83)
+A(D) converts to A(D₀), with D₀ the closed instance of D
+over Δ. In the second family every reduct of K₀ D keeps
+that outer application. Hence agreement of the two types
+implies D ≡ D₀ also in this case. We can reduce D as well
+as u to use no locals. Both reductions can be performed
+simultaneously. Their results have the ordinary typings
+
+    Δ ⊢D D₁:e                 Δ ⊢D v:A(D₁) .                     (84)
+
+For instance, obtain these by the same ordinary closure,
+subject reduction and conversion. This step would be
+unsafe if we simply assumed uniqueness of all assignments.
+
+### When a failed argument has to disappear
+
+Carry the selections as labels on syntax. Under generic
+reduction copy, move and erase labels with their occurrences.
+In particular a selected full p D u cannot itself be a
+beta redex since p is a variable. Internal steps change
+the two arguments. Substitution through a local binder
+preserves the restrictions, using the same outer reducts.
+A beta contraction may create a new p call. It gets no
+new label. Projecting any generic reduction after (82)
+gives a reduction to the result of the transported selections.
+Check the root step by substitution. The selected rules
+commute with substitution for a local when labels are
+transported, and changes in a discarded field do nothing.
+This assertion involves no R typing.
+
+First prepare the whole marked subject **from the inside
+out**, making the independence literal. At selections
+using the first condition reduce D into Γ. At those
+using the second reduce D and u into Δ as in (84).
+Previously prepared selections still meet these conditions
+after copying, substitution for locals and further reduction.
+Use confluence to continue any already changed argument
+to the required independent reduct or a reduct thereof.
+There are only finitely many original constructors to
+process. No new label needs preparation. This first step
+may enlarge the term.
+
+Now induct on the size of the **prepared** term. Go
+through first-kind selections into u, and stop at each
+second-kind selection. Ignore all discarded indices.
+The argument fields to be tested are disjoint. Write D₁
+for the prepared index. The tests are as follows.
+
+1. For a choice in Γ ask that D₁ handle e in Γ.
+2. For (84) ask that D₁ and v handle e and A(D₁)
+   respectively in Δ.
+
+If one test fails, request a further reduct of its
+offending argument with no compatible R reply. Make all
+such requests simultaneously in these disjoint fields.
+Take a generic R response on m, with a sorted assignment
+too if promised. **No copy of any failed
+selection can remain in this response.** In an R proof
+of a surviving occurrence, variable inversion on p forces
+the index at exactly e and the second input at an assignment
+convertible to A of that index. All variables omitted by
+the failing argument can be removed. Close the extra local
+telescope by exact R substitutions from §65 and, in test 1,
+supply i for p. A reduct independent of those binders stays
+unchanged. This would be the forbidden reply. This reasoning
+works even when the occurrence was copied into an annotation.
+It does not infer recovery of an input just from a proof of
+an enclosing redex.
+
+For the remaining choices of the first kind, B=A(D₁)
+handles e in Γ. For each successful (84),
+B=A(D₁) handles e in Δ.
+For the K₀ case use §51 on a neutral argument of type e
+and the typing of every reduct of K₀. In this latter case v
+has the **stronger** responses with assignments of R sort e.
+Indeed join a compatible assignment with B. Ask B for
+an R:e reply below the join and lower the assignment
+to that reply.
+
+For each surviving choice (84), use the stronger assertion
+recursively on v and its inner selections. Use v **before**
+the generic response on m. It is a proper prepared subterm,
+read in Δ. We get w:U and U:e in R in Γ, with U ≡ B[i/p],
+and w below the selected translation of v. This choice
+serves every surviving copy. The term w may differ from
+what a reduction *inside* such a copy would have given.
+
+Treat these second-kind selections as indivisible in the
+projection of the generic response. Replace each by w
+and ignore internal steps. This is sound for the desired
+path. First continue the selected translation of the
+prepared subject at each successful second-kind selection
+to w. For a failed selection follow the original projection
+until it disappears. Steps outside a replacement still
+project, since w uses only older variables and its source
+has head p. Failed copies cannot be moved into a successful
+second-kind selection since its two fields no longer use
+locals. The first kind still projects its second argument
+recursively. This gives the required reduction of the
+subject to the expression used below. Its R typing remains
+to be proved.
+
+## 69. Transport through the stored sortings
+
+Here is the R proof needed in §68. We use the idea of
+[C031](../research/claims/C031.md#2-keeping-the-new-declaration-available)
+on the last field of an assignment. The new point is
+that different occurrences with identical old syntax
+may have **different selections**, even in the two
+premises of one application.
+
+For every remaining full selection we have a fixed type
+B in Δ with D sort e and no product reduct. It converts
+to A of its current index. At a selection of the first
+kind B is in Γ and handles e there. At one of the second
+kind we have the fixed R witness w:U, U:e in Γ.
+Write Φ for the current projection. In particular for
+a second-kind selection it gives w, and neither w nor U
+uses a local. Every projected expression converts to its
+unselected instance at i. A transported second-kind
+selection still satisfies this assertion after any
+internal steps, since the old value with i supplied still
+converts to w. These properties are stable under
+substitution for any local.
+
+Consider an R proof in Δ with further local declarations.
+Mark the subject and the local declarations, projecting
+the latter to a valid extension of Γ. We allow **any**
+such marking with the stated data. The R proof supplies
+an R typing of the projected subject with one of the
+following assignments, writing V for the old assignment.
+
+* Φ(V) for **some** induced selections on V.
+* For V=ΠY.L where L ≡ B, an assignment ΠΦ(Y).U with
+  Γ ⊢R U:e and U ≡ B[i/p]. Here the telescope Y may
+  be empty, and B is weakened under all the extra binders.
+
+Both answers convert to V[i/p]. For the second answer, if
+B reduces to a sort s, always take U=s. Indeed every proposed
+U converts to s and hence reduces to it. The old D typing
+B:e supplies the axiom s:e by subject reduction. Thus at
+any literal assignment the sort is exact.
+
+Use local trees as in §59. In the induction, reduction of an
+assignment transports its labels like ordinary reduction
+in §68, now with the second-kind replacements fixed.
+In the second answer reduce the projected domains as needed.
+The terminal L can change but cannot become a product.
+Keep U. This handles all final reductions.
+
+### Selected applications
+
+At p D project the argument proof at e. Inversion of both
+the application and lookup of p gives this exact sort.
+Thus A(Φ(D)) has R sort e, so the new identity has the
+exact product with this domain twice. Every old assignment
+reduces from A(D)→A(D) by variable inversion. Carry both
+copies of the argument selections along this reduction.
+This gives the first answer, including when the two fields
+are reduced differently.
+
+At p D u, every old assignment reduces from A(D). For
+the second kind use w:U directly and the second answer.
+For the first kind project the argument proof of u.
+Its new assignment converts to B, by inversion on p and
+the induction. Join with B and ask for a further R:e
+response on B in Γ. The join is a reduct of a weakening
+of B, hence itself a weakening. Use the response as U
+and lower the new assignment to it. This is the second
+answer independent of the locals, even when the argument
+itself uses them. If B reaches a sort follow the convention
+above. In these cases invert applications before the last
+assignment reductions. The required child proofs have
+smaller height.
+
+### Ordinary rules
+
+Variables use the marked declarations, with i at P for p.
+Axioms and products keep the chosen sorts, extending at
+the projected annotation. On a nonselected application,
+the projected operator still has a product assignment.
+For the second answer this uses precisely the exclusion
+of a product at L. Thus the domain comes from a marking
+of the old one. Join it with the assignment obtained
+for the operand. These two markings need not agree.
+Lower only the domain on the operator. The return
+receives the *written* projected operand and thereby
+inherits its selections. In the second answer U is
+independent of the argument. This gives the induction
+conclusion by literal substitution with labels.
+
+At a lambda first project the domain sorting and enter
+at the projected annotation. For an unchanged form of the
+body assignment use its induced selections on the old
+codomain sorting proof, obtaining the very sorting required
+for introduction. For the second answer the old codomain
+was ΠY.L. Project the successive domain sortings in its
+formation proof, with the markings just obtained for Y.
+To use the very same formation rules it remains to give
+U the original sort q of L.
+
+In the generic context L ≡ B, with L:q and B:e in D.
+If B has a sort reduct s, then s:q follows by confluence
+and ordinary subject reduction. Use that axiom at U=s.
+Otherwise q=e. Indeed a common reduct has both sorts.
+By [the two-sort lemma](../research/claims/C031.md#1-two-sorts-reveal-the-subject)
+distinct sorts would force a sort or product reduct,
+both excluded. Thus weakening U:e suffices. Rebuild
+the products with their original rules and introduce
+the lambda. This prepends just one field to the second
+answer. In particular no functionality or isolation of
+e is being used.
+
+All calls to induction here are on proper subproofs of
+the old local tree, including the formation premises
+at introduction. For the stronger conclusion of §68
+apply the same argument also to the supplied sorting
+of the final assignment. In the second case repeat
+the calculation for ΠY.L just given. This completes
+the projection and the induction of §68.
+
+The proof does not move arbitrary R proofs between two
+convertible contexts. A selection in a declaration can
+first affect a lambda **in a proof of formation**. Its
+label travels there by lookup, substitution in an assigned
+type and reduction. Each such step was needed above.
+
+## 70. The two inputs after arbitrary requests
+
+Keep the families, Γ and Δ of §68. At first take K₀=K
+when using the second family. Write d for a complete
+development. Suppose that m:T is ordinary over Δ.
+Assume the following joint response **only on p and m**,
+keeping Γ fixed. After any reductions of P and m we can
+continue to P′ of some R sort and m′ with an R assignment
+convertible to T in Γ,p:P′.
+
+For arbitrarily large n suppose dⁿm has a further generic
+reduct b on which we can make all selections (82) meeting
+the two restrictions of §68. Take full applications before
+their partial prefixes and ignore discarded fields.
+For the first family also require
+
+    no (p D u) a occurs anywhere in dʲm, for any j≥0 .             (85)
+
+Here p is the free variable, not a shadowing binder. It
+suffices to have the no-product test at every full call
+in those iterates, by ordinary generation. In the second
+family (85) holds automatically since K₀ D never exposes
+a product.
+
+**Theorem.** Then m[i/p] handles T[i/p] in Γ. In particular
+this applies to a hidden product Πp:P.m cofinally sorted
+in Γ with ordinary m:e. In that instance the product
+responses give the required joint premise in Ω⁺ or ★.
+Indeed inversion and ordinary reduction give the second
+sort e by isolation. For general tables here require the
+indicated response at e itself. There is no condition
+on a sorted assignment in the conclusion of this theorem.
+
+### Projecting a reduction request
+
+For the second family use Kⱼ=dʲK and let Pⱼ,iⱼ be the
+corresponding product and identity. For the first family
+keep P,i unchanged. Let Hⱼ be (82) with all literal
+applications selected using that family at j. This is
+a raw operation, applied also where the tests on the
+two arguments are not known to hold.
+
+Three facts give the required direction of reduction.
+
+1. Substitution for a local after Hⱼ reduces to Hⱼ of
+   the substitution. The old selections persist and new
+   ones can be contracted. If a partial p call receives
+   a further argument it takes one identity step.
+2. Hⱼ maps generic reduction to reduction. For beta use
+   1. Changes in the discarded D of a full call need no
+   step. Inside a partial call use congruence in the
+   domain of its identity.
+3. At M=dʲm one has d(Hⱼ M) ↠ Hⱼ₊₁(d M). Use structural
+   induction including annotations. At a bare p develop
+   iⱼ. At a partial call develop its new domain. For
+   Kⱼ the outer application in Kⱼ Hⱼ(D) cannot contract.
+   At a full call use induction just on u. At an old root
+   redex use 1 after developing both parts. At any other
+   application the translated operator cannot be a new
+   literal lambda. The cases p and p D were already
+   treated and the remaining p D u case is (85). Thus
+   development acts on the two children. Finish any newly
+   exposed p calls after their development.
+
+An arbitrary request on m[i/p] joins with H₀ m.
+Continue to a sufficiently late development of H₀ m as
+in [§47](#47-supplying-a-list-of-neutral-arguments).
+Complete development preserves multistep reduction.
+Thus 3 takes the request further to Hₙ(dⁿm) for any
+sufficiently large n. By 2 reach Hₙ(b) at a chosen
+successful n.
+
+The generic b has the ordinary typing in Γ,p:Pₙ by
+ordinary context conversion. It handles T **at this
+fixed declaration**. In fact ask the joint premise at
+Pₙ and any requested reduct of b. Lift the answer back
+by assigning p its further declaration using reduction.
+Pₙ has R sort e since Kₙ has its exact R typing. The
+tests in §68 still hold with Kₙ in place of K. Apply
+that theorem to b. This gives the required R answer
+below Hₙ(b), since iₙ ≡ i. No assumption is made about
+the selections which might become possible in that
+last generic R answer.
+
+### The threshold for a full loss
+
+For a normal generic m in the first family it is enough
+to check m itself. In particular if g=λp:H.m is one of
+the closed normal candidates of #137 with ⊢R g:G,
+the only older context is empty. Inversion gives the
+required ordinary assignment m:e and handling there.
+Every failure to handle g ι must have a full call in
+m with at least one of the following properties.
+
+* D can expose a product.
+* D has a free occurrence of p or of a local, **and**
+  u has a free occurrence of a local.
+
+Indeed in normal syntax the two independence tests use
+just free occurrences. No full call could have a third
+argument without the first property. For a nonnormal
+generic m, take the contrapositive of the theorem with
+(85). Beyond some n **every** further generic reduct of
+dⁿm fails at a full call, with the independence tests now
+on all reducts of the arguments. The offending call can
+vary with the reduct.
+
+For the hidden product test over arbitrary R-valid Γ
+neither alternative can simply be ignored. The case of
+a product is familiar from p G g p. And **one** call
+of the second kind in an otherwise successful check is
+already enough to test all of historical EP. In (72)
+take A(X)=X. In the generic product body there is just
+p (j w) (z e). The head j is a variable, so j w cannot
+reduce to a product. The index and the input retain
+their indicated locals. There is no third argument.
+All other syntax in this generic body is normal. The
+hidden product meets the response hypothesis of this
+section. The failure construction of §61 uses exactly
+this shape. The same argument at K X applies to every
+generic reduct since only K can change. Conversely EP
+gives handling in both cases by ordinary typing and
+subject reduction. This sharpness is for the open
+contexts of §61. It does not convert (80) into an
+equivalence with EP.
+
+### Checks
+
+[The finite controls](../experiments/overnight-identity-r2/scope.py)
+use ι. The first one takes
+
+    D(z) = (λj:e.e) z           C(z) = p D(z) z
+    h : Πz:e.Πr:e→e.r C(z)
+    Πh:(Πz:e.Πr:e→e.r C(z)). h e l₂ (λd:e.h e l₁ e) .
+
+The changed return C(e) is read at the introduction of
+the unused d. The script checks the first product there
+before and after, and all five reducts including the
+start after supplying ι. The value uses z but its index
+can discard z.
+
+For a nested example take v:ΠL:e.L, r=p e e,
+
+    Πz:e.τ(r,p ((λj:e.r) z) ((λj:e.v r) z)) .
+
+The value can discard z. The index retains p in the
+generic syntax. The open and specialized graphs have
+4 and 234 terms respectively, all with R sort e. With
+r=p e (e→e) the separate test τ(r,p r (v r)) has a
+non-product generic index whose instance **does** reach
+a product. Its 63 specialized terms also pass. Additional
+tests cover duplication, a fresh full call after a partial
+call, earlier variables in the index, the excluded double
+dependence and two different sorts of the same assignment
+in the non-functional table of §52.
+
+To test 3 without (85) take g=λq:H.e and M=p G g p.
+Then d(H₀ M)=e, whereas H₁(d M)=g ι. The first cannot
+reduce to the second. This refutes that inequality without
+its stated restriction. The example has R sort e after
+specialization. No loss or counterexample to historical
+EP is claimed.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -12157,6 +12642,7 @@ python3.12 -B experiments/overnight-identity-r2/closedhead.py
 python3.12 -B experiments/overnight-identity-r2/nestedjoint.py
 python3.12 -B experiments/overnight-identity-r2/closecontext.py
 python3.12 -B experiments/overnight-identity-r2/closedtests.py
+python3.12 -B experiments/overnight-identity-r2/scope.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
