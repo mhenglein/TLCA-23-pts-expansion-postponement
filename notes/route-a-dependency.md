@@ -41,7 +41,9 @@ Extend P to Q with fresh 1,2,3. Add just the axioms e:1 and 1:3. Keep all old pr
 | 2,3 | absent |
 | all other new pairs, including 3,3 | e |
 
-Let Q⁺ fill {2,3} with e. Replace each fresh sort in a derivation by e, fixing old syntax. The new axioms become e:e. Each new product rule maps to one of P's mixed rules. This map preserves substitution and reduction. It adds no axioms to either table. The new sorts 2 and 3 are terminal (no outgoing axioms). Over ★ this gives a symmetric four-sort table with a single missing pair. In general old gaps remain.
+Let Q⁺ fill {2,3} with e. The new sorts 2 and 3 are terminal (no outgoing axioms). Over ★ this gives a symmetric four-sort table with a single missing pair. In general old gaps remain.
+
+**Projection.** Replace each fresh sort by e, fixing old syntax. This is a map on proofs and adds no axioms. For **arbitrary** Γ ⊢R m:V in Q or Q⁺, project Γ, m and V together. Induct on the derivation. Each new axiom becomes e:e and each new product rule becomes a mixed rule of P. Lookup and weakening use the mapped declarations. Products and lambdas keep both mapped premises. The map commutes with capture-free substitution by structural induction, so application gives exactly the mapped result. For type reduction, the same substitution law maps each β step to a β step. This covers fresh intermediate assignments even when m is old and V is fresh.
 
     h : Πp:(Y→e).Πu:Y.1→p u           M(v) = λd:1.h F v
     T = 1→1→e→b[j]                    U(v) = 1→1→F v
@@ -54,7 +56,11 @@ The context is fixed and normal. Its declaration has R sort e. For v = j or i th
 2. Some reduct of b[i] has an R sort in P.
 3. M(i):T admits a historical ending.
 
-For (1) ⇒ (2), inversion at the lambda requires sorting 1→(1→Z) where F i ↠ Z. Indeed the only head is h, its application assignments reduce from its instantiated codomains, and reducing F earlier only reduces the instance. No change of its assignment can remove a product binder. Since 1 has only sort 3, the inner product must have a sort other than 2. The table then forces Z:3. An application cannot have a terminal sort as its type by [ordinary correctness for applications](../research/claims/C019.md#1-applications). The closed Z uses old syntax only. No old literal has axiom output 3. A lambda requires a product type. So Z is a product. Every product reduct of F i lies below e→b[i], since the root must contract and earlier internal steps are reproduced by substitution. Project the proof to P, remove unused h,d by [strengthening](../research/claims/C027.md), invert this product and remove the unused arrow binder. This gives (2).
+For (1) ⇒ (2), inversion at the lambda requires sorting 1→(1→Z) where F i ↠ Z. In the fixed context, the body of any reduct is h F′ i with F ↠ F′. Lookup followed by the two applications gives assignments only below 1→F′ i. In the specialized context the body is h i. Reducing the declaration in the lookup assignment before applying it still gives only reducts of 1→F i. In both cases use compatibility of reduction with substitution. Since 1 has only sort 3, the inner product must have a sort other than 2. The table forces Z:3.
+
+An application cannot have a terminal sort as its type. Pass from R to ordinary D by [soundness](../research/claims/C004.md). A last conversion to that sort would require an axiom out of it. At application, the function's product type has an ordinary sort by type correctness. Invert formation and substitute the argument into the codomain sorting. This again sorts the purported terminal sort. Weakening preserves these facts. This uses only the ordinary part of [C019](../research/claims/C019.md#1-applications).
+
+The closed Z uses old syntax only. No old literal has axiom output 3. A lambda requires a product type. So Z is a product. Every product reduct of F i lies below e→b[i], since the root must contract and earlier internal steps are reproduced by substitution. Thus Z = e→L with b[i] ↠ L. Project its proof at 3 to a P proof at e, remove unused h,d by [strengthening](../research/claims/C027.md), invert this product and remove the unused arrow binder. This gives (2).
 
 For (2) ⇒ (3) take b[i] ↠ L with L:s in P. The product e→L has sort 3 in Q using e:1 and (1,s,3). Reduce the body assignment and introduce at 1→1→e→L. T reduces to this type by contracting the copies of j then reducing b[i]. Use T:2. Implication (3) ⇒ (1) just drops the possible last expansion.
 
