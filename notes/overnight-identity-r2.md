@@ -105,6 +105,11 @@ marker in a single fixed annotation. It can never be
 copied. The hidden product changes by one closed step
 elsewhere. Both ways of erasing the marker matter.
 
+[§36](#36-a-product-first-visible-after-supplying-earlier-arguments)
+handles later products under Six. They can become
+visible one by one as each argument arrives. This
+gives a test at a first failed lambda in §7.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -5843,6 +5848,281 @@ C[pᵤ/x]. After that step the return contains
 (λw:e.z) u, which no longer has the old assignment A
 merely by joining the domains.
 
+## 36. A product first visible after supplying earlier arguments
+
+This gives a positive test at the first possible failure
+in §7. In §33 the entire call had to type in one normal
+source context. Here **none of its applications need to
+type there**. We reconstruct a source separately when
+each product becomes visible. The result applies to the
+original, unreduced argument list. It leaves a different
+issue when the operator itself needs a choice of
+introduction codomain to serve several successive calls.
+
+### Conditions
+
+Assume Six in Ω⁺ for the following assertions in every
+specification. Separately Six in ★ suffices in ★. Use the
+G rules from §27 in the input table, first in a normal
+ordinarily valid Γ. Give an ordinary type T, meaning an
+expression with an ordinary sort, the following data.
+
+* Give H of sort p by G, or H = Lσ where Δ is normal,
+  L normal with Δ ⊢D L:p and σ an ordinary list of G
+  inputs for Δ in Γ. As in §33 the latter alternative
+  includes p without an axiom.
+* Give H W₀ T₀ and T ↠ T₀. Here and below W is
+  [C075](../research/claims/C075.md).
+
+Call these **data for T at p**. T need not have R sort p,
+or even D sort p. It has some ordinary sort, and H, the
+earlier representative, has ordinary sort p.
+
+For each actual argument a of an ordinary product with
+domain C give **(9)** at zero, namely a term g in G
+ordinarily of type C, with g W₀ c and a ↠ c. We require
+the ordinary a:C too. A G argument itself suffices. In
+general the order matters. We do not require that a
+reduce to g or that a can be assigned the type C in R.
+
+Starting at T, repeatedly take the first product by head
+steps, substitute the **written** next argument in the
+codomain and continue. Call the resulting types the
+principal returns from T. Assume these ordinary calls are
+legal. Converting a chosen product in D to the first one
+uses ordinary generation, confluence and product
+injectivity. The returned types have ordinary sorts by
+ordinary substitution. This is a computation in types
+and does not evaluate the function being called.
+
+### Results
+
+1. **Any finite length.** Every principal return has data
+   at some sort, hence a reduct with an R sort. This
+   includes the empty list. For each nonempty prefix,
+   suppose f:T in R and the actuals have R assignments
+   convertible to the domains as used. Then the exact
+   written application has an R assignment which itself
+   has an R sort, in the conversion class of that return.
+   We may take the same f:T at the start of each such
+   proof. There is no assumption that f is in G.
+2. **One common product.** For finitely many possible
+   first arguments aᵢ, choose **one** product
+   T ↠ U = Πx:X.Y with Γ ⊢R U:p such that every Y[aᵢ/x]
+   has an R-sorted reduct. This conclusion requires a
+   product exposure of T, but no R assignment of an
+   operator or of its arguments. In particular it works
+   when the arguments have different reduction paths
+   even before the first comparison.
+3. **An introduction followed by a call.** Take T = Πx:A.B.
+   Suppose Γ ⊢R A:e and Γ,x:A ⊢R m:B. Assume (e,q,e)
+   for every q. With the arguments of 2 also R-typed at
+   assignments convertible to A, we obtain a single
+   introduction of λx:A.m at a sorted product below T,
+   and R typings of **all** (λx:A.m) aᵢ with sorted
+   assignments using this same introduction. Neither m
+   nor these applications need be normal. We have not
+   assumed B R-sorted or the aᵢ typable at A in R.
+
+### Proof of 1
+
+First, data for T at p give an R-sorted reduct **at p**.
+For H = Lσ use the literal query of §33 with no new
+declarations and the path H W₀ T₀. For H in G it
+suffices to find the R sorting of some reduct of H at p,
+then project H W₀ T₀ against this reduction and transfer
+the sorting by C075. Rule 1 or 3 at the root gives the
+literal query directly when the ordinary template has
+the indicated literal assignment. Here is a uniform
+argument including rule 2 and conversions. For a finite
+table tag it in Ω⁺ as in §33 and use §27 on H:p,
+whose assignment p is sortable by the definition of G.
+Lower the returned assignment to p, then reflect on
+the tag. Use the finite support argument of §33 for an
+arbitrary table. In ★ apply §27 directly.
+
+Now suppose
+
+    H ⇀* Πx:A.B             T ⇀* Πx:C.D
+    H W₀ T₀                 T ↠ T₀
+    g W₀ c                  a ↠ c .
+
+Given the second head path, the first exists by
+confluence and head standardization. Project the first
+walk against the first head path. Its result starts at
+a product, so by splitting walks and factoring the
+product reduct on T's side we get
+
+    A W₀ X     C ↠ X        B W₁ Y     D ↠ Y .
+
+In particular g can be assigned A by ordinary conversion.
+The following two paths are the key step.
+
+    B[g/x] W₀ Y[g/x] W₀ Y[c/x]              D[a/x] ↠ Y[c/x] .   (18)
+
+The first walk plugs g into a level-one walk. The
+second substitutes g W₀ c at each occurrence in Y,
+weakening the path under binders. In particular no
+condition on the number or uses of x is implicit.
+
+We still need an earlier **typed** representative for
+(18). The first product of H is a literal instance
+
+    (Πx:A*.B*)σ,         Δ ⊢D Πx:A*.B* : p
+
+of a **normal** product in normal Δ with G inputs σ.
+For H in G, §28 preserves membership at p through
+the head steps. Invert the last rule on this product.
+An application rule is impossible. A normal product
+uses the identity substitution. At a template, chase
+a variable template into the smaller proof of its image,
+otherwise its root must already be a product. By
+ordinary generation before specializing, this product
+has a literal formation sort, necessarily p by
+conversion of sorts. If the starting H = Lσ has type p
+with no axiom for p, the generic L cannot be a
+variable or application. Either would force an axiom
+by generation and ordinary subject reduction on the
+sorted declaration or instantiated codomain. Nor can
+L be a lambda at a sort, or a sort exposing a product.
+Thus in this case the product is already explicit.
+When p has an axiom, H = Lσ is in G as before.
+
+By formation Δ,x:A* ⊢D B*:q for some q. Append g to
+σ. Its G typing at A*σ uses conversion **after** σ.
+Now B[g/x] = B*(σ,g) supplies exactly the template
+alternative at q, even if q itself lacks an axiom.
+Together with (18) this proves the induction step.
+The next product may be hidden until this very g
+arrives. No generic application using that next
+product was assumed.
+
+For a real operator f:T, lower T to its first product.
+Join its domain with the actual R assignment of a.
+Lower the domain alone and the argument assignment
+to that join. R application gives precisely D[a/x].
+Iterate without changing that return until the next
+product is needed. At any selected endpoint lower to
+the sorted reduct just proved. The sort name on this
+reduct need not be the original ordinary one.
+
+### Proofs of 2 and 3
+
+For 2 use just the first product of H as represented
+above. Extend Δ by variables zᵢ:A*, one for each gᵢ.
+Supply them with gᵢ after σ. In §33 now take one
+local name h:Πx:A*.B* at p and the normal queries h zᵢ.
+The path on the declaration ends at Πx:X.Y above,
+a reduct of T. Use h gᵢ W₀ h cᵢ on each subject.
+
+This gives one U below that product of R sort p
+and, under h:U, an R-typed reduct of each h cᵢ with
+a sorted assignment. Write U = Πx:X′.Y′. Each reduct
+is h vᵢ with aᵢ ↠ cᵢ ↠ vᵢ. By inversion every
+assignment there reduces from Y′[vᵢ/x], hence from
+Y′[aᵢ/x]. Drop h from its sorting by strengthening
+on reducts. This is 2, renaming X′,Y′ to X,Y.
+Starting with the original H as a generic declaration
+and writing h zᵢ before its product was available
+would not justify the proof.
+
+For 3, U is below Πx:A.B. Invert its sorting to get
+Y:q in R under x:X. Give x:A the assignment X by
+lowering, since A ↠ X. Exact substitution gives Y:q
+under x:A. Since B ↠ Y we have m:Y there. Form
+Πx:A.Y by (e,q,e) and introduce once. At each
+application use a join of A and the argument's
+assignment, retaining Y. Lower Y[aᵢ/x] separately to
+the sorted result of 2. A possible mismatch between
+the sort of X and that of A does not enter the proof.
+
+### Applying the test to §7
+
+Work now in Ω⁺, or separately in ★. In the new
+R-valid context of a proposed first stuck introduction
+λd:e.h a₁ … aₙ, include d in the context. Suppose
+**each** declaration j:L there meets (9) on e→L:e
+at level zero in its preceding prefix. The context need
+not be normal. Suppose each argument meets (9) at
+zero at the appropriate ordinary domain, using G in
+this possibly nonnormal base as in §28. Then under
+Six this introduction **cannot be the first failure**.
+
+Indeed, use the normal context Θ and neutral map ρ of
+§31. Each G proof transports as in §28. Its normal
+leaves remain normal. The walks transport too by
+[C077](../research/claims/C077.md#lifting-through-the-path-rules)
+since these variable images are normal and neutral.
+In Θ start 1 with the data for e→Lρ, where h:L,
+weakening across any later declarations. Use e as a
+first extra argument. This puts us exactly at Lρ.
+Then use the images of the aᵢ. Thus a reduct of the
+principal return in Θ has an R sort. The principal
+return here is the ρ image of the original one since
+head steps survive substitution and product heads
+persist. Lift its reduction and reflect its sorting
+by (11). At a sort the walk on the assignment can
+only be reflexive. This gets a sorted reduct back in
+the actual context, without any transformation of
+the written aᵢ.
+
+At a first failure the argument derivations already
+give R types compatible with their new domains. The
+variable assignment and successive joins therefore
+give the exact principal return. Lower it to the
+sorted reduct just recovered. Introduce by the mixed
+rule. This new codomain is convertible to the old
+one by variable generation and ordinary product
+injectivity, without uniqueness of sorts for arbitrary
+terms. Join **after** introduction to obtain a weak
+answer in the sense of §8. This finishes the argument,
+also when the list is empty.
+
+### Controls and scope
+
+In the one-sort fragment put
+
+    K = e→e               A = (λq:e.q→e) e
+    P = ΠX:e.(X→e)→e     p = λX:e.λF:X→e.Πx:X.F x
+    F = λk:K.Πy:e.k y
+    z : ΠX:e.ΠG:X→e.Πr:P.r X G .
+
+Then z A F p has assignment T = p A F. Use as first
+arguments λv:e.Πw:e.v and λv:e.Πw:e.w. Both have
+assignment K. Neither can take A itself in R since
+a lambda assignment must be a product. A common U
+is Πx:K.Πy:e.x y. Before supplying p the declaration
+r X G exposes no product. Even after the first product
+is represented by Πx:X.G x, the next one cannot be
+exposed at G x. [late.py](../experiments/overnight-identity-r2/late.py)
+checks these facts on the syntax and positive typings.
+The lists continued by K,e,e and e,K,e take 2,1,1,0
+head steps at the respective products. It also checks
+the paths when each earlier argument has an additional
+redex at e. This example happens to admit the very
+same U through **both entire lists**.
+
+Lean 4.33.1 on stdin with [the earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+accepted `Probe.late36`, with only `propext` and
+`Quot.sound` reported. It checks the raw claim (18)
+and the domain comparison, assuming the two head
+paths, both walks and both ordinary reductions.
+It does not check the G argument, the simultaneous
+choice or Six.
+
+**Remaining distinction.** Part 1 keeps the original
+T to handle every later product. Part 2 may replace
+T by a smaller R-sorted U. For a second argument the
+return from U may already be below the point used
+in 1. Its new reduct need not come with data of its
+own. If T itself has the required R sort, one may
+of course use T for the separate computations.
+The question left here is whether one **sorted**
+choice can serve all later uses when T is only
+ordinarily sorted. More generally the §7 argument
+still needs the declaration and argument hypotheses
+and the open assumption Six.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -5864,6 +6144,7 @@ python3.12 -B experiments/overnight-identity-r2/bracket.py
 python3.12 -B experiments/overnight-identity-r2/shared.py
 python3.12 -B experiments/overnight-identity-r2/marked.py
 python3.12 -B experiments/overnight-identity-r2/one.py
+python3.12 -B experiments/overnight-identity-r2/late.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
