@@ -143,6 +143,11 @@ keeps one written occurrence throughout every reduction.
 The other use arises only in an assignment needed for
 lambda introduction.
 
+[§44](#44-a-signed-graph-on-one-proof)
+gives a second finite test at a hidden product. Each
+application constrains two sets of possible arguments.
+Either of two parity checks can suffice.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -7716,6 +7721,196 @@ also succeeds for this input. This is a finite control
 for an ordinary argument, with no certification of the
 conditional loss.
 
+## 44. A signed graph on one proof
+
+**Result.** In any PTS a finite test on *one ordinary proof* suffices
+for handling the conclusion. One may run it on a proof of a convertible
+subject at a convertible type. At the failed open sorting B:q in §7
+**every** such proof fails both directions of the test. The graph uses
+applications and the lambda stores in §2. Its vertices are places in
+the proof, even when all the rules use a single sort.
+
+This is an alternative to the descent in §2. It uses handling from
+[C014](../research/claims/C014.md), the neutral terms and candidates of
+[C045](../research/claims/C045.md) and the signing idea of
+[C033](../research/claims/C033.md). Here the comparison constraints
+apply to a finite list of initially unknown predicates. There is no
+test for equality of predicates.
+
+**Predicates.** Use triples (Δ,m,T) with Δ R-valid. A future means
+weakening to an R-valid extension, allowing fresh names. A candidate K
+
+* contains only triples handling their requests,
+* contains every such triple with neutral m (no reduction to a lambda),
+* persists in futures and is invariant under conversion of either term.
+
+Write ⊤ for handling and ⊥ for handling with neutral subject. These
+are candidates. Use confluence for conversion of subjects and of types.
+A reduction of a weakening pulls back to one before weakening, by
+induction on the reduction. Thus handling persists by R weakening.
+Intersections and unions of nonempty families, with ⊤ and ⊥ for the
+respective empty cases, give a complete lattice under inclusion.
+No typing of m is implicit in membership.
+
+Write A ⇒ B for the candidate requiring handling and the following
+implication in each future, writing m,T for their weakened forms.
+
+    Πx:X.Y ≡ T sorted in D,    a:X in D,    a at X in A
+                    imply     m a at Y[a/x] in B.
+
+It is a candidate. Futures compose, conversion follows from the
+definition and neutral application works as in C014. Indeed both
+parts handle requests, the head stays neutral, and one joins the
+domain assignments before applying the repaired terms. The arrow
+reverses inclusion in A and preserves it in B.
+
+**Constraints.** Use a decorated D proof as in §2. Keep a slot for
+each subject occurrence and for each introduced variable. Use separate
+slots unless explicitly identified. Certain slots are binary, written
+p = (d,c), and require Kₚ = K_d ⇒ K_c. A comparison v ≤ w requires
+K_v ⊆ K_w. Subscripts here name slots.
+
+1. A variable has a comparison from the slot of its declaration to
+   that occurrence. A weakening uses the corresponding older slots.
+   A conversion keeps the slot of its first premise. Ordinary
+   side proofs of validity and conversion targets need no constraints
+   for this test.
+2. Sorts and products give plain slots. Visit both fields of a
+   product, using a fresh slot for the bound variable.
+3. For λx:X.(b | Y) visit X, b and the stored proof of Y:q.
+   The lambda's slot is binary (x,b), using the binder slot for x
+   in b. In Y one may use a separate slot for x.
+4. At f a with plain result slot r, add a new binary slot (a,r)
+   and the comparison f ≤ (a,r). Letters naming subterms here stand
+   for their slots.
+
+Free variables receive declaration slots. It is harmless to impose
+additional comparisons, or to reuse a labelled subtree with the same
+constraints. An inclusion from a lower slot to a higher one will
+always mean inclusion on **all** triples.
+
+**Why a solution suffices.** Into any R-valid Δ substitute ordinary
+D-typed images at each instantiated declaration. Require them to
+belong at those types to the declaration candidates. Then the
+substituted subject at its substituted type belongs to its slot.
+In particular we can use the identity in an R-valid context. The
+same argument works at the change of §7. The variables have ordinary
+types at the old declarations by ordinary context conversion. They
+handle those declarations by joining with the new ones and are neutral.
+
+Prove the assertion by induction on the decorated proof. Lookups
+use the comparison. Sorts are neutral with a weakened axiom.
+Restrict images for weakening and use invariance for conversion.
+At application the function has a sorted product type by ordinary
+correctness and substitution. The extra binary slot admits the
+function, and the implication for that slot gives exactly the claim.
+
+For a product, repair the requested domain reduct at its precise sort
+by induction. Extend by the repaired domain. Its fresh variable has
+the unrepaired domain in D by conversion and lies in every candidate
+there by lookup and neutrality. Older images weaken. Repair the
+requested codomain there by induction and form the product. It stays
+neutral. For the empty test of a lambda do the same for the domain.
+Repair the requested body in this extension at a reduct V of the
+instantiated Y. Ask the store induction for **that reduction**, using
+the same fresh variable, which also fits any separate slot for x.
+It gives W:q in R below V. Lower the body assignment to W and use
+the original product rule to introduce the required lambda.
+
+For its arrow implication move to the specified future. Project
+convertibility of the two products onto domain and codomain. Convert
+the given ordinary argument to the actual instantiated domain, sorted
+by ordinary substitution. Its membership at that domain follows by
+invariance. The body induction now gives membership in the indicated
+result slot with this very argument substituted. Change back to the
+tested return type and beta-expand the subject by invariance. This
+uses no test of the store with a non-variable image of x.
+
+**Finding a solution.** Start with the reflexive transitive closure
+of the comparisons. Repeat transitivity and the following implications
+until stable.
+
+    (a,b) ≤ (c,d)    gives    c ≤ a    and    b ≤ d.
+
+These are sufficient component requirements. We make no converse
+inference about an arbitrary inclusion of predicates. On the same
+finite set of slots make two directed graphs.
+
+* For each binary p = (d,c) with p ≤ v, the lower graph has
+  v → d with sign − and v → c with sign +.
+* Use v ≤ p instead for the upper graph.
+
+**Either** graph suffices if no directed cycle has an odd number of
+minus signs. For the lower graph use the simultaneous equations
+
+    Φ(K)_v = join of (K_d ⇒ K_c) over all binary (d,c) ≤ v.
+
+For the upper graph take the meet over all binary (d,c) ≥ v.
+Each output vector respects every comparison, even if its input
+does not. At a fixed vector the component requirements now show
+that each binary slot gets its own arrow. In the join case all
+contributors are contained in that arrow, in the meet case they
+contain it, and in both cases the arrow itself occurs by reflexivity.
+
+To obtain a fixed vector take a strongly connected component with
+no outgoing edge to another unsolved component. Sign its vertices
+by parity along paths from one fixed vertex. Two paths agree by
+appending a common return and splitting closed walks into cycles.
+Order the negative coordinates by reverse inclusion. The equations
+in this component then form a monotone map on a product of complete
+lattices. The join of all vectors below their image is fixed. Indeed
+it is below its image by monotonicity, so its image is among the
+vectors joined. Substitute these values and continue with the other
+components. This proves the test, including isolated slots.
+
+**Back at the hidden product.** At the first failed introduction
+of §7 the changed extension is R-valid and has a body assignment
+V below B. Handling of B:q there would answer V at q and permit
+introduction. Thus even a passing comparison graph on a convertible
+representative in the old context is impossible. For the closed
+loop itself one can test g i at e, or any convertible D proof.
+A missing **future** R typing contradicts handling. A single reduct
+lacking immediate R typing need not do so.
+
+For a sufficient test of **immediate** weak recovery m:U with
+T ↠ U in a given decorated D derivation m:T, require handling at every
+introduction's B:q in its R-valid extension. This can use the
+graph separately at each B, with all variables fixed. Start with
+an R-valid context, or apply the same requirement to its declaration
+sortings in order. Induct on the proof. Lookup and axioms are exact,
+weakening extends by an exactly recovered sorting, formation has
+literal sort premises, application joins the two domains, and
+conversion joins the assignments. At introduction answer the
+body assignment by the required handling, just as above. A bare
+target sort now has its exact R judgment. For a different target
+T include the same test on a D sorting of T, supplied by ordinary
+correctness, to obtain the R premise of historical final expansion.
+This last step cannot be inferred from handling of m alone.
+
+**Controls.** In ★ write u = (λf:H.f H f) i. The products H and
+H→H have sort e. The lookup gives f H:H→H, hence f H f:H.
+Both u:H and u H i:H use only common rules. With separate
+occurrences the shortest odd returns have the following lengths.
+A dash means there is no such return.
+
+| D proof | Slots | Lower | Upper |
+| --- | ---: | ---: | ---: |
+| u | 46 | 2 | – |
+| u H i | 71 | 2 | 2 |
+| §4 exact mismatch | 558 | – | – |
+| Same, sharing equal proofs on the same free slots | 141 | 5 | 4 |
+| §4 identity tower with sharing | 448 | 2 | 2 |
+| §4 delayed agreement with sharing | 446 | 2 | 2 |
+
+The [finite checker](../experiments/overnight-identity-r2/signed.py)
+uses the D fixtures of §4. It verifies saturation, computes shortest
+returns on vertices paired with parity and independently colours
+each strongly connected component. It also tests a two-edge even
+cycle before and after adding a conflicting sign. The table includes
+both a multivalued system and a nonnormalizing input already settled
+by §4. A pair of odd returns means **unknown**. Extra identifications
+can turn a success into that answer.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -7743,6 +7938,7 @@ python3.12 -B experiments/overnight-identity-r2/expose.py
 python3.12 -B experiments/overnight-identity-r2/fork.py
 python3.12 -B experiments/overnight-identity-r2/nested.py
 python3.12 -B experiments/overnight-identity-r2/concealed.py
+python3.12 -B experiments/overnight-identity-r2/signed.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
