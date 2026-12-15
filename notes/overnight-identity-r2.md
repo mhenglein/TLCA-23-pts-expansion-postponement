@@ -138,6 +138,11 @@ reduces historical EP to a pair of nested steps in a
 closed product. Both uses start with the same call.
 The corresponding test at h now has no older input u.
 
+[§43](#43-the-two-uses-need-never-appear-in-the-subject)
+keeps one written occurrence throughout every reduction.
+The other use arises only in an assignment needed for
+lambda introduction.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -7502,6 +7507,215 @@ and positive rules only. The conflict implication
 is a draft ordinary proof, without Lean certification
 or independent review.
 
+## 43. The two uses need never appear in the subject
+
+In (23) the surrounding declaration G really matters
+even when **all** written occurrences lie inside one
+surviving identity. In fact the variable can occur
+exactly once in **every** reduct of the earlier product
+and exactly once in every reduct of the later one.
+This restricted test still decides historical EP.
+Duplication takes place in an assignment that is
+needed in a sorting proof.
+
+### Testing an exposed codomain with one argument occurrence
+
+Here is a pointwise fact. Work in an R-valid
+context with e:e and (e,s,e) for all s. Suppose
+D has R sort e, z has an R type convertible to D,
+and f has R type X→e with X convertible to D.
+Suppose f z ⇝* e→U, stopping at its first product.
+
+Use the two operators from [C107](../research/claims/C107.md),
+writing ρ,ρ′ to distinguish them from r of §42.
+Use a third operator κ and fresh names throughout.
+
+    B = ΠT:e. (T→e) → T → e
+    ρ  = λT:e.λa:T→e.λx:T. a x
+    ρ′ = λT:e.λa:T→e.λx:T. a (I(T) x)
+    κ  = λT:e.λa:T→e.λx:T. (a x)→e
+    Q(D,f,z) = Πj:B. j D f z
+    Read(D,f,z) = Πu:Q(D,f,z). (u κ) (λd:e. u ρ e) .          (27)
+
+All three operators have R type B. Both ρ and κ
+are normal. In Q each of the three data occurs
+only once as an argument. **No raw step** can turn
+j D f z into f z since j stays a variable.
+
+The following are equivalent.
+
+1. U has an R-sorted reduct.
+2. Read has R sort e.
+3. Read has a reduct of some R sort.
+
+For 1 to 2, sort Q by joining inputs separately at
+f and z in the application of j. The applications
+u ρ,u κ can take ρ D f z,κ D f z as assignments.
+The first exposes e→U. Apply to e, give u ρ e the
+chosen sorted reduct of U and introduce at d.
+The other assignment reduces through (f z)→e to
+(e→U)→e. Lower it to match the introduction
+and form the product.
+
+For 3 to 1, invert the product and application. The
+head u stays a variable and the lambda retains its
+form. Restore u:Q(D,f,z) by exact substitution of that
+variable if the declaration has reduced. Every
+assignment of a reduct of u ρ reduces from ρ D f z.
+Hence every assignment of a reduct of u ρ e reduces
+from U by head factorization. The lambda requires
+one such assignment to have a sort. Remove d and u
+by strengthening, since U is independent of both.
+This gives 1. The implication from 2 to 3 is immediate.
+
+A Lean stdin check proved the bound just used, even
+with two dependent calls. If the assigned lookup of
+u is below Πx:A.C, and C[a/x] has first product
+Πy:X.Y, then every R assignment of every reduct of
+u a b reduces from Y[b/y]. It used the existing
+`Pair`, `Root` and `TwinStream` imports. Its axiom
+report was `propext`, `Quot.sound`.
+
+One can use ρ′ in place of ρ, given a first
+product e→U′ of f (I(D) z). The exact same
+equivalence holds for U′. Indeed ρ′ D f z exposes
+that product. At u κ the input f z need only join
+the chosen arrow since f (I(D) z) ↠ f z. No change
+to κ is necessary. Thus supplying the delayed
+operator in the **subject** can have the effect of
+inserting the cast in z in the **assignment**.
+
+### Use the fact inside the closed product of §42
+
+Start again from a hypothetical EP failure in the
+respective setting. Keep the letters of §42, including
+the three choices G₁,G₂,G₃. Define
+
+    U(p,x) = Left(x) → Right(p,x)
+    D(p) = Πw:H₁₁. Z⁻(p,w)
+    f(p) = (λb:E. λx:A(b). e→U(b,x)) p
+    W(p,z) = Read(D(p),f(p),z)
+    F(p) = λv:A(p). W(p,v) .
+
+In p:E and also at p=r, the function f(p)
+has R type A(p)→e. Introduce at b before supplying
+p. At r, lower just the assigned input using E ↠ L.
+No R sorting of A₀ is required. Also D(p) has R sort
+e in both cases, D(r)=G₂ and A(p) → D(p). The needed
+head path for f(p) z takes two steps. Thus
+
+    W(p,z) has an R-sorted reduct
+      iff W(p,z) has R sort e
+      iff U(p,z) has an R-sorted reduct                         (28)
+
+whenever z has an R type convertible to A(p).
+
+For p:E and v:A(p), U(p,v) has R sort e by §42.
+Thus F(p) has R type A(p)→e. In contrast, at r take
+**any** R-sorted reduct H of A₀. In v:H the term
+U(r,v) is lost by the conflict of §42. This includes
+reduction under the unused binder of its arrow,
+which can be removed by strengthening. It follows
+that W(r,v) is lost at *every* such H.
+
+But in v:G₁ put z=I(G₂) v. The assigned input
+of I(G₂) can lower to G₃ to accept v. Then
+U(r,z) has the R-sorted one-step reduct
+
+    Left(v) → Right(r,I(G₂) v) .                              (29)
+
+The step contracts the unique cast in Left. Hence
+W(r,I(G₂) v) itself has R sort e by (28). In this
+proof the use of v at G₁ in (29) is **solely in
+the assignment** of u ρ e. The written W contains
+no bare use of v.
+
+### Exact consequences for the hidden return
+
+Use this F in (22) at p=r. The early product reduces to
+
+    Πv:G₁. W(r,I(G₂) v) .
+
+Indeed open F, take the outer step in A₀ on the
+declaration and the inner step on the annotation.
+This product has R sort e. Its cast annotation by
+itself would pass (23) with H=G₂ if one omitted G.
+But the other product Πv:A₀.F(r) v is lost. Inverting
+a sorting after F contracts forces W(r,v) at some
+sorted H as above. If F remains, invert its lambda
+instead. Its body is a product, hence has a literal
+sort. Either case contradicts (28). The same argument
+proves loss after just the step deleting the cast in
+the displayed sorted product, keeping G₁ fixed.
+
+For the occurrence count, the function F uses its
+parameter only at j v under the two products in (27).
+The variable j stays bound. Internal reductions can
+neither move nor copy this occurrence. Before F
+contracts the outer v occurs only in its argument,
+with or without the cast. Afterwards the occurrence
+is at j v or j (I(K) v) with K a reduct of A₀.
+All other fields are independent of v. These forms
+are closed under every step. In particular **no
+reduct of the written term exhibits (29) at this v**.
+
+Wrap the two products under λp:E before plugging r,
+as in §42. They again give closed declarations of
+R sort e differing by an identity at the exact
+domain. Their first products are the ones just
+analyzed. Using this F in m of §42 gives the same
+old typing and the same loss at h:J. The ordinary
+typing and both final-step checks are unchanged.
+Conversely EP gives an R sorting of the later
+product at its ordinary literal sort. Thus the
+restricted question with one use throughout is
+equivalent to EP. It is still open.
+
+We can also move the delayed step inside ρ′. In the
+product Πv:G₁.W(r,v), replace the occurrence of ρ
+inside Read by ρ′. Its new assignment exposes
+e→U(r,I(G₂) v) since D(r)=G₂. The result has R sort
+e by (29) and the variant of (27). Contracting the
+**only** redex of ρ′ loses every sort on every reduct.
+That redex uses x at its exact type T. This time v
+itself is always bare and occurs exactly once in
+every reduct, even before the step.
+
+### A one-variable version
+
+In fact the ρ′ test alone can use a fixed closed
+D and z. In (27) take D=E, z=r, f=λs:E.e→C(s)
+from (26). Thus the whole context can be just
+u:Q(E,f,r). In it the two fixed subjects are
+
+    λd:e. u ρ′ e             λd:e. u ρ e .
+
+The first has an R type using C(I(E) r), sorted
+by exact substitution at E. For the second, every
+assignment of the call reduces from C(r), lost by
+(26). Thus its lambda has no R type. The first
+subject has exactly one redex and the second is
+normal. Ordinary subject reduction gives the second
+the same ordinary type. Neither permitted ending
+can avoid an R typing of the second subject. In
+the reverse direction EP gives such a typing for
+every pair with the first subject R-typed.
+
+This simpler form uses C106 and C107 directly.
+The point of §42 in the stronger construction is
+loss at *every* alternative declaration for v,
+even the very annotation G₂ used for the cast.
+
+[concealed.py](../experiments/overnight-identity-r2/concealed.py)
+checks a positive input, counting one written use
+and two in the forced first return. It requires the
+old introduction to take both prescribed reductions,
+including the single step in (29). It also checks the
+variant at ρ′ for the same split. The changed version
+also succeeds for this input. This is a finite control
+for an ordinary argument, with no certification of the
+conditional loss.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -7528,6 +7742,7 @@ python3.12 -B experiments/overnight-identity-r2/literal.py
 python3.12 -B experiments/overnight-identity-r2/expose.py
 python3.12 -B experiments/overnight-identity-r2/fork.py
 python3.12 -B experiments/overnight-identity-r2/nested.py
+python3.12 -B experiments/overnight-identity-r2/concealed.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
