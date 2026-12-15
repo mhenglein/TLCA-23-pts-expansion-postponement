@@ -68,6 +68,13 @@ def verify_layer(stats):
     lit = Literal(1, 3)
     assert lit.ep(CTX, K, R)
     assert lit.ep((arr(R, S),) + CTX, layer(x, 1), arr(R, S))
+    # An infinite run after instantiating Q need not reflect by itself.
+    # In the open product P(Q) the domain Q→★ cannot take even one step.
+    assert lit.types(CTX + (S,), call(active(z), arr(z, S)))
+    for q in (app(I, S), app(I, active(S)), app(recurring(0), K)):
+        p = active(q)
+        assert look(p)[1] == q and head(p[1])[2] == S
+        stats['domain_stops'] += 1
     for t in (S, arr(S, S), app(I, S)):
         shell, hidden = two(t)
         assert lit.ep(CTX, step(t), S)
@@ -231,7 +238,7 @@ def infer(ctx, t):
     return node('pi', norm(t.a), b)
 
 
-def pair_program():
+def pair_program(stats):
     p = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'extra-argument/literal/probe.py'))
     ap, fn, prod, call2 = (p[k] for k in ('app', 'bind', 'pi', 'call'))
 
@@ -363,6 +370,12 @@ def pair_program():
     out, op = make(ap(f, i0), aux, hu)
     for tm in (u, out, aux, op, ap(kvals[0], f, aux, hu), ap(kvals[1], f, aux, hu)):
         infer(ctx, read(fn(ab, tm)))
+    # Both parity cases of the base proof, still abstract in X,B.
+    for point in (u, out):
+        domain = point[2]
+        base = fn([('pad', 'e')], ap(h0(point), h0(domain)))
+        infer(ctx, read(fn(ab, base)))
+        stats['open_bases'] += 1
     # Open form of one simultaneous layer. The nearest two variables
     # are B : X→★ then X : ★. Instantiate only after forming the layer.
     return stage, tuple(read(fn(ab, ap(k, f, aux, hu))) for k in kvals)
@@ -406,7 +419,7 @@ def tail(t):
 
 
 def paired(stats, count=8):
-    stage, layer0 = pair_program()
+    stage, layer0 = pair_program(stats)
 
     def active_at(j):
         w, _, _, u, _ = stage(j // 2)
@@ -457,18 +470,44 @@ def paired(stats, count=8):
             return cap(t)
         return node(t.op, inner(t.a), inner(t.b))
 
+    # Encode a label on the outer lambda of K using a fresh neutral
+    # annotation head. The labelled syntax never goes into type inference.
+    k = parts(stage(0)[0])[-2]
+    marked = node('lam', join('label', k.a), k.b)
+    assert norm(k) == k and norm(marked) == marked
+
+    def stamp(t):
+        *init, final_k, prime = parts(t)
+        assert final_k == k
+        return join(*init, marked, prime)
+
+    def unfold(t):
+        q = dev(t)
+        assert q == step_head(t)
+        # Four arguments of c, six of the operator, two channels.
+        for _ in range(11):
+            q = step_head(q)
+        return inner(q)
+
     prev = None
     for i in range(count):
         current = tuple(map(cap, stage(i)[:2]))
         if prev:
-            for term, tpl in zip(prev, layer0, strict=True):
-                q = dev(term)
-                assert q == step_head(term)
-                # Four arguments of c, six of the operator, two channels.
-                for _ in range(11):
-                    q = step_head(q)
-                assert inner(q) == fill(tpl, *current)
+            for j, (term, tpl) in enumerate(zip(prev, layer0, strict=True)):
+                assert unfold(term) == fill(tpl, *current)
                 stats['developments'] += 1
+                actual = unfold(stamp(term))
+                expected = fill(tpl, *map(stamp, current))
+                if j == 0:
+                    op, *args = parts(expected)
+                    assert op == k and actual == join(marked, *args)
+                    # Contracting this K drops its own label. The next
+                    # selected pair must still have its separate labelled K.
+                    assert step_head(actual) == step_head(expected)
+                    assert tail(tail(actual)) == stamp(current[0]) != current[0]
+                else:
+                    assert actual == expected
+                stats['labelled_developments'] += 1
         prev = current
     neutral = (1, 0)
     for _ in range(count):
