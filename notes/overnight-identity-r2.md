@@ -82,6 +82,14 @@ shows the limit even on a declaration that always recovers.
 keeps the full question when every redex function mentions
 a fixed outer binder only in annotations.
 
+[§31](#31-allowing-earlier-types-in-the-normal-replacement)
+uses C075 to reflect typings when the replacement may return
+an earlier type. It extends the positive declaration test.
+
+[§32](#32-passing-a-bound-variable-to-several-normal-pieces)
+gives a rule for binders. It reaches the loop of §29 and a
+Hard predicate outside the earlier RawCall test.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -4649,6 +4657,415 @@ have to track which annotations matter for retyping. Here
 the extra fields can be removed by (8), but the remaining
 identity still has the original comparison from #137.
 
+## 31. Allowing earlier types in the normal replacement
+
+[Section 28](#28-replacing-a-nonnormal-declaration-by-a-normal-call)
+kept a normal replacement whose every assignment reduced from
+the original declaration. We can also use a replacement whose
+principal assignment is **earlier** than the declaration.
+One direction of the comparison needs control. This change
+will let us pass a variable under a binder in §32, including
+the example which failed (6) in §29.
+
+### Statement
+
+Assume Six and the mixed rules as in §27. Call the three rules
+there G, also allowing a nonnormal ordinary base Γ as in §28.
+Write Wₖ for [C075](../research/claims/C075.md). For an
+ordinary m:T with T ordinarily sortable, consider the condition
+
+    Γ ⊢G c:T,          c Wₖ m₀,           m ↠ m₀ .                (9)
+
+This is an existential test on c and m₀. At level k the last
+k variables can receive arbitrary substitutions. The earlier
+ones can only be renamed. Use k=0 at the root. An arbitrary
+reduction in place of Wₖ would miss the point. The ordinary
+representatives of [C088](../research/claims/C088.md) already
+give a reduction to any desired subject in a normal base.
+
+Take **any R-valid** Γ in which each declaration x:A meets
+(9) on *e→A:e* at level zero in its preceding prefix. This
+includes (6) by reflexivity. In this context we have the
+following conclusions.
+
+1. If m:T meets (9) at zero then some reduct of m has an R
+   assignment convertible to T which itself has an R sort.
+2. If m:e meets (9) at zero and has first product e→N, then
+   **N has an R-sorted reduct** in Γ.
+3. Every ordinary judgment in Γ with normal subject and
+   normal assignment holds in R, even at an unsorted
+   literal sort. Here Γ need not be normal.
+
+In particular a loss as in §24 from g:W, under Six, rules
+out (9) on e→W:e. This one test on a declaration applies
+to all later normal judgments, including proofs that use
+the earlier type in stored formation premises.
+
+### What happens at the first product
+
+We need a detail about (9) for m:e with first product e→N.
+By confluence c has a product reduct, so by standardization
+it has a first product Πd:D.B. Project c W₀ m₀ against the
+head path from c to this product. [C075 projection](../formal/FrontierResearch/PrefixCalls.lean)
+gives
+
+    Πd:D.B W₀ Q,             m₀ ↠ Q .
+
+Since m ↠ Q and Q is a product, first-product factorization
+at m gives Q = e→N′ with N ↠ N′. The bound d is unused in N′.
+Each Wₖ path between products splits into a Wₖ path on
+domains and a Wₖ₊₁ path on bodies. Indeed the product rule
+is the only possibility in a round starting at a product.
+Compose these splittings, then instantiate d at e. We get
+
+    D ↠ e,             Z = B[e/d] W₀ N′,          N ↠ N′ .       (10)
+
+In particular we allow B to use d. In D the expression Z has
+a sort by product inversion and ordinary substitution. Here
+e has type D by conversion, since D is sorted and D ↠ e.
+
+For the declaration test take m=e→A, so N=A. For the
+moment keep only (10) and the G derivation of c. If we
+already have a normal context Θ representing the prefix
+by the neutral substitution ρ of §28, we can apply §27
+to cρ:e there. The ordinary substitution transports G,
+as in §28. The identity consumer gives normal E:e over a
+normal parameter list followed by Θ. Supplying the closed
+normal parameters q exposes cρ by head steps. Its next
+first product is Πd:Dρ.Bρ, since the original head steps
+survive substitution. Thus a fresh head
+
+    g:Π(parameters).ΠΘ.E
+
+gives the normal spine g q Θ e with R assignment Zρ. Consume
+the prefix as in §27 and lower Dρ to e without altering Bρ.
+In any further valid extension **every** assignment reduces
+from Zρ by first-product factorization. This is the only
+assignment bound on the new image that we shall use.
+Conversion in D permits the next declaration since Z ≡ A.
+Repeat in order. No W₀ path through ρ was used. In general
+ρ sends a variable to an application, which is not a
+permitted renaming at level zero.
+
+### The reverse direction with a changed assignment
+
+The stronger invariant replacing (7) is as follows. Extend
+the base by k ordinary local names, left as variables by ρ,
+with corresponding declarations mapped literally and both
+extensions R-valid. Write the extended contexts again as
+Γ and Θ. Then
+
+    Θ ⊢R bρ:U    implies    U = Vρ,    V Wₖ V′,    Γ ⊢R b:V′     (11)
+
+for some V,V′. In particular a sort is unchanged. Use the
+same injectivity and lifting of all raw reductions from
+images as in (7). Induct on the R proof, again using the
+presentation with lookup in valid contexts.
+
+* At an old variable, lift the reduction Zρ ↠ U to Z ↠ V.
+  The old path Z W₀ N′ weakens to level k. Project it
+  against Z ↠ V to get V Wₖ V′ with N′ ↠ V′. Since the
+  declaration reduces to N′, lookup and lowering suffice.
+  A local variable or an axiom uses the identity path.
+* At a reduction of the assignment lift its raw path and
+  project the induction result against that path. Lower the
+  recovered assignment to the projected endpoint.
+* At product formation both sortings reflect at the original
+  sorts. Use the recovered domain to extend the contexts for
+  the second one. At introduction first obtain the domain
+  sorting from formation, then reflect the body assignment
+  as V Wₖ₊₁ V′. The original codomain premise now has subject
+  Vρ, so it reflects to a sorting of V. C075 transfers **this
+  very sort** to V′. Rebuild the product and introduce with
+  V′. Congruence gives the required path of products. The
+  induction uses the same subproofs as (7).
+* At application the function's original assignment reads
+  back to Πx:A.B because no variable image is a product.
+  The argument's reads back to A by injectivity. By splitting
+  we have new assignments Πx:L.C and M, with A Wₖ L, A Wₖ M
+  and B Wₖ₊₁ C. Join L and M by ordinary reduction. Lower just
+  the domain and the argument assignment to the join. For the
+  original argument a, the new return is C[a/x]. Plugging a
+  gives B[a/x] Wₖ C[a/x]. It need not be a variable.
+
+These cases prove (11). In particular we needed no R sort
+for Z as a declaration in the original base. Nor did we
+replace the declared type in the annotations of the subject.
+
+### Deducing the conclusions
+
+For 1 use §27 on cρ and lift the subject reduction to c ↠ n.
+Reflect the assignment by (11), reflect its sorting a second
+time, and carry that sorting along the path in (11). The
+assignment stays convertible to T by reflection of conversion.
+Project c W₀ m₀ against c ↠ n. We obtain n W₀ v and m₀ ↠ v.
+Use C075 once on the typing of n and again along the resulting
+path on its sorted assignment. This proves 1.
+
+For 2 apply (10) and the fresh head construction to c in the
+whole context. Even without adding x:A to Γ, we have a normal
+spine at Zρ in the normal extension of Θ by g. C103 gives it
+a sorted assignment by ordinary sortability of Zρ. That
+assignment reduces from Zρ. Remove the fresh g from its
+sorting, lift the reduction to Z ↠ V and reflect the sorting
+of Vρ by (11). Project (10) against this reduction. C075
+retains the sort along the projected path from V, giving a
+sorted reduct of N. We used the **first** product of m,
+regardless of later reduction inside N.
+
+For 3 apply C103 to the normal images. By (11) the assignment
+returns along a reduction of a normal term, hence unchanged.
+
+**Check.** Can the argument join in (11) be performed with
+a Wₖ path on the result for every k? Lean 4.33.1 on stdin
+accepted `parts31` for product splitting and `pass31` for
+the application case with [the earlier library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+Given R typings at F and Y and paths Πx:A.B Wₖ F and A Wₖ Y,
+the result has an R assignment V with B[a/x] Wₖ V. The
+axiom report for `pass31` lists `propext` and `Quot.sound`.
+The full reflection and conclusions above are ordinary proofs.
+
+## 32. Passing a bound variable to several normal pieces
+
+There is a way to meet (9) even if **every** reduct fails
+the syntactic condition of §28. We first give rules for
+constructing the two paths in (9), then a looping example.
+The comparison is with the earlier
+[copy path of C103](../research/claims/C103.md#from-closed-supplies-to-open-normal-judgments)
+and [repeated abstraction](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/5f18f8258853f017c37050d8ff03d2b901fdfe4a/notes/2026-12-15-applicative-generators.md#fifth-test-abstraction-repeated-at-arbitrary-depth).
+The latter uses a final e argument to implement abstraction
+over arbitrary data. Here we restrict the domain to control
+the path all the way to a *specified reduct*. We use G
+templates, without a bound on their number of variables.
+
+### Rules
+
+Continue to assume Six and the mixed rules. In an ordinarily
+valid Γ with at least k variables, keep the same ordinary
+typing and sortability requirements as in G.
+
+* At any level k one can use all three G rules with (9) on
+  the inputs at that same level. One can also take a subject
+  having a reduct satisfying (9) at the same type.
+* Suppose A:p is normal and typed in a **normal prefix** of
+  Γ. This allows all normal A in a normal Γ, or closed normal
+  A in any Γ. Suppose A does not use the last k variables of
+  Γ. To meet (9) on λx:A.b at level k it suffices to meet
+  (9) at level k+1 on the body b:B in Γ,x:A, where the
+  product Πx:A.B forms in D. For Πx:A.b use the same rule
+  with b:r for the indicated input sort r. Here require r
+  and the resulting sort of the product to have axioms.
+  This restriction comes from keeping the assignments
+  sortable in G. There is no such extra assumption for
+  the lambda beyond its ordinary formation premises.
+
+The prefix hypothesis concerns A and its typing. It does
+not require that all the body variables lie in this prefix.
+At k=0 the restriction on the last k variables is empty.
+
+For the first rule use the G witnesses, with ordinary
+conversion at each later domain after earlier witnesses
+are supplied. Every required domain has a sorting by
+ordinary substitution. Congruence carries the paths on
+the inputs to the resulting terms. At a template, weaken
+each input's Wₖ path across any new binders above its
+occurrence. This is allowed from k to k+j for j new
+binders. The simultaneous substitution therefore gives
+a path on the entire instance, even with unused or repeated
+inputs. The subject side uses ordinary compatible reduction.
+Conversion changes neither path.
+
+### A copy with one extra argument
+
+Here is the main step in the second rule. If Γ,x:A ⊢G t:T,
+there is some u with
+
+    Γ ⊢G λx:A.λd:e.u : Πx:A.e→T,        u Wₖ₊₁ t .             (12)
+
+The fresh d is unused. The mixed rules give the displayed
+product sort e, regardless of the sort of T.
+
+We will use a normal representation of Γ. Keep its given
+normal prefix literally, then represent each further
+declaration in order by [C088 §3](../research/claims/C088.md#3-normal-representatives-of-ordinary-judgments)
+at its prescribed sort. This gives Z,Γ′ with closed normal
+parameters q for Z and Γ′(q) reducing to Γ. In this normal
+context A is still the same normal term with its given
+sorting, by weakening and C103. When using it as a
+template in Γ, supply q and the variables of Γ in order.
+They belong to G by normality and conversion. Independent
+extensions of Z may be inserted before the local names.
+
+Induct on the G derivation. A normal t uses the two literal
+lambdas, which are normal. Conversion only changes the
+assignment of the result by conversion. For a template take
+
+    Δ = (yᵢ:Dᵢ)ᵢ,          Δ ⊢D L:C,          t = L[tᵢ/yᵢ]ᵢ .
+
+Use (12) on each input tᵢ at its specialized declaration,
+writing Uᵢ for λx:A.λd:e.uᵢ. Over Z,Γ′ introduce fresh
+variables in order
+
+    Hᵢ : Πx:A.e→Dᵢ[Hⱼ x e/yⱼ]ⱼ<ᵢ .
+
+These declarations are normal. The substituted expressions
+are variable-headed, so they introduce no redex. They have
+the required ordinary types under x:A by successive
+applications. The original Dᵢ sortings transfer by ordinary
+substitution. The mixed rules give each new declaration
+sort e. By the same argument
+
+    λx:A.λd:e.L[Hᵢ x e/yᵢ]ᵢ
+
+is a normal typed template with a sortable assignment.
+Supply q, the variables of Γ and the Uᵢ, in order. The
+comparisons hold since Uⱼ x e reduces to uⱼ and thence to
+tⱼ. They need not hold with Hⱼ still generic. The result
+has the required ordinary assignment by conversion.
+
+At each occurrence of Uᵢ x e the copy contracts at the
+domain A weakened past x and any intervening binders, then
+at e. Both domains stay normal under the allowed maps.
+For A this uses independence from the last k variables and
+the shifts past the new binders. Thus both steps are allowed
+by [Walk.contract](../formal/FrontierResearch/PrefixCalls.lean).
+Follow with the weakened path on uᵢ. This proves (12) for
+a template. For an application, represent the two formation
+premises of the function's product over Z,Γ′,x:A as in
+§27. Use the normal template f a with two further variables
+at that product and its domain. Supply parameters, local
+variables including x, and the two original operands.
+The template argument just proved uses (12) only for these
+inputs. Those are the normal case and the two smaller
+derivations. This finishes the induction.
+
+### Removing the extra argument
+
+In the second rule let t:T be the G witness for b:T,
+so t Wₖ₊₁ b₀ and b ↠ b₀. Obtain (12). For a lambda,
+represent T at the actual codomain sort over Z,Γ′,x:A
+by a normal T′ using C088. Use one more variable
+
+    h:Πx:A.e→T′
+
+and the normal template λx:A.h x e. The original formation
+rule applies to A,T′ with the original input sorts. For
+a product take T′ to be the literal input sort r and the
+template Πx:A.h x e. Supply the normal parameters, local
+variables and the result of (12) for h. Again the specialized
+assignment suffices by conversion. At h x e the two copy
+steps are allowed at level k+1, then u Wₖ₊₁ t Wₖ₊₁ b₀.
+Putting this inside the desired binder proves the second
+rule. The path ends with the **original** body reduct b₀.
+Ordinary type comparison was only used to assemble the
+G witness.
+
+### Two separations
+
+In ★ take P = ΠX:e.T₀⁺ from §29. The earlier
+[operand calculation](../supplements/neutral-reflection/NeutralLoop.lean)
+gives T₀ ↠ f a with f and a both normal. It uses thirteen
+complete developments on the left operand and three on the
+right. By §29,
+
+    P ↠ ΠX:e.f⁺ a⁺ (λv:X.v) .
+
+All three operands are normal in X:e. Ordinary generation
+and subject reduction justify the two applications at the
+required types. Their result meets (9) at level one by G.
+The outer product now meets (9) at zero by the second rule.
+So does e→P by the normal template e→Y with Y:e. Thus
+this R-valid declaration passes §31 although **no** reduct
+passes (6). The earlier unconditional handling of P alone
+did not give the reflection conclusion for arbitrary
+judgments in a context containing it.
+
+There is a stricter test of the method on a predicate. Use
+B,r,r′ from [C107](../research/claims/C107.md) and put
+
+    W(z) = ΠF:(B→e). T₀⁺[F z/X]
+    p    = λz:B. z e (λx:e.e→W(z)→x) e .
+
+Use ★, or map the entire one-sort construction to e. These
+terms have R types e in z:B and B→e in the empty context
+respectively, by §29, exact substitution and the mixed rules.
+The first product at r is e→L, and at r′ one can reduce to
+e→I with
+
+    L = W(r) → e,              I = W(r) → ((λv:e.v) e) .
+
+Contract r′ inside W for the latter path. Both answers
+already have R sort e. The interest of this example is
+which hypotheses suffice. The same three normal operands
+as above remain normal after replacing X by the neutral
+F z. The enclosing binders for F, x and z all have closed
+normal domains. The arrows with W(z) as domain are ordinary
+instances of normal templates. The two rules therefore
+give (9) for p and p r. By §31 the positive implication
+under Six would need only the first product at r.
+
+Nevertheless this is a **Hard** input in the sense of
+[the earlier binder argument](2026-12-14-binder-capture.md#making-the-input-essential).
+Here are the details of applying that argument with the new
+body. Every reduct of W(r) has a redex under F whose
+function mentions F. Indeed reductions lift through
+X ↦ F r since r is normal and the image is neutral.
+Use §29 before substitution. Thus W(r) has no Made reduct
+by the same necessary condition as in §28, which does not
+use typing. It follows also for I,L by their fixed domain.
+Before substitution every nonnormal subterm of W(z)
+mentions z, by the tag on the function of each redex.
+
+Suppose p r = vσ witnessed RawCall. A variable head in v
+could not expose a product. Hence v is an application whose
+operator is a lambda. Replace every nonnormal image by a
+fresh variable. This leaves r and the body under z intact.
+Indeed every nonnormal piece there mentions z, so could
+not come from an outside image, and the other pieces are
+normal. Even if the outer domain changed, the first step
+would still give the same body at r. A Made reduct of v
+would give a Made reduct after replacement by closure under
+Made substitution. By confluence and standardization that
+reduct would expose a Made product below e→L. This uses
+weak-head preservation of Made and first-product
+factorization. Instantiating its return at e gives a Made
+product whose domain is a reduct of W(r), a contradiction.
+This also excludes a Made reduct of p r and of p, since
+r is normal. The result covers some inputs missed even
+by RawCall. It does not cover all Hard inputs.
+
+### Checking the boundary
+
+[bracket.py](../experiments/overnight-identity-r2/bracket.py)
+takes X:e, w₀:Πx:X.Πg:(X→e).g x. In the template
+
+    C:e, F:C→e, v:C, w:F v  ⊢  Πp:(F v→e).p w : e
+
+supply X, λu:X.Πg:(X→e).g x, x and w₀ x under x:X.
+The last comparison only holds after supplying the earlier
+inputs. The function of the resulting redex mentions x.
+The script checks the earlier assignment of a normal
+replacement, the six copy contractions under Πx:X, the
+two possible product outputs in a nonfunctional table,
+and the open return path after applying a variable. The
+old declaration cannot reduce back to the earlier assignment.
+
+One more surrounding binder changes the test. With
+z:ΠX:e.X→e compare
+
+    λX:e.λx:X.(λv:X.z X v) x       and       λX:e.λx:X.z X x .
+
+Both type in R. The script checks the single step and the
+failure of stability at level two. In fact no W₀ path
+between these lambdas exists. At the only redex X could
+receive (λu:e.u) e, so retention fails. The return z X v
+is neutral and uses v directly, excluding both the tree
+and skip rules. Structural steps alone change nothing.
+This only refutes unrestricted use of the copy step. The
+endpoint itself is normal and passes (9) by reflexivity.
+The open question is whether some different presentation
+always suffices for a hidden product with dependent binders.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -4666,6 +5083,7 @@ python3.12 -B experiments/overnight-identity-r2/lower.py
 python3.12 -B experiments/overnight-identity-r2/receiver.py
 python3.12 -B experiments/overnight-identity-r2/send.py
 python3.12 -B experiments/overnight-identity-r2/dummy.py
+python3.12 -B experiments/overnight-identity-r2/bracket.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
