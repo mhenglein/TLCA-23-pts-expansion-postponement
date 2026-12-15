@@ -1,6 +1,7 @@
 """Trace where a forced product's return came from before substitution."""
 from collections import Counter
 from dataclasses import dataclass
+from functools import cache
 from itertools import product
 import json
 from pathlib import Path
@@ -226,8 +227,159 @@ def outer(term):
     return app(lam(CTX[0], lam(R, lam(E, body))), x, R, E)
 
 
-def paired_controls(stages=10):
-    # Keep the old closed constants opaque and change only the two handlers.
+class Rejected(Exception):
+    pass
+
+
+def paired_checker(p, body):
+    """Sufficient R check, specializing to e and the (r,q,e) introduction."""
+    values, types = {}, {}
+    shift, subst = p['shift'], p['subst']
+
+    @cache
+    def weak(t):
+        args = []
+        for _ in range(256):
+            if isinstance(t, str) and t in values:
+                t = values[t]
+            elif isinstance(t, tuple) and t[0] == 'app':
+                args.append(t[2])
+                t = t[1]
+            elif isinstance(t, tuple) and t[0] == 'lam' and args:
+                t = subst(t[2], 0, args.pop())
+            else:
+                return p['app'](t, *reversed(args))
+        raise AssertionError("paired head budget exceeded")
+
+    @cache
+    def agree(t, u):
+        if t == u:
+            return True
+        a, b = weak(t), weak(u)
+        return a == b or (isinstance(a, tuple) and isinstance(b, tuple) and
+                          a[0] == b[0] and agree(a[1], b[1]) and agree(a[2], b[2]))
+
+    @cache
+    def infer(ctx, t):
+        if isinstance(t, int):
+            return shift(ctx[t], t+1)
+        if isinstance(t, str):
+            return types[t] if t not in ('e', 'r') else t
+        tag, a, b = t
+        if tag == 'app':
+            ty = weak(infer(ctx, a))
+            if not isinstance(ty, tuple) or ty[0] != 'pi':
+                raise Rejected("function has no product", a, ty)
+            # Join only the two domains. Reduce both assignments to that
+            # domain, leaving the codomain unchanged before substitution.
+            other = infer(ctx, b)
+            if not agree(ty[1], other):
+                raise Rejected("incompatible domains", b, ty[1], other)
+            return subst(ty[2], 0, b)
+        s = weak(infer(ctx, a))
+        if s not in ('e', 'r'):
+            raise Rejected("unsorted domain", a, s)
+        ext = (a,) + ctx
+        out = infer(ext, b)
+        if tag == 'lam':
+            intro = ('pi', a, out)
+            infer(ctx, intro)
+            return intro
+        assert tag == 'pi'
+        if weak(out) != 'e':
+            raise Rejected("unsorted codomain", b, out)
+        # For r we need q instead of e. Only (e,e,e) also admits (e,e,q).
+        if s == 'r' and not (isinstance(b, tuple) and b[0] == 'pi' and
+                             weak(infer(ext, b[1])) == 'e'):
+            raise Rejected("no product at q", b)
+        return 'e'
+
+    # All names expand to closed terms using only earlier definitions.
+    for name, expr in paired_definitions(p, body):
+        assert name not in values and name not in ('e', 'r')
+        v = p['compile_term'](expr, ())
+        types[name] = infer((), v)
+        values[name] = v
+    marker = ('pi', 'e', 0)
+    assert infer((), marker) == 'e'
+
+    def both(term):
+        # A product formed at e with e domain also has sort q.
+        assert term[0] == 'pi' and infer((marker,), term) == 'e'
+        assert weak(infer((marker,), term[1])) == 'e'
+
+    return both
+
+
+def paired_definitions(p, body):
+    """Closed abbreviations for every symbol in the raw paired probe."""
+    ap, fn, prod, xx, pb = (p[key] for key in ('app', 'bind', 'pi', 'xx', 'pb'))
+
+    def telescope(binders, term):
+        for name, ty in reversed(binders):
+            term = prod(name, ty, term)
+        return term
+
+    def arrow(a, b='e'):
+        return prod('_', a, b)
+
+    def predicates(a, b):
+        l = prod('x', a, arrow(ap(b, 'x')))
+        m = prod('x', a, prod('xp', ap(b, 'x'), arrow(ap('p', 'x', 'xp'))))
+        return [('p', l), ('b', m)]
+
+    def fam(a, b):
+        (i, l), (_, m) = predicates(a, b)
+        return prod(i, l, arrow(m)), telescope(predicates(a, b), arrow(ap('t', 'p', 'b')))
+
+    f, fp = fam('X', 'Xp')
+    args = [('X', 'e'), ('Xp', arrow('X')), ('f', arrow(f, 'X')),
+            ('fp', prod('t', f, arrow(fp, ap('Xp', ap('f', 't')))))]
+    prefix = [name for name, _ in args]
+    at = ap('x', *prefix)
+    yield 'U', telescope(args, f)
+    yield 'Up', fn([('x', 'U')], telescope(args,
+        telescope(predicates('X', 'Xp'), arrow(ap(at, 'p', 'b')))))
+
+    def pull(w):
+        return fn(xx, ap(w, ap('f', at), ap('fp', at, ap('xp', *prefix))))
+
+    f, fp = fam('U', 'Up')
+    for name, var in [('tau', 't'), ('tauP', 'tp')]:
+        outer = [('t', f)] + ([('tp', fp)] if var == 'tp' else [])
+        yield name, fn(outer + args + predicates('X', 'Xp'), ap(var, pull('p'), pull('b')))
+
+    def sigma(x):
+        return ap(x, 'U', 'Up', 'tau', 'tauP')
+
+    yield 'd', fn(xx[:1], ap('tau', sigma('x')))
+    yield 'dp', fn(xx, ap('tauP', sigma('x'), sigma('xp')))
+    (_, l), (_, m) = predicates('U', 'Up')
+    yield 'L', l
+    yield 'M', fn(pb[:1], m)
+    uv = [('u', ap(sigma('x'), 'p', 'b')), ('v', ap(sigma('xp'), 'p', 'b', 'u'))]
+    yield 'J', fn(pb, telescope(xx + uv, ap('p', 'x', 'xp')))
+    yield 'Jp', fn(pb + [('h', ap('J', 'p', 'b'))], telescope(xx + uv,
+                    ap('b', 'x', 'xp', ap('h', 'x', 'xp', 'u', 'v'))))
+    yield 'Omega', ap('tau', 'J')
+    yield 'OmegaP', ap('tauP', 'J', 'Jp')
+    shifted = [ap('d', 'x'), ap('dp', 'x', 'xp')]
+    yield 'E', fn(xx, telescope(pb + uv, ap('p', *shifted)))
+    cs = [('c', ap('E', 'x', 'xp')), ('cp', ap('Ep', 'x', 'xp', 'c'))]
+    yield 'Ep', fn(xx + cs[:1], telescope(pb + uv,
+                   ap('b', *shifted, ap('c', 'p', 'b', 'u', 'v'))))
+    yield 'Delta', fn(xx, telescope(cs, 'e'))
+    value = ap('a', 'c', 'cp')
+    yield 'delta', fn(xx + [('a', ap('Delta', 'x', 'xp'))],
+                      telescope(cs, arrow(value) if body else value))
+    yield 'sigmaDelta', fn(xx[:1], ap(sigma('x'), 'Delta', 'delta'))
+    yield 'sigmaDeltaP', fn(xx + [('u', ap('sigmaDelta', 'x'))],
+                            ap(sigma('xp'), 'Delta', 'delta', 'u'))
+
+
+def paired_controls(stages=10, typed=3):
+    # Raw evaluation leaves the names opaque. Typing checks their definitions.
+    assert 1 <= typed <= stages
     src = Path(__file__).resolve().parents[1] / 'extra-argument' / 'literal' / 'probe.py'
     p = run_path(str(src))
     ap, fn, prod, call = (p[key] for key in ('app', 'bind', 'pi', 'call'))
@@ -246,8 +398,21 @@ def paired_controls(stages=10):
     def compiled(t):
         return p['compile_term'](t, ('marker',))
 
+    def raw(t):
+        if isinstance(t, str):
+            return ('s', t)
+        if isinstance(t, int):
+            return ('v', t)
+        return ('@' if t[0] == 'app' else t[0]), raw(t[1]), raw(t[2])
+
+    def expose_raw(t):
+        result, count = p['head'](t, 64)
+        assert result is not None and spine(raw(t), inst) == raw(result)
+        return result, count
+
     # Check the open handlers separately. Context h, T:e, B:T→e or h, T:e, v:T.
     batch = Batch(3, [code(BASE)], cap=5, queries=80000)
+    both = {body: paired_checker(p, body) for body in (True, False)}
     for body in (True, False):
         def point(t, b):
             if body:
@@ -289,20 +454,32 @@ def paired_controls(stages=10):
             left, right = p['plus'](left), p['plus'](right)
             un, vn = (stage(i+1, second) for second in (False, True))
             q = compiled(point(u, v))
+            if i == 0:
+                # Identical raw term, but link it against the other delta.
+                try:
+                    both[not body](q)
+                except Rejected as ex:
+                    expected = 'function has no product' if body else 'incompatible domains'
+                    assert ex.args[0] == expected
+                else:
+                    raise AssertionError("swapped delta accepted")
             later = compiled(point(un, vn))
             assert p['head'](q, 64) == (q, 0)
             expected = ap(0, ('lam', 'r', ap(2, p['shift'](later, 2))))
             if body:
                 assert q[2][1] != 0
-                actual, count = p['head'](q[2], 64)
+                actual, count = expose_raw(q[2])
             else:
                 assert q[2][1] == 0 and q[2][2][0] == 'app'
-                value, count = p['head'](q[2][2], 64)
+                value, count = expose_raw(q[2][2])
                 actual = ap(0, value)
             assert count > 0 and actual == expected
+            if i < typed:
+                both[body](q)
+                both[body](('pi', q[1], actual))
             ty = ('pi', 'r', p['shift'](later, 1))
-            assert p['head'](compiled(u), 64)[0] == (('pi', ty, 'e') if body else ty)
-    return 2*stages
+            assert expose_raw(compiled(u))[0] == (('pi', ty, 'e') if body else ty)
+    return {'paired_internal': 2*stages, 'paired_products_typed': 4*typed, 'swapped_delta': 2}
 
 
 def wrong_cut():
@@ -376,7 +553,7 @@ def run():
         assert b.ep(CTX, t, E).yes
         trace(t, 1, b)
         stats['divergent_seeds'] += 1
-    stats['paired_internal'] = paired_controls()
+    stats.update(paired_controls())
     wrong_cut()
     return dict(stats)
 
