@@ -257,6 +257,13 @@ shows that the closed normal test is equivalent to Six,
 even with the upper requirement. The closed test allowing
 nonnormal inputs in this family is equivalent to J.
 
+[§77](#77-one-more-argument-inside-the-assignment)
+puts the upper test back at p X x. Just one application
+in the assignment separates it from a test that a lower
+argument can fail. [§78](#78-reading-both-tests-on-the-same-arguments)
+gives an exact comparison on every handled argument
+under each of the three failure hypotheses.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -13403,6 +13410,355 @@ term. Even c(W) e cannot handle in this case. Reduce W
 to e→N inside c(W). Every possible response retains
 that arrow up to reduction and must sort its return.
 
+## 77. One more argument inside the assignment
+
+The upper test can use **just p X x at two fresh variables**,
+the very call of §72. We need no retained lambda around
+that result in the supplied term. Instead, one application
+in an *inferred type* changes what a lower input can see.
+We compare two operators. They use the same F, the same
+actual arguments, the same m,n and the same context.
+
+Use Ω⁺ or ★. Keep K,P,Y,L,τ,l₁,l₂ from §75. Let g:G
+be closed normal in R. In an R-valid context use either
+U(t)=t or U(t)=α t with a variable α:e→e. Put A=U(g ι).
+Take ordinary u:A handling A, and use S for
+
+    λd:e.u handles e→A .
+
+As before this asks for a sorted compatible assignment
+after every request on u. In either case a compatible
+R-sorted assignment can use sort e by isolation.
+For the tagged case U(t)=α t this also follows directly
+by joining at α and using ordinary reduction and generation.
+
+Replace V,a,F in (91) by
+
+    V = ΠX:e.Πx:X.(X→e)→e        a = λc:V.c
+    F_p = λX:e.λx:X.λl:X→e.l (p X x) .                           (96)
+
+Write F[t] for the same three lambdas with body l t,
+where t can use X and x. Put R=j w and T=U(R) under
+j:G,w:H. Use two choices for the last line of Q(F).
+
+    Qᵢ(F) = Πj:G.Πw:H.Πz:T.ΠD:K.Πk:L(D).Πr:e→e.Πc:V→V.
+             c F Xᵢ xᵢ (λb:Xᵢ.r τ(Zᵢ,mᵢ))
+
+             Xᵢ               xᵢ       Zᵢ         mᵢ
+    i=0      T                z        T          b
+    i=1      Πy:T.D T y       k T      D T z      b z             (97)
+
+Keep C(r)=h g ι u P v r a, m=λd:e.C(l₁) e and n=C(l₂) m.
+Use Bᵢ(F)=Πv:Y.Πh:Qᵢ(F).n and Aᵢ=λp:H.Bᵢ(F_p).
+Index 0 uses
+the output of the call directly. Index 1 applies the
+output to one more argument, **only in the assignment**.
+
+**Theorem.** Both operators have ordinary type G and handle
+G. They have R type G initially when u has an R assignment
+compatible with A.
+
+* Both calls on ι handle e exactly when S holds.
+* A₀ is upper iff it is lower iff S holds.
+* A₁ is always upper. It is lower iff S holds. For every
+  handled ordinary q:H in this context, A₁ q handles e
+  iff q ≢ ι or S holds.
+
+The same conclusions apply on closing a normal R-valid
+telescope by products inside the operators as in (95),
+with S under the telescope. In that case read the final
+pointwise test on q in the earlier context. To test lower
+versus upper one still takes all permitted futures.
+
+### The computed assignments
+
+All domains of (97) are normal. In each row xᵢ has
+exactly the indicated type, and mᵢ:Zᵢ, Zᵢ:e in R.
+Thus each Q has R sort e when F has R type V, by
+formation, introduction and application. At h use the
+domain joins of §75 including L(P) ↠ Y for v. For F[t]
+the six head contractions of §75 still work. This time
+the first products are e→Rᵢ(t) and (e→Rᵢ(t))→e where
+
+    D₁ = Πy:A.P A y            D₀ = Πy:A.τ(A,y)
+    R₀(t) = τ(A, t[A/X,u/x])
+    R₁(t) = τ(P A u, (t[D₁/X,v A/x]) u) .                        (98)
+
+Use fresh names for the variable v and the formal binders
+of t. As in §75 these are bounds on **all** possible
+R assignments at the applications to h. In particular
+an R-sorted reply sorts some reduct of Rᵢ(t) at the
+introduction of m, using the then current copy of u.
+Conversely sorting Rᵢ(t) at e gives the two products
+needed for m,n when u has a compatible R assignment
+and F[t]:V in R.
+
+For t=p X x or either t=ι X x or t=I(X) x, both
+specialized t in (98) get their exact first inputs
+as assignments. Indeed A,D₁ have R sort e. The variable
+v applied to A has type D₀, with D₀:e in R and D₁ ↠ D₀.
+Reduce only the input of the relevant identity or p.
+This sorts both returns. At i=1 use one further domain
+join for u to get P A u exactly. As in §75 synchronize
+the u requests for the empty test. This proves the
+initial assertions and leaves only t=x on the ι path.
+
+At t=x row 0 needs τ(A,u). Row 1 needs
+
+    τ(P A u, v A u) .
+
+The term v A u has R assignment τ(A,u) given a compatible
+R assignment for u. Every assignment of any reduct of
+v A u reduces from τ(A,u) by direct variable inversion.
+Thus in *either* row the necessity proof of §75 recovers
+S, by requesting the same u reduction twice. Its converse
+types both rows using τ(A,u′):e for the chosen response.
+In particular the outer product used to close v is
+unchanged. Normal input data give the same three steps
+to a normal endpoint, including the contraction in h's
+declaration. As before a failed request has D sort e and
+neither permitted historical ending could meet it.
+
+### How lower inputs distinguish the rows
+
+Take a handled q:H. Generic requests inside F[q X x]
+are on q X x itself. Get a further t:X in R by §74.
+This gives F[t]:V. In row 0, S supplies a compatible
+assignment sorted at e after synchronizing u. Apply
+(67) to the R proof of τ(X,t) to sort R₀(t) exactly
+at e for that reply. Thus S suffices even for lower
+membership. Conversely use the lower f_c of §73.
+The forced R₀ at t=c X (λd:e.x) contains
+c A (λd:e.u), giving S as in that section.
+
+In row 1, for q ≢ ι use (90) with D₁ in place
+of X and v A:D₀ in place of x. Obtain exactly D₁
+regardless of S. Take a common handling response to
+both copies of u. The extra application now gives
+P A u′, sorted at e, so we can form R₁(t) at e.
+With q ≡ ι use the previous result at t=x. For a
+lower argument equivalent to ι, EP applies by §74.
+This proves upper membership. For lower membership,
+S suffices by the same proof and the case q ≡ ι.
+It is necessary since ι is upper by the two-input
+calculation of §1. All the positive arguments work
+under the permitted renamings. S transports by
+lifting requests and mapping replies. When closing
+a telescope, weaken into the unchanged normal binders
+and use the same proof. In the f_c test weaken c into
+these binders as well, removing it afterwards by the
+closed substitution of §73.
+
+Thus all three equivalences of §76 use only the one
+written pair X,x in (96), using row 1 with U(t)=t.
+We make no minimality claim about other continuations.
+For example §75 retained a whole lambda that could
+receive further arguments. Merely counting literal
+applications at p in the subject loses this information.
+
+## 78. Reading both tests on the same arguments
+
+We can say exactly what each row detects on the data
+of a failure. In particular there is a closed analogue
+of [§60's proof test](#60-a-universal-test-using-fresh-variable-heads)
+if J fails, with a normal operator if Six fails.
+
+In any R-valid Δ take arbitrary ordinary q:H handling H.
+In Δ,X:e,x:X put E(q)=τ(X,q X x). Say that q passes
+the following condition.
+
+    For every reduct of E(q) some further reduct has
+    an R proof at e with no mark on x in §59.                    (99)
+
+That is, no lambda with immediate body the free x is
+visited, including in any stored formation subtree.
+This is an existence statement about entire proofs
+after each request. A mark in one unsuccessful choice
+of a proof cannot disprove it.
+
+**Conditional theorem.** In each of the following cases
+one pair of operators (97) can be chosen independently of
+Δ and q. Weaken as necessary.
+
+| Assumed failure | Where the two operators live |
+| --- | --- |
+| Historical EP | Normal in two extra declarations α,v′ after Δ |
+| J | Closed, with α,v′ bound by products inside the operators |
+| Six | Closed normal, with the same two product binders |
+
+For the open version test q from Δ, weakened over the
+two declarations. In all three cases
+
+    A₀ q handles e       iff    (99)
+    A₁ q handles e       iff    q ≢ ι .                           (100)
+
+So this version separates a question about all the
+stored assignments from the question about just the
+outer path. These are implications from the failures
+in the first column. There is no assumption that any
+such failure exists.
+
+### Common requirements on the data
+
+Take a closed N with ordinary sort e and **no R-sorted
+reduct**. Require closed normal g:G in R with g ι ↠ N.
+Let α:e→e, v′:W(α) be the two fresh declarations of
+R sort e. Use U(t)=α t, A=α (g ι), u=v′ σ for a list
+of closed arguments. Require u to handle A and have
+R assignment α N. Finally require, also under further
+binders,
+
+    all R assignments of all reducts of u
+    reduce from α N .                                           (101)
+
+S is false since even sorting such an assignment forces
+an R typing of a reduct of N at a reduct of e. Remove
+any extra variables by strengthening on the closed
+reduct. The same reasoning forbids an R typing of a
+lambda with immediate body any reduct of u. Equation
+(101) matters because u can be nonnormal.
+
+Here are the data for the three rows.
+
+1. For historical failure use §60 with one pair.
+   W(α)=(λh:D.e→α c) a exposes e→α N with N=c[a/h].
+   Use σ consisting of e. The first product gives (101).
+   This W need not handle its own sort, so we keep the
+   context open.
+2. For failure of J take the closed g₀,u₀ from the second
+   row of §76 after the failed request. Write M₀=g₀ ι.
+   The closed u₀ handles M₀, has a compatible R assignment,
+   and no reduct has a sorted compatible assignment.
+   Set
+
+       N = τ(M₀,u₀)
+       W(α) = Πj:G.Πw:H.Πz:j w.α τ(j w,z)
+       σ = g₀, ι, u₀ .
+
+   Ordinary conversion sorts N at e. No reduct has an R
+   sort, by inversion at the inner dummy lambda as in
+   §67. W is normal of R sort e. The neutral v′ supplies
+   (101) by application inversion, and the list gives
+   handling by domain joins at every request. Use (47)
+   on N as in §55 for g. This choice keeps every redex
+   of u₀ available to the person making a request.
+
+3. For failure of Six take the closed supply data of §76
+   with Eσ having no R-sorted reduct. Use those same
+   g,σ and take N=Eσ, W(α)=ΠZ.α E where Z is the
+   telescope of the supply. Again direct inversion gives
+   (101), and now the actuals are normal too. A failing
+   supply cannot be empty because Z ⊢R E:e.
+
+All uses of a failed historical test here have the scope
+of §76. The third case does not need the second construction.
+
+### Proof of (100)
+
+Row 1 follows at once from §77. In row 0 suppose (99).
+A request on the generic q X x is also a request in
+E(q). Its answer has the form τ(X,t), since neither
+of the two generic binders nor the head of the application
+can change. Inverting gives t:X in R by lowering to X
+and dropping the extra variables. This supplies F[t]:V.
+Use the unmarked proof itself in §59 with X assigned
+A and x supplied by a common R-typed reply u′ to
+both written copies. It gives τ(A,t[A/X,u′/x]):e
+in R, exactly the needed R₀ of (98). This handles
+the call.
+
+Conversely every request on E(q) has form τ(X,t)
+for q X x ↠ t. Make the same generic request inside
+the written F after the outer contraction of A₀ q.
+Inverting a response as in §77 sorts some reduct of
+τ(A,t′[A/X,u′/x]) with t ↠ t′ and u ↠ u′. First
+remove the h,v and unused dummy binders, keeping α,v′.
+It is essential here that M=g ι was introduced *in
+the assignment*. We have not requested an arbitrary
+reduction in A and do not need it to handle e.
+
+Apply the projection of §60 with the following minor
+change. The image of X is any α L with M ↠ L. The
+image of x is v′ with its **entire** list of arguments,
+allowing each to reduce independently. Treat each such
+image as a single variable when decoding. An earlier
+prefix ending before this fixed arity cannot itself
+represent a generic expression. The two heads are fresh
+and distinct. Decoding is unique even when representatives
+of one variable have become different on different
+branches. Both images stay variable-headed, so actual
+reductions either change a representative or project to
+a generic step.
+
+At the image of X, inversion gives just e. At the image
+of x, (101) gives an image α L of X since M ↠ N.
+Project the remaining local R proof as in (69).
+Matching domains still match by uniqueness of decoding.
+Introduction uses the projected sorting of its own
+codomain. It cannot introduce a mark in this induction,
+even in a store, since the corresponding actual body
+would be a reduct of u. We have recovered an unmarked
+R proof of a reduct of τ(X,t). The resulting sort is e
+by its ordinary typing and isolation. This proves (99).
+The argument also works after opening the two product
+binders since their declarations are normal whenever
+we close them.
+
+### Distinct cases, including closed q
+
+Condition (99) excludes ι by the written lambda with
+body x at τ(X,x). But it also excludes the f_c of
+§73 because a written λd:e.x persists after the two
+generic steps. A fresh variable q:H passes by lookup
+and application.
+
+Even for closed inputs there are representatives of
+these three behaviors. Use c(B) of §65, with the closed
+O at ΠL:e.L. For a closed normal B of R sort e, every
+reduct of c(B) has R type B and none becomes a lambda.
+Thus c(H) passes (99). At every generic reduct use the
+closed operator proof weakened under X,x. The argument
+x has a lookup proof, the dummy body is an application
+and its stored return is X. For the second case put
+c(ΠX:e.(e→X)→X) in place of the variable c in f_c.
+It stays neutral, so the same written mark persists.
+All reductions of this closed f_c are typed at H by
+the same calculation, and it cannot reduce to ι.
+None of these facts about (99) assumes a negative
+answer. The use of (100) to observe different handling
+outcomes does require it.
+
+The closed marked input is lower too. Repeat §73 with
+the neutral closed c(B) in place of the variable, using
+its exact R type at every reduct. So in the last two
+rows of the theorem a **closed lower** argument already
+detects failure at A₀, whereas every lower argument
+passes at A₁.
+
+[The paired checks](../experiments/overnight-identity-r2/onehidden.py)
+use the same (96) in both rows on ι and the open f_c.
+Each of the four tests has four states on each normal
+subject and 64 in a closed case with a delayed argument.
+They check both six-step paths for all four bodies
+on the identity path including the generic body, and
+for the marked body. In the example D₀ has sixteen
+reducts, none equal to D₁. The marked output of the
+generic calculation has exactly D₁. A separate small
+check decodes twelve states with independent changes
+to the tagged terms. All examples admit positive R
+typings. They do not check the universal quantifiers.
+
+**Remaining obstacle.** In the second construction the
+entire u₀ must still be handled. Generating the product
+for its type by a finite composition as in §64 allows
+only prescribed head steps before the return, whereas
+a general lost request from §1 can change a lambda
+body before that lambda is passed on as data. A guard
+at the function position can change the exact
+assignment, as (98) demonstrates. The paired tests
+make this distinction explicit. They do not yet let
+one move such a request back into a joint template.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -13448,6 +13804,7 @@ python3.12 -B experiments/overnight-identity-r2/closedtests.py
 python3.12 -B experiments/overnight-identity-r2/scope.py
 python3.12 -B experiments/overnight-identity-r2/localpair.py
 python3.12 -B experiments/overnight-identity-r2/hiddenpair.py
+python3.12 -B experiments/overnight-identity-r2/onehidden.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
