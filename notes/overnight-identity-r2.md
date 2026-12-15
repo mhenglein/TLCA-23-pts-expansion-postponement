@@ -94,6 +94,12 @@ Hard predicate outside the earlier RawCall test.
 simultaneous test for a finite dependent context with a
 prescribed sort at each declaration.
 
+**A test without assuming Six.** [§34](#34-erasing-one-variable-in-a-hidden-product)
+reduces historical EP to erasing one variable. Two closed
+normal functions at the fixed identity differ at one leaf.
+Their first products have R sort e. The question is whether
+they can share any R-typable reduct.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -5312,6 +5318,306 @@ after supplying σ alone does not justify that application.
 The next question is whether the lost return can be forced
 by a generic test even at such a late exposure.
 
+## 34. Erasing one variable in a hidden product
+
+**A reduction of the full question, with no Six hypothesis.**
+At the fixed identity i:H of #137, consider two closed
+normal functions differing only by a single leaf. Both
+first products are already R-sorted. The question is
+whether a common reduct has **any** R typing. Equivalently,
+on these inputs, ask whether one can erase the last variable
+from the first return and still have any R typing.
+
+The point is that all extra calls used to represent an
+ordinary judgment can be marked by **one** variable. The
+following proof controls every way of erasing it, including
+reductions under binders which §32 could not treat by W.
+It does not transfer an R typing across those reductions.
+
+### The exact test
+
+Work in a specification with e:e and both mixed rules.
+In Ω⁺ the result tests universal historical EP. In ★ it
+tests only historical EP in ★. Use N proofs, projections
+and upper actuals as in [§1](#1-question-assumptions-and-independent-check)
+and [the fourth test of the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/3b4c94e5e1af2a0fe902f4e08a1de3230091144b/notes/2026-12-15-identity-self-loop.md).
+Here are the premises.
+
+* A closed normal telescope Z with N formation proofs, closed
+  normal actuals q and an N judgment Z,u:e ⊢ M:e.
+* Each qⱼ is λz:Cⱼ.z q₁ … qⱼ₋₁ with Cⱼ = ΠZ₍<ⱼ₎.Xⱼ
+  and an N proof Xⱼ:e there. Its specialized declaration
+  is convertible to Cⱼ → Xⱼ(q₍<ⱼ₎). It has an R assignment
+  convertible to that declaration. The empty list is allowed.
+
+Write
+
+    H = ΠX:e.X→X                 i = λX:e.λx:X.x
+    K = ΠZ.e→e                   B = λZ.λu:e.M
+    D = K→e
+    r₁ = λz:K.Πu:e.z q u         r₀ = λz:K.Πu:e.z q e
+    g₁ = λp:H.p D r₁ B           g₀ = λp:H.p D r₀ B .
+
+Set F = B q. The first products are
+
+    g₁ i ⇀* Πu:e.F u             g₀ i ⇀* Πu:e.F e .             (14)
+
+Restrict the test to inputs for which **F u has a reduct
+omitting u**. This is a positive raw premise, witnessed by
+a finite reduction. On those inputs ask either question.
+
+1. Does some u-free reduct of F u have any R typing?
+2. Do g₁ i and g₀ i have a common reduct with any R typing?
+
+For 1 one can type the result in u:e or in the empty
+context. For 2 use the empty context. **The two questions
+agree pointwise. Each universal assertion is equivalent to
+historical EP** in this specification. One can also require
+R sort e throughout the answers when testing the universal
+assertion. The proof below gives a stronger obstruction
+in the negative direction. It gives a closed t:e in D
+such that
+
+    {u-free reducts of F u} = {all reducts of t}
+    {common reducts in 2}   = {e→v | t ↠ v} .                  (15)
+
+No reduct of t has any R type. In particular any failure
+gives two witnesses at the same fixed vertex of §1.
+The construction does not exhibit a failing t.
+
+### Why the positive premises and the equivalence at an input hold
+
+K,D,B have their indicated N proofs, with K,D of sort e.
+Each q is upper by the prefix argument of §1. Hence F:e→e
+in R by the domain joins there. The two r have R type D by
+the same joins under z and u. They are normal. For their
+upper test at a lower input z′, use z′ on the upper list q
+followed by the variable u or by e. Both last arguments
+are upper. A request on the product in (14) with z′ in
+place of B still has domain e. Answer its body under u:e
+by this list test, and reform at e. The empty test of r
+uses the normal R introduction. The functions g have R
+type H→e and are upper by applying their lower input to
+the three upper arguments D,r,B, as in §1.
+
+The four steps in (14) go through i D r B, then
+(λz:D.z) r B, then r B. Before reaching the product
+there is just one redex at every step since all pieces
+are normal. Each of these stages has R sort e, including
+the first products. No common reduct can precede the
+first products. Otherwise the unique remaining steps
+would produce identical first products, whereas the two
+literal last arguments are different. A common product
+has u-free body since it descends from the right side.
+Conversely every u-free reduct v of F u is also a reduct
+of F e by substitution. This proves the correspondence
+of the raw endpoints.
+
+Invert any R typing of e→v and remove the unused variable
+to get an R typing of v. In the reverse direction v has
+ordinary type e by ordinary subject reduction at F e.
+[Any R type then supplies an R sort](../formal/FrontierResearch/ProductHead.lean#L51-L58).
+Form e→v by the mixed rules. This proves pointwise
+equivalence. EP itself gives the literal R sort e at v,
+as required for the forward implication.
+
+### A raw projection that remembers the last argument
+
+Fix a free variable u. Write m ▷ t for the least relation
+with the following rules.
+
+* Match each variable and sort to itself. Use matching
+  applications, lambdas and products, including the
+  annotations, recursively. Bind fresh variables.
+* If f ⇀* λd:A.b and b[u/d] ▷ t, allow **f u ▷ t**.
+
+The second rule uses a weak-head path. It does not require
+that d be unused, or any typing. The right side can still
+mention u. Every path gives m ↠ t by induction. Substitution
+of related arguments for a different variable preserves
+the relation, fixing u. In the last rule the head steps
+survive substitution and the final argument is still u.
+
+Let ⇒ be one parallel beta round, allowing identity and
+the structural alternative at a redex. The key square is
+
+    m ▷ t,   m ⇒ m′    imply    t ⇒ t′,   m′ ▷ t′   for some t′.
+
+For a single head step f ⇀ g and parallel f ⇒ f′ we
+have g ⇒ f′ or f′ ⇀ h with g ⇒ h. At a root step
+this follows by parallel substitution, according as
+the other side contracts or keeps the call. Under more
+arguments propagate that alternative through the function
+and keep the simultaneous argument changes. This is the
+[weak-head square](../formal/FrontierResearch/WeakHead.lean#L118-L134)
+retaining the one parallel round before passing to its
+transitive closure. Iterate on a finite head path. Thus
+f ⇀* λd:A.b and f ⇒ f′ give f′ ⇀* λd:A′.b′ with b ⇒ b′.
+
+Now induct on ▷. Structural cases use the induction
+hypotheses. At an application contracting its head lambda,
+the related function must be a lambda too. Apply induction
+to its body and the argument and use related substitution.
+For the extra rule on f u, a structural round gives f′ u.
+Use the head-path square just proved, followed by induction
+on b[u/d] ⇒ b′[u/d]. If the round contracts f u, its
+operator was already a lambda. The path to that lambda
+had length zero, and the same induction gives the result
+directly. This proves the square.
+
+Iterate over compatible reduction. If v ▷ w and v no
+longer contains u, only structural rules were possible,
+so v = w. In particular
+
+    m ▷ t,     m ↠ v,     u absent in v     imply     t ↠ v .   (16)
+
+For closed t this gives equality of the two sets in the
+first line of (15). Ordinary confluence alone would only
+put a further reduct of v below t.
+
+### Marking the conversion steps
+
+Assume historical EP fails. Take [C109's ordinary loss](../research/claims/C109.md#theorem)
+in an R-valid context Γ. Close its n:e as t = ΠΓ.n:e.
+No reduct of t has any R type. In the nonempty case
+invert the reduced products and transfer the last typing
+back to Γ by exact substitution at the reduced declarations.
+This would type a reduct of n. The empty case is immediate.
+
+Use the construction in §1 to represent this ordinary
+sorting. We detail the extra invariant since an arbitrary
+representative reducing to t would not suffice. In each
+ordinary subproblem Δ ⊢ m:T keep generic parameters Z with
+closed actuals q as in §1. Insert u:e as **the first local**
+before the represented Δ′. The source syntax is weakened
+past u. Use the usual N judgment of the representative
+m′:T′ in Z,u:e,Δ′, with T′(q) ↠ T and declarations
+reducing to the original ones. In addition require
+
+    m′(q) ▷ m
+
+with the same free u throughout. Only the subject needs
+this stronger relation. Parameters added later are still
+inserted before all the locals. Let Λ denote u:e,Δ′.
+
+In a cast from m′:X′ to Y′ form exactly the old types
+
+    X = ΠΛ.e→X′          Y = ΠΛ.e→Y′          C = ΠZ.X .
+
+These have the same N sortings at e as before. For the
+parameter c:C→Y the assigned actual is λz:C.z q. The
+only new instruction for the **subject** of the cast is
+
+    c (λZ.λΛ.λd:e.m′) Λ u .                                    (17)
+
+The last argument used to be e. The Λ outside parentheses
+supplies the local variables in order, including u once
+before the last argument. The dummy d does not occur in
+m′ or X′. Therefore the generic N typing at Y′ is unchanged.
+After supplying the old q and the new actual, the function
+part before the last u reaches λd:e.m′(q) **by head steps**.
+Even the extra local is copied from u to itself. The last
+rule of ▷ now gives the required invariant for (17).
+Inner copies may contain many other marks.
+
+At a sort or variable take the unchanged subject. Use
+weakening without changing u. For a product combine the
+two represented fields, casting at their indicated sorts
+as needed. Do the same for the annotation and body at a
+lambda, using the represented codomain for the body's
+cast. These structural clauses retain the relation under
+each fresh binder. At application cast both operands to the
+represented product and domain. The neutral argument makes
+the generic return normal by neutral substitution. The
+two subject relations combine by the application rule.
+At conversion use (17) again. A required literal type is
+handled as in [C088 §3](../research/claims/C088.md#3-normal-representatives-of-ordinary-judgments).
+A literal sort without an outgoing axiom cannot be
+convertible to an ordinarily sorted type. The new final
+argument u changes neither the sort choices nor any
+condition for constructing a cast. This proves the
+invariant whenever all required actuals can be supplied.
+
+There is a second possible outcome, exactly as in §1.
+At each cast take the **old** list and ask whether X(q)
+has any R-typable reduct. On success use the sorted product
+reduct V to introduce λz:C.z q at C→V by lowering the
+body assignment X(q). Its required declaration is
+convertible by the cast comparison. On failure stop the
+construction there. Replace t by the closed ordinary
+X(q):e, with no R-typable reduct by that failure. Take M
+to be the old generic X, weakened under a **fresh** u:e.
+The previous local u is already bound inside X. We now
+have M(q,u) ▷ t by reflexive structural matching. The old
+parameter list suffices. This alternative uses no actual
+whose R typing was still being tested.
+
+In either case Z,u:e ⊢ M:e in N with the required actuals
+and M(q,u) ▷ t for closed lost t. In (14), F reaches
+λu:e.M(q,u) by the head steps supplying Z. One use of the
+last rule gives F u ▷ t. This proves (15) and the reverse
+implication without assuming Six.
+
+### Relation to the self-loop and simultaneous requests
+
+Both g₁ i and g₀ i reach e→t. This product itself has
+ordinary type e by ordinary formation or subject reduction.
+At that literal target both historical endings require
+R sort e, since e has no proper reduct. In fact no reduct
+of the product has **any** R type by inversion and the
+loss of t. Hence neither application handles e. The upper
+test of §1 applies to both functions at (∅,i,H).
+Conversely, given EP the ordinary judgment at the erased
+endpoint forces the required R sort there. The
+[printed question](../research/claims/C001.md) is separate.
+
+This also shows a limit on trying to strengthen §33.
+One may ask for a single reduced context working for
+several terms. Asking for **one common typed reduct of
+two convertible subjects** instead already tests all of
+historical EP, even with the same fixed identity input and
+just the one leaf changed. Both subjects are applications
+of two normal terms and have the same literal R sort.
+Compare the [earlier common reduct test](../research/claims/C066.md)
+and [closed pair](2026-12-14-short-context.md#the-two-closed-tests).
+Here the common endpoints are determined by erasing one
+free variable under the first product. We do not require
+the two applications to be one-step reducts of a shared
+parent.
+
+### Checks
+
+**Raw lemma only.** Lean 4.33.1 on stdin with the earlier
+[imported library](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3)
+accepted `TagProbe.clear34` with `propext` and `Quot.sound`
+and no other reported axioms. It proves (16) at every
+de Bruijn index k in arbitrary raw syntax, increasing k
+in binder bodies. Its proof includes the parallel square,
+related substitution and the head-path square. This
+does not check N typing, the upper proof, the cast
+construction or the equivalence in Lean.
+
+[marked.py](../experiments/overnight-identity-r2/marked.py)
+uses two projection parameters. A closed payload
+(λx:e.Πy:x.x) e duplicates its argument. A second one
+discards it. The marked variable occurs once in the first
+product and can occur four times later. For the duplicating
+case there are 81 reducts of each whole call, with exactly
+two common reducts, the two predicted by (15). For the
+discarding case the counts are 51 and 50 with the same
+two-endpoint property. The script checks both R typings,
+the four forced steps, the first products and the full
+finite sets. In a negative control put a mark only on the
+outside and use e in the two internal copies. There are
+then **36** common reducts, so tracing just the last written
+argument without (17) does not justify (15).
+
+**What remains.** Given the positive erasure premise,
+find one R-typable u-free reduct of F u, or produce concrete
+data excluding all of them. A counterexample would have to
+lose the ability to type **every** route that erases u.
+The first product itself always succeeds.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -5331,6 +5637,7 @@ python3.12 -B experiments/overnight-identity-r2/send.py
 python3.12 -B experiments/overnight-identity-r2/dummy.py
 python3.12 -B experiments/overnight-identity-r2/bracket.py
 python3.12 -B experiments/overnight-identity-r2/shared.py
+python3.12 -B experiments/overnight-identity-r2/marked.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
