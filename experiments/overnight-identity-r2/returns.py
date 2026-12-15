@@ -135,13 +135,65 @@ D = ar(J, predicate(ap(identity("X"), "x")))
 A = identity(J)
 
 
-def machine(ds, e, actuals, n):
+def dispatch(ds, e, actuals, n, p):
     padded = [(f"_pad{i}", S) for i in range(n)] + ds
     k = bind(pi, padded, S)
     b = bind(lam, padded, e)
     r = lam("z", k, ap("z", *([S] * n + actuals)))
-    g = lam("_p", H, ap("_p", ar(k, S), r, b))
+    return ap(p, ar(k, S), r, b)
+
+
+def machine(ds, e, actuals, n):
+    g = lam("_p", H, dispatch(ds, e, actuals, n, "_p"))
     return ap(g, I)
+
+
+def cut_control(xs, qs, e, w):
+    """One open redex. Supply i before a binder or before a root call."""
+    formals = [x for x, _ in xs]
+    tree = make_checker()
+    def m(p):
+        return dispatch(xs, e, qs, 0, p)
+
+    def x(p):
+        call = dispatch(xs, e, formals, 0, p)
+        return ap(bind(lam, xs, ar(S, call)), *qs)
+
+    def f(p):
+        return lam("z", x(p), lam("d", S, ap("z", S)))
+
+    env = ("p",)
+    op = under([("p", H)], tree)
+    assert op(x("p"), S) == op(m("p"), S) == 0
+    assert op(f("p"), ar(x("p"), ar(S, m("p")))) == 0
+    assert redexes(raw(f("p"), env)) == redexes(raw(x("p"), env)) == 1
+    assert head(raw(x("p"), env)) == raw(ar(S, m("p")), env)
+    assert not redexes(raw(m("p"), env))
+    assert redexes(raw(x(I))) == 2
+    assert replace(raw(x("p"), env), 0, raw(I)) == raw(x(I))
+    assert replace(raw(f("p"), env), 0, raw(I)) == raw(f(I))
+    assert tree((), raw(x(I))) == tree((), raw(m(I))) == (S, 0)
+    assert tree((), raw(f(I))) == (raw(ar(x(I), ar(S, m(I)))), 1)
+
+    # Transform only the operator, retaining the final argument.
+    scope = tuple(reversed(formals))
+    assert weak_reaches(raw(dispatch(xs, e, formals, 0, I), scope), raw(e, scope))
+    mid = raw(ap(bind(lam, xs, ar(S, e)), *qs))
+    assert raw(x(I))[2] == mid[2] == raw(w)[2]
+    if mid != raw(w):
+        partial = weak_step(mid[1])
+        assert partial is not None
+        assert develop(develop(partial)) == raw(w)[1]
+    # A product tail cannot reduce back to the application m(i).
+    assert head(raw(w))[2][0] == "pi" and raw(m(I))[0] == "app"
+    y = ("y",)
+    call = ap(f(I), "y")
+    answer = lam("d", S, ap("y", S))
+    assert one_step(raw(call, y), raw(answer, y))
+    test = under([("y", w)], tree)
+    assert test(call, ar(S, m(I))) == 1
+    test(answer)
+    return "pass"
 
 
 def stopped(n):
@@ -166,7 +218,7 @@ def stopped(n):
     assert make_checker()((), raw(q2)) == (t1, 0)
     assert make_checker(False)((), raw(q2)) == (t1, 1)
     assert weak_reaches(raw(call, ("r", "w")), raw(e, ("r", "w")))
-    return v, w, m
+    return v, w, m, (xs, qs, e)
 
 
 def finished(n):
@@ -192,11 +244,11 @@ def finished(n):
     assert weak_reaches(raw(call, ("h",)), specialized)
     assert one_step(develop(specialized), raw(b(D), ("h",)))
     assert one_step(raw(D), raw(D0))
-    return v, w, m
+    return v, w, m, (xs, [q, A], e)
 
 
 def sample(data, n):
-    v, w, m = data(n)
+    v, w, m, cut = data(n)
     tree = make_checker()
     assert tree((), raw(v)) == tree((), raw(m)) == (S, 0)
     assert tree((), raw(w))[0] == S
@@ -241,7 +293,52 @@ def sample(data, n):
     under(ds + [("h", D0)], tree)(probe("h"))
     under(ds, tree)(probe(A))
     assert ranks == [1, 1, 2, 2]
-    return dict(pads=n, ranks=ranks, through=n + 4, judgments=tree.cache_info().currsize)
+    result = dict(pads=n, ranks=ranks, through=n + 4, judgments=tree.cache_info().currsize)
+    if n == 0:
+        result["fixed_cut"] = cut_control(*cut, w)
+    return result
+
+
+def applied_frame(t, j):
+    # Fresh labels matter when t below is open in p.
+    v, rho, op, k, w = [f"_{c}{j}" for c in ("v", "r", "j", "k", "w")]
+    vty = ar(S, t)
+
+    def b(arg):
+        return ar(t, ap(rho, lam("s", S, ap(arg, S))))
+
+    tail = pi(k, ar(ar(S, b(v)), S), ap(k, lam("d", S, ap(op, v))))
+    return pi(v, vty, pi(rho, ar(vty, S), pi(op, pi(w, vty, b(w)), tail)))
+
+
+def jump(n):
+    """Check chosen proofs with a normalizing seed. Its last rank drops again."""
+    def c(p):
+        return ap(p, ar(S, S), identity(S), S)
+
+    def frames(u):
+        for k in range(n):
+            u = applied_frame(u, k)
+        return u
+
+    def hidden(t):
+        return ap(lam("u", S, ar(S, "u")), t)
+
+    before = ap(lam("p", H, frames(c("p"))), I)
+    after = frames(c(I))
+    last = frames(S)
+    a, b, z = map(raw, (before, after, last))
+    assert redexes(a) == 1 and develop(a) == b
+    assert one_step(raw(hidden(before)), raw(hidden(after)))
+    assert normal(b) == z and not redexes(z)
+    tree = make_checker()
+    assert tree((), a) == (S, 0) and tree((), b) == (S, 2*n)
+    assert tree((), z) == (S, 0)
+    five = lam("d", S, ap("v", S))
+    ranks = [under([("v", hidden(t))], tree)(five, ar(S, t))
+             for t in (before, after, last)]
+    assert ranks == [1, 2*n + 1, 0]
+    return ranks
 
 
 def run():
@@ -260,8 +357,9 @@ def run():
         pass
     else:
         raise AssertionError("accepted a product as a function")
-    print(json.dumps({d.__name__: [sample(d, n) for n in (0, 7)]
-                      for d in (stopped, finished)}, sort_keys=True))
+    rows = {d.__name__: [sample(d, n) for n in (0, 7)] for d in (stopped, finished)}
+    rows["normalizing_control"] = [jump(n) for n in range(4)]
+    print(json.dumps(rows, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -7,8 +7,8 @@ equivalence in [the self-loop draft, tests 3 and 4](https://github.com/mhenglein
 I do not get a failing loop. Here is a finite sufficient test against one.
 It works on nonnormalizing programs, including a closed example in the
 fourth test. It also proves preservation of the *chosen* sort throughout
-the delayed example of #139. No new Lean verification or independent
-review of this note is claimed.
+the delayed example of #139. The full note has no Lean certification or independent
+review. The two small stdin checks are identified separately.
 
 **Follow-up.** [§8](#8-can-the-assignment-escape-from-the-argument)
 answers the local question in §7. The function can keep the exact
@@ -26,6 +26,11 @@ puts the closed identity and the hidden product on two paths from
 one R-sorted declaration. [§14](#14-exact-costs-at-the-hidden-product-and-the-fixed-declaration)
 gives matching counts **if** historical EP fails. These are ordinary
 arguments with separate finite controls and a narrow Lean test.
+[§15](#15-one-exact-identity-can-permanently-raise-the-minimum-rank)
+shows that even the minimum cost on every later reduct can jump
+arbitrarily far without any loss of typability. [§16](#16-one-exact-substitution-before-the-hidden-declaration)
+reduces the remaining question to a single exact substitution of
+the fixed identity with one later, weakly normalizing declaration.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -1641,6 +1646,236 @@ typings or any historical EP result.
 another low-rank proof, perhaps after further reduction, after each
 change? A test must consider *every* proof, including ones that
 lower the return at an identity introduction.
+
+## 15. One exact identity can permanently raise the minimum rank
+
+**No, even if a further reduct is allowed.** This time there is no
+assumption of EP failure. In ★, and by inclusion in Ω⁺, for each
+n ≥ 0 there is a closed R-sorted declaration P changing to another
+R-sorted declaration Q by **one beta contraction**. For the fixed
+subject λd:e.v e the following hold.
+
+* In v:P the minimum rank is one.
+* In v:Q it is 2n+1. In **every** R-valid v:Q′ with Q ↠ Q′
+  it is at least 2n+1 whenever there is a typing.
+* Every reduct of Q still has a further R-sorted reduct whose
+  declaration gives the subject a typing.
+
+Thus neither looking for a cheaper proof nor reducing the new
+declaration further can justify iterating §12 by a fixed bound. The
+term responsible for the jump is itself a closed identity test. The
+calculation uses the [C018](../research/claims/C018.md) family from
+§5. For other proof measures compare the earlier [increases with
+exact cuts](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-retaining-exact-arguments.md#arbitrary-jumps-in-a-single-complete-development)
+and [counts of introduction rules](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/ff8aa3bcfc9ff24c6d5a822ebf71eeed8767d337/notes/route-a-front.md#bound-with-arbitrary-implementations).
+The permanence here is of a lower bound on nested **return** visits,
+not of lost typability.
+
+### Two forced visits per copy
+
+Use the [applied frame of §5](#a-counterexample-to-completeness-of-the-first-two-exemptions).
+With every occurrence of T written out, put
+
+    A = e→T                  B(w) = T→ρ (λs:e.w e)
+    F(T) = Πv:A.Πρ:(A→e).Πj:(Πw:A.B(w)).
+           Πk:((e→B(v))→e). k (λd:e.j v) .
+
+If T:e has a proof of rank r, then F(T):e has one of rank at
+most r+2. In B(w) use w e:T and introduce at A. This costs at most
+r+1. Use ρ at its declared type, form B(w), and repeat for B(v).
+The outer lambda at j v costs at most r+2. All product and application
+edges are free. If T is normal and r=0, every return here is normal
+and the cost stays zero. Weakening under the binders uses the same
+trees with the enlarged ambient context.
+
+Conversely suppose T is closed with **no normal form** and every
+typing of any reduct of T, even under extra declarations, costs at
+least r. Then the analogous bound for F(T) is r+2. Indeed the copies
+of T may reduce independently. The products and the final k-application
+stay in place. Its lambda argument requires a sorting of the assignment
+of j v. By inversion on the application and on the declaration of j
+this assignment must be
+
+    T₁ → ρ (λs:e.v e)                 T ↠ T₁ .
+
+There is no new redex when replacing w by the variable v. Thus the
+first return cannot be normal. Its sorting requires the inner lambda
+at v e. Invert v's declaration to see that its return T₂ is **also**
+a reduct of T, possibly different from T₁. It too cannot be normal.
+Neither lambda is closed. Both return edges on this one path count,
+and the sorting of T₂ costs at least r. This uses no uniqueness of
+sorts. F(T) has no normal form since a copy of T persists. Induction
+gives at least 2n for every typing of every reduct of Fⁿ(T).
+
+### An actual single contraction
+
+Take g₀ = λp:H.c(p) from §5's applied family with 18,175 projections.
+Then c(p) is normal and has a rank zero R proof at e under p:H,
+by the projection calculation of §13. The closed C=c(i) still has
+a rank zero proof by typing the spine starting with i:H. It reduces
+to the applied seed T₀. The seed has no normal form since Tⱼ unfolds
+to F(Tⱼ₊₁) at every index. A normal form would contain arbitrarily
+many nested products by confluence. Hence C has no normal form
+either. Every reduct of C has a further reduct of R sort e by §5.
+
+Use the single redex
+
+    S = (λp:H.Fⁿ(c(p))) i   →   U = Fⁿ(C) .
+
+The closed function and argument are normal and match **exactly**.
+We have S:e at rank zero and U:e at rank 2n, and all proofs at
+every reduct of U cost at least 2n. For recovery from an arbitrary
+reduct, join the finitely many independently reduced copies of C.
+Take a further R-sorted reduct at e and use it in every copy. The
+same frame calculation works. Nothing outside these copies can
+contract.
+
+Finally use the two hidden products
+
+    P = (λu:e.e→u) S         Q = (λu:e.e→u) U .
+
+They have R sort e and the one contraction is inside the argument.
+They first expose e→S and e→U. At either declaration give v e the
+displayed return and introduce. Conversely every possible assignment
+reduces from that return, also for any further reduction of the
+declaration. Both S and U have no normal form, so the introduction
+itself costs one in addition to the necessary sorting. This proves
+the claimed minima. The common-copy repair also proves the third
+assertion, whether or not the outer call has contracted.
+
+**One fixed input as well.** Start instead with (λu:e.e→u) T₀.
+For each n reduce inside the argument to Fⁿ(Tₙ), by unfolding
+every copy at each stage. All declarations along this path have
+R sort e by §5. The same subject remains typable at **every** step.
+At these later declarations even taking any further reduct cannot
+lower the cost below 2n+1, by the two-visit argument with base Tₙ.
+Thus a fixed hidden input admits no uniform rank bound along its
+future. This is compatible with the finite graph of §5. Its extra
+exemption constructs proofs of arbitrarily large §12 rank.
+
+**Falsification control.** The [small replay](../experiments/overnight-identity-r2/returns.py)
+replaces c(p) by p (e→e) (λz:e.z) e. For n=0,1,2,3 it checks ranks
+1,3,5,7 on the changed side for the indicated trees. Upon reducing
+**this** base to e the same checker gets rank zero. This explains
+why merely counting a nonnormal return in a selected derivation
+does not prove a lower bound. The permanent calculation above uses
+lack of a normal form and inversion of all possible proofs. The
+script does not expand the 18,175-parameter telescope.
+
+## 16. One exact substitution before the hidden declaration
+
+There is a second way to try to avoid the increase. Keep an exact
+substitution as a proof step, often called a *cut*. Then the open
+proof need only be counted once, before substitution. In §15 this
+gives a rank zero proof of U directly. But for §12 even **one**
+such step at the fixed identity can reintroduce the whole problem.
+
+Use Ω⁺ or ★ as in §13, with H and i unchanged. The following two
+tests are each equivalent to the corresponding historical EP. The
+rank in this section is exactly §12's. The
+[earlier analysis of cuts](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/f96ad25393c8831648d65ecc7c7ed09f25e8312a/notes/2026-12-15-retaining-exact-arguments.md#fourth-test-how-to-count-a-cut-when-its-conclusion-is-a-lambda)
+uses another count. It separates a change beneath a later declaration
+from the use of a substituted lambda as a function. Here both issues
+can occur on **the same input**, conditionally on EP failure.
+
+### The two tests
+
+Work with a single variable p:H. Use expressions X(p) and m(p) of
+R sort e with rank zero proofs. Require
+
+    X(p) ↠ e→m(p),     m(p) normal,     X(p) has exactly one redex.
+
+Take any closed W:e in R with X(i) ↠ W. In both tests the input
+R derivation genuinely exists, including all its sort premises.
+
+1. Under p:H,z:X(p), take λd:e.z e at e→m(p). Supply i exactly
+   for p with just the one later declaration z. Then reduce that
+   declaration from X(i) to W. Does λd:e.z e still have any R type?
+2. Instead introduce the outer lambda first. At p:H take
+
+       f(p) = λz:X(p).λd:e.z e     :     X(p) → e → m(p) .
+
+   Supply i by a single exact cut on the **last** variable. In
+   y:W type f(i) y by reducing just the assigned domain. Does the
+   immediate root contractum have any R type?
+
+The open trees in both tests have rank zero. Use the open sorting
+of m(p), normal on the nose, at both introductions. In test 2 the
+cut result is the **function** of the only application outside the
+open proof. Give a cut the maximum rank of its premises including
+the formation of H. This entire input proof then has rank zero.
+Both tests ask for the same five-node term in the same one-variable
+context up to naming. It is normal, so allowing a further reduct
+makes no difference. By exact substitution and ordinary conversion
+or ordinary subject reduction, it has ordinary type e→m(i). Either
+historical ending would supply the requested typing. The printed
+orientation is not involved.
+
+### Why one open redex suffices
+
+If EP fails, use the two cases in §13, including the same **W**.
+Let L be the full generic telescope in that proof and c its full
+closed list. It is nonempty in both cases. Take K=ΠL.e, B=λL.E,
+and use fresh bound variables. There is no need for padding here.
+Write L also for its list of formal variables.
+
+    r(t) = λz:K.z t             u(p,t) = p (K→e) r(t) B
+    m(p) = u(p,c)               X(p) = (λL. e→u(p,L)) c .
+
+All members of c are normal. In each of X(p) and m(p), p occurs
+once, at the head of the same three-argument call. In the spine
+applying the telescope abstraction only the first application is
+a redex. All annotations of L are normal. The generic arguments
+to p are normal. Even when the earlier parameters of c fail to
+match their requested assignments exactly, §13's domain joins
+give rank zero proofs of X(p):e and m(p):e. Contracting the outer
+spine to the first product gives e→m(p), a **normal form**.
+Thus X(p) is weakly normalizing. No normalization of all of its
+reduction sequences has been used.
+
+At X(i) compute the inner u(i,L) first. It reduces to E by applying
+B to the still generic variables. Thus
+
+    X(i) ↠ (λL. e→E) c .
+
+In the stopped case this **is** W. In the finished case L ends in
+h:D′ and c ends in a. Supply just the preceding list q. Under the
+last lambda reduce D′(q) to D and E(q,h) to b(h), reaching W
+without applying that lambda to a. Thus in both cases **the last
+outer argument stays in place**. No proof is needed at intermediate
+declarations. The old product of X(i) returns m(i), which is
+R-sorted by exact substitution. The first product of W returns N,
+with no R-typable reduct. This refutes both proposed tests by §13.
+
+Consequently allowing just this one cut below a local declaration,
+or at a function position immediately before a root contraction,
+in the respective rank zero conclusions of §12 would suffice to
+prove historical EP. This says nothing against exact R substitution
+itself. Indeed f(i) has a cut-free proof of rank at most **one** in
+the displayed construction. Use the actual m(i):e of rank zero at
+both introductions. The open test and the direct call do not assert
+failure of the original supplied judgment.
+
+### A necessary failure of lifting
+
+On the negative side something stronger than failure to lift a
+particular reduction is necessary. There is **no** open expression
+Y(p) convertible to X(p) such that W ↠ Y(i). This excludes all later
+reducts of W as well. Indeed confluence would give Y(p) ↠ e→m(p)
+since that is a normal form. Then W ↠ e→m(i). Its sorted return
+would answer the test. The same argument works if the path starts
+from any proposed reduct of W. The [two positive controls](../experiments/overnight-identity-r2/returns.py)
+show why this exclusion alone cannot suffice. Their W first returns a
+literal product. Every later product exposure still has a product as
+its return. But m(i) is an application, so neither W can reach
+e→m(i). Both tests still succeed. The script checks the one open
+redex, the two redexes after specializing, the retained last argument,
+both ways to perform the exact cut and the final five-node typing.
+
+The remaining question is whether the actual first product of
+W always has a sortable return when the last argument is retained
+in this manner. It is insufficient to sort the normal return in the
+open declaration or to sort its exact instance m(i).
 
 ## Evidence and limits
 
