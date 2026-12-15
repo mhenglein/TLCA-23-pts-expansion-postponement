@@ -274,6 +274,11 @@ infinite sequence even when each lambda uses its first assignment.
 All requests have short exits. [§83](#83-can-the-last-argument-be-discarded-in-an-ordinary-typing)
 tests which variables a trapped return might have to keep.
 
+[§§84–86](#84-changing-an-ordinary-sort-at-first-products) refine the
+second exception for every specification. Changing to the required
+ordinary sort needs only first products and literals. A forced change
+can still use a function supplied from outside the code.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -14181,6 +14186,14 @@ that never shorten before an introduction. In contrast
 to the C081 control there is no free unfolding of a
 return on the continuing path.
 
+**Related earlier draft.** [Route A, 75d2bc3](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/75d2bc365703da678774a79720352c6a377cf3f6/notes/route-a-demand.md#a-typed-infinite-play-against-every-shallow-choice)
+already gives infinite play when only first assignments
+are used. It even defeats any fixed depth limit on the
+optional contractions, using a continuation modification
+of C018. The version below gives exactly three return
+steps per index using three neutral variables. It is a
+second control for that phenomenon.
+
 ### Construction
 
 Use e:e and (e,e,e). This modifies the
@@ -14454,6 +14467,326 @@ cycle in (104) itself alive is the product comparison
 at the receiving function, or the supply of H from
 a second source.
 
+## 84. Changing an ordinary sort at first products
+
+Here is a way to remove **arbitrary** shortenings from
+the second exception of §80 in every specification.
+The change needed to meet a sort premise in D can
+always follow the following finite tree. Later, finding
+an R proof can require reductions outside this tree.
+This distinction matters for §82.
+
+Write A ⊳ V when one can do one of the following.
+
+1. Leave A unchanged.
+2. Take head steps to a literal sort and stop there.
+3. Take head steps to the first Πx:L.N, use L ⊳ L′
+   and N ⊳ N′ independently, and return Πx:L′.N′.
+
+Use zero or more head steps, no reduction under a
+lambda, and only finite trees. This relation implies
+reduction. It is transitive since a visible product
+can only be left alone or processed field by field.
+The same substitution on both sides preserves it.
+Indeed each old head step still takes place and the
+old endpoints in 2 and 3 retain their constructors.
+Neither assertion requires typing.
+
+**Proposition.** Let Γ ⊢D A:p and Γ ⊢D B:q with
+A ≡ B, in any pure type specification. There is a
+V with A ⊳ V and Γ ⊢D V:q. Given the first premise,
+existence of the second on some convertible B is
+therefore equivalent to existence of such a V.
+
+The proof uses the
+[Route A labelled comparison](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/d1d82b101d47885e33af9542131c028918ffc5dc/notes/route-a-escape.md#a-finite-test-on-a-proof)
+and the ordinary comparison in
+[C049](../formal/FrontierResearch/PairedSort.lean#L83-L159).
+The point here is to pull their finite tree back to
+the **first** products on A itself. This uses neither
+finite sorts nor a common labelling of rival R proofs.
+
+### Which finite tree is needed?
+
+Tag each written product in the subject A by the two
+input sorts actually used in its D formation. At a lambda
+use the formation of its domain from the introduction
+premise. Types and contexts in the judgments are still
+plain. Ordinary subject reduction carries these tags.
+In detail, weakening and context conversion retain all
+choices. Substitution copies the argument's tags at each
+variable, using conversion to its required type in D.
+At a head redex, compare the introduction and elimination
+products and convert the argument at the written domain,
+then substitute into the body. For reduction of a domain,
+use ordinary subject reduction there and context conversion
+on the second premise. At an application whose argument
+changes, convert back at the original assignment if needed
+using ordinary type correctness. The surrounding products
+keep their input sorts. This also shows that any raw
+reduction from the subject lifts with these choices.
+
+At a common reduct C of A and B keep the tags arriving
+from A. Compare the resulting ordinary sort p there with
+the ordinary sort q arriving from B. Some further tagged
+reduct has a finite tree for (p,q) with these clauses.
+
+* Equal sorts stop with no condition.
+* A literal sort has both axioms.
+* A product tagged (i,j) has a rule (i,j,p), a rule
+  (k,l,q) and comparison trees at (i,k) and (j,l)
+  for its fields.
+
+For completeness compare two D derivations on the same
+syntax at arbitrary assignments. Either the assignments
+are convertible, they convert to two sorts with the
+stated tree reachable, or the tagged subject reduces
+to a lambda and both assignments convert to products
+with its domain and with a comparison on the body for
+their codomains. These descriptions survive conversion
+of the assignments, prefixing reductions and substitution
+with tags copied. Only constructors above the equal
+leaves need persist. Induct on the subject. Lookups
+agree, axioms give the literal case and products
+combine both field trees by compatible reduction.
+Lambdas give the last description. At application the
+operator comparison either gives convertible returns
+or reaches the lambda case, since a sort cannot convert
+to a product. Project both codomains by injectivity,
+substitute the same written argument in the stored body
+comparison and prefix the head computation and beta
+step. No induction on a contractum occurs. At the two
+sorts p,q only equality or a sort comparison is possible.
+
+### Returning to the source
+
+Induct on this finite tree, keeping a D typing at the
+first sort on a tagged **predecessor** of its subject.
+At equality keep the predecessor itself. At a literal,
+head standardization reaches the literal, which has
+the required axiom. At a product take the predecessor's
+first head product. It reduces to the tagged product
+of the tree by [head factorization](../formal/FrontierResearch/TwinStream.lean#L41-L49).
+In particular its tag is (i,j), so ordinary subject
+reduction and inversion give its two actual D typings
+at i,j. Apply induction on the **two smaller trees** to
+its fields. Transfer the new body sorting from the old
+domain to the newly shortened one by ordinary context
+conversion, and form at (k,l,q).
+
+The head facts work with tags since a product is inert.
+For example encode a tagged product as a product with
+the same domain and a second, vacuous product carrying
+the tag as a fresh sort in its domain, shifting the
+encoded body under this extra binder. Reductions and
+substitution lift and project. For reaching a literal
+one may encode that particular sort by a product with
+a fresh constant tag, or use head standardization
+directly. These are raw reductions only. This finishes
+the proof. A bare assignment which is a literal sort
+without a supplied p needs no use of the proposition
+if it is convertible to B:q. Then B reduces to that
+sort, giving its sorting at q directly.
+
+## 85. What must cross in an arbitrary specification?
+
+**Plan consequence.** In §80 for each ordinarily typed
+request there exists a plan at the prescribed sort in
+which every entry at a lambda with body b is obtained
+by P(b) ⊳ V. P is the first assignment of §80 using
+the actual terminal sort choice in the plan. This is
+an existence assertion for plans with ordinary requests.
+It does not restrict winning R proofs in the game of
+[Route A](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/75d2bc365703da678774a79720352c6a377cf3f6/notes/route-a-demand.md#a-local-test-for-both-endings).
+
+Given Γ ⊢D m:T build by induction a plan assigning Q
+with P(m) ⊳ Q and Q ≡ T. Keep the actual terminal
+axiom or product choices. Lookups are direct. At a sort
+target one may expose that literal for free in ⊳.
+This suffices at the two inputs of a product. In an
+application the function plan assigns a type convertible
+to the required product. Expose its first product.
+Since P(f) ⊳ Qf, the first product of P(f) has a
+codomain related by ⊳ to this one. This follows in
+the leave case by equality and otherwise from clause
+3. Join just the domains for application. The actual
+argument is unchanged, so stability of ⊳ by substitution
+gives the assertion for the result.
+
+At a lambda use its ordinary domain sort and let B:q
+be its ordinary codomain premise. The body plan gives
+Qb ≡ B. By plan soundness and correctness of types
+Qb has an ordinary sort, or is a literal sort. By
+§84 choose Qb ⊳ V with V:q in D. Reduce the body
+assignment to V and **record V:q**. Transitivity
+gives P(b) ⊳ V, and the assignment Πx:A.V has the
+claimed relation to the first one. This proves the
+plan consequence for partial multivalued tables too.
+
+### Following the shortened entries
+
+This gives the following refinement of the restart
+test. Use just the plans constructed above. As well
+as entering an image with arguments still pending on
+the body path of §80, allow two further reasons to
+restart.
+
+* While following the chosen ⊳ tree, weak-head
+  computation reaches an old supplied expression in
+  function position with a nonempty list of pending
+  arguments from outside it. The image must then
+  reduce to a lambda, since the computation reaches
+  a product or a sort.
+* A binder left over in a product built by the
+  calculation is used as a head with arguments on
+  the body path of a later request. Count this if
+  its domain was changed by a previous ⊳ tree. Its
+  variable may still be literally the same.
+
+Here are the representation details for the second
+point. Use product trees with closures or new literal
+sorts at their leaves, taking the maximum component
+weight. At a product built outside the source code
+give the bound variable an explicit reference to the
+**current domain tree**. This includes a product left
+by an unmatched lambda and a product split off during
+a ⊳ calculation. Count the referenced domain as a
+supplied entry in (102) wherever the binder occurs
+in an environment. Read the entry back as a variable.
+Retain whether its domain has been changed from the
+original instantiated declaration. The graph remains
+finite and acyclic since the domain precedes its
+binder. With an unchanged declaration, the original
+open calculation is still available. With a changed
+one and no pending argument, use its domain tree as
+the answer to lookup. This tree is strictly below
+the closure which refers to it. With arguments we
+allow the stated restart. The codomain syntax alone
+would not justify looking up an old domain.
+
+For clarity, take the following two weight comparisons
+in order.
+
+1. **Producing P.** Without either kind of body-path
+   restart, the construction of §80 still strictly
+   decreases weight. For an unmatched lambda the
+   new reference points to a domain assembled from
+   earlier positions and intact images. Later pieces
+   may refer to that domain, which still uses only
+   earlier positions and those same images. Freshness
+   excludes a reference to the new binder inside an
+   old image. On a zero-argument lookup of a changed
+   declaration, the current domain is an old entry
+   and is used intact. Zero-argument passage into a
+   supplied term recurses at its own smaller weight.
+2. **Following ⊳.** Without the weak-head restart this
+   does not increase weight. For a closure of index i
+   leave the old supplied images opaque. A head
+   computation to a literal or product either takes
+   place on the open code or reaches an image. In
+   the former case a literal has weight zero and the
+   two product components are assembled from positions
+   before i and the old images. This includes a
+   product already at the root. Give the body the
+   new reference to the domain as above. If the head
+   reaches an old image with no pending argument,
+   continue on that whole smaller image. A variable
+   standing for a product binder cannot head-reduce
+   to either constructor. When splitting an existing
+   product tree, process its domain first. Retarget
+   the references in its body to that new tree and
+   flag a changed domain when appropriate. This
+   preserves the syntax of the body, as the variable
+   stays a variable. All weights in that body weakly
+   decrease by monotonicity of maximum and addition.
+   A later declaration referring to that variable
+   still contains the same variable. Process the
+   body in this updated representation. These steps
+   are justified by induction on the finite tree
+   of operations, including entries into images.
+
+Thus a proper shortening **alone** no longer justifies
+a restart. Any trap, in any specification, has
+continuations with infinitely many of the indicated
+uses with arguments. As in §80 one can instead take
+a least weight before the next restart. The availability
+of these plans suffices because a trap meets **every**
+plan. The argument does not infer that the first
+assignments or their selected shortenings are R-sorted.
+
+## 86. How far and where must the sort change go?
+
+Use the table 1563 of the
+[delayed example in Route A](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/b9d581ccdcafa9c57c91bd2be904813b1ac547b0/notes/route-a-copies.md#try-to-falsify-the-test)
+with axioms 0:0, 0:1, 1:1 and rules 000, 101, 110.
+The following finite inputs isolate two issues about
+ordinary sort choice. Neither gives an EP counterexample.
+
+**No fixed depth.** In V:1,d:0 put
+
+    B = (λz:1.z) 0,     F(X)= V → (B → X),     Aₙ=Fⁿ(B).
+
+B has only sort 1 by generation, and contracts to 0.
+Aₙ has only sort 1. At every layer the two domains
+at 1 switch the result sort twice. To get sort 0 at
+a reduct of F(X), the outer rule must be 110 and
+the inner one 101. This forces sort 0 on the residual
+of X. Even if a domain B has contracted, it can still
+use 0:1, and no other pair of rules suffices. Thus
+every reduction attaining sort 0 on Aₙ must change
+the innermost B, at depth 2n. That step alone works
+by ⊳. In the extension z:Aₙ the term λr:d.z requires
+this change even for a plan, since only 000 starts
+with 0. The chosen reduct has an R sort and the
+lambda has an R typing.
+
+**A call in a domain.** Add distinct sorts a,t with
+axioms a:0, t:1, t:a and rule (a,a,1). Put
+
+    L = Πx:1.1,    j = λx:1.x,
+    M(f,y) = (λr:d.λx:f 0.t) u y .
+
+In d:0,u:d,f:L,y:f 0 this has ordinary sort 1
+but cannot have ordinary sort a. For output a the
+inner lambda would need type convertible to
+Πx:f 0.a by generation through both applications.
+A convertible product can only have a domain sorted
+at 1 and a codomain sorted at 0. Indeed f 0 is normal
+with only sort 1 and a has only sort 0, so use
+confluence and ordinary subject reduction. The
+product therefore has only sort 1. It cannot serve
+as the codomain of the outer lambda with domain d.
+
+Substitute j for f. Now M(j,y) has **both** sorts
+by R, and every plan for a must open j 0 in the
+assigned product of the inner lambda. At that lambda
+use t:a and get Πx:j 0.a of sort 1. Lower its domain
+to 0. The new product has sort 0, hence works for
+the outer lambda. Match y by lowering its assignment.
+Conversely t:1 gives final result 1, and leaving
+j 0 unchanged in the a case would require the absent
+rule with inputs (0,1). This use with an external
+argument occurs inside ⊳. The path through lambda
+bodies ends at the literal t.
+
+For a source of the specialization take
+v:Πf:L.Πy:f 0.M(f,y) after d,u and before y:j 0.
+This declaration has R sort 0 by the open choice at
+1. The first return of v j y is exactly M(j,y).
+Also M(j,y):a can itself occur as a request using
+(a,a,1) and a fresh variable declared at M(j,y).
+This tests a **fixed** request. If allowed to shorten
+M(j,y) before asking, one can simply expose t.
+
+[The checks](../experiments/overnight-identity-r2/sortcuts.py)
+compare all compatible reducts with the ⊳ choices
+on the depth examples for n=0 through 6. There are
+2ⁿ ways of reaching sort 0 among 2ⁿ⁺¹ reducts in each
+case. The other domains need not stay put. The code
+also checks the R assignments in the second example
+and tests both choices of domain. The comparison tree
+and plan arguments are ordinary proofs only.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -14502,6 +14835,7 @@ python3.12 -B experiments/overnight-identity-r2/hiddenpair.py
 python3.12 -B experiments/overnight-identity-r2/onehidden.py
 python3.12 -B experiments/overnight-identity-r2/crossing.py
 python3.12 -B experiments/overnight-identity-r2/continuation.py
+python3.12 -B experiments/overnight-identity-r2/sortcuts.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
