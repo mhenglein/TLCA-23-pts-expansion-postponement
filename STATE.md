@@ -1,6 +1,6 @@
 # Global Attack Board — TLCA 23
 
-> **Active Exploration Mode:** No new `.lean` or `.tex` files (enforced by `.exploration-mode`). Work in `notes/` proof sketches and `experiments/` search scripts. Keep this file <= 120 lines.
+> **Exploration mode.** Use Lean through stdin or temporary files outside the repository to test ideas. Keep publication frozen and add no `.lean` or `.tex` files here. See [AGENTS.md](AGENTS.md). Keep this file <= 120 lines.
 
 ## Exact target
 - **Problem:** [research/problem.md](research/problem.md) (Adams / Pollack). In **every** pure type system `(S, Ax, Ru)`, can every finite ordinary derivation be transformed into a derivation of the same judgment where all type expansions wait until the last step (historical EP)?
