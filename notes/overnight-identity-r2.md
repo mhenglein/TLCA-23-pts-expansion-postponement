@@ -34,6 +34,9 @@ the fixed identity with one later, weakly normalizing declaration.
 [§17](#17-one-root-redex-and-two-fixed-identities) gives a single
 root redex with a fixed domain family and a fixed argument. In the
 self-loop only one argument varies, at a fixed normal type.
+[§18](#18-a-hidden-product-with-at-most-five-contractions) isolates
+Six at a fixed lambda-free target declaration. A failure would give
+two possible first steps, both losing every future R typing.
 
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
@@ -2176,6 +2179,243 @@ sorting only with the right copy still delayed. These finite
 checks establish neither the upper tests nor a negative typing
 judgment. Can loss be excluded at the delayed declaration itself?
 
+## 18. A hidden product with at most five contractions
+
+Can the hidden problem in §17 already occur when there is no
+unbounded computation in the **written declaration**? Yes, **if
+and only if Six fails**. In fact two fixed shapes suffice separately.
+One starts with a single redex. In the other there are exactly two
+redexes, and on a failure **either** first contraction loses every
+R typing forever. No example of such loss is known.
+
+Here Six means [C103](../research/claims/C103.md#the-equivalences)
+at any fixed length bound. Assume e:e, (s,e,e) and (e,s,e) for all
+s. No functionality is assumed. Use Ω⁺ to study the normal part
+of the universal problem and ★ separately. This is a restriction
+of the historical question. Six does not currently give the general
+case. [C107](../research/claims/C107.md#the-typing-tests) already
+answers the fixed-declaration question at the end of C106 for
+normal subjects. [C108](../research/claims/C108.md) counts uses of
+its predicate parameter. Here the final declaration contains **no
+lambda**, and we count the actual contractions of a closed hidden
+product, including its annotations. The construction uses two
+separate functions to supply the same prefix.
+
+### The fixed change
+
+Use the following seven declarations Δ in order. Use U and V
+only as abbreviations in their scopes.
+
+    P:e, q:P→e, b:P, Q:e, v:Q→(q b)→e, f:Q, x:q b
+    U = q b                     V = v f
+    J₀ = ΠΔ.V x                 J₁ = ΠΔ.V ((λw:U.w) x)
+    J(t) = ΠΔ.V (t U x)         K = Πt:H.ΠΔ.(V (t U x))→e .
+
+Thus J₀, K and J(t) in t:H are normal, J₁ → J₀, and
+J(i) → J₁. All four products have R sort e. The letters in
+this section are local. Use L for seven closed normal arguments,
+and h L for their successive application. The following test is
+equivalent to Six.
+
+> Whenever λd:e.h L e has any R type under h:J₁, it has some
+> R type under h:J₀.
+
+Indeed [C106's normal-form lemma](../formal/FrontierResearch/FixedPredicateFinal.lean#L18-L26)
+applies under Six. We prove the other direction below.
+
+### The two closed declarations
+
+Write S₀ = J₀→J₀, S₁ = J₀→J₁, S(t) = J₀→J(t) and
+a = λs:J₀.s. Take
+
+    B(t,h) = Πs:J₀.Πk:K. k t L (λd:e.h s L e)
+    W = (λh:S₁. e→B(i,h)) a
+    Z = (λt:H.λh:S(t). e→B(t,h)) i a .
+
+For either shape, quantify over **all** L as above for which
+the selected declaration has R sort e in the empty context.
+For each shape the first two questions are separately equivalent
+to Six. There is also a third equivalent question for W.
+
+* Does λd:e.y e have any R type under y declared at that term?
+* Does **every** reduct of the declaration have R sort e?
+* Does the declaration have **some single-step reduct** with
+  **any** R typing? For this last question use W only.
+
+For the last question the restriction to W matters. At Z the
+first step is a head contraction at exact H. The resulting
+application is R-typed by exact substitution and reusing the
+last argument. Here are the complete graphs up to merging equal
+nodes. Put W₊ and W₋ for W with S(i) and S₀ respectively in
+place of S₁. Let B₀ replace a s by s in B(i,a).
+
+    Z → W₊ → W → W₋
+          ↘   ↓   ↙
+         e → B(i,a)     (product)
+              ↓
+           e → B₀        (normal product)
+
+Each of W₊, W and W₋ contracts at h to the very same first product.
+Thus maximal paths from Z have lengths 3, 4 and 5. From W they
+have lengths 2 and 3. The graph uses normality of **terms** in
+L only. The application to s never substitutes one of these
+arguments. An annotation can be erased before it finishes reducing.
+
+Under Six, the final product has R sort e by ordinary subject
+reduction and C103 at a closed normal judgment. Invert it and
+remove its unused binder to get an R sorting of B₀. Reform B₀
+at e using J₀:e and the mixed rule for its outer product. Under
+s:J₀ replace s in the body by a s of exact type J₀. This sorts
+B(i,a) at e. Likewise in any of the three h contexts replace s by
+h s, lowering its assignment to J₀. The body is independent of
+h before this substitution. Weakening and **exact** substitution
+therefore give B(i,h):e in each of those contexts. Form the three
+abstractions and apply to a using S(i) ↠ S₁ → S₀. This recovers
+all the other nodes, with the starting typing of Z when needed.
+The sorted return B(i,a) types the five-node lambda.
+
+### Why the first product can force a loss
+
+Assume Six fails. Use the [last argument](../formal/FrontierResearch/NormalLossThree.lean#L47-L65)
+and [recasting](../formal/FrontierResearch/NormalLossRecast.lean#L31-L43)
+of [C104](../research/claims/C104.md#two-adjacent-rounds-independent-of-telescope-length).
+This time the supply need not consist of projections. In a normal
+telescope Γ,x:A₀ with normal E and compatible closed normal
+supply τ,c we have
+
+    Γ ⊢R A₀:e          Γ,x:A₀ ⊢R E:e            E(τ,c) lost
+    A₀(τ) ↠ A          E(τ,w) ↠ C(w)
+    ⊢R A:e             w:A ⊢R C(w):r₀ .
+
+The last sort r₀ is arbitrary. The actual c has an R assignment
+convertible to A. Define the **seven closed normal terms** L by
+
+    P = ΠΓ.e              q = λg:P.g τ           b = λΓ.A₀
+    Q = ΠΓ.Πx:A₀.e        v = λg:Q.g τ           f = λΓ.λx:A₀.e→E
+    x = c .
+
+The notation applies to empty Γ too. The two occurrences of
+g τ have different types. In the first, joining the assignments
+at each domain gives g τ:e in R. In the second they give g τ:A₀(τ)→e.
+Lower this last assignment to A→e **before** introducing v.
+The product Q→A→e is R-sorted. We have not sorted A₀(τ).
+Moreover q b ↠ A₀(τ) ↠ A. Thus the declared type of v after
+the first three parameters is supplied up to conversion. The
+remaining applications fit by the same argument. All formation
+premises of P,b,Q,f come from the generic sortings and mixed
+rules, and all argument joins preserve the instantiated return.
+
+Here are the two computations on **assignments**. The second
+must be a weak-head path all the way to the first product.
+
+    v f (t (q b) c) ↠ e→C(t A c)
+    v f c ↠wh f τ c ↠wh e→E(τ,c) .
+
+In the first line t:H stays a variable. The first line also holds with I_A c in the
+codomain if one starts at v f ((λw:q b.w) c), or at v f (i (q b) c).
+Write I_A = λw:A.w. The second line uses the actual normal
+lambda for f. It exposes **no product** before supplying the
+last argument. It gives more than convertibility.
+
+The recovered C(t A c) has R sort r₀ by exact substitution at A.
+Only the input of t A:A→A is reduced to join the assignment of c.
+The same holds for C(I_A c). Consequently
+
+1. Under h:J₁ the test lambda has type e→C(I_A c).
+2. Under t:H,h:S(t), the body h s L e can be given type C(t A c).
+   Introduce the inner lambda. The input of k t L reduces to
+   e→C(t A c), so we obtain B(t,h):e. The same proof gives
+   B(i,h):e under h:S₁ using C(I_A c).
+3. Form Z and W at e by introduction and application, with
+   a:S₀ in R. W₊ also has this typing.
+
+In contrast take h:J₀ in the first test. Every R assignment of
+h L e reduces from E(τ,c) by [C106 tracking](../formal/FrontierResearch/FixedPredicateTrack.lean)
+and the **second** computation. Indeed the successive assigned
+codomains before the final e descend from the unreduced
+instantiations, even when a product or its input was first
+reduced. At the last e, factor any product assignment through
+the weak-head product. No other sort choice changes the bound.
+An introduction therefore sorts a reduct of E(τ,c). Drop the
+unused d and h, contradicting loss. This proves the converse
+for the fixed change.
+
+In B(i,a), whether a s is retained or contracted, its assignment
+descends from J₀. Apply the same argument to its call, then
+remove the unused variables by Thin.drop. The surrounding
+products and checker application force the inner lambda to be
+typed. Neither B(i,a) nor B₀ has any R sort. In B(i,h) with
+h:S₀ the same holds since h s also tracks J₀. Thus W₋ has
+no R assignment either, by application and abstraction inversion.
+All strict descendants of W in the graph have no R typing.
+Since the first product on the weak-head path from Z or W is
+e→B(i,a), both five-node tests fail as in §17.
+
+The exact five-node subject does have ordinary type e→B(i,a)
+by ordinary reduction of the declaration and product generation.
+Each historical ending would require an R typing of that subject.
+Alternatively every node of the graph has ordinary sort e.
+At the untypable nodes either historical ending would require
+R sort e. These are conditional failures, not instances found
+by computation.
+
+### The first identity can occur only in an annotation
+
+In Z the first parameter t appears in S(t) and at k. To remove
+the latter occurrence, use a second list L′ of seven closed
+normal arguments and replace B(t,h) by
+
+    B₂(h) = Πs:J₀.Πz:J₀. h s L′ (λd:e.h z L e) .
+
+For the failure construction replace just f in L by
+λΓ.λx:A₀.(e→E)→e to get L′. Now h s L′ accepts the inner
+lambda at the same sorted assignment as before and returns e.
+The preceding proofs of loss use the inner call at z. The
+function h s L′ or its substituted instance cannot reduce to a
+lambda, so inversion still reaches this argument at every reduct.
+
+For the positive direction under Six, the two binders of B₂
+allow **independent** exact substitutions s ↦ a s and z ↦ a z.
+Thus the argument from the normal product covers partial reduction
+of either identity, for arbitrary normal lists L′ and L meeting
+the input typing. The same tests hold with both shapes, with
+the single-step question again restricted to W. Each maximal
+length increases by one. In Z there is now **only one t**, inside
+the domain of the second abstraction. The first actual i has no second syntactic occurrence
+in this version of Z. This is a case where the only way
+the first parameter can matter is through a later declaration.
+
+### Bounds and checks
+
+With no redex a declaration exposing a first product is that
+product itself. If its **only** redex is at the root, say
+(λx:A.m) c, then A is normal. Any R input typing of the redex
+gives c an assignment convertible to A, hence reducible to A.
+Substitute exactly into the body typing obtained by inversion.
+The root contractum keeps the input sort. In particular a
+single root redex exposing a product immediately cannot produce
+the failure of W. The single redex of Z is in function position.
+The same lower bound does not imply preservation of a redex
+*inside* an arbitrary context.
+
+[boundary.py](../experiments/overnight-identity-r2/boundary.py)
+checks empty, dependent and projection inputs. It follows every
+one-step reduction of the written declarations, checks the path
+lengths including the two orders of contracting the last pair,
+and supplies positive R derivations at every node. It also tests
+a different product output and a mixed formation rule. These
+are successful instances. They cannot establish a failure or
+exclude one. There is no bound here on reduction of v f c, the
+size of the seven arguments, or sorting proofs stored at λd.
+
+For the normal part the next question concerns the application
+**q b inside the assignment**. It is formed by two normal terms
+and need not have a normal form after application. Can the sort
+of C(I_A c) be transferred to some reduct of E(τ,c) using the
+fact that the two normal functions q and v supply exactly the
+same list? A proof would settle Six. The nonnormalizing part of
+§17 would still need a separate argument.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -2186,6 +2426,7 @@ python3.12 -B experiments/overnight-identity-r2/check.py
 python3.12 -B experiments/overnight-identity-r2/arguments.py
 python3.12 -B experiments/overnight-identity-r2/returns.py
 python3.12 -B experiments/overnight-identity-r2/fixed.py
+python3.12 -B experiments/overnight-identity-r2/boundary.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
