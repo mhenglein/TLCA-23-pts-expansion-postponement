@@ -2,7 +2,7 @@
 
 15 December 2026 · [Route A](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/136) · [Experiment](../experiments/route-a-closure/state.py) · Informal, EP open
 
-**Result.** The [C107](../research/claims/C107.md) comparison on the inputs below is equivalent to [Six](../research/claims/C103.md). These include inputs failing even the untyped [RawCall](2026-12-14-binder-capture.md) test. The extension allows a helper to depend on a variable bound inside a lambda. It also handles changing and branching recursive calls when their open computations meet the condition below. The proof gives no decision for Six itself.
+**Result.** The [C107](../research/claims/C107.md) comparison on the inputs below is equivalent to [Six](../research/claims/C103.md). These include an input where every application reduct fails even the untyped [RawCall](2026-12-14-binder-capture.md) test. The extension allows a helper to depend on a variable bound inside a lambda. It also handles changing and branching recursive calls when their open computations meet the condition below. The proof gives no decision for Six itself.
 
 Use Ω⁺ or separately ★, with e:e and both mixed rules. In C107 we have a closed R typing p:B→e, a successful path p r′ ↠ e→I, and p r ⇝ e→L. Here ⇝ is weak-head reduction stopping at the product. The challenge is to sort **some reduct of L** in R. Use ↠ for compatible reduction. Read e→L as a product with unused binder. D and R are [ordinary and reduction-only typing](../research/problem.md).
 
@@ -32,9 +32,23 @@ Use [the paired marking](route-a-trace.md#mark-a-whole-judgment) at Y,t and the 
 
 Marking gives D(Y):e in R. Thus p:B→e in R. At r′ reduce to e→K(r,e) by contracting the two extra identities, including the one in r′ under F. At r the same product appears by head steps. For the new test replace D(F z) by H (F z) with H:e→e and use v = p_open r. The open predicate and r are normal, and the first product is R-sorted in this context. Supply H by λY:e.D(Y). Its one call under λF contracts by C074 at the closed domain e. This proves the test without using Six or assuming the answer for L.
 
-Suppose p r = mτ with m head-exposing a product and having a Made reduct. [Made](2026-12-14-binder-capture.md#precise-results) is closed under applications and substitution into normal templates by Made images. Replace all nonnormal images of τ by variables. The resulting instance still has a Made reduct by substitution stability. The whole application cannot be an image, since m would be a variable. Its operator p cannot be an image either, since a variable-headed m cannot expose a product. Under λz every nonnormal part of the body uses z, so none can come from an outer image. The operand r is normal. The replacement therefore leaves p r unchanged.
+**Could later head steps alone explain the difference?** In fact **every application reduct** of p r fails RawCall, even allowing arbitrary earlier steps under binders.
 
-A Made reduct of p r would head-expose a Made product by confluence, head standardization and weak-head closure of Made. It lies below e→K(r,e). The variable k preserves the lambda over F, whose body retains an arrow with a reduct of D(F r) as domain. But in a Made lambda the body is a normal template with images from outside the binder. No function of a redex there can mention F. This contradicts the marked redex above. Thus RawCall fails. The older [positive Hard example](2026-12-14-binder-capture.md#making-the-input-essential) also passes the new test by abstracting its D(F z) the same way.
+First p r has no Made reduct. [Made](2026-12-14-binder-capture.md#precise-results) is closed under applications and substitution into normal templates by Made images. A Made reduct would head-expose a Made product by confluence, head standardization and weak-head closure of Made. It lies below e→K(r,e). The variable k preserves the lambda over F, whose body retains an arrow with a reduct of D(F r) as domain. But in a Made lambda the body is a normal template with images from outside the binder. No function of a redex there can mention F. This contradicts the marked redex above.
+
+For a closed term t without a Made reduct, try replacing one closed nonnormal occurrence by a fresh variable. If t = mτ with m exposing a product and having a Made reduct, at least one replacement must still expose a product. Indeed some used image is nonnormal, since normal images are Made and substitution by Made images preserves Made. It is closed by scope. Split the free occurrences in m into distinct fresh names before filling them. The same head steps reach a product. Identifying variables cannot create a head redex, and at each contraction the split copies still rename to the old contractum. Fill all occurrences except one chosen nonnormal image. The retained head steps give the assertion.
+
+Write U(z) = λa:e.e→K(z,a). Up to arbitrary reduction inside D, the only application reducts are
+
+    (λz:B.z e U(z) e) r
+    r e U(r) e
+    (λj:e→e.λy:e.j y) U(r) e
+    (λy:e.U(r) y) e
+    U(r) e .
+
+This list is closed until the first product. Contracting U(r) y beneath λy in the fourth line also gives the fifth. Inside D(F z), every nonnormal part still uses F and z after reduction by the marking argument. After substituting r it still uses F. All larger parts above λF inside U(r)'s body use a. Hence U(r) has no proper closed nonnormal part. The same holds for the outer lambda in line one since every nonnormal part of its body uses z. In order, the numbers of possible replacements are 2, 4, 3, 3 and 2, counting the whole term. Each removes a required head or U(r) itself and evaluation stops on the fresh variable. This excludes RawCall throughout. For comparison, changing D(F z) to D(e) permits a cut at D(e) leaving an application of normal terms which still exposes a product.
+
+The older [positive Hard example](2026-12-14-binder-capture.md#making-the-input-essential) also passes the new test by abstracting its D(F z) in the same way.
 
 ## Variable depth and multiple recursive calls
 
@@ -49,7 +63,7 @@ Choose a qualifying n greater than every demanded depth. On the entire symbolic 
 
 ## Checks and limit
 
-Run `python3.12 -B experiments/route-a-closure/state.py`. The script compares β implementations on each head step. In the capture example the two first products differ before projection, and all 13 immediate outcomes of D(Y) retain a redex function mentioning Y. A separate dependent continuation test uses equality at the continuation to deliver the literal application in 49 steps with nine normal supplies. Omitting transport at the argument makes the generic term untypable by the literal R checker. This is an implementation control. The proof above uses the existing head-delivery theorem.
+Run `python3.12 -B experiments/route-a-closure/state.py`. The script compares β implementations on each head step. The first products differ before projection. All 13 immediate outcomes of D(Y) retain a redex function mentioning Y. The script tests all 14 cuts on the five head prefixes for the initial D and for each of these 13 variants. A first version of the D(e) control stopped at the first blocked cut. The corrected test looks for a successful removal of D(e) itself. A separate dependent continuation test uses equality at the continuation to deliver the literal application in 49 steps with nine normal supplies. Omitting transport at the argument makes the generic term untypable by the literal R checker. This is an implementation control. The proof above uses the existing head-delivery theorem.
 
 The state test uses k+1 selectors for k = 1,…,4 and result type T = Dₖ → Πb:e.(b→b)→e, where Dₖ takes k+1 arguments of type e and returns e. The first transition stores a recursive call as the new b and supplies its identity. Each earlier open truncation stalls. One head step of p r gives the closed start used for t. The final product keeps both the earlier call and a later call. The script checks each required state equation, the exposed open product and the exact frontier filling directly. Thus it needs no conclusion about untested indices. In all 8,192 combinations of table, selector count and operator the original and uniformly expanded products differ, the stored copy unfolds in the required direction and R sorts both. The longest run from t to the product used 94 head steps. The 1,024 two-sort tables all include 0:0 and (0,0,0). A 24,000-node cutoff was inconclusive on an earlier version. The current run allows 120,000 nodes and 60,000 typing queries per batch. These are bounded positive controls.
 

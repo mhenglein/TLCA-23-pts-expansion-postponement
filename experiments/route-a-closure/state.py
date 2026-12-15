@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from audit import Literal, ref
 from beta import head_step, inst, lift, steps
-from checker import Batch, check_term, relations
+from checker import Batch, check_term, relations, support
 from loops import S, x, y, app, arr, lam, pi, loop
 from predicate import B, R, RP
 from trace import mark
@@ -117,6 +117,39 @@ def machines():
             count += len(codes)
     return count, longest
 
+
+def cuts(t, depth=0):
+    """Replace each closed non-normal occurrence by the same fresh variable, one at a time."""
+    if len(t) == 2 or next(steps(t), None) is None:
+        return
+    if support(t) == 0:
+        yield ('v', depth)
+    op, a, b = t
+    for u in cuts(a, depth):
+        yield op, u, b
+    for v in cuts(b, depth + (op != '@')):
+        yield op, a, v
+
+
+def before_product(t):
+    counts = []
+    while t[0] == '@':
+        n = 0
+        for u in cuts(t):
+            check_term(u, 1, 1)
+            v, _ = run(u, lambda w: head_step(w) is None)
+            while v[0] == '@':
+                v = v[1]
+            assert v == x
+            n += 1
+        counts.append(n)
+        later = head_step(t)
+        assert later is not None and later == head_step(t, ref['beta'])
+        t = later
+    assert t[0] == 'pi'
+    return counts
+
+
 @patch('beta.MAX_NODES', 120000)
 def capture():
     # In Y:e, D(Y) = Πt:Y. mark(T₀) uses Y as its dummy domain.
@@ -127,10 +160,10 @@ def capture():
     batch = Batch(1, [3], queries=60000)
     assert batch.ep((), helper, helper_ty).yes
 
-    def make(mode):
+    def make(mode, data=payload):
         # h:e→e, z:B, a:e, k:(G→e)→e, F:G.  D(F z) is under λF.
-        arg = app(x, ('v', 3))
-        cell = app(('v', 4), arg) if mode == 'open' else inst(payload, arg)
+        arg = S if mode == 'independent' else app(x, ('v', 3))
+        cell = app(('v', 4), arg) if mode == 'open' else inst(data, arg)
         tail = pi(arr(arr(g, S), S), app(x, lam(g, arr(cell, ('v', 2)))))
         return lam(B, app(x, S, lam(S, arr(S, tail)), S))
 
@@ -175,7 +208,16 @@ def capture():
     assert tied_to_input(p[2]) and not tied_to_input(inst(payload, S))
     outs = set(steps(payload))
     assert outs and all(bound_redex(t, 0) for t in outs | {payload})
-    return len(outs)
+    counts = before_product(original)
+    for data in outs:
+        assert before_product(app(make('literal', data), R)) == counts
+    # D(e) can be cut directly, retaining a normal predicate and a product.
+    independent = app(make('independent'), R)
+    assert any(u[0] == '@' and not list(steps(u[1]))
+               and inst(u, inst(payload, S)) == independent
+               and run(u, lambda v: head_step(v) is None)[0][0] == 'pi'
+               for u in cuts(independent))
+    return dict(marked_branches=len(outs), cuts_by_prefix=counts)
 
 
 # A dependent call with a computed argument. Use P and L on fresh names to
@@ -320,4 +362,4 @@ def dependent():
 
 if __name__ == '__main__':
     print(json.dumps(dict(status="PASS", casts_and_steps=dependent(),
-                          marked_branches=capture(), cases_and_longest=machines())))
+                          capture=capture(), cases_and_longest=machines())))
