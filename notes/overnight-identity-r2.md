@@ -177,6 +177,13 @@ a list to a single function that supplies it. For a fixed pair
 of closed normal functions, one order of the inputs is safe.
 Reversing two of them tests all of historical EP.
 
+[§52](#52-keeping-the-assignments-of-the-projections-sorted)
+constructs the normal representation used here without a
+hypothesis on arbitrary closed instances. Two projections
+retain the exact new assignment at every compatible supply
+of the locals. No preservation across arbitrary reductions
+of that instance follows.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -9141,6 +9148,228 @@ and g i respectively. The full reduction graphs have six
 and nine vertices, all at e in R. This example checks the
 positions and the typings. It supplies no failing loop.
 
+## 52. Keeping the assignments of the projections sorted
+
+**A representation without a closed-instance assumption.** Use
+e:e and (s,e,e),(e,s,e) for all s. This section strengthens
+the invariant in [C088 §§2–3](../research/claims/C088.md#2-a-change-of-type-in-normal-syntax).
+Its [existing representation theorem](../formal/FrontierResearch/NormalTelescopeRepresentation.lean#L45-L50)
+assumes a sorted-reduct test for arbitrary closed instances.
+Here we construct particular instances that already have R
+sortings. There is no claim that these sortings survive arbitrary
+reductions. We will use the result to test the actual assignment
+at the hidden product, even if that assignment has no R-sorted
+reduct.
+
+Take any ordinary judgment Γ ⊢D m:T. There are a normal telescope
+Z of parameters, closed normal actuals q of the projection form
+in §1, and a normal telescope Δ of locals over Z with the names
+of Γ. Write M,X for normal expressions in Z,Δ. The output has
+
+    Z,Δ ⊢R M:X                 Δ[q] ↠ Γ  entry by entry
+    M[q] ↠ m                   X[q] ↠ T .                         (47)
+
+Here [q] leaves all local variables free. The generic proofs
+are N proofs of §1. Each parameter has a normal declaration
+with sort e and each actual has an R type convertible to the
+prescribed instance. For a literal T=s choose X=s literally.
+
+Here is the additional property. Work in **any** R-valid Λ.
+Supply the variables of Δ with terms v in Λ, in order. Require
+for each an R assignment convertible to its declaration with
+q and the earlier v supplied. These inputs need not be normal
+or handle their types. Then
+
+    Λ ⊢R M[q,v] : X[q,v] .                                        (48)
+
+Each declaration in Δ has an indicated R sort in its generic
+prefix. It keeps that very sort under all these supplies to
+its prefix. Unless T is a literal sort with no axiom, X also
+has an indicated R sort and keeps it under all supplies.
+Call this property of a sorting **uniformity** here. In
+particular Δ[q] is R-valid, by introducing its own variables
+one at a time. When Γ itself is R-valid, its variables are
+also an allowed supply by (47). The stronger assertion (48)
+concerns the **new syntax**, which can have many more redexes
+than m.
+
+### The projection and the extra copy
+
+First suppose Δ has the stated property. In Z,Δ take normal
+N judgments
+
+    b:B        B:p        Y:r        B[q] ≡ Y[q]
+
+with uniformity for B:p and Y:r. Form
+
+    V = ΠΔ.Π_:e.B        U = ΠΔ.Π_:e.Y        C = ΠZ.V
+    W = λZ.λΔ.λ_:e.b .
+
+These are the [closures of C088](../formal/FrontierResearch/NormalTelescopeClosure.lean#L14-L36).
+The products have sort e, and W:C. Crucially
+
+    ⊢R V[q] : e .                                                 (49)
+
+Indeed Δ[q] is R-valid. Apply uniformity of B with its variables,
+then close with the dummy and telescope by the mixed rules.
+This is exactly where [castClosed](../formal/FrontierResearch/NormalTelescopeCast.lean#L16-L35)
+previously used the test to obtain **a reduct** of V[q].
+
+Insert c:C→U at the end of Z, before the locals, and give it
+
+    q_c = λF:C.F q       :       C→V[q] .
+
+Use [domain joins](../formal/FrontierResearch/NormalTelescopeSupply.lean#L47-L56)
+at F and keep every return as written. Each qᵢ is accepted
+at an assignment convertible to its prescribed instance.
+Thus F q has assignment V[q] and (49) permits introduction.
+The chosen type converts to C→U[q]. The new actual is closed
+and normal. In the generic context replace b with
+
+    b* = c W Δ e      :      Y .                                  (50)
+
+This is normal with a variable head and an N proof. Under
+q,q_c,v it reduces to b[q,v] by supplying the actuals and
+locals to W. Before any such contractions it has R assignment
+**B[q,v]**. Indeed q_c W has assignment V[q], so apply it to
+v by the same domain joins and then to e. This calculation
+uses only the generic proof of b:B to type W. It does not
+assume (48) for b.
+
+When B and Y differ, the input type B[q,v] of this change
+need not reduce to Y[q,v]. To require (48) apply (50) once
+more to b*:Y with both its old and new type equal to Y.
+This second projection has its own W, abstracting over all
+parameters including c. Now its assignment is **exactly**
+Y[q,v]. It still reduces through the first expression to
+b[q,v]. This is a finite operation. It needs (49) for Y,
+already part of the hypotheses. We will also use just a
+single copy of (50) with identical types.
+
+### Induction, including the top sorts
+
+As in C088 use [ordinary enrichment](../formal/FrontierResearch/NormalTelescopeEnriched.lean#L140)
+to include domain and codomain sortings with their rule at both
+application and abstraction. Prove (47)–(48) for an existing
+representation Z,Δ of Γ satisfying the declaration conditions,
+allowing extension of Z and q. Always insert parameters **before**
+Δ. Earlier expressions weaken to the resulting context.
+Their instances are unchanged, so all earlier uniformity
+statements persist. Compose these extensions when using several
+induction hypotheses.
+
+We use two elementary facts.
+
+* Uniform sortings of A and B in their respective prefixes give
+  a uniform sorting of Πx:A.B with the indicated rule. After an
+  arbitrary local supply, first sort A. Extend the target at
+  that very instance, weaken the older inputs and use the
+  fresh variable for the last input of B.
+* If B has a uniform sorting under x:A and an expression a has
+  an R assignment convertible to A after every local supply,
+  then B[a/x] keeps that sorting. Append the supplied instance
+  of a to the list. This is a statement about the **hypothesis
+  on B**, not substitution into an arbitrary R proof of B.
+
+A representative at a sortable assignment can be moved to a
+prescribed normal type Y with uniform sorting whenever the two
+assignments agree by conversion after q. Use (50) twice. Thus
+the new subject has a variable head and satisfies (48).
+If the original assignment T is a literal s with an axiom,
+finish at literal s in this way whenever necessary. The
+literal has its axiom in every valid context. If s has no
+axiom, no ordinarily sorted expression is convertible to it.
+Otherwise confluence, ordinary subject reduction and generation
+at s would supply an axiom.
+
+* **Axiom and product.** Keep the axiom. For a product take
+  the represented domain at the indicated sort and add it as
+  a local declaration. Take the represented codomain at the
+  indicated sort. Use the first fact. This proves (48) at
+  the output sort even when it has no axiom.
+* **Variable and weakening.** The represented lookup X has
+  a uniform sorting by the condition on Δ. When supplying
+  locals, the actual image of the variable might have only
+  a convertible assignment. Apply (50) with B=Y=X. That
+  makes (48) exact. If a literal sort is requested finish
+  as above. Weakening restricts the supply to the earlier
+  prefix and keeps the earlier generic expression.
+* **Abstraction.** Take represented domain A and codomain B
+  with uniform sortings by the induction at literal sorts.
+  Represent the body under the local x:A, and change it to B.
+  The old and requested assignments agree after q by their
+  reductions to the ordinary codomain. The old assignment
+  cannot be an unsorted literal since that codomain has
+  an ordinary sort. Introduce with the product Πx:A.B in
+  the generic proof. This product has a uniform sorting by
+  the first fact. For (48) use the new body at the fresh
+  variable of the supplied domain and the same product rule.
+* **Application.** Represent the two formation premises as
+  above. Change the represented function and argument to
+  Πx:A.B and A respectively. Again their old assignments
+  are sortable since the ordinary types have sortings.
+  Write f,a for the changed terms. Both have variable heads,
+  so f a and B[a/x] are normal. Generic exact substitution
+  sorts the latter in N since a is neutral. Its uniformity
+  follows from the second fact above. Apply the two exact
+  conclusions (48) at the supplied product and its domain.
+  This gives (48) for f a at B[a/x]. Substitution into the
+  two reductions in (47) gives the assignment reduction.
+  If the ordinary result is a literal sort, it has an axiom
+  by ordinary substitution in the codomain sorting.
+* **Conversion.** Represent the target sorting and move the
+  represented subject to its new type by the two copies of
+  (50). Conversion between the instances follows from (47)
+  and ordinary conversion. An unsorted literal source is
+  impossible as above.
+
+No other case can produce a literal sort without an axiom
+except propagation by weakening. The simple starting context
+is empty. Build any given Γ in order, applying the just proved
+relative result to the ordinary sort of each declaration and
+adjoining the result as a local. This supplies the representation
+needed at the start of (47). The proof gives the same projections
+as §1 with the stronger conclusion that **every** projection
+can keep its full source return, without an early exit to a
+failed closed-instance test.
+
+### Tests of the invariant
+
+A one-thread Lean stdin check using
+[Regular](../formal/FrontierResearch/Regular.lean#L26-L48) proved
+the second fact about B[a/x] for arbitrary PTSs. The hypothesis
+quantifies over R-valid targets and substitutions with a
+convertible R assignment at each lookup. The argument may
+have a different compatible assignment at each substitution.
+The output keeps the specified sort of B. The axiom report
+was `propext`, `Quot.sound`. This checks the composition of
+the supplies, not existence of the representation.
+
+The [finite example](../experiments/overnight-identity-r2/projection.py)
+uses sorts e,p,t, the required mixed rules, axioms e:e, e:t,
+p:t, and extra rules (e,t,t),(t,t,t). There is no axiom for t.
+Take D=e→e, z:D→D with actual I(D), and
+
+    X(z) = z (λr:e.e) e              Y(z) = z (λr:e.r) e .
+
+In the single local u:X(z) move u to Y(z). The two closed
+instances of X,Y both normalize to e and neither reduces to
+the other. Supply u by a variable at e, which cannot take
+X(I(D)) as an exact assignment. The first projection gives
+the X assignment. Every assignment at this first projection
+applied to W, the variable and e reduces from that X instance,
+by lambda generation and variable-spine inversion at F.
+Hence the change to Y really needs more than reduction of
+this assignment. The second copy gives Y exactly. In the
+example it reduces to the first in five head steps, then to
+the input variable in four.
+
+For the dependent result put B(w)=(Πk:Y→e.k w)→p. The checker
+types the first and second answers as inputs to a variable
+at Πw:Y.B(w), joining the domain where necessary. In both
+cases the exact returned B has sort t as well as e. The
+control p→p uses only t as output. No type for t is assumed.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -9173,6 +9402,7 @@ python3.12 -B experiments/overnight-identity-r2/views.py
 python3.12 -B experiments/overnight-identity-r2/selector.py
 python3.12 -B experiments/overnight-identity-r2/openinput.py
 python3.12 -B experiments/overnight-identity-r2/protected.py
+python3.12 -B experiments/overnight-identity-r2/projection.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
