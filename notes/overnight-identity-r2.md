@@ -190,6 +190,11 @@ a closed normal declaration to recover the type of a return.
 product test into a rule for a finite list of handled
 arguments. The intermediate types need no cofinal sorting.
 
+[§55](#55-a-predicate-that-accepts-every-handled-list) shows
+why even all nonempty lists in §54 leave a gap. A fixed
+predicate passes them all. Its use as a single argument
+in a one-variable context tests historical EP.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -9165,7 +9170,12 @@ Here we construct particular instances that already have R
 sortings. There is no claim that these sortings survive arbitrary
 reductions. We will use the result to test the actual assignment
 at the hidden product, even if that assignment has no R-sorted
-reduct.
+reduct. For the related result giving an R expansion of the
+subject and assignment in an R-valid context see
+[C109](../research/claims/C109.md#theorem) and
+[UpperCallExpansion](../formal/FrontierResearch/UpperCallExpansion.lean).
+The additional structure used below includes normal generic
+syntax and uniformity in the actual local inputs.
 
 Take any ordinary judgment Γ ⊢D m:T. There are a normal telescope
 Z of parameters, closed normal actuals q of the projection form
@@ -9608,6 +9618,198 @@ merely handled function still needs justification. Taking that
 function to be i itself, followed by G,g,i, gives exactly this
 obstruction.
 
+## 55. A predicate that accepts every handled list
+
+The empty list in (55) matters. There is a fixed closed normal F
+with these properties, using the mixed rules at e.
+
+* In every R-valid context F handles its type. It satisfies
+  **both** conclusions of (55) on every **nonempty** list.
+  In particular it belongs to the lower class of
+  [C033](../research/claims/C033.md#2-two-classes-of-arguments).
+* In Ω⁺, requiring the L conclusion also at the empty list, even
+  just in contexts v:W with W closed of R sort e, is equivalent
+  to historical EP for all specifications. In ★ the same holds
+  for historical EP in ★.
+
+No separation follows unless EP fails. Here is the predicate.
+
+    P = ΠT:e.T→e                   τ(A,z) = Πk:((e→A)→e). k (λd:e.z)
+    B(A) = λz:A.τ(A,z)             F = λT:e.B(T) : P .             (56)
+
+Bound variables are fresh. In particular d is unused. Formation
+and introduction give the displayed typing in R. Both P and
+F are normal. The first argument can be any handled A:e.
+The resulting annotation on z need no longer be normal, so
+the first test of [C087](../research/claims/C087.md) does not
+apply to F. Neither argument is used in function position.
+
+### As an operator
+
+Use the ordinary typings required in §54 throughout. F A reduces
+to B(A), which handles A→e. After a request in the two copies
+of A, join them and use handling to choose a common R-sorted
+A′:e. Type B(A′) directly. For v handling A the full call
+reduces to τ(A,v), which handles e. After requests in v and A
+repair v, then choose a common reduct A′ of its assignment and
+the requested A with A′:e in R. Type the lambda at e→A′ by
+reducing the assignment of the repaired v. Form the product.
+There cannot be a third argument. Indeed successive ordinary
+product comparisons always give returns convertible to A→e
+and e. Handling is invariant under conversion. This proves
+the operator assertion even after any allowed renaming, since
+F,P are closed. Every upper argument of C033 handles its type
+by its zero-input test, giving the lower-class assertion.
+
+At the full call the L conclusion follows from
+test 1 of §51 at the single type e. Its argument τ(A,v)
+has no lambda reduct, so the neutral input fact applies.
+
+At one input we prove L((x:A→e),B(A)), **without any normal
+form assumption** on A. Use a translation T_A that replaces
+x by B(A), and x u by τ(A,T_A(u)). Elsewhere translate
+structurally. The pattern uses literal x. As in (36)–(37),
+
+    b[B(A)/x] ↠ T_A(b)
+    T_A(b)[T_A(u)/y] ↠ T_A(b[u/y])                    (y distinct from x)
+    b ↠ b′   implies   T_A(b) ↠ T_A(b′)
+    d(T_A(b)) ↠ T_{d A}(d b) .
+
+Here y is also fresh for A. For the first two lines induct on
+b. A newly exposed x call takes one step. An old x call simply
+transports the reduction of its argument under the dummy binder.
+For the third line use the second at an old redex, with the
+same extra step if reduction exposes x at the head. For the
+last line an application which was neither a redex nor an x
+call keeps a non-lambda operator under translation. Develop
+both children, contract a new x call if necessary, and use
+the second line at old redexes. At x u itself development
+just goes inside A and T_A(u), since k stays neutral. At
+bare x use d(B(A))=B(d A).
+
+Suppose Πx:(A→e).b is cofinally sorted. Join a request on
+b[B(A)/x] with T_A(b). By [C007](../research/claims/C007.md)
+and the last line we can reach T_{dʳ A}(dʳ b) for some r.
+Choose A* below dʳ A with R sort e. Changing the parameter
+to A* is by reduction in all its copies. Now request
+
+    Πx:(A*→e).dʳ b .
+
+Obtain an R-sorted response Πx:(L→e).b₁ with A* ↠ L. We
+claim that translating its body proof by T_{A*} gives **the
+exact translated assignment** in R, removing x and translating
+every later declaration. Induct on the proof. At x use
+B(A*):A*→e and lower to L→e. For a literal call x u the
+product used must be U→e with L ↠ U, by variable inversion.
+Thus the translated input has assignment U. L and U are weakenings
+of data from the base context, since reductions of a weakening
+lift. Choose U ↠ V of R sort e by handling of A. Introduce
+λd:e.T_{A*}(u) at e→V. Lower k's domain from e→A* to e→V,
+keeping its return e. Thus the translated call has the exact
+sort e. All other rules use the induction hypotheses, the
+second line for application and the third for assignment
+reduction. This gives the required R sorting of T_{A*}(b₁),
+which lies below the request. This proves L, hence also L at
+F A by conversion of the instance.
+
+### As an argument
+
+Work in Ω⁺ or ★ and assume the corresponding EP fails. We
+only need the following data from §13.
+
+    ⊢R W:e         W ⇀* e→N              N has no R-typed reduct
+    ⊢R g:G         g closed normal       M = g i ↠ N .
+
+Here G=H→e as before. To see this directly, take h:D ⊢R c:e
+and the unary identity a from [C106](../research/claims/C106.md#a-single-development).
+Put N=c[a/h] and W=(λh:D.e→c) a. Lower the domain to D₀ for a.
+The loss of every sort at N excludes every R typing as in §13.
+Apply (47) to the ordinary N:e to get Z ⊢R E:e and closed q
+with E[q] ↠ N. With K=ΠZ.e take
+
+    g = λs:H.s (K→e) (λk:K.k q) (λZ.E) .
+
+Successive domain joins give this normal g its displayed R type.
+This use of (47) avoids any case split on intermediate casts.
+
+In Γ=v:W we have v e:N by R, but λd:e.v e has **no** R
+typing by §13. Introduce one function, normal and using its
+argument once.
+
+    J_p = Πj:G.Πw:H.Πz:(e→j w).Πr:(e→e). r (p (j w) (z e))
+    l₁ = λs:e.e→s                 l₂ = λs:e.(e→s)→e
+    m = λd:e.h g i v l₁ e        b = h g i v l₂ m
+    D_g = λp:P.Πh:J_p.b          : P→e .                          (57)
+
+The application D_g F takes exactly three steps to normal
+form, with one redex at each step. After the first step the
+only changes are in the last argument to r. Here are all four
+generic expressions, starting in the original D_g.
+
+    p (j w) (z e)        F (j w) (z e)
+    B(j w) (z e)         τ(j w,z e) .
+
+Each has R sort e under its generic declarations. In particular
+z e has exactly type j w. For the **first three**, specialize
+j,w,z to g,i,v and call the resulting expression R₀. It
+still has R sort e. Indeed M:e in R, so lower the domain
+M to N to accept v e, even at B(M). Then h g i accepts v
+by lowering e→M to e→N. After l₁ or l₂ the assignment
+reduces to e→R₀ or (e→R₀)→e respectively. This gives m:e→R₀
+and b:e in R. Close the product and, for the first case, the
+function. Thus D_g has its stated R type, and D_g F and its
+first two reducts have R sort e.
+
+At the last state suppose any R typing exists. Invert through
+the product and the spine of b to the introduction of m.
+Every R assignment to h g i v l₁ e is below τ(M,v e).
+Indeed variable spine inversion through l₁ gives an assignment
+below l₁ τ(M,v e). Its first product is e→τ(M,v e), so
+[C068](../research/claims/C068.md#which-product-is-relevant)
+gives the assertion even if the proof uses another path to
+a product. Thus the introduction sorts a reduct of τ(M,v e)
+under h and d. Only the domain of k could have changed, since
+k (λd:e.v e) is normal. Product and application inversion give
+an R typing of λd:e.v e. Drop k,h and the outer dummy by
+[strengthening](../formal/FrontierResearch/Thin.lean#L118-L131).
+This contradicts §13.
+
+The last state has ordinary sort e by subject reduction. Both
+historical endings there require R sort e since e is literal.
+Consequently D_g handles P→e and F handles P, but D_g F
+fails, contradicting L((p:P),F) by §51. In the other direction
+EP gives L immediately by ordinary substitution, reduction
+and EP at literal sorts. This proves the equivalence. In this
+conditional failure D_g cannot be upper in C033, since F is
+lower. Neither the polarity assertion nor the calculation
+produces a failure of EP.
+
+The special feature of §7 here is that the generic argument
+has **exactly** the required type even at the final contraction.
+The problem is visible only in a specialized assignment of h.
+The proof for B(A) as a separate input used handling of A
+precisely there. M has an R sorting but would fail handling.
+
+### Controls
+
+[The small examples](../experiments/overnight-identity-r2/predicate.py)
+use g=λp:H.p e e and take N=e or N=I(e) e. They check the
+three forced steps, every state and specialized assignment,
+and all four reducts of τ(M,v e). All endpoints succeed since
+these N have sorted futures. A direct call with A=I(e) e
+and v:e checks all eight states while v lacks the exact
+assignment A.
+
+A targeted Lean 4.33.1 stdin check with existing imports
+(`Thin` and `ExtraArgument.Fixed.Normal`) proved the extraction
+used above in any specification. For any normal m, any R
+typing of any reduct of Πk:A.k m with k fresh gives an R
+typing of m in the base context. It used product projection,
+normality of the application, codomain inversion,
+`Pair.appInv` and `Thin.drop`. The specialization to λd:e.v e
+reported `propext` and `Quot.sound`. This tests that implication
+only. The equivalence and the translation above are paper proofs.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -9642,6 +9844,7 @@ python3.12 -B experiments/overnight-identity-r2/openinput.py
 python3.12 -B experiments/overnight-identity-r2/protected.py
 python3.12 -B experiments/overnight-identity-r2/projection.py
 python3.12 -B experiments/overnight-identity-r2/observe.py
+python3.12 -B experiments/overnight-identity-r2/predicate.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
