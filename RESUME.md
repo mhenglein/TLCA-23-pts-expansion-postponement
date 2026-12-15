@@ -1,17 +1,13 @@
-# Reduce historical failure to one identity test
+# Test permanent loss of a sort after one-step success
 
-15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Research note](notes/2026-12-15-identity-self-loop.md)
+15 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-15-bounds-under-substitution.md)
 
-Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/bbf8ae109f884333debb0a41aef9f1de8acbad21) with research tracked through `174fb2e6764faeba2bdbe6e780bcae69b3bb18f4`.
+Main reference [db49c79](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/db49c797f14fe2dbbcd26aad2771f14a32b463f7) at `db49c797f14fe2dbbcd26aad2771f14a32b463f7`. Extends [the previous draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/4458845e19de6ab5e081c8b641a48e23b753a454). Research tracked through `edf9078d05f8a990168902e64ad68d3297dcdc19`.
 
-The sketch reduces historical failure to a self-loop at the closed polymorphic identity for tables with e:e and both (s,e,e) and (e,s,e) for every s. The existence of that loop is open. Finite successful tests need not persist. The printed rule is a separate question. The infrastructure checks passed.
-
-[Test simultaneous reduction under a conversion restriction](notes/2026-12-15-reducing-exact-proofs.md) · The note gives a restricted historical postponement argument for every table under explicit constraints on conversion witnesses. The unrestricted case remains open.
+The proposed necessary condition for historical failure requires an application that passes all single parallel steps before a later development loses its sort permanently. The separate [identity review](notes/overnight-identity-r2.md) from [1432a7a](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/1432a7a0f0f4dee281800d14af2d2650ce90c08b) is included for review. Its nine controls and the infrastructure check passed. A cycle alone is inconclusive.
 
 ## Next test
 
-Check whether an interpreted product can retain its codomain computation without a restriction on the domain.
+Determine whether the extra nesting is essential when the exact proofs of the substituted arguments are retained. The historical question remains open, separately from the printed rule.
 
-Check whether a shared reduction can respect all sort comparisons across an exact proof under dependent substitution.
-
-Follow the Global Attack Board on main. Earlier formal work remains archived. Keep new formalization and typesetting on hold.
+Use the Global Attack Board on main. Preserve the exploration freeze and keep all pre-reset formal work archived.
