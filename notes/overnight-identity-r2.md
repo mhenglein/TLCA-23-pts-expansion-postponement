@@ -310,6 +310,15 @@ tracks individual lambdas through open reductions.
 [§99](#99-an-exit-that-keeps-a-lambda) gives a
 successful test even when every reduct has a lambda.
 
+**Forcing a hidden product.** [§100](#100-reading-the-exact-product-from-a-fresh-variable)
+recovers an exact dependent codomain using one fresh variable.
+[§101](#101-restoring-a-missing-product-rule-using-a-fresh-variable)
+uses that test to restore typings from the one-sort system
+on a non-functional table where plain restoration fails.
+[§102](#102-when-does-the-marked-term-still-type)
+covers every link of the hidden chain and gives a normal
+counterexample to the marking condition.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -16439,6 +16448,406 @@ type. Such a call can make the result
 more specific than the separate sets in
 (105).
 
+## 100. Reading the exact product from a fresh variable
+
+16 December 2026. In an arbitrary specification,
+let Γ be R-valid and z fresh for Γ,m,A. Then
+
+    Γ,z:A ⊢R m z : T
+    implies
+    Γ ⊢R m : Πz:A′.T     for some A ↠ A′.              (106)
+
+The codomain is **the given T**, possibly dependent.
+If A is normal we get A itself. No sorting of T
+or of the resulting product is assumed.
+
+Invert the application. We have m:Πy:A′.V and
+z:A′ in the extension, and V[z/y] ↠ T. The variable
+gives A ↠ A′. Neither A′ nor Πy:A′.V uses the external
+z. Indeed R assignments only use variables of the
+subject and their preceding declarations, transitively.
+Prove this by induction on R. Application substitutes
+the unchanged operand and reduction introduces no
+variables. At an introduction use the body induction
+under the annotation. Drop z by
+[strengthening](../formal/FrontierResearch/Thin.lean#L116-L131).
+Rename y to z and reduce just the codomain.
+
+**One exact equivalence.** Fix a literal r with Γ ⊢R r:c.
+Then λz:r.m z has an R typing iff m has an R
+assignment Πz:r.T **which itself has an R sort**.
+Use (106) on the body in the introduction rule
+for necessity. For sufficiency weaken, apply to z
+and introduce. More precisely any R assignment of
+the displayed lambda is itself an R assignment of m.
+After reading the introduction assignment, follow
+the trailing reductions. This works without an
+inhabitant of r. Compare the specialized tests of
+[C058](../research/claims/C058.md) and
+[C068](../research/claims/C068.md).
+
+I tested (106) and its literal instance in Lean
+4.33.1 on stdin with the existing
+[Thin](../formal/FrontierResearch/Thin.lean) import at
+[d5ffc42](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+The test used agreement under two renamings as
+in Thin, then its drop theorem. `Fresh100.back`
+and `Fresh100.literal` both checked with
+`propext` and `Quot.sound`. These names were local
+to the test. The following lifting theorem is an
+ordinary proof only.
+
+## 101. Restoring a missing product rule using a fresh variable
+
+Here is a conditional extension of the lifting
+argument of [C015](../research/claims/C015.md).
+It applies to the hidden products of §89 even
+when exact restoration of the unmodified one-sort
+derivation fails. The condition involves **beta
+typing after inserting some applications**. It
+cannot always be met, even with normal inputs.
+
+Use exactly the table of §89 over the one-sort
+base e. Call it P. The conclusions below concern
+the historical rules only. Write | | for collapse
+of all sort names to ★. We compare original P
+syntax with a copy in which a mark at u stands for
+
+    λz:r.u z              with z fresh.                (107)
+
+Use the original u when removing the mark, including
+recursively inside u. Use the displayed syntax, with
+any interior marks also expanded, when taking the copy.
+Finally collapse the copy to ★. Write m⁺ for this
+one-sort expression with the chosen marks. No eta
+equation is available in either system.
+
+Require these conditions on the marked subject
+and declarations in their **original** contexts,
+including local binders.
+
+1. At each mark the original u has an ordinary
+   assignment Πz:r.N for some N.
+2. Under every written λt:d the body in the copy
+   starts with a lambda. A mark on the body suffices.
+   A body already starting with a lambda needs none.
+
+**Lifting theorem.** For every R-valid Γ of P and
+every such marking, if
+
+    Γ ⊢D m:T       and       Γ⁺ ⊢R★ m⁺:U ,
+
+then Γ ⊢R m:V for some V ≡ T with a marking
+satisfying the same conditions and V⁺ = U.
+In particular any requested literal sort is
+recovered exactly if U is ★. In general joining
+V to T gives an R assignment below T. If EP
+holds in ★, an ordinary one-sort typing of
+the copy suffices for that last conclusion.
+For full historical EP on an instance apply
+the test also to the ordinary sorting of its
+target when that premise is needed. For ordinary
+contexts one can test declarations in order.
+
+### Three facts about this table
+
+* The only terms with D sort c and α are r and d
+  respectively. Use §89 to rule out applications.
+  A variable with such an assignment would require
+  its declaration to reduce to the terminal sort,
+  giving that sort an axiom. Sorts and products
+  follow by inspecting the table. Similarly the
+  terms of D sort q are exactly the products Πz:r.N
+  with N of sort e under z:r. Every one also has
+  sort p. In particular condition 2 can always
+  be met locally by (107), using product formation
+  at the original introduction over d.
+* If a sorted annotation converts to d or r, it
+  is that very literal. Reduce to the literal,
+  keep its sort by ordinary subject reduction and
+  use the previous fact. A term admitting an ordinary
+  assignment Πz:r.N has **every** ordinary assignment
+  convertible to a product with domain r. This
+  follows from the ordinary comparison of
+  [C049](../formal/FrontierResearch/PairedSort.lean#L78-L159).
+  The alternatives are convertible assignments,
+  two final sorts, or products with the same domain
+  up to conversion. The sort alternative cannot
+  meet a product. Product injectivity and the
+  literal argument apply in the third alternative.
+  Ordinary correctness and subject reduction give
+  an actual sorted product by taking a common reduct
+  with the product representative.
+* Suppose Γ ⊢D Πx:A.B:s, Γ,x:A ⊢D b:E and B ≡ E.
+  Then Πx:A.E has an ordinary sort **if A differs
+  from d or E starts with a product**. Indeed take
+  the formation rule with inputs i,j. If E is a
+  literal sort, B reduces to it and we retain j.
+  Otherwise E has a sort k. By
+  [Joint](../research/claims/C026.md) the only
+  possible distinct j,k are p,q in either order.
+  This follows by induction on Joint, since c
+  only pairs with c and the two rules starting
+  with c have second input e. If j=p and k=q
+  we can keep p. If j=q and k=p the domain
+  has sort α and must be d. Here a visible E
+  formed at p also forms at q by the identical
+  input pair. This proves the assertion.
+
+### Reduction of a copy
+
+We use the following precise direction. Given an
+ordinarily typed original with the two conditions,
+**any** reduction of its one-sort copy gives a copy
+of an original reduct with the two conditions.
+Allow zero original steps. For a root contraction
+of a written lambda substitute the marked argument
+in the marked body. On originals use ordinary
+application generation, product injectivity and
+conversion to the written annotation to justify
+the substitution. The typings in condition 1
+transport by the same substitution. No previously
+different annotation can become d. Otherwise the
+old annotation after substitution has sort α and
+so already had that sort before substitution.
+It was d. The same argument works under context
+conversion or reduction of an annotation.
+
+A contraction applying (107) to a further argument
+removes just the mark. Inside (107) the application
+u z can contract if the copy of u starts with a
+lambda. If this is another mark, keep just one.
+If it is a written lambda, its original domain
+is literally r by the second fact above. Thus the
+contracted expression under the fresh binder gives
+that same lambda up to renaming. The domain r
+itself cannot carry a mark. In both cases the
+outer constructor is still a lambda. The other
+steps descend inside the original pieces, using
+ordinary subject reduction for the conditions at
+enclosing marks. No step can break condition 2,
+since a lambda root stays a lambda. This proves
+the assertion by induction. It covers steps
+exposed only after substitution. Compare the
+related use of a fresh variable in the
+[mask of C099](../formal/FrontierResearch/FreshAppliedMask.lean#L24-L40).
+
+### Lifting an R proof
+
+Use induction on the one-sort R proof as in
+[C015](../formal/FrontierResearch/Reflection.lean#L54-L130).
+Allow a lookup-preserving variable map into the
+copies of the actual declarations of an R-valid
+target. Require the subject after that renaming
+to be the given copy. Keep separately the domain
+induction at products. Weakening simply restricts
+the map. This avoids any inverse weakening of
+ordinary proofs or marks. At a last assignment
+reduction apply the preceding reduction lemma to
+the returned assignment. By ordinary correctness
+it is either sorted or a bare literal, where no
+step is possible.
+
+Axioms, variables and products use the ordinary
+choices, the copied declarations and the two
+exact sort inductions, respectively. At application
+lift the function and argument. The lifted operator
+assignment is a product, since a mark has a lambda
+root. The two domains convert by the ordinary
+application premises. Join just these domains
+and leave the operator codomain alone. It receives
+the unchanged argument with its marks. Ordinary
+typing of this substitution follows by conversion
+to the pre-join domain, which is ordinarily sorted.
+Thus both conditions hold on the assigned instance,
+as in the reduction lemma. Its copy is the exact
+one-sort result.
+
+At a written lambda use the saved domain induction
+to get a valid extension at its written annotation.
+Lift the body at the ordinary introduction codomain
+B and obtain E ≡ B. When the domain is d, the
+one-sort body starts with a lambda. Its R assignment
+must be a product, even after final reductions.
+Hence E starts with a product. The third fact
+above now supplies ordinary formation of Πx:A.E
+in **all** cases. Its copy is precisely the product
+of the one-sort introduction. The induction on
+that premise restores its R sorting, so we can
+introduce at this assignment.
+
+Finally suppose the one-sort introduction is
+the outside of a mark at u. By condition 1 and
+the second fact take u:Πz:r.N in D with that
+product convertible to the required assignment.
+Extend at r using r:c. Apply the body induction
+to the original u z:N with the marks of u, in
+this extension. Get T ≡ N whose copy is the
+actual one-sort codomain. By (106) get u:Πz:r.T
+in R with exactly the required copy. The product
+itself adds no lambda, and the codomain retains
+both conditions. This closes the induction.
+
+## 102. When does the marked term still type?
+
+Use the uniform choice of inserting (107) on
+every λt:d body, even when the body is a lambda.
+In this section write + for this choice. Ordinary
+P typing Γ ⊢D m:T gives Γ⁺ ⊢D★ m⁺:T⁺ **provided
+the two types in every conversion in the given
+derivation still convert after +**.
+
+Indeed + commutes with weakening and with typed
+substitution on sorted expressions by the
+annotation argument in §101. This proves the
+application case. At a lambda over d the ordinary
+codomain has to be Πz:r.N, so applying the body
+to the fresh variable and abstracting it gives
+exactly the translated codomain in D★. All other
+rules are direct. This is a sufficient test on
+one finite ordinary proof.
+
+For example it suffices that the chosen beta
+joins of the types use a contraction
+
+    (λt:d.b) v → b[v/t]
+
+only with at least one further argument or with
+b[v/t] already a lambda. In the first case
+the wrapper applied to the next argument contracts.
+In the second it contracts inside to the translated
+lambda up to renaming. All other steps commute
+with + using typed substitution. The joins start
+at sorted types or bare literals by ordinary
+correctness, so the subterms used in the argument
+have ordinary generation premises. These conditions
+also allow arbitrarily long delays to a first
+product elsewhere.
+
+Thus, assuming historical EP for ★, if historical
+EP fails in P, **every** ordinary proof of some
+failed literal-sort judgment must have at least
+one comparison whose + images do not convert.
+Indeed a failure gives a failed ordinary sorting
+in an R-valid context by [C081](../research/claims/C081.md).
+Apply §101 and the preceding implication at
+that sorting. In each choice of joins for such
+a comparison at least one contraction over d
+has no further argument and leaves a non-lambda.
+This is necessary, far from sufficient.
+
+### Checking the hidden product
+
+Use the terms of §§89–90 in P with no d in
+the original data or context. Choose the fresh
+variables to avoid capture. In B(u) the change
+is exactly
+
+    λt:d.h j   ↦   λt:★.λs:★.|h j| s .
+
+All other terms there are simply collapsed.
+The comparison C ≡ W survives. In particular
+there is a D★ proof even without assuming EP,
+by using the common product |P| of §89 as a
+reduct of the assignment of |h j| and converting
+to |W|. Here |P| denotes the product, not the
+table. The same reasoning works through any
+finite chain of §91. Mark the earlier B's in
+the next W, H and j as well. The joins used
+in the chain expose products, substitute and
+reduce the calls at M. They never need to
+contract a lambda annotated by d. The bodies
+at d are passed as arguments to variables.
+
+Without the added application, |h j| can keep
+the assignment |C|, and λt:★.|h j| has R★
+type ★→|C| using the R★ sorting of |C|.
+No original assignment of λt:d.h j has this
+image. It must have a product inside the outer
+product by the only allowed formation and the
+description of q in §101. In particular ordinary
+exact erasure lifting fails here.
+
+For the closed base inputs over ★ in §90 the
+following three tests are equivalent **per input**.
+
+* The original B(u) has R sort e in P.
+* The marked B(u)⁺ has R★ sort ★.
+* Some reduct of b(i) has R★ sort ★.
+
+The middle implies the first by §101. The first
+implies the third by §90. Conversely form the
+product with domain ★ and the successful reduct
+as body. The assignment |C| of |h j| reduces
+to this product. Use (106)'s lambda equivalence
+and weaken under t. Abstract over t using the
+same product sorting, join the argument domains
+at the call to k and form the outer product.
+Thus over these inputs the unmarked one-sort
+sorting is automatic, while the marked one
+still tests historical EP in ★.
+
+### A normal obstruction to adding the marks
+
+Here is a limit **even if one can choose extra
+marks anywhere** subject to §101. Work in P and set
+
+    W = Πs:r.e       L = e→p       j = λx:e.W
+    h : Πf:L.f e
+    G : ΠX:p.X→e
+    F : Πf:L.G (f e) (h f)
+    y : d
+    K : ΠZ:(d→W).G W (Z y)→e
+    m = K (λt:d.h j) (F j) .
+
+The declarations are in order. Everything displayed
+is normal, with context R-valid. W has both sorts
+p,q. For G use (p,e,e) on the inner arrow. For
+F use h f:f e with f e:p. For K use W:q to form
+d→W. In the original system m has R sort e.
+Lower h j from j e to W before the introduction
+over d. At the last application join
+
+    G W ((λt:d.h j) y)    and    G (j e) (h j)
+
+at G W (h j). This uses an unaccompanied contraction
+at d, with a neutral result.
+
+There is **no** marking of this subject and
+context satisfying §101 for which the one-sort
+copy has even an ordinary typing. Before collapse
+the only positions where (107) is allowed are
+h j in the argument and Z y in the declaration
+of K. Indeed all other function-typed expressions
+have domains different from r up to conversion,
+and h f in F has only assignments convertible
+to the neutral f e. This inspection uses the
+open local contexts. The body h j must be marked.
+Repeating a mark reduces to a single mark.
+The optional marking at Z y has the same effect
+after substitution as the compulsory one alone.
+
+Consequently the two one-sort types at the last
+application have distinct normal forms. With bars
+suppressed, the varying arguments of G W are
+
+    λs:★.h j s       and       h j .
+
+The first stays a lambda and the second stays
+neutral. One-sort uniqueness and generation
+exclude a different choice of types for the
+application. Even reducing the original subject
+and declarations first cannot change this example.
+It is a counterexample **to the marking strategy**.
+There is a direct R proof of the original judgment.
+
+[The checks](../experiments/overnight-identity-r2/probes.py)
+exercise the positive chain, the unmarked return,
+the join in P and the two unequal marked normal
+forms with and without a second mark. Absence
+of a typing uses the preceding proof, not an
+unsuccessful search.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -16490,6 +16899,7 @@ python3.12 -B experiments/overnight-identity-r2/continuation.py
 python3.12 -B experiments/overnight-identity-r2/sortcuts.py
 python3.12 -B experiments/overnight-identity-r2/forced.py
 python3.12 -B experiments/overnight-identity-r2/flow.py
+python3.12 -B experiments/overnight-identity-r2/probes.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
