@@ -6,25 +6,49 @@
 
 [Counterexample and proof](notes/2026-12-16-independent-test-of-the-paired-return.md) · [Precise rules](research/problem.md) · [Lean replay](experiments/paired-return-independent/replay.py) · [Original construction](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7756793530)
 
-### Why the counterexample works
+The [traditional abstraction rule](formal/FrontierResearch/Rules.lean#L76-L77) requires the product to have a sort in the same judgment. This answers [Poll’s Problem 5](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=4) for arbitrary systems. It leaves the classification-based variant separate and is compatible with the theorem for weakly normalising systems.
 
-Six contractions inside a well-typed product give the witness. Ordinary subject reduction preserves its type. In a purported reduction-only proof, the product premise of abstraction would force a strictly smaller proof for the next member of an infinite sequence. A finite derivation cannot contain that descent. The [exclusion argument](notes/2026-12-16-independent-test-of-the-paired-return.md#why-no-r-derivation-can-end-here) allows arbitrary reductions under binders.
+## Verify the counterexample
 
-This answers [Poll’s Problem 5](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=4) for arbitrary systems. The [abstraction rule](formal/FrontierResearch/Rules.lean#L76-L77) requires the product itself to be sorted in the same judgment. The result leaves the classification-based variant separate. It is compatible with the theorem for weakly normalising systems. The [earlier refutation of the printed arrow](research/claims/C001.md) alone left the historical question undecided.
-
-### Verify the counterexample
-
-From the repository root with Python 3.12 and Lean 4.33.1 on PATH, run
+From the repository root with Python 3.12 and [Lean 4.33.1](formal/lean-toolchain) on PATH, run
 
 ```sh
 LEAN_NUM_THREADS=1 python3.12 -B experiments/paired-return-independent/replay.py
 ```
 
-The driver rebuilds ten imports in a fresh directory, sends the complete proof to Lean through standard input and checks the axiom reports. The [integration replay](notes/2026-12-16-independent-test-of-the-paired-return.md#evidence) passed on 16 December 2026. The witness and refutation use only `propext` and `Quot.sound`. This check runs separately from the general research workflow. External review of the rules and proof is welcome. No claim of historical priority is made.
+The driver rebuilds ten imports in a fresh directory and sends the proof to Lean through stdin. Compare the [two SHA-256 hashes and checked statements](notes/2026-12-16-independent-test-of-the-paired-return.md#evidence) with the output. All seven axiom reports should list only `propext` and `Quot.sound`. The [16 December integration replay](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139#issuecomment-7757924371) passed for the result recorded at `ae84370`. The general repository checks run separately.
+
+**Review questions.** Does the [formal judgment](formal/FrontierResearch/Rules.lean#L68-L93) capture both historical endings, including the product premise at abstraction? Does the [descent argument](notes/2026-12-16-independent-test-of-the-paired-return.md#why-no-r-derivation-can-end-here) cover every reduct under binders? See the [baseline review](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/140). The [search for a smaller witness](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/141) and [work on a shorter Lean proof](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/142) are separate investigations. No historical priority is claimed.
+
+[Results and limits](docs/results.md) · [Repository checks](#reproduce-the-checks) · [Earlier papers](#working-papers) · [Branch audit and archives](docs/branch-audit.md)
+
+## Why the counterexample works
+
+Six contractions inside a well-typed product give the witness. Ordinary subject reduction preserves its type. In a purported reduction-only proof, the product premise of abstraction would force a strictly smaller proof for the next member of an infinite sequence. A finite derivation cannot contain that descent. The [earlier refutation of the printed arrow](research/claims/C001.md) alone left the historical question undecided.
+
+**Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
+
+## Reproduce the checks
+
+To check the repository, start at a clean commit and choose a new output directory outside the checkout.
+
+```sh
+python3.12 -B scripts/check.py
+out="$(mktemp -d)/receipt"
+python3.12 -B scripts/reproduce.py --output "$out"
+echo "$out/receipt.json"
+```
+
+The [fresh-clone check](docs/reproduction.md#fresh-clone-reproduction) runs the manifest. The [finite diagnostic E001](experiments/records/E001.md) reports `UNKNOWN`, so the reproduction receipt records `INCONCLUSIVE` even when the gate passes. Run the [counterexample replay](#verify-the-counterexample) separately.
+
+The optional [library check](formal/README.md) (`LEAN_NUM_THREADS=1 python3.12 scripts/check_formal.py`) has its own [kernel replay and axiom audit](reviews/replay-once.md#end-to-end-result). The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md).
 
 ## Earlier results and working papers
 
-The following entries and PDFs document the earlier research. Questions in these entries reflect their dates. The counterexample above supersedes earlier open statuses for universal postponement and equivalent tests.
+These entries predate the counterexample. Questions describe the tests as originally posed. The [consequences for earlier tests](notes/2026-12-16-independent-test-of-the-paired-return.md#consequences-for-the-earlier-tests) distinguish failure of universal postponement from the separate question of failure at exactly round six.
+
+<details>
+<summary>Identity tests, binder arguments and reductions through C114</summary>
 
 [A test with one erasing call](notes/2026-12-14-sort-marker.md) and [a characterization for polymorphic identity calls](notes/2026-12-14-identity-head.md) narrow the possible failures. The [domain replay](supplements/domain-lists/DomainLocate.lean) locates the relevant change.
 
@@ -54,19 +78,19 @@ The following entries and PDFs document the earlier research. Questions in these
 
 **[One fixed identity](research/claims/C106.md)** suffices to test historical postponement. Its requested type is also fixed, with a single redex. Can contracting the call leave no typable reduct? [Lean](formal/FrontierResearch/FixedPredicateTests.lean) · [Checks](reviews/fixed-predicate.md)
 
-**[Substitution at polymorphic types](research/claims/C105.md)** works at every expansion of ΠX:e.X → X and at nested trees of arrows and type quantifiers. This rules out a class of missing sorts at round six. Later developments remain open. [Lean](formal/FrontierResearch/PolyReturnUse.lean) · [Checks](reviews/poly-return.md)
+**[Substitution at polymorphic types](research/claims/C105.md)** works at every expansion of ΠX:e.X → X and at nested trees of arrows and type quantifiers. This rules out a class of missing sorts at round six. The argument stops at that round. [Lean](formal/FrontierResearch/PolyReturnUse.lean) · [Checks](reviews/poly-return.md)
 
 **[A criterion for each fixed system](notes/2026-12-14-cofinal-sort.md)** asks whether every reduct of a term sorted using reductions alone has a further reduct sorted that way. A [finite list of observers](notes/2026-12-14-dependent-packets.md) cannot sustain the proposed indexed loop under the stated assumptions. [Lean replay](supplements/persistent-sorting/replay-cofinal-sort.sh)
 
-**[One free variable suffices](notes/2026-12-14-short-context.md)** for the test on λd:e.g e. The type of g is unrestricted. The [fixed regularity proof](notes/2026-12-14-fixed-regularity.md) and [finite unfolding analysis](notes/2026-12-14-finite-unfolding.md) explain the remaining obstruction. [Lean replay](supplements/persistent-sorting/replay-short.sh)
+**[One free variable suffices](notes/2026-12-14-short-context.md)** for the test on λd:e.g e. The type of g is unrestricted. The [fixed regularity proof](notes/2026-12-14-fixed-regularity.md) and [finite unfolding analysis](notes/2026-12-14-finite-unfolding.md) explain why finite unfolding alone was insufficient. [Lean replay](supplements/persistent-sorting/replay-short.sh)
 
 **[Recovery of assignments](notes/2026-12-14-sort-recovery.md)** holds when related sorts preserve outgoing axioms and the subject already has a reduction-only typing. The [separate Lean replay](supplements/sort-recovery/replay.sh) checks this criterion and its limits.
 
 **[Permanent loss of sorting](notes/2026-12-14-persistent-sorting.md)** gives an equivalent test for universal failure in the fixed systems studied here. The C018 loop always recovers its ordinary sort under the stated assumptions. The [two separate Lean checks](reviews/persistent-sorting.md) cover the criterion and the loop.
 
-**[When could the first permanent loss occur?](research/claims/C104.md)** A failed sixth-round test is equivalent to a restricted identity test reaching a lost normal form at any prescribed round from ten onward, keeping its original sort until then. Whether such a failure exists is open. [Lean](formal/FrontierResearch/NormalLossFinal.lean) · [Checks](reviews/normal-loss.md)
+**[When could the first permanent loss occur?](research/claims/C104.md)** A failed sixth-round test is equivalent to a restricted identity test reaching a lost normal form at any prescribed round from ten onward, keeping its original sort until then. The counterexample does not locate a failure at round six. [Lean](formal/FrontierResearch/NormalLossFinal.lean) · [Checks](reviews/normal-loss.md)
 
-**[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. Both possibilities remain open. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
+**[Round six and normal judgments](research/claims/C103.md)** are equivalent tests. A permanent loss on a restricted identity test that has a normal form would already force loss at six on some two-identity input. This equivalence alone decides neither test. [Lean](formal/FrontierResearch/PrincipalSupplyCriterion.lean) · [Checks](reviews/principal-supply.md)
 
 **[Several dependent calls](research/claims/C102.md)** preserve cofinal sorting at identities such as the one at Πx:e.Πy:e.x. The final type can depend on any earlier sort argument. [Lean](formal/FrontierResearch/SortInputsCofinal.lean) · [Checks](reviews/sort-inputs.md)
 
@@ -94,19 +118,24 @@ The following entries and PDFs document the earlier research. Questions in these
 
 **[Two substitution cases ruled out](research/claims/C090.md).** A normal sorted expression keeps its sort after one complete β-development if every supplied argument can use the developed declaration or a convertible, sorted chain of independent arrows with normal domains. A second proof covers higher-order functions even when one development leaves redexes. [Remaining test](formal/FrontierResearch/SupplyReturnSorted.lean) · [Checks](reviews/supply-returns.md)
 
-**[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. The [Lean proof](formal/FrontierResearch/NormalTelescopeCriterion.lean) uses a normal product and a lambda that applies its parameter to a list of arguments. Can the return have a normal form with no reduction-only sort? **Open.**
+**[One normal call](research/claims/C088.md)** suffices to test the universal question in a fixed extension of Ω, and separately the one-sort question in ★. The [Lean proof](formal/FrontierResearch/NormalTelescopeCriterion.lean) uses a normal product and a lambda that applies its parameter to a list of arguments. The return can have a normal reduct with no reduction-only sort. [Consequence of the counterexample](notes/2026-12-16-independent-test-of-the-paired-return.md#consequences-for-the-earlier-tests)
 
-[The same five or seven nodes](research/claims/C089.md) can be kept on both sides of a substitution. The source declarations must all be normal. Supply closed normal terms for the older parameters and keep the remaining variables in order at convertible declarations. Can λd:e.g e lose every reduction-only typing? [Lean](formal/FrontierResearch/NormalTelescopeSubstitution.lean) · [Checks](reviews/normal-specialization.md)
+[The same five or seven nodes](research/claims/C089.md) can be kept on both sides of a substitution. The source declarations must all be normal. Supply closed normal terms for the older parameters and keep the remaining variables in order at convertible declarations. Under such a supply, λd:e.g e can lose every reduction-only typing. [Lean](formal/FrontierResearch/NormalTelescopeSubstitution.lean) · [Checks](reviews/normal-specialization.md)
 
 [Two Lean proofs](research/claims/C087.md) exclude repeated parameters under a syntactic condition and identities at chains of arrows between normal nonproducts. They work in arbitrary specifications. [Precise criteria](formal/FrontierResearch/NormalReturnCriterion.lean) · [Checks](reviews/normal-returns.md)
 
-**[Appendix F, pp. 17–18](output/pdf/finite-plans.pdf).** The normal application in [Theorem 11](research/claims/C085.md) cannot use the identity λz:e.z at a literal sort e. After any reduction, a further reduction can recover a sort under the hypotheses of [Theorem 16](research/claims/C086.md). The other two cases remain open in arbitrary specifications. [Lean](formal/FrontierResearch/LiteralIdentityCofinal.lean#L82-L104) · [Checks](reviews/literal-identity.md)
+</details>
 
-**[Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. We have no witness for any case. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
+<details>
+<summary>Finite plans, substitution and application tests</summary>
 
-**[Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. Both possibilities remain open. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
+**[Appendix F, pp. 17–18](output/pdf/finite-plans.pdf).** The normal application in [Theorem 11](research/claims/C085.md) cannot use the identity λz:e.z at a literal sort e. After any reduction, a further reduction can recover a sort under the hypotheses of [Theorem 16](research/claims/C086.md). The appendix leaves two other cases. [Lean](formal/FrontierResearch/LiteralIdentityCofinal.lean#L82-L104) · [Checks](reviews/literal-identity.md)
 
-At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. We still need to force continuation for every choice, or prove that impossible.
+**[Appendix E, pp. 13–16](output/pdf/finite-plans.pdf).** [Theorem 11](research/claims/C085.md) gives three ways the historical rule could fail. Two require a type without a normal form. The third requires a normal call to pass a lambda and return a type whose normal form has no reduction-only sort. Functional specifications rule out one of the first two cases. The appendix gave no witness. [Lean](formal/FrontierResearch/LambdaInputCriterion.lean#L12-L122) · [Checks](reviews/lambda-input.md)
+
+**[Appendix D](output/pdf/finite-plans.pdf).** If historical postponement fails, a path of failed typing requests must reach a term with no normal form or visit infinitely many failed applications in growing contexts. [Theorem 9](research/claims/C084.md) applies to arbitrary specifications. The theorem gives a disjunction. [Lean](formal/FrontierResearch/FailedReturnPolicy.lean#L67-L89) · [Checks](reviews/failed-return.md)
+
+At each lambda, record a request to sort the type assigned to its body. [Historical postponement fails exactly when a nonempty family of requests meets every possible list at each member](research/claims/C081.md). Each list is finite. Any such family needs arbitrarily long contexts. Using [Barthe and Coquand’s loop](sources/README.md#a-looping-family-as-a-test-for-induction), one can follow requests indefinitely from a judgment that already has a proof. The [paired return](notes/2026-12-16-independent-test-of-the-paired-return.md#why-no-r-derivation-can-end-here) forces descent for every assignment.
 
 **[Appendix B](output/pdf/finite-plans.pdf)** shows that the [five- and seven-node tests](research/claims/C082.md) alone cannot sustain such a family. However far the contexts grow, there must be a request with no reduct of either shape. [Lean](formal/FrontierResearch/RequestSupportTest.lean#L9-L51) · [Checks](reviews/request-support.md)
 
@@ -140,25 +169,14 @@ An argument may need a beta step before its type matches. The proof allows earli
 
 The [four-page core](research/claims/C076.md) changes the type of x in λd:e.x d. [Appendix A](research/claims/C077.md) allows a sort or any term with no distinct reduct and no outer lambda. A [closed product](formal/FrontierResearch/VariableArgumentBoundary.lean#L32-L46) and a [closed normal lambda](formal/FrontierResearch/StationaryArgumentTyping.lean#L53-L70) show why each condition matters. The historical final expansion works in the lambda example. [Lean](formal/FrontierResearch/StationaryArgumentApply.lean#L40-L63) · [Checks](reviews/stationary-arguments.md)
 
-**Remaining gap.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114) and [a fourth case](formal/FrontierResearch/VariableArgumentTest.lean#L70-L103) where the body proof can be reused after substitution. The prefix and W have no size bound.
+**Earlier five-node question.** In the [five-node test](research/claims/C068.md#the-two-restricted-tests), W has sort e by reductions alone and contracts at the root to Πu:e.J with u unused. A second term of the same sort contracts to J in one step. Does J have any reduct typable by reductions alone? We can [exclude three cases](formal/FrontierResearch/PrefixMatch.lean#L80-L114) and [a fourth case](formal/FrontierResearch/VariableArgumentTest.lean#L70-L103) where the body proof can be reused after substitution. The prefix and W have no size bound.
 
-**Prior work.** Pollack posed the conjecture. Poll treated normalizing systems. Barthe studied injective systems with a different abstraction premise. Gutiérrez and Ruiz related postponement to cut elimination. Villatoro’s continuation transformation assumes cut-free input. See [sources, exact hypotheses and page references](sources/README.md).
-
-## Reproduce the checks
-
-From the repository root with Python 3.12, Lean 4.33.1 and Tectonic 0.17.0, run
-
-```sh
-LEAN_NUM_THREADS=1 python3.12 scripts/check_formal.py
-python3.12 paper/compile.py
-python3.12 scripts/check.py
-```
-
-The [Lean check](formal/README.md) includes axiom audits and fresh kernel replay. The weak normalization corollary also uses [Villatoro’s external theorem](research/claims/C017.md). The [paper build](paper/compile.py) compiles the standalone sources in sequence. For the latest paper use `python3.12 paper/compile.py finite-plans`. Other examples include `python3.12 paper/compile.py tracked-applications` or `python3.12 paper/compile.py seven-nodes`.
-
-The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full reproduction receipt this gives INCONCLUSIVE for experiments. The [fresh replay](reviews/replay-once.md#end-to-end-result) and its axiom check have a separate verdict.
+</details>
 
 ## Related tests
+
+<details>
+<summary>Five nodes, substitution and common reducts</summary>
 
 **[Five nodes](research/claims/C068.md).** In Ω, the normal subject λd:e.g e also tests the universal question. Five is the conditional minimum in ★ for an arbitrary ordinarily typable subject without a reduction-only type in a context valid by reductions alone. [Paper](output/pdf/five-nodes.pdf) · [Source](paper/five-nodes.tex) · [Lean](formal/FrontierResearch/SortArgumentFixed.lean#L32-L66) · [Checks](reviews/five-nodes.md)
 
@@ -168,7 +186,14 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 **[Disjoint contractions](research/claims/C067.md).** The two contractions can occur in separate parts of a dependent product. Both can take bound variables at exactly their declared types. For this family, any typed common reduct gives a typing of the exact fourth product. [Lean criterion](formal/FrontierResearch/DisjointProductTest.lean#L49-L91) · [Individual inputs](formal/FrontierResearch/DisjointProductSides.lean#L49-L63) · [Checks](reviews/disjoint-products.md)
 
+</details>
+
 ## Working papers
+
+**Archive · 26 earlier papers.** The PDFs and their sources predate the closed counterexample. For the negative answer, read the [16 December proof](notes/2026-12-16-independent-test-of-the-paired-return.md). Publication and [paper builds](paper/compile.py) remain [frozen](AGENTS.md#exploration-mode-with-lean-testing-and-a-publication-freeze).
+
+<details>
+<summary>Browse the earlier PDFs and editable sources</summary>
 
 | Read the PDF | Editable source |
 | --- | --- |
@@ -201,6 +226,8 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 [Paper guide and reviews](paper/README.md) · [Two-variable Lean proof](formal/FrontierResearch/PairTest.lean) · [Edition checks](reviews/editions.md)
 
+</details>
+
 ## Further results
 
 <details>
@@ -210,15 +237,15 @@ The [finite diagnostic](experiments/records/E001.md) reports UNKNOWN. In a full 
 
 [One closed application](research/claims/C064.md) tests the historical conjecture. Apply **λg:(X → Y). λx:X. λd:b. g x** to the identity at X. If the call has a reduction-only type, must some reduct after its first root step have one too? An answer on any such reduct already gives a typing at the first step itself. Only X and Y vary. Their sizes are unbounded.
 
-**[An earlier test](research/claims/C065.md).** Two convertible closed terms each have a reduction-only type. Must they have a common reduct with any reduction-only type? This is equivalent to historical postponement. In the fixed test it suffices to consider [two products where neither reduces to the other](formal/FrontierResearch/SameSubjectPairs.lean#L11-L21). A raw common reduct always exists. Its typing is the gap. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
+**[An earlier test](research/claims/C065.md).** Two convertible closed terms each have a reduction-only type. Must they have a common reduct with any reduction-only type? This is equivalent to historical postponement. In the fixed test it suffices to consider [two products where neither reduces to the other](formal/FrontierResearch/SameSubjectPairs.lean#L11-L21). A raw common reduct always exists. Its typing is the extra requirement. [Proof](formal/FrontierResearch/SameSubjectPairs.lean#L44-L75) · [Review](reviews/same-subject.md)
 
 **[One declaration suffices to test expansion postponement (PDF)](output/pdf/one-declaration.pdf)** · [Editable LaTeX](paper/one-declaration.tex) · [Lean](formal/FrontierResearch/SingletonTest.lean#L144-L162) · [Review](reviews/one-declaration.md)
 
 In [a fixed extension by two sorts](research/claims/C062.md), assume X has reduction-only sort a in the empty context. If λd:b.x has an ordinary type under just x:X, must it have some reduction-only type there? This is equivalent to the full historical question. X has no size bound. [Example and checks](reviews/singleton.md)
 
-In [the earlier fixed system](research/claims/C054.md), it suffices to ask whether **λd:r.x** has any reduction-only type whenever it has an ordinary type in a reduction-only valid context. That term has three nodes. Even when every earlier declaration passes its own test, the full question reduces to typing [one seven-node product](research/claims/C060.md). Its inner sort comes from an arbitrary finite table. No failing instance is known here. [Lean proof](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L115-L135) · [Review and limits](reviews/parallel-integration.md)
+In [the earlier fixed system](research/claims/C054.md), it suffices to ask whether **λd:r.x** has any reduction-only type whenever it has an ordinary type in a reduction-only valid context. That term has three nodes. Even when every earlier declaration passes its own test, the full question reduces to typing [one seven-node product](research/claims/C060.md). Its inner sort comes from an arbitrary finite table. The paper gave no explicit failing instance. [Lean proof](formal/FrontierResearch/ExtraArgument/Fixed/Sharp.lean#L115-L135) · [Review and limits](reviews/parallel-integration.md)
 
-**[Earlier paper on a fixed specification](output/pdf/normal-domains.pdf).** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. Whether these tests always pass is open. [Source](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
+**[Earlier paper on a fixed specification](output/pdf/normal-domains.pdf).** Under [one condition on the product rules](research/claims/C051.md), it suffices to test applications of two variables in the original system. The same condition makes three tests about reaching a product or contracting one call equivalent to postponement. The condition relates the tests without proving that they pass. [Source](paper/normal-domains.tex) · [Lean](formal/FrontierResearch/DomainTable.lean#L81-L93) · [Review](reviews/normal-domains-paper.md)
 
 **[Active sorts and product results (PDF)](output/pdf/active-results.pdf)** · [Standalone LaTeX](paper/active-results.tex) · [Lean theorem](formal/FrontierResearch/InertModel/Quiet.lean#L53-L58) · [Paper review](reviews/active-results.md)
 
@@ -236,11 +263,11 @@ In [the earlier fixed system](research/claims/C054.md), it suffices to ask wheth
 * [Changing a sort after reduction](research/claims/C049.md) traces failure on every reduct to a pair of equal sorts with an actual failed sorting. [Lean](formal/FrontierResearch/PairedSort.lean#L161-L185) · [Review and resolved objection](reviews/paired-sort.md)
 
 * [Substitution at a reduced type](output/pdf/result-family.pdf) gives a sufficient test on result types for substitution and change of declaration. [Lean](formal/FrontierResearch/FamilySubst.lean#L78-L102) · [Proof review](reviews/result-family.md) · [Paper review](reviews/result-family-paper.md)
-* [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. No such failure is known here. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Infinite visits and why they still pass](research/claims/C053.md)
+* [Five-node assignment](research/claims/C047.md). Any historical failure would yield one normal assignment of minimum size in a finite extension. The reduction gives an existence result. [Lean](formal/FrontierResearch/PairWitness/Failure.lean#L89-L104) · [Infinite visits and why they still pass](research/claims/C053.md)
 * [Identity arguments](research/claims/C046.md). An infinite path would require repeated uses of supplied identities. [A typed loop](formal/FrontierResearch/WrappedCalls/Loop.lean) rules out the simpler argument that counts unused supplies too. [Remaining condition](research/questions/Q044.md)
 
 [Argument tests at a returned variable](research/claims/C042.md) · [One function argument](research/questions/Q040.md) · [Direct calls](research/claims/C040.md) · [Identity wrappers](research/questions/Q038.md)
 
 </details>
 
-[Results, limits and open tests](docs/results.md) · [Printed rule counterexample](research/claims/C001.md) · [Current state](STATE.md) · [Plan](research/PLAN.md) · [Research index](research/INDEX.md)
+[Results, limits and earlier tests](docs/results.md) · [Printed rule counterexample](research/claims/C001.md) · [Current state](STATE.md) · [Earlier plan](research/PLAN.md) · [Research index](research/INDEX.md)
