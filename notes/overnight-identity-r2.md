@@ -12,7 +12,10 @@ turns on the use of an argument as a declaration.
 At the fixed identity, [three single steps](#125-the-exact-loop-in-three-single-steps)
 suffice with one written use. [The upper test](#127-the-three-steps-and-the-two-endings)
 uses [an exact substitution lemma](#126-keeping-the-exact-type-at-a-fresh-input).
-[Minimum counts](#128-why-two-steps-cannot-suffice) · [Regenerate the five local Lean tests](#122-regenerating-the-checked-inputs).
+The minimum is [three even for repeated uses](#129-repeated-uses-and-a-necessary-mismatch-in-a-product-proof).
+[One extra check](#130-the-missing-four-step-case) raises it to four,
+and [Q](#128-why-two-steps-cannot-suffice) to five.
+[Regenerate the five local Lean tests](#122-regenerating-the-checked-inputs).
 
 [Counterexample](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [Identity](#116-the-closed-normal-input-at-the-exact-identity) · [Shorter proof](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration)
 
@@ -2114,6 +2117,393 @@ input classes. They do not count the length
 of any proof, do not cover several occurrences
 of the changed input, and give no lower bound
 on arbitrary historical counterexamples.
+The following section removes the restriction
+on the number of uses.
+
+## 129. Repeated uses and a necessary mismatch in a product proof
+
+**16 December. Ordinary proof.** The single-use
+restriction of [§128](#128-why-two-steps-cannot-suffice)
+can be dropped. We also get a necessary
+condition on **every** proof witnessing the
+three-step minimum. This locates a hidden use
+of the argument in [§7](#7-a-smaller-place-to-check-in-the-original-r-proof)
+even when its position in the original proof
+is unknown.
+
+Use any table with e:e and (e,e,e), and I, ι,
+G of [§125](#125-the-exact-loop-in-three-single-steps).
+Let g = λp:I.M be closed and β-normal with
+R type G. The number, depths and positions of
+the occurrences of p are arbitrary. Invert the
+lambda and reduce the body assignment to e to
+obtain an R proof of M:e under p:I. Work in
+the equivalent presentation with lookup in
+valid contexts. Weakening can be pushed to
+lookup and axioms by renaming. In particular
+there are no extra declaration proofs at an
+otherwise unused weakening step.
+
+Consider two tests on such a proof, including
+all the sorting premises for introductions.
+Use fresh names throughout.
+
+1. At each application rule for **p A f**,
+   write its operator premise as
+   p A : L → B. Require L ↠ B.
+   This notation is justified by projection
+   from I. Necessarily A ↠ L and A ↠ B.
+   The return cannot depend on f.
+2. At each application rule for
+   **p A (λx:D.b) a**, write its operator
+   premise as p A (λx:D.b) : Πx:H.K.
+   Require H ↠ D.
+
+The tests inspect the actual premises of
+the chosen proof. In particular B is the
+return **before** any final reductions of the
+assignment of p A f. They make no assertion
+that these comparisons are decidable.
+
+**Theorem.** All reducts of g ι retain R sort
+e through the following numbers of single
+steps, including the first step at g.
+
+| A proof of M:e is available | Through step | First possible loss |
+| --- | ---: | ---: |
+| R | 2 | 3 |
+| R passing test 1 | 3 | 4 |
+| R passing both tests | 4 | 5 |
+| Q in ★ | 4 | 5 |
+
+The bounds are sharp even requiring g to be
+upper and the failing endpoint to be normal
+with no R typing. For Q, every subject is
+normal and the application assignment may
+reduce as in [§118](#118-the-ten-step-test-at-the-identity).
+Its direct R proof passes both tests. In
+test 1 the written A is normal, so L = B = A.
+In test 2 the lambda must have type A, the
+product with the written domain D. Hence H = D.
+The Q examples also transfer into R in any
+of the indicated tables by using the two
+given entries. The witnesses are in §130.
+
+### A map that also acts on stored types
+
+For j = 1, 2, 3 define Φ = Φⱼ on **all**
+expressions with distinguished free p.
+Send p to ι and otherwise act structurally,
+except for the following clauses at the
+root. Use exactly the lines numbered at
+most j. Inspect the input syntax, before
+doing any transformations. Stars on the
+right mean recursive images.
+
+    1    p A                    ↦ λx:A*.x
+    2    p A f                  ↦ f*
+    3    p A (λx:D.b) a         ↦ b*[a*/x]
+    3    p A p a                ↦ λx:a*.x
+
+These rules match a whole expression. For
+a longer application recurse first on its
+operator. For example the third line does
+not fire just because f* is a lambda.
+
+A **partial image** may choose the ordinary
+structural application at any of these
+nodes. Otherwise use the same formulas
+with partial images in place of the stars.
+Always replace every free p by ι. In the
+third line take one partial image of a
+before substitution. Write Pⱼ(t) for this
+set of images. It contains Φⱼ(t). The sets
+increase with j.
+
+Three facts hold for raw syntax, without
+typing or normality.
+
+* Φ(t) Φ(u) ↠ Φ(t u). This is equality or
+  one contraction, including when the
+  returned function in the last line is ι.
+  Thus every partial image of t reduces to
+  Φ(t), by induction using compatibility and
+  substitution in the displayed clauses.
+* For x distinct from p,
+  Φ(t)[Φ(u)/x] ↠ Φ(t[u/x]). At a structural
+  application use induction and the preceding
+  fact. At a special clause its pattern is
+  stable under the substitution. Use induction
+  on the retained parts, interchanging the
+  two substitutions with fresh binders in
+  the lambda clause. The other constructors
+  commute directly. Equality would be too
+  strong, for example at t = x e and u = p.
+* If t ↠ v then Φ(t) ↠ Φ(v). A root redex
+  has a written lambda, so use the substitution
+  fact after contracting. At a structural
+  application lift the internal steps and use
+  the first fact, since a new pattern could
+  appear. At a special clause the head p
+  cannot fire. The written lambda or p in
+  line 3 persists. Each inner step is ignored
+  or copied to the retained parts, possibly
+  in several copies after substitution.
+  Binders follow by compatibility.
+
+### Transport of a complete proof
+
+Fix j. For j ≥ 2 assume test 1 and for
+j = 3 assume test 2 as well. Take a proof
+under p:I with an arbitrary suffix. More
+generally the same argument works with
+an R-valid prefix before p. Use any R-valid
+replacement context omitting p in which
+each remaining lookup reduces to the Φ
+image of its old lookup. For every proof
+node m:T, in the corresponding replacement
+context, we obtain
+
+    s ∈ Pⱼ(m)    implies    s : Φ(T) in R.                  (129)
+
+Prove this by induction on the proof. At p
+use ι:I. At another variable reduce the new
+lookup. Axioms are unchanged. Assignment
+reduction follows by the third fact.
+
+At Πx:A.B sort the chosen partial domain A′
+at the same sort. Its extension is valid
+and A′ ↠ Φ(A), so apply induction to the
+chosen codomain and use the original product
+rule. At λx:A.b first use induction on the
+product premise, choosing **Πx:A′.Φ(B)**.
+Its sorting gives the valid extension.
+There the chosen b′ has type Φ(B), so the
+lambda has the displayed product. Reduce
+its domain to Φ(A).
+
+At a structural application the operator has
+type Πx:Φ(A).Φ(B) by induction. The chosen
+argument a′ has type Φ(A). Its use gives
+
+    Φ(B)[a′/x] ↠ Φ(B)[Φ(a)/x] ↠ Φ(B[a/x]) .
+
+It remains to justify the choices in the
+four displayed lines.
+
+* For p A the input is A:e because I is
+  normal. Type λx:A′.x at A′ → A′ using
+  the diagonal rule. Reduce both fields to
+  Φ(A).
+* For p A f, induction gives f′:Φ(L).
+  By test 1 this reduces on the assignment
+  side to Φ(B).
+* For p A (λx:D.b) a the proof of the
+  operator contains, below any assignment
+  reductions, the second-line application.
+  Thus its L reduces through B to Πx:H.K.
+  Choose λx:Φ(D).b′ in the proof of f:L.
+  By induction it gets Φ(L), hence also
+  Πx:Φ(H).Φ(K). Lambda inversion now gives
+  b′:Φ(K) under x:Φ(D), reducing the
+  codomain of the introduction if needed.
+  The chosen a′ has type Φ(H) and by test 2
+  also Φ(D). Apply **exact** R substitution
+  and the same two reductions as in the
+  structural case.
+* For p A p a the second argument forces
+  L = I. Test 1 and normality force the
+  exposed product to be I too. This gives
+  a′:e. Use the first-line proof with a′.
+
+No assumption that a transformed assignment
+is itself sorted has entered this induction.
+
+### Which short paths are covered?
+
+For any normal m and j ≤ 3, every result of
+at most j contractions from m[ι/p] belongs
+to Pⱼ(m), taking P₀ to give just the literal
+substitution. Induct on m. Binders and
+applications with no root step follow from
+the component claims. If m = n a has a root
+step at that application, inspect its **first**
+such step. The operator n[ι/p] reached a
+lambda using at most two earlier steps.
+
+* If n = p, the result is λx:a′.x. All
+  steps other than the root step are inside
+  the argument or its retained annotation.
+* If n = p A, producing the lambda takes
+  one step. The root then returns the operand
+  a. Discard the steps in A and use induction
+  for all steps in a, before or after return.
+* Otherwise n must itself have contracted
+  at its root. It is an application since n
+  is normal and cannot be a written lambda
+  in this position. Its operator must have
+  become a lambda in at most **one** step.
+  The only cases are p or p A, the former
+  already treated. Thus n = p A f, and both
+  earlier steps have been spent returning
+  f[ι/p]. Hence f is literally a lambda or
+  p. The root step is exactly one of the two
+  clauses numbered 3. There are no steps left.
+
+This argument counts contractions under all
+binders and inside erased fields. It makes
+no assumption about a choice of redex.
+The only initial step of g ι supplies ι.
+Now apply (129) at M:e to obtain the bounds.
+
+### A consequence for the hidden product
+
+If step three loses sort e, **every** lookup
+proof of M:e contains an application p A f
+whose L does not reduce to B, even though
+both reduce from A. In particular A is not
+normal. No such subject can occur in M.
+Tracing that proof node from the conclusion,
+ordinary application, product and body
+premises only select subexpressions.
+The extra product premise of a lambda can
+add a new codomain. Its domain was already
+written. Thus a path must enter a stored
+codomain. This locates the mismatch even
+when the visible use of p is an operand of
+a function with constant return.
+
+Likewise if a proof passes test 1 and step
+four fails, that proof must fail test 2.
+At the failing node D ↠ H follows from
+lambda inversion and test 1. Since H does
+not reduce to D, D cannot be normal. Again
+the node is hidden. These are necessary
+conditions. An arbitrary unsuccessful
+comparison alone does not prove loss.
+
+## 130. The missing four-step case
+
+**Theorem.** Each first loss in the table in
+[§129](#129-repeated-uses-and-a-necessary-mismatch-in-a-product-proof)
+is attained with one occurrence of p. For
+three and five use [§127](#127-the-three-steps-and-the-two-endings)
+and [§128](#128-why-two-steps-cannot-suffice).
+Here is the middle case.
+
+Use W, U, y and the closed X,Y,a of §§125–127.
+Write id(V) for λz:V.z and put
+
+    t₄(p) = p (U → U) id(U) y
+    g₄    = λp:I.W(t₄(p)) .
+
+This term is normal and uses p once. With
+U,y fresh, t₄(p) has R type U. The second
+typing needed in §127 is now
+
+    p (X → X) id(X) a : X .
+
+Take the first application at
+(X → X) → (X → X). Supply id(X) exactly.
+Only then reduce the domain of X → X to
+Y to accept a. Thus test 1 passes, even
+here. Test 2 fails as Y cannot reduce to X.
+
+To check test 1 throughout the proof of
+W, use the construction of §127. In the
+formation of ρ, supply id(U) exactly.
+The only other proof needed with p is the
+specialized typing just displayed, inserted
+in the sorting of E by exact substitution.
+The other ingredients have proofs free of p,
+with lookup for h. Inserting ρ, or inserting
+the specialized value in place of a variable,
+creates no extra application with **two**
+arguments at head p. The former is a lambda
+and the latter already has three arguments.
+In substitution one copies proofs and
+substitutes in their subjects. No subject
+reduction is needed. Likewise, reducing
+an assignment to expose a product adds no
+proof of that assignment as a subject.
+This gives a proof passing test 1, including
+the product sorting for m(h).
+
+The four steps are forced. They supply ι,
+consume U → U, return id(U) and apply it
+to y. The last two terms are literally the
+last two of §127. Thus step four is the
+first loss, with ordinary sort e at W(y)
+and neither historical ending possible.
+
+For **upper** membership repeat §126 with
+a lower p in any permitted context. The
+extra arguments U → U and id(U) are upper
+by their Q proofs under the fresh variable
+U. Thus t₄(p) handles U. If it reduced
+to y, substitute G,q for U,y. Then
+
+    p (G → G) id(G) q ι ↠ q ι ↠ M* .
+
+The four inputs are upper by §119, but M*
+has no R response. Thus t₄(p) cannot reduce
+to y. On every request the fresh-input
+lemma gives the exact specialized typing
+of a further reduct, as in §127. This
+proves upper membership and the same edge.
+
+For comparison, the **three** step example
+uses the specialized call p X a with L = Y
+and B = X inside the sorting of E. Both
+types are closed and sorted. Even strict
+reduction from B to L does not give the
+direction required by test 1. The four-step
+example moves exactly this comparison to
+test 2.
+
+### Adversarial checks
+
+Run `python3.12 -B experiments/overnight-identity-r2/retention.py`.
+The [script](../experiments/overnight-identity-r2/retention.py)
+uses de Bruijn indices. It compares all
+endpoints through three steps **after**
+literal substitution on twelve small Q
+examples against the partial maps. There
+are 12, 26, 50, 80 endpoints by layer,
+counting once per example and syntax.
+It checks positive R typings and reductions
+from partial to full images. Five of eighteen
+additional substitution comparisons need
+strict reduction. The first draft of the
+examples wrongly used an inhabitant of the
+neutral type p e e at e, or the converse.
+The corrected checks bind a variable at
+the exact input or use e as the domain.
+
+Two boundaries are worth retaining.
+
+* In p I p e the returned p becomes ι. The
+  last line of the map is necessary to cover
+  its next contraction.
+* In p (e → e) (p e) e, three steps after
+  substitution can leave id(e) e. Its
+  contractum e is outside the third partial
+  map. It is still well typed. Coverage of
+  the fourth step would need a new argument.
+
+The script also checks the positive stages,
+one use, redex counts and common endpoint of
+g and g₄. It compares the two full images
+on the actual terms. These are finite
+checks, not a search for negative typings.
+The universal bounds, proof tests and the
+four-step upper argument are ordinary proofs
+for review. No additional Lean check is
+claimed. The original historical question
+already has the earlier paired obstruction.
+These results refine its location at the
+fixed identity. They give no minimum over
+arbitrary ordinary judgments.
 
 ## Earlier exploration and controls
 
