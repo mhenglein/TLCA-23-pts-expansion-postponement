@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Checker](../experiments/overnight-identity-r2/paired.py)
+**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge test](#119-a-local-lean-check-of-the-exact-edge) · [Checker](../experiments/overnight-identity-r2/paired.py)
 
 ## 113. A candidate counterexample in the one-sort system
 
@@ -781,6 +781,202 @@ computations. The argument above supplies
 the unbounded part for review. The combined
 Lean conclusion does not use or certify the
 upper-class argument at the fixed identity.
+
+## 118. The ten-step test at the identity
+
+**Question.** Can the very same normal g both
+meet the positive test of §116 and fail to
+handle e on ι? A second local stdin check used
+the closed g from [paired.py](../experiments/overnight-identity-r2/paired.py).
+It proved an inductive certificate Q, the R
+typings g:G and g ι:e, ordinary typing at
+the endpoint and the negation of
+[Handles](../formal/FrontierResearch/Root.lean#L145)
+for g ι at e. The §117 failure is already
+enough for the historical conjecture. This
+step concerns the **location** of the failure
+in the argument graph.
+
+Here is the complete certificate language in
+the one-sort system. Contexts are written
+oldest first. Use ordinary weakening of the
+lookup in the variable clause.
+
+1. At any context allow e:e and lookup.
+2. For a product require its two Q formations
+   at e in the respective contexts.
+3. For a lambda require Q for its exact
+   product at e, and Q for the body at the
+   very codomain of that product.
+4. For f a require f syntactically a variable
+   or an application. Use Q on f:Πx:A.B and
+   on a:A. The conclusion may have **any
+   reduct** of B[a/x] as assignment.
+
+All Q subjects are normal. Induct on the
+proof, observing also that a variable or
+application subject can never expose a lambda.
+All Q judgments in R-valid contexts give the
+indicated R judgments. In the lambda case
+invert the product to get the valid extension.
+The Q rules do not assume normal assignments.
+In particular the reduction in clause 4 is a
+proved path on an **assignment**. It creates
+no head redex in the subject.
+
+### Keeping the certificate small
+
+A Q subproof needs only a suffix of its context.
+For a variable at de Bruijn index i keep i+1
+declarations, for e none. For an application
+take the maximum of the two requirements.
+For a product keep the maximum of the domain
+requirement and the codomain requirement
+decreased by one, down to zero. For a lambda
+use the product requirement and the decreased
+body requirement. This works even if some
+earlier declarations occur in types of the
+retained variables. The proof states Q for
+**every** older prefix. Lookup of the retained
+indices is unchanged. Adding omitted older
+declarations is just an instance of that
+quantifier. Validity is required when using
+the final proof to get R.
+
+The local generator shared these subproofs.
+It supplied 24,914 instructions, including
+the syntax, reductions and proof applications,
+for `ok118`. Lean checked Q at g:G and a path
+from g ι to the concrete endpoint. The
+certificate for ι:I follows immediately from
+the same rules. Use soundness and ordinary
+subject reduction for the endpoint. The
+separate syntactic test of §117 proves that
+every reduct of this same endpoint lacks every
+R assignment. Asking for this particular
+reduct disproves handling. The R judgment
+g ι:e itself **holds**. Confusing it with the
+endpoint would lose the counterexample.
+
+The 4+6 count is the specific path in the
+script. The Lean test uses compatible reflexive
+transitive reduction and needs no minimality
+or length claim.
+
+## 119. A local Lean check of the exact edge
+
+For **any** set of sorts S, any table P on S
+and any e in S with e:e and (e,e,e), the
+combined input checked all three conclusions
+below. The identity and its type are **literal**
+in the two nodes, with the empty context at
+both ends.
+
+* Some normal closed g has R type G, is
+  [upper](../formal/FrontierResearch/Alternating.lean#L23)
+  there, and g ι does not handle e.
+* There is an [Edge](../formal/FrontierResearch/Pivotal.lean#L12)
+  from (∅,ι,I) to itself.
+* Historical EP fails for P.
+
+Here I = ΠX:e.X→X, ι = λX:e.λv:X.v and
+G = I→e. This includes ★ and Ω⁺. No
+functionality, restriction on the other rules,
+or global normalizing hypothesis is needed.
+
+### The extra quantifier in upper membership
+
+The tests range over **all** permitted
+renamings and **all** lower argument lists in
+the ambient table. One cannot infer success
+there just from success in ★.
+
+Replace every sort in a Q proof by e. Map its
+variables into an R-valid context by an ordinary
+typed substitution. Require each image to pass
+every upper list in every future context, at
+its substituted lookup. For every such mapping,
+the mapped subject passes every lower list,
+and a variable or application passes every
+upper list as well. We checked this by induction
+on Q, retaining the two inductions for the
+fields of any product as separate conclusions.
+This uses the substitution and list arguments
+of [Spines](../formal/FrontierResearch/Spines.lean),
+with opposite argument classes for the two
+tests. In particular the induction never
+assumes that the classes agree.
+
+* At an application, Q makes the operator a
+  variable or application. Thus it passes
+  upper lists. The mapped argument passes
+  lower lists even after a further renaming.
+  The mapped product is ordinarily sorted by
+  correctness of types at the operator. Thus
+  the argument is legal at the domain and
+  upper there. Prepend it to the list. The
+  reduction on the result type survives
+  substitution and changes no test.
+* At an abstraction with no input, use the
+  domain induction under the current mapping,
+  and the body and codomain inductions under
+  the fresh variable, as in §116. In particular
+  **feed the body's actual type reduction to
+  the codomain induction**. With an input its
+  lower membership supplies the upper-list
+  hypothesis on that image. Ordinary product
+  injectivity accounts for arbitrary product
+  choices in the list. The application to it
+  contracts to the mapped body.
+* The sort, product and variable cases are as
+  in §116. For the fresh variable use the
+  [neutral application lemma](../formal/FrontierResearch/Spines.lean#L99)
+  successively. This needs only that each
+  upper argument handles its own assignment.
+
+Apply this to the Q proof of §118. Failure
+of handling transports in the opposite
+direction. If there were an ambient response
+at the image of a requested one-sort reduct,
+[forgetting sort names](../formal/FrontierResearch/Collapse.lean#L10)
+would give a one-sort response. This preserves
+R and β, even if the putative response uses
+other sorts. It contradicts §118.
+
+The edge now uses exactly the intermediate
+class of §116. The proof checked both the
+test **before** adjoining the identity and the
+failure on G,g,ι afterwards. The endpoints
+of an edge are upper and outside lower.
+[Collapse under EP](../formal/FrontierResearch/Alternating.lean#L57)
+would put them in lower. This gives a second
+way to conclude the historical result.
+
+### Test record and boundaries
+
+On 16 December 2026 the combined temporary
+input to Lean 4.33.1, one thread, used the
+same imports as §117 plus Pivotal. All 23
+transitive project sources matched the cache
+checkout named in §117. The check used
+`lean -j1 --stdin` and returned zero. The
+positive proof object `ok118` reported only
+`propext`. Each of `Paired115.closedTen`,
+`noH118`, `Exact119.upper`, `Exact119.atFixed`
+and `fixed119` reported only `propext` and
+`Quot.sound`. The last theorem takes just the
+two table entries as hypotheses. The endpoint
+was not an assumed input. The temporary
+combined source was 556,418 bytes with SHA-256
+`0e0953d8eb006125179f7cdc4ecf04d16ef6e8bd073ed48a99191f2d0fa1ad36`.
+The preliminary endpoint test alone had hash
+`7b83d501a16476c3cf39513c926e03f89da7d2f822a8f57a50b03b4f5d72a252`.
+
+The test used temporary source outside Git.
+As in §117, this is local evidence. An
+independent proof audit, a maintained Lean
+source and fresh replay are separate steps.
+No publication status has changed.
 
 ## Earlier exploration and controls
 
