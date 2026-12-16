@@ -2,7 +2,14 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge test](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration) · [§7 answer](#121-the-hidden-product-and-one-written-use) · [Checker](../experiments/overnight-identity-r2/paired.py)
+**Draft result.** Historical EP fails in the one-sort system.
+[The hidden product](#121-the-hidden-product-and-one-written-use)
+answers §7. The written application retains its result, but its
+use as a declaration exposes an unsortable return. A single
+contraction in the context suffices. [Check the three local
+Lean results](#122-regenerating-the-checked-inputs).
+
+[Counterexample](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [Identity](#116-the-closed-normal-input-at-the-exact-identity) · [Shorter proof](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration)
 
 ## 113. A candidate counterexample in the one-sort system
 
@@ -772,15 +779,14 @@ Its input hash was
 `bea46bcb9a61cd86ee425ac97bf7fd444c74a02709c4dbf082ed06a05282454d`.
 
 **Limits.** These were targeted stdin tests.
+See [§122](#122-regenerating-the-checked-inputs)
+for the generator of the combined test. The
+preliminary probes are recorded for provenance.
 No new Lean file, release, fresh library build
 or independent kernel replay is part of this
-draft. The hashes identify local tests and do
-not make them replayable from this branch.
-The script in §116 reproduces the finite
-computations. The argument above supplies
-the unbounded part for review. The combined
-Lean conclusion does not use or certify the
-upper-class argument at the fixed identity.
+draft. This first conclusion does not use or
+certify the upper-class argument at the fixed
+identity. Sections 118–119 test that separately.
 
 ## 118. The ten-step test at the identity
 
@@ -1222,6 +1228,71 @@ argument. That report concerns the historical
 counterexample. It does not certify the exact
 edge or this one-step specialization. All
 three remain draft work in this branch.
+
+## 122. Regenerating the checked inputs
+
+The [stdin generator](../experiments/overnight-identity-r2/certificate.py)
+now reproduces the three **combined** proof
+inputs. Each was compared byte for byte with
+the temporary input that Lean accepted. The
+generator writes no files. It checks the
+expected SHA-256 before printing an input.
+
+| Name | Checked question | Bytes | Conclusion |
+| --- | --- | ---: | --- |
+| `historical` | [Closed F₁](#117-one-finite-obstruction-and-a-local-lean-test) | 332,862 | `noEP117` |
+| `edge` | [Fixed identity](#119-a-local-lean-check-of-the-exact-edge) | 556,418 | `fixed119` |
+| `hidden` | [One changed field and one use](#121-the-hidden-product-and-one-written-use) | 774,116 | `loss120` |
+
+From the checkout root, check generation only
+with the following commands. Python 3.12 needs
+no additional packages.
+
+```sh
+python3.12 -B experiments/overnight-identity-r2/paired.py
+python3.12 -B experiments/overnight-identity-r2/hidden.py
+for test in historical edge hidden
+do
+  python3.12 -B experiments/overnight-identity-r2/certificate.py "$test"
+done
+```
+
+For a kernel check, use the [pinned Lean](../formal/lean-toolchain)
+with compiled imports from this revision.
+All tests use FrontierResearch.Pair and
+FrontierResearch.Spines. The edge test also
+uses FrontierResearch.Pivotal. Choose a single
+test. This command assumes the usual Lake
+output directory. If using an existing
+matching cache elsewhere, give its absolute
+`lib/lean` directory as LEAN_PATH instead.
+
+```sh
+set -eo pipefail
+test=hidden
+python3.12 -B experiments/overnight-identity-r2/certificate.py "$test" --emit |
+  (cd formal && LEAN_PATH=.lake/build/lib/lean LEAN_NUM_THREADS=1 lean -j1 --stdin)
+```
+
+Look for a zero exit status and the named
+conclusion with just `propext` and `Quot.sound`.
+The Lean input generates shared syntax from
+the actual witness, checks the positive proof
+against explicit types, and applies the
+universal negative proof to those same terms.
+The generator supplies untrusted proof terms
+to ordinary theorem declarations. The
+Python digest comparison alone checks no
+mathematics. There is no change to the
+library, its axiom inventory or its build.
+
+These tests used existing imports. A fresh
+rebuild and independent replay of these
+particular inputs remain outside this draft.
+The independent report in §121 concerns a
+different implementation of the historical
+test. The repository's general infrastructure
+checks do not invoke these targeted tests.
 
 ## Earlier exploration and controls
 
