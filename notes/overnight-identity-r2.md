@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge test](#119-a-local-lean-check-of-the-exact-edge) · [Checker](../experiments/overnight-identity-r2/paired.py)
+**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge test](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration) · [§7 answer](#121-the-hidden-product-and-one-written-use) · [Checker](../experiments/overnight-identity-r2/paired.py)
 
 ## 113. A candidate counterexample in the one-sort system
 
@@ -977,6 +977,251 @@ As in §117, this is local evidence. An
 independent proof audit, a maintained Lean
 source and fresh replay are separate steps.
 No publication status has changed.
+
+## 120. The last contraction in a declaration
+
+**One exact β step suffices.** The closed
+counterexample M of §117 has an R-sorted
+one-step predecessor. Only the declaration
+of l changes. This also gives actual negative
+inputs to the hidden-product and single-use
+tests of [§6](#6-where-the-substitution-proof-stops)
+and [§7](#7-a-smaller-place-to-check-in-the-original-r-proof).
+The earlier conditional tests remain useful
+for distinguishing the two mechanisms.
+
+### Which step?
+
+Use the last row of [§114](#114-the-two-finite-declarations).
+Write the six declarations Jargs(Δ,Δ₁) as
+Ξ,w:W, with Ξ the first five. Name the body
+of H in this row N(w). Put
+
+    A = Π Ξ.Πw:W. (λr:W.N(r)) w
+    Y = Π Ξ.Πw:W. N(w)                         = Hᵀ
+    Γ⁻ = d:Cᵀ, l:A              Γ = d:Cᵀ, l:Y .
+
+Here N(r) changes only the last variable.
+The argument is **the variable at precisely
+the annotated type**. There is no conversion
+at this redex. A is the fifth intermediate
+expression obtained by contracting H on the
+six bound variables under J₁(Δ,Δ₁,H).
+One contraction in the last field gives Y.
+Both are closed and R-sorted at e.
+
+Use F₁ of §115 unchanged in both contexts.
+The two closed terms are
+
+    M⁻ = Πd:Cᵀ.Πl:A.F₁     →     M = Πd:Cᵀ.Πl:Y.F₁ .
+
+The left term has type e in R. The right term
+has type e in D and **no reduct with any R
+type**. The positive derivation is a finite
+certificate. For the negative conclusion apply
+§117 after inverting the two products. In the
+open context Γ this gives the same exclusion
+for F₁, including under any fresh extensions.
+
+### Following the failed introduction
+
+The relevant six inputs are
+Ω, Ω₁, H⁺, l⁺, S C, S d. Apply H to them to
+get T₁, and l to them to get b₁. Let Z be
+the result of the first five head contractions
+on T₁. The following are positive R judgments
+and literal reductions, independently checked
+by [hidden.py](../experiments/overnight-identity-r2/hidden.py).
+
+    T₁ →⁵ Z → F₂
+    Γ⁻ ⊢R T₁:e       Γ⁻ ⊢R Z:e       Γ⁻ ⊢R b₁:Z
+    Γ  ⊢R T₁:e       Γ  ⊢R Z:e       Γ  ⊢R b₁:F₂ .
+
+For the assignments of b₁ use the same six
+products in each lookup. Meet the actual
+inputs by reducing the product domains,
+leaving the entire return in place. In A
+the last application in the return is still
+present. Substituting the six arguments
+therefore gives Z. In Y it gives F₂.
+The formation of Z still has the last generic
+variable available **before** applying the
+lambda to S d. This is why its certificate
+does not require a sorting of F₂.
+
+In Γ⁻ introduce λt:e.b₁ at e→Z. Reduce the
+input of k in F₁ from e→T₁ to e→Z and apply.
+This yields the old formation. In Γ both
+the body at a reduced assignment and the
+**old product** e→Z are still available.
+Yet the introduction is impossible. The
+path calculation of §115 gives only reducts
+of F₂ as assignments to b₁ or any reduct.
+F₂ is again a frame over the two marks.
+Thus no such assignment can be sorted, even
+at a different sort. This explains the loss
+without an assumption that a particular
+R inference algorithm is complete.
+
+A finite attempt to infer the failed sorting
+directly hit the node limit. That attempt was
+inconclusive. The successful certificates
+check positive inferences only. The
+quantified claim follows from the descent.
+
+## 121. The hidden product and one written use
+
+Use A,Y,d,l from §120. Write b(r) for F₁ with
+r in place of l, keeping **d**. Take fresh
+variables and set
+
+    I(l) = (λr:A.b(r)) l
+    W(l) = (λr:A.e→b(r)) l
+    m(l) = λv:W(l).λs:e.v e
+    T(l) = Πv:W(l).e→b(l) .
+
+These letters I,W are local to this test.
+In both contexts I(l) and W(l) have R sort e.
+For the open lambdas use the old formation
+under r:A. In the changed context reduce
+their **assigned input** A to Y. The result
+e is unchanged. The two root steps expose
+b(l) and e→b(l) respectively.
+
+In Γ⁻, m(l) has R type T(l). Indeed the
+declaration W(l) reduces to e→b(l). The call
+v e gets b(l), whose old sorting suffices for
+both introductions. In Γ the same expression
+has the same type in D, by ordinary context
+conversion. Only the declaration of l changed,
+by the single contraction of §120.
+
+**No reduct of m(l) has any R assignment in Γ.**
+Its only varying field is the annotation W(l).
+Even after arbitrary reductions there, the
+assignment of v before the call must reduce
+from the original W(l). Any product reachable
+from W(l) reduces from e→b(l). To see this,
+the head lambda must have fired. Internal
+reductions before that step can be performed
+in all the substituted copies after the step.
+Thus the call can only receive a reduct of
+b(l), by product inversion and substitution.
+The inner introduction would sort one under
+the two extra variables. The marks d,l persist
+in this extension, contradicting §120. This
+rules out the direct historical ending and
+any last expansion at T(l). The argument
+also excludes a typing of the normal inner
+lambda in Γ,v:W(l).
+
+### Answer to the question in §7
+
+The only written occurrence of l in m(l)
+is the final argument in W(l). The operator
+is l-free and its assigned return **e ignores
+the argument**. The application has exactly
+that return on both sides of the change.
+So the local answer of [§8](#8-can-the-assignment-escape-from-the-argument)
+stands. An assignment change cannot escape
+through that operand if the operator retains
+its exact assignment.
+
+What does pass on is the written application
+as a declaration. The lookup of v exposes a
+product whose return b(l) is used in the
+formation proof for the next introduction.
+The proof now has to sort b(l). Inside that
+sorting the path of §120 reaches l on the
+**function** side of b₁. The affected lambda
+there is absent from the written body v e.
+This gives a concrete failure of the proposed
+test on written argument edges alone. It is
+consistent with the stronger test on the
+whole derivation, including product proofs.
+
+### The literal outer product of §6
+
+Put L = e→I(l). In Γ extend by
+
+    v:W(l),    k:L→e,    j:Πw:L.B(w)
+    B(w) = k (λs:e.w e) .
+
+All these declarations are R-valid. For w:L
+the inner return is I(l), with its R sorting.
+On the actual input meet W(l) and L at
+e→b(l) by reductions. This types j v:B(v)
+in R without sorting B(v). The latter is
+normal and has no R typing. Indeed inverting
+the application would type the inner lambda
+just excluded. Any typing of λq:e.j v would
+sort B(v), since every assignment of j v is
+a reduct of that normal term. Ordinary typing
+at e→B(v) follows by converting v to L, with
+its sort available. Thus both historical
+endings fail here too. Any finite string of
+e-identities can delay the meeting on the
+I(l) side without affecting this argument.
+
+### Evidence and scope
+
+Run `python3.12 -B experiments/overnight-identity-r2/hidden.py`
+from the root. It checks the one step, the
+three marked positions, the two intermediate
+assignments, both arm formations, the old
+single-use proof and the outer application
+with 0, 5 and 23 extra identity steps. It also
+checks that the unspecialized J₁ declaration
+works on the old side and that the test for
+a suitable head rejects A. It does not infer
+a negative answer from failure to match a
+particular type.
+
+A dedicated local Lean 4.33.1 stdin test,
+`loss120`, checked the conjunction of the
+following for this exact tuple in ★.
+
+* The change under six products is a single
+  application of a weakened lambda to the
+  newest variable at that same domain.
+  Both declarations have the required R sort.
+* M⁻ has R sort e. M has D sort e. Neither
+  M nor b(l) in Γ has any R-typable reduct.
+  Both I(l) and W(l) have R sort e in Γ.
+* The old R judgment and the new D judgment
+  for m(l):T(l) hold. In Γ every reduct of m(l)
+  lacks every R assignment, and Final fails.
+
+The 28,968-instruction positive certificate
+includes M⁻ and Y. The final use of the
+one-step theorem compares the concrete
+declarations in the kernel. A first attempt
+to infer this match in the elaborator timed
+out. Explicit arguments to the same theorem
+worked. The joint test exited zero. Its
+conclusion reported only `propext` and
+`Quot.sound`. Input SHA-256 was
+`d86bcc80a20656a16bbc9f609c3768e41e5ca8ff8ed7a4559de6faf39e10133c`.
+The separate j v wrapper and intermediate
+assignment explanation are ordinary arguments
+with finite positive controls. They are not
+part of that Lean conjunction.
+
+The same examples work in any larger table
+containing e:e and (e,e,e). Preserve the
+positive judgments by using these entries.
+Forget sort names in any alleged R recovery
+to get one in ★. This direction allows
+additional axioms and competing rule outputs.
+In particular no unique typing assumption
+is needed.
+
+An [independent replay report](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7757366440)
+checks the simpler M of §117 by a different
+argument. That report concerns the historical
+counterexample. It does not certify the exact
+edge or this one-step specialization. All
+three remain draft work in this branch.
 
 ## Earlier exploration and controls
 
