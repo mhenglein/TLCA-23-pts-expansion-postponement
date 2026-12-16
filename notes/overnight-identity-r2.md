@@ -284,6 +284,14 @@ event further. With the original formation choices retained, even
 a multivalued table requires repeated use of affected heads on
 lambda body paths.
 
+[§89](#89-a-bare-use-that-forces-a-product-to-open)
+forces a call only in the assigned type, even though
+the input was used bare. [§90](#90-exactly-what-recovery-of-that-entry-would-prove)
+shows that a general recovery lemma for that one
+step would settle historical EP.
+[§91](#91-any-finite-number-of-consecutive-forced-openings)
+forces arbitrarily many such steps on finite inputs.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -15098,6 +15106,339 @@ E by (λu:0.0)a would let E have **both** sorts,
 since the domain 0 can itself use sort 1. The check
 includes this control.
 
+## 89. A bare use that forces a product to open
+
+16 December 2026. This concerns **historical** EP in
+[the rules of the problem](../research/problem.md).
+It answers a local question left in §88. Can the argument
+count be zero at the supplied head, yet every plan require
+a call across a substitution in the assigned type?
+**Yes.** In fact deciding whether the forced entry below
+has any successful reduct is already equivalent to the
+universal question. This is a reduction, not a failing
+input. There are arbitrarily long finite chains in §91.
+
+### The sort that forces a step
+
+In any specification let q be a sort with no axiom q:t.
+No application has even ordinary type q. Otherwise
+generation through conversions gives an operator of
+product type Πx:A.B and an argument a:A, with B[a/x]
+convertible to q. Correctness of types, product inversion
+and substitution give B[a/x] some ordinary sort. It
+reduces to q. Ordinary subject reduction and generation
+give the missing axiom.
+
+Consequently for arbitrary raw A,b,a, if
+
+    (λx:A.b) a ↠ U     and     Γ ⊢D U:q ,
+
+then b[a/x] ↠ U. A reduction leaving the outside application
+cannot work. At the first outside step the reduced body
+receives the reduced argument. This instance reduces from
+b[a/x] by compatibility and substitution. This argument
+allows all reductions in the argument and annotation.
+
+I tested these two statements on stdin in Lean 4.33.1
+using [Root.fromApp and Root.fromLam](../formal/FrontierResearch/Root.lean#L20-L44)
+and [ordinary generation](../formal/FrontierResearch/Uniqueness.lean#L10-L47)
+from the existing imports at
+[d5ffc42](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+Both `Only89.noApp` and `Only89.forced` checked with
+`propext` and `Quot.sound`. These names were local to
+the test. No kernel replay or check of the construction
+below is claimed.
+
+### A fixed extra table
+
+Start in any system with e:e and (e,e,e). Add six fresh
+sorts r,c,p,q,d,α. Add exactly
+
+    r:c      p:e      d:α
+    (c,e,p)  (c,e,q)  (α,q,e)  (q,e,e)  (e,p,e)  (p,e,e).
+
+In particular q has no axiom. All old R judgments still
+hold. Conversely, in an old context any R typing of an
+old subject assigns an old type and holds in the old
+system. Induct on the derivation. No old axiom source
+and no pair of old product inputs has acquired a new
+output. At introduction first use induction on the
+body. Its assignment makes the product in the other
+premise old as well. Application substitutes only old
+syntax and reduction introduces no new sort. Weakening
+and lookup use old declarations. This reflection needs
+no assumption about old ordinary conversions.
+
+The following calculation takes place in the extension.
+Use an R-valid Γ with
+
+    Γ ⊢R A:s     s ∈ {e,q}       Γ ⊢R a:V     V ≡ A
+    Γ,x:A ⊢R b(x):e .
+
+Write b(x) for an expression with the indicated variable.
+Use fresh, unused binders s₀, w and t. Put
+
+    N=b(a)                 M=(λx:A.b(x)) a
+    L=Πx:A.p               j=λx:A.Πs₀:r.b(x)
+    C=j a                  P=Πs₀:r.N                W=Πs₀:r.M .
+
+Here L:e, j:L, M:e, C:p and W:q in R. Use (c,e,p)
+inside j and (c,e,q) for W. The product types for the
+two lambdas form at e using p:e and e:e. Join the
+domains alone at a. Both C and W reduce to P, each
+by a single step. By ordinary subject reduction P
+has both sorts p and q. By the opening lemma **any**
+reduct of C ordinarily sorted at q reduces from P.
+In particular C itself has no ordinary sort q.
+
+### A hidden declaration
+
+First add h:Πf:L.f a, an R-sorted declaration by (e,p,e).
+Define, in Γ,h,
+
+    K = (Πt:d.W) → e
+    B(y) = Πk:K.k (λt:d.y)           u = h j
+    O = λf:L.λG:(Πv:f a.e).G (h f)
+    F = λy:W.Πw:e.B(y)
+    Z = O j F .
+
+These terms have the following R premises.
+
+* In f:L the type f a has sort p and h f has precisely
+  assignment f a. Thus the annotation for G has sort e
+  by (p,e,e). The innermost application returns e.
+  Abstract twice using (e,e,e).
+* In y:W, λt:d.y has type Πt:d.W by (α,q,e). Hence
+  K:e and B(y):e. Form Πw:e.B(y) at e, then assign F
+  the product Πy:W.e by (q,e,e).
+* O j expects Πv:C.e. Join its domain with the type
+  of F at Πv:P.e. This gives Z:e without asking for
+  any R sorting of P.
+
+The three weak-head steps give the **first** product
+
+    Z ⇀ (λG:(Πv:C.e).G (h j)) F ⇀ F (h j) ⇀ Πw:e.B(u).
+
+Thus after adding z:Z the first return of z e is
+exactly B(u), and z e has this R assignment. Also
+B(u):e in D by substitution into B(y), using u:C and
+W:q with C ≡ W. This is a genuine listed request at
+the introduction in λl:e.z e, weakened under l.
+For this plan, sort e exactly in the domain, use the
+given body assignment and its ordinary sorting.
+All contexts before that request are R-valid.
+
+Follow the original pieces of code in the three
+steps. In B(y) the body is the **bare** y. Its image
+is h f with f supplied by j. The head h is unchanged.
+In that image the occurrence of f is only an argument.
+But the assigned type is f a, and at the actual value
+this becomes j a. Generic f a is neutral, has only
+sort p and has no convertible representative sorted
+at q. Indeed such a representative would reduce to
+the same neutral at q. The use at q is made possible
+by the *later* binding of y. In the actual introduced
+lambda, no rule except (α,q,e) works. Every assignment
+of u by a plan reduces from C by lookup and projection.
+The entry therefore **must** expose j with the outside
+argument a. Taking P itself works as an ordinary entry.
+This is the second alternative of §88. Treating the
+whole actual u as a fresh source would lose the
+distinction between f and j.
+
+## 90. Exactly what recovery of that entry would prove
+
+For each input of §89 the following are equivalent.
+Keep the actual context of each expression, adding h
+for B(u) and z for the last two tests.
+
+1. Some reduct of N has R sort e in Γ.
+2. Some reduct of C has R sort q in Γ.
+3. B(u) has R sort e.
+4. Some reduct of B(u) has any R typing.
+5. λl:e.z e has R type e→B(u).
+6. λl:e.z e has any R typing.
+
+If N ↠ N′ with N′:e in R, form Πs₀:r.N′ at q.
+This proves 2. Conversely the opening lemma puts
+any witness for 2 below P. Invert the product. The
+only rule ending in q is (c,e,q). Strengthening
+removes the unused binder from the second premise,
+giving 1.
+
+Given a witness V′ for 2, assign u first C and
+then V′. The actual λt:d.u can use Πt:d.V′ by
+(α,q,e). Since W ≡ V′, reduce the two domains to
+a common reduct in the call to k. This proves 3.
+In particular the terms W and V′ need not have a
+common **R-sorted** reduct for this argument. The
+implication 3 to 4 is immediate.
+
+For 4 to 2 take **any** successful reduct. Its
+outer product remains, k stays a variable, and
+the argument remains λt:d.h j′ with j ↠ j′.
+Changes inside K do not matter. Product, application
+and introduction inversion yield a body assignment
+U with an R proof of U:q, since d has only sort α.
+Every assignment of h j′ reduces from j′ a by
+[variable and application inversion](../formal/FrontierResearch/Pair.lean#L17-L47).
+It therefore reduces from C. The term U uses no k,
+t or h, since C is from Γ. Drop these binders by
+[strengthening](../formal/FrontierResearch/Thin.lean#L116-L131).
+The same proof works if the starting context has
+additional unused declarations. This argument does
+not assume subject reduction for R.
+
+Now 3 gives 5 by the exact first return and (e,e,e).
+Clearly 5 implies 6. In 6 the introduction sorts
+some assignment of z e. This assignment reduces
+from B(u) by first-product factorization applied
+to Z, including reductions before the product was
+exposed. Drop l,z to obtain 4.
+
+### Universal scope
+
+Over the single extended table built from Ω⁺, it
+suffices to ask for **any one** of these six
+conclusions on all the following closed base inputs.
+Take [C106](../research/claims/C106.md)'s D=J→J′,
+i=λs:J.s and any b:e in R under x:D, in the old
+table. Use A=D and a=i. In particular A:e and
+i:J→J with D ↠ J→J. Only b varies.
+
+If historical EP holds universally then B(u):e
+in D gives 3. The two endings at a literal sort
+both require this exact R judgment. At the outside
+lambda they both require at least 6, and 5 gives
+the ordinary target itself. Conversely, on universal
+failure, C106 gives an old b for which no reduct
+of b(i) has an R sort. The reflection argument of
+§89 preserves this exclusion, so **all six** tests
+fail. This proves the equivalence. One can likewise
+start with ★ to test historical EP in ★ by these
+restricted inputs. For that direction use EP in
+the base on N:e in D, then 1. No assertion about
+all inputs of the extension follows from EP in
+the base.
+
+This also explains the scope of the reduction.
+Requiring a sorted response to every individual
+such step already tests historical EP. Inferring
+that there must be a positive crossing somewhere
+later in every infinite trapped play is a different
+question. The finite construction does not rule
+out that inference. The
+[printed display](../research/claims/C001.md)
+remains separate.
+
+## 91. Any finite number of consecutive forced openings
+
+**Claim.** For each n ≥ 1 there are n successive
+necessary entries as above in the same enlarged
+table. Every plan for the starting sort request,
+even after arbitrary reductions of its term,
+lists a request at q for a reduct of the first
+displayed product P. At each such request the
+same assertion holds for the next product, until
+all n are reached. Contexts grow by the actual
+binders. All n original tests can have successful answers.
+Equally, on a base failure as in §90 all n can
+fail, by applying the equivalences successively.
+The length n is chosen before making the input.
+
+### Passing the actual image on
+
+Number the innermost construction 0. Keep only
+the h declarations on the way out. Write Aᵢ,aᵢ,bᵢ,
+Lᵢ,jᵢ,Mᵢ,Wᵢ,Cᵢ,Pᵢ for the data of §89 at stage i.
+Use hᵢ, uᵢ=hᵢ jᵢ and Bᵢ(y) for the remaining data.
+After declaring hᵢ set
+
+    Aᵢ₊₁ = Wᵢ       aᵢ₊₁ = uᵢ         bᵢ₊₁(x) = Bᵢ(x) .
+
+These are legal inputs. Wᵢ:q, uᵢ:Cᵢ with Cᵢ ≡ Wᵢ,
+and the open Bᵢ(x) has R sort e under x:Wᵢ.
+In particular the restriction to s ∈ {e,q} was
+deliberate. The next product on opening is
+
+    Pᵢ₊₁ = Πs₀:r.Bᵢ(uᵢ) .
+
+To keep the origin of uᵢ visible in the next
+projection, give h₀ the declaration of §89 and
+declare hᵢ₊₁ at
+
+    Hᵢ₊₁ = (λf:Lᵢ.Πg:(Πx:f aᵢ.p).g (hᵢ f)) jᵢ .
+
+Its first product is exactly
+
+    Πg:(Πx:Cᵢ.p).g uᵢ .
+
+Its domain is convertible to Lᵢ₊₁. The general
+property needed of hᵢ is just this. Its declaration
+has R sort e and a first product with domain
+convertible to Lᵢ and codomain f aᵢ at the bound
+variable f. Hence hᵢ f at f:Lᵢ returns f aᵢ by
+joining just the domains. In Hᵢ₊₁ this has sort p.
+Use (p,e,e) to form the domain for g and (e,p,e)
+to form the product. Abstract using (e,e,e) and
+apply to jᵢ. This proves the general property by
+induction. It also justifies O at each stage.
+On the converse side every assignment of hᵢ jᵢ′
+for jᵢ ↠ jᵢ′ still reduces from Cᵢ, by first-product
+factorization. Thus §90 applies unchanged.
+
+Use Z and z only at stage n−1. Start with the
+corresponding Bₙ₋₁(uₙ₋₁) at e, weakened as in §89.
+In any reduct of Bᵢ(uᵢ) the introduction at
+d is still present. The argument of §90 from 4
+to 2 applies to plans up to the ordinary q entry
+at this introduction. Indeed the plan rules use
+the same projections and assignment reductions.
+The opening lemma puts that entry below Pᵢ.
+For i positive this is still a product, with
+body a reduct of Bᵢ₋₁(uᵢ₋₁). Any plan there has
+a subplan at that body, at sort e by (c,e,q).
+This proves the assertion for all n. On the
+unshortened route from each Pᵢ down through the
+next B, the y slot is supplied by hᵢ₋₁ f from
+Hᵢ, with f supplied by jᵢ₋₁. No argument is
+pending at y. All n uses in the type require
+the respective jᵢ aᵢ to open. With different
+reductions we assert the necessary **terms up
+to further reduction**, not unique histories
+of the occurrences.
+
+There is no claim of an infinite trap in this
+example. The h declarations form a finite list.
+In particular a measure counting how far back
+one goes through these declarations can decrease
+through the whole example. The construction
+refutes a fixed bound on the number of consecutive
+forced steps of this kind. It does not refute
+a bound depending on the source.
+
+### Finite tests and a way to break the example
+
+[The script](../experiments/overnight-identity-r2/forced.py)
+checks the three steps to each hidden first product,
+the exact assignments, the next product on opening,
+the distinct convertible domains in H and positive
+R witnesses. One base is A=a=e, b(x)=x. The other
+uses D and i of §90 with b(x)=Πv:(D→e).v x. Here
+b(i) has R sort e by a domain join. The small runs
+in the script use three stages each. During testing
+both also passed at five. This is positive evidence
+only. The quantification over all plans above is
+an ordinary argument.
+
+For a control add q:e. Then j also has type
+Πx:A.q by (c,e,q) and the same outside formation
+as at p. Consequently C already has R sort q. At
+the lambda in B(u) one may record C without opening
+it. The script checks this alternative on the fixed
+input. Merely tracking a mismatch in the two product
+rules would miss this exit.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -15147,6 +15488,7 @@ python3.12 -B experiments/overnight-identity-r2/onehidden.py
 python3.12 -B experiments/overnight-identity-r2/crossing.py
 python3.12 -B experiments/overnight-identity-r2/continuation.py
 python3.12 -B experiments/overnight-identity-r2/sortcuts.py
+python3.12 -B experiments/overnight-identity-r2/forced.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
