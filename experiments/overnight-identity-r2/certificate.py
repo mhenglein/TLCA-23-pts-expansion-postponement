@@ -1,6 +1,6 @@
-"""Generate the three targeted Lean stdin tests of #137, §§117–121.
+"""Generate the targeted Lean stdin tests of #137, §§117–124.
 
-Use one of historical, edge, hidden. The default only checks the generated
+Use one of historical, edge, hidden or normal. The default checks the
 input and prints its SHA-256. --emit writes it to stdout for lean --stdin.
 No compiler invocation, project build, cache changes or files are required
 to regenerate the input. See the note for the separate import requirement.
@@ -19,7 +19,7 @@ import hashlib
 from io import StringIO
 import sys
 
-from hidden import data as hidden_data, split_pi
+from hidden import data as hidden_data, normal_data, split_pi
 from paired import (CT, HT, app, check, e, fixed, lift, loose, nfcheck, node,
                     nodes, normal, plug, spine, stages, steps, wh)
 
@@ -28,6 +28,7 @@ EXPECTED = {
     "historical": "1b0f95add4a08d514dcc5dada406ec055fcb1ca1a8311ac8cdaa6bfa8aeaaccb",
     "edge": "0e0953d8eb006125179f7cdc4ecf04d16ef6e8bd073ed48a99191f2d0fa1ad36",
     "hidden": "d86bcc80a20656a16bbc9f609c3768e41e5ca8ff8ed7a4559de6faf39e10133c",
+    "normal": "9b38d4e368f1796aad8a71b870258d639bbedf1d6d780205b844e3fd8f107dbb",
 }
 
 
@@ -213,7 +214,7 @@ def positives(mode):
 
     @cache
     def required(ctx, t):
-        # §118. The Q proof works with any older prefix.
+        # §§118 and 123. These proofs accept an arbitrary older prefix.
         if not loose[t]:
             return 0
         op, a, b = nodes[t]
@@ -227,7 +228,7 @@ def positives(mode):
 
     @cache
     def derive(ctx, t):
-        if use_q:
+        if use_q or mode == "normal":
             count = len(ctx)-required(ctx, t)
             if count > 0:
                 return row("thick", env(ctx[count:]), env(ctx[:count]),
@@ -236,7 +237,7 @@ def positives(mode):
         op, a, b = nodes[t]
         if t == e:
             return row("vs", z)
-        if not use_q and not loose[t] and ctx:
+        if mode in ("hidden", "historical") and not loose[t] and ctx:
             return row("ve", z, tm(t), tm(infer(ctx, t)), derive((), t))
         if op == "var":
             return row("vv", z, num(a), tm(infer(ctx, t)), lookup(ctx, a))
@@ -261,6 +262,19 @@ def positives(mode):
         assert op == "lam"
         return row("vl", z, tm(a), tm(b), tm(y),
                    derive(ctx, infer(ctx, t)), derive(ctx+(a,), b))
+
+    @cache
+    def prove_nf(t):
+        op, a, b = nodes[t]
+        if op == "var":
+            return row("nv", num(a))
+        if op == "sort":
+            return row("ns")
+        if op == "app":
+            assert nodes[a][0] in ("var", "app")
+            return terms("na", [a, b], prove_nf(a), prove_nf(b), row("nh"))
+        assert op in ("pi", "lam")
+        return terms("n"+op[0], [a, b], prove_nf(a), prove_nf(b))
 
     def close(c, h, a, b):
         t = node("pi", h, a)
@@ -290,6 +304,11 @@ def positives(mode):
         r = trans(start, y, v, first, rest)
         h = derive((), g)
         m, name = g, "ok118"
+    elif mode == "normal":
+        c, h0, a, b, m, v = normal_data()
+        assert check((), m) == e
+        h, r = derive((), m), prove_nf(v)
+        name = "ok123"
     else:
         a, j = hidden_data()
         m = node("pi", CT, node("pi", a, j))
@@ -297,32 +316,65 @@ def positives(mode):
         assert check((), m) == check((), v) == e
         h, r = derive((), m), derive((), v)
         name = "ok120"
-    tm(m)
-    tm(v)
-    terms("target", [v] if mode == "historical" else [m, v])
-    terms("certify", [m, v], h, r)
+    subjects = [c, h0, a, b] if mode == "normal" else [m, v]
+    for t in subjects:
+        tm(t)
+    terms("target", [v] if mode == "historical" else subjects)
+    terms("certify", subjects, h, r)
     print("\n".join(rows))
     print('")               `'+name)
     print("#print axioms", name)
 
 
-def hidden_last(syntax, a, j):
+def last_field(syntax, c, a, h, j, after, text):
     """Pass the actual last-field terms explicitly to Shorten.last."""
-    x, y = a, HT
+    x, y = a, after
     for _ in range(5):
         ca, x = split_pi(x)
         cy, y = split_pi(y)
         assert ca == cy
     w, body = split_pi(y)
-    args = (CT, a, HT, j, w, body, x, y)
-    text = LAST_STEP
+    args = (c, a, h, j, w, body, x, y)
     for label, key in zip("CAHJWBXY", args, strict=True):
         text = text.replace("@"+label+"@", syntax.names[key])
     print(text)
 
 
+def emit_normal():
+    """Place untrusted terms on both sides of the same normalFall theorem."""
+    print("import FrontierResearch.ExtraArgument.Fixed.Normal")
+    print("import FrontierResearch.Thin")
+    print(OBSTRUCTION)
+    print("end FrontierResearch.Paired115")
+    print(NORMAL_RULES + NORMAL_OPEN + COMMON_ARM + INNER_EQ + NORMAL_LOSS)
+    print("namespace FrontierResearch.Paired115")
+    print("open Tm")
+    c, h, a, b, _, _ = normal_data()
+    syntax = Syntax()
+    ct, ht, _, bt = map(syntax.name, (c, h, a, b))
+    print("end FrontierResearch.Paired115")
+    print("open FrontierResearch FrontierResearch.Paired115 FrontierResearch.Hidden120")
+    print(f"theorem cs123 : Scheme {ct} := {syntax.scheme(c)}")
+    print(f"theorem hs123 : Scheme {ht} := {syntax.scheme(h)}")
+    dom, pair = split_pi(b)
+    k, f, lam = nodes[pair]
+    assert k == "app" and nodes[lam][:2] == ("lam", e)
+    v, xs = spine(nodes[lam][2])
+    assert v == node("var", 2) and len(xs) == 6
+    u, first = trail(xs[3])
+    w, second = trail(xs[5])
+    assert (u, w) == (3, 4)
+    terms = ",".join(map(syntax.name, (dom, f, *xs)))
+    print(f"theorem bs123 : singleField {bt} := ⟨{terms},rfl,{first},{second}⟩")
+    print(READ_ROWS)
+    positives("normal")
+    last_field(syntax, c, a, h, b, c, NORMAL_LAST)
+
+
 def emit(mode):
     print("import Lean")
+    if mode == "normal":
+        return emit_normal()
     if mode == "edge":
         print("import FrontierResearch.Pivotal")
     print(OBSTRUCTION)
@@ -346,7 +398,7 @@ def emit(mode):
         print(EDGE.replace("TARG118", target))
     else:
         print(HIDDEN)
-        hidden_last(syntax, a, j)
+        last_field(syntax, CT, a, HT, j, HT, LAST_STEP)
 
 
 def main():
@@ -899,6 +951,30 @@ theorem two {C H : Tm S} (c : Scheme C) (h : Scheme H) (p : Semi either m)
 
 # Positive instructions for the ordinary R certificates and the Q certificate.
 
+CONVERSIONS = r'''theorem rr (x : E) : Red x x := .refl
+theorem rt (a b c : E) (p : Red a b) (q : Red b c) : Red a c := .trans p q
+theorem ra (a b c d : E) (p : Red a c) (q : Red b d) : Red (app a b) (app c d) := .app p q
+theorem rl (a b c d : E) (p : Red a c) (q : Red b d) : Red (lam a b) (lam c d) := .lam p q
+theorem rp (a b c d : E) (p : Red a c) (q : Red b d) : Red (pi a b) (pi c d) := .pi p q
+theorem rb (a b c : E) : Red (app (lam a b) c) (b.inst c) := .beta
+theorem cr (x : E) : Conv x x := .red .refl
+theorem ct (a b c d : E) (p : Red a c) (q : Conv c d) (r : Red b d) : Conv a b :=
+  .trans (.red p) (.trans q (.symm (.red r)))
+theorem ca (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (app a b) (app c d) := by
+  obtain ⟨_,p,r⟩ := p.join
+  obtain ⟨_,q,s⟩ := q.join
+  exact .trans (.red (.app p q)) (.symm (.red (.app r s)))
+theorem cl (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (lam a b) (lam c d) := by
+  obtain ⟨_,p,r⟩ := p.join
+  obtain ⟨_,q,s⟩ := q.join
+  exact .trans (.red (.lam p q)) (.symm (.red (.lam r s)))
+theorem cp (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (pi a b) (pi c d) := by
+  obtain ⟨_,p,r⟩ := p.join
+  obtain ⟨_,q,s⟩ := q.join
+  exact .trans (.red (.pi p q)) (.symm (.red (.pi r s)))
+'''
+
+
 R_RULES = r'''namespace FrontierResearch.Check117
 open Tm Regular
 abbrev E := Tm Unit
@@ -942,28 +1018,7 @@ theorem va (g : Env) (f a x y u v : E) (p : V g f x) (r : Red x (pi u v)) (q : V
   exact .app (.reduce rfl (p h) (r.trans (.pi d .refl))) (.reduce rfl (q h) e)
 theorem vr (g : Env) (f x y : E) (p : V g f x) (r : Red x y) : V g f y :=
   fun h => .reduce rfl (p h) r
-theorem rr (x : E) : Red x x := .refl
-theorem rt (a b c : E) (p : Red a b) (q : Red b c) : Red a c := .trans p q
-theorem ra (a b c d : E) (p : Red a c) (q : Red b d) : Red (app a b) (app c d) := .app p q
-theorem rl (a b c d : E) (p : Red a c) (q : Red b d) : Red (lam a b) (lam c d) := .lam p q
-theorem rp (a b c d : E) (p : Red a c) (q : Red b d) : Red (pi a b) (pi c d) := .pi p q
-theorem rb (a b c : E) : Red (app (lam a b) c) (b.inst c) := .beta
-theorem cr (x : E) : Conv x x := .red .refl
-theorem ct (a b c d : E) (p : Red a c) (q : Conv c d) (r : Red b d) : Conv a b :=
-  .trans (.red p) (.trans q (.symm (.red r)))
-theorem ca (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (app a b) (app c d) := by
-  obtain ⟨_,p,r⟩ := p.join
-  obtain ⟨_,q,s⟩ := q.join
-  exact .trans (.red (.app p q)) (.symm (.red (.app r s)))
-theorem cl (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (lam a b) (lam c d) := by
-  obtain ⟨_,p,r⟩ := p.join
-  obtain ⟨_,q,s⟩ := q.join
-  exact .trans (.red (.lam p q)) (.symm (.red (.lam r s)))
-theorem cp (a b c d : E) (p : Conv a c) (q : Conv b d) : Conv (pi a b) (pi c d) := by
-  obtain ⟨_,p,r⟩ := p.join
-  obtain ⟨_,q,s⟩ := q.join
-  exact .trans (.red (.pi p q)) (.symm (.red (.pi r s)))
-'''
+''' + CONVERSIONS
 
 
 ORDINARY_CLOSURE = r'''def target (m : E) := D sys [] m star
@@ -1585,9 +1640,7 @@ theorem fixed119 {S : Type v119} {P : Spec S} {e : S}
 
 # §§120–121. One step under six binders and the hidden-product wrapper.
 
-HIDDEN = r'''namespace FrontierResearch.Hidden120
-open Tm Regular Root Check117 Paired115
-variable {Γ Δ : Env} {C A H b x y t T X U V W : E}
+COMMON_ARM = r'''variable {Γ Δ : Env} {C A H b x y t T X U V W : E}
   {n i : Nat} {ρ : Nat → Nat}
 
 def arr (y : E) : E := pi star (y.ren Nat.succ)
@@ -1671,7 +1724,22 @@ theorem old (q : R sys Γ A star) (p : R sys (A::Γ) b star) :
     rwa [inst_ren_succ] at z
   have prod := asrt (.wk p w)
   exact .abs (s := ()) (.abs (.wk k e) prod) (.prod w prod True.intro)
-theorem hitUp (k : hit Γ b) (x : E) : hit (x::Γ) (b.ren Nat.succ) := by
+'''
+
+
+INNER_EQ = r'''theorem innerEq (q : Red inner x) : x = inner := by
+  obtain ⟨_,_,rfl,a,p⟩ := fromLam q
+  rw [a.fromSort]
+  obtain ⟨_,rfl,g⟩ := appvar p
+  rw [g.fromSort]
+  rfl
+
+'''
+
+
+HIDDEN = r'''namespace FrontierResearch.Hidden120
+open Tm Regular Root Check117 Paired115
+''' + COMMON_ARM + r'''theorem hitUp (k : hit Γ b) (x : E) : hit (x::Γ) (b.ren Nat.succ) := by
   rw [ren_as_sub]
   apply Semi.pass k
   exact fun i h => ⟨_,h.wk x,.plain⟩
@@ -1685,14 +1753,7 @@ theorem hit2 (c : Scheme C) (h : Scheme H) (k : Semi either b) : hit [H,C] b := 
     · exact ⟨_,⟨_,_,.zero,h.ren Nat.succ,.refl⟩,.plain⟩
   rwa [sub_id] at u
 
-theorem innerEq (q : Red inner x) : x = inner := by
-  obtain ⟨_,_,rfl,a,p⟩ := fromLam q
-  rw [a.fromSort]
-  obtain ⟨_,rfl,g⟩ := appvar p
-  rw [g.fromSort]
-  rfl
-
-theorem lose (k : hit Γ b) (q : Red (singleUse A b) x) (h : R sys Γ x T) : False := by
+''' + INNER_EQ + r'''theorem lose (k : hit Γ b) (q : Red (singleUse A b) x) (h : R sys Γ x T) : False := by
   obtain ⟨W,_,rfl,z,f⟩ := fromLam q
   cases innerEq f
   obtain ⟨_,_,_,p,_⟩ := Repair.generation h
@@ -1756,6 +1817,301 @@ run_cmd liftCoreM do
   addDecl (.thmDecl {name := `loss120, levelParams := [], type := ty, value := proof})
 #check loss120
 #print axioms loss120
+'''
+
+# §§123–124. Normality includes the annotations. The two possible
+# first contractions of each arm are both covered in NORMAL_LOSS.
+
+NORMAL_RULES = r'''namespace FrontierResearch.Check117
+open Tm Regular ExtraArgument.Fixed
+abbrev E := Tm Unit
+abbrev Env := List E
+def sys : Spec Unit := ⟨fun _ _ => True, fun _ _ _ => True⟩
+def star : E := sort ()
+def V (g : Env) (t u : E) : Prop := ∀ d : Env, Valid sys .only (g++d) → R sys (g++d) t u
+def nilC : Env := []
+def pushC (a : E) (g : Env) : Env := a::g
+def vx (i : Nat) : E := var i
+def ap (a b : E) : E := app a b
+def la (a b : E) : E := lam a b
+def pa (a b : E) : E := pi a b
+def head : E → Bool
+  | var _ => true
+  | app _ _ => true
+  | _ => false
+
+theorem ns : NF star := .sort
+theorem nv (n : Nat) : NF (var n : E) := .var
+theorem np (a b : E) (u : NF a) (v : NF b) : NF (pi a b) := .pi u v
+theorem nl (a b : E) (u : NF a) (v : NF b) : NF (lam a b) := .lam u v
+theorem nh : true = true := rfl
+theorem na (a b : E) (u : NF a) (v : NF b) (z : head a = true) : NF (app a b) := by
+  refine .app u v ?_
+  intro _ _ p
+  cases p
+  cases z
+
+theorem empty : Valid sys .only [] := ⟨fun h => .ax h, fun h => by cases h⟩
+theorem vs (g : Env) : V g star star := fun _ h => h.sorts True.intro
+theorem thick (g d : Env) (t u : E) (p : V g t u) : V (g++d) t u := by
+  intro w
+  rw [List.append_assoc]
+  exact p _
+theorem lz (g : Env) (t : E) : Lookup (t::g) 0 (t.ren Nat.succ) := .zero
+theorem ls (g : Env) (t u : E) (i : Nat) (p : Lookup g i u) :
+  Lookup (t::g) (i+1) (u.ren Nat.succ) := .succ p
+theorem vv (g : Env) (i : Nat) (t : E) (w : Lookup g i t) : V g (var i) t := by
+  intro d v
+  apply v.vars
+  clear v
+  induction w with
+  | zero => exact .zero
+  | succ _ ih => exact .succ ih
+theorem vp (g : Env) (a b x y : E)
+    (p : V g a x) (r : Red x star) (q : V (a::g) b y) (s : Red y star) :
+    V g (pi a b) star := by
+  intro d h
+  have k : R sys (g++d) a (sort ()) := .reduce rfl (p d h) r
+  exact .prod k (.reduce rfl (q d (h.extend k)) s) True.intro
+theorem vl (g : Env) (a b t : E) (p : V g (pi a t) star) (q : V (a::g) b t) :
+    V g (lam a b) (pi a t) := by
+  intro d h
+  obtain ⟨_,s⟩ := domain (p d h)
+  exact .abs (q d (h.extend s)) (p d h)
+theorem va (g : Env) (f a x y u v : E) (p : V g f x) (r : Red x (pi u v)) (q : V g a y)
+    (s : Conv u y) : V g (app f a) (v.inst a) := by
+  intro d h
+  obtain ⟨i,t,e⟩ := s.join
+  exact .app (.reduce rfl (p d h) (r.trans (.pi t .refl))) (.reduce rfl (q d h) e)
+''' + CONVERSIONS + r'''
+def term (C H A b : E) := pi C (pi H (pi A b))
+def target (C H A b : E) := R sys [] (term C H A b) star ∧ NF (term C H C b)
+theorem certify (C H A b : E) (p : V [] (term C H A b) star)
+    (v : NF (term C H C b)) : target C H A b := ⟨p [] empty,v⟩
+end FrontierResearch.Check117
+'''
+
+
+NORMAL_OPEN = r'''namespace FrontierResearch.Hidden120
+open Tm Regular Root Check117 Paired115 ExtraArgument.Fixed
+'''
+
+
+NORMAL_LOSS = r'''
+def NoR (Γ : Env) (m : E) := ∀ {Z}, R sys Γ m Z → False
+
+def singleField (b : E) := ∃ K f a x c u y w,
+  b = pi K (app f (lam star (sixA (var 2) a x c u y w))) ∧
+    Trail 3 u ∧ Trail 4 w
+
+theorem failBody (c : Scheme C) (h : Scheme H) (s : singleField b) :
+    NoR [C,H,C] b := by
+  obtain ⟨K,f,a,x,g,u,y,w,rfl,p,q⟩ := s
+  intro Z r
+  obtain ⟨_,j⟩ := codomain r
+  obtain ⟨_,_,_,lp,_⟩ := Pair.appInv j
+  obtain ⟨_,_,_,t,r⟩ := Repair.generation lp
+  obtain ⟨_,z⟩ := codomain r
+  have i : ok [C] 0 := ⟨_,_,.zero,c.ren Nat.succ,.refl⟩
+  have d : ok [H,C] 0 := ⟨_,_,.zero,h.ren Nat.succ,.refl⟩
+  have new : ok [C,H,C] 0 := ⟨_,_,.zero,c.ren Nat.succ,.refl⟩
+  obtain ⟨_,_,v,e,b⟩ := (new.wk K).wk star
+  have u' := pathR t (.app (.app (.app (.app (.app (.app .var)))))) v
+    (.push (.push (.push (.push (.push (.push .done))))))
+  have lost := passSix e ⟨3,((d.wk C).wk K).wk star,p⟩
+    ⟨4,(((i.wk H).wk C).wk K).wk star,q⟩ (u'.back b)
+  exact (evades works (relax z)).no lost
+
+theorem failClose (z : NoR [C,H,C] b) : NoR [] (term C H C b) := by
+  intro T p
+  obtain ⟨_,q⟩ := codomain p
+  obtain ⟨_,q⟩ := codomain q
+  obtain ⟨_,q⟩ := codomain q
+  exact z q
+
+theorem NoR.shift (z : NoR Γ b) (v : Valid sys .only Γ) (A : E) :
+    NoR (A::Γ) (b.ren Nat.succ) := by
+  intro T k
+  have l := Thin.drop v k (m := b) .refl
+  rw [Thin.lower] at l
+  exact z l
+
+theorem NoR.arr (z : NoR Γ b) (v : Valid sys .only Γ) : NoR Γ (arr b) := by
+  intro T k
+  obtain ⟨_,l⟩ := codomain k
+  exact z.shift v star l
+
+theorem failUse (z : NoR Γ b) (n : NF b) (v : Valid sys .only Γ)
+    (d : Red (singleUse A b) x) : NoR Γ x := by
+  intro T h
+  obtain ⟨W,_,rfl,q,f⟩ := fromLam d
+  cases innerEq f
+  obtain ⟨_,_,_,p,u⟩ := Repair.generation h
+  obtain ⟨_,_,_,a,j⟩ := Repair.generation p
+  obtain ⟨_,r⟩ := codomain j
+  obtain ⟨_,g⟩ := domain u
+  have l : Lookup (star::W::Γ) 1 ((W.ren Nat.succ).ren Nat.succ) := .succ .zero
+  have d := (q.ren Nat.succ).ren Nat.succ
+  rw [ren_ren] at d
+  have w := follows l d a
+  rw [← ren_ren] at w
+  rw [((n.ren _).ren _).frozen w] at r
+  exact NoR.shift (z.shift v W) (v.extend g) star r
+
+theorem pullRen (r : Red (b.ren ρ) x) : ∃ y, Red b y ∧ x = y.ren ρ := by
+  refine r.preserve (Q := fun x => ∃ y, Red b y ∧ x = y.ren ρ) ?_ ⟨_,.refl,rfl⟩
+  rintro _ _ ⟨y,q,rfl⟩ p
+  obtain ⟨_,k,d⟩ := Subject.pull y _ p
+  exact ⟨_,q.trans k.red,d⟩
+
+theorem armInv (n : NF t) (r : Red (arm A t) x) : x = t ∨ ∃ y, Red A y ∧ x = arm y t := by
+  obtain ⟨_,_,p,q,k⟩ := fromApp r
+  obtain ⟨_,_,rfl,u,w⟩ := fromLam p
+  cases NF.var.frozen q
+  obtain ⟨D,l,rfl⟩ := pullRen u
+  cases (n.ren (under Nat.succ)).frozen w
+  rcases k with e|⟨_,_,e,z⟩
+  · exact .inr ⟨D,l,e⟩
+  · cases e
+    rw [proj] at z
+    exact .inl (n.frozen z)
+
+def Only (m n : E) := ∀ {t}, Red m t → t = m ∨ t = n
+
+theorem Shorten.only (s : Shorten n A C) (v : NF C) : Only A C := by
+  induction s with
+  | last =>
+    cases v with
+    | pi i j =>
+      intro T p
+      obtain ⟨_,_,rfl,k,q⟩ := p.pi_inv
+      rw [i.frozen k]
+      rcases armInv j q with rfl|⟨_,y,rfl⟩
+      · exact .inr rfl
+      · rw [i.frozen y]
+        exact .inl rfl
+  | cons _ ih =>
+    cases v with
+    | pi i j =>
+      intro T p
+      obtain ⟨_,_,rfl,k,q⟩ := p.pi_inv
+      rw [i.frozen k]
+      rcases ih j q with rfl|rfl
+      · exact .inl rfl
+      · exact .inr rfl
+
+theorem exactIll (q : R sys Γ C star) (bad : NoR (C::Γ) b) :
+    NoR (C::Γ) (arm C b) := by
+  intro U p
+  obtain ⟨_,_,k,_,_⟩ := Pair.appInv p
+  obtain ⟨_,_,_,h,_⟩ := Repair.generation k
+  have u := instantiate h (.start q)
+  rw [proj] at u
+  exact bad u
+
+def Fall (Γ : Env) (m t : E) :=
+  R sys Γ m star ∧ Red m t ∧ NF t ∧ NoR Γ t ∧
+    ∀ {z}, Red m z → z ≠ m → NoR Γ z
+
+theorem hidden (a : R sys Γ A star) (c : R sys Γ C star) (n : NF C)
+    (k : Shorten 6 A C) (p : R sys (A::Γ) b star) (w : NF b) (bad : NoR (C::Γ) b) :
+    Fall (C::Γ) (arm A b) b := by
+  refine ⟨armTy a p c k.red,armRed _ _,w,bad,?_⟩
+  intro z r nz
+  rcases armInv w r with rfl|⟨_,q,rfl⟩
+  · exact bad
+  rcases k.only n q with rfl|rfl
+  · exact (nz rfl).elim
+  · exact exactIll c bad
+
+theorem same (k : Shorten 6 A C) (v : NF (term C H C b)) :
+    Only (term C H A b) (term C H C b) := by
+  cases v with | pi nc v =>
+    cases v with | pi nh v =>
+      cases v with | pi _ nb =>
+        intro y p
+        obtain ⟨_,_,rfl,q,t⟩ := p.pi_inv
+        obtain ⟨_,_,rfl,u,t⟩ := t.pi_inv
+        obtain ⟨_,_,rfl,f,z⟩ := t.pi_inv
+        rw [nc.frozen q,nh.frozen u,nb.frozen z]
+        rcases k.only nc f with rfl|rfl
+        · exact .inl rfl
+        · exact .inr rfl
+
+def Result (C H A b : E) :=
+  Shorten 6 A C ∧
+  Fall [] (term C H A b) (term C H C b) ∧
+  D sys [] (term C H C b) star ∧ ¬ Final sys [] (term C H C b) star ∧
+  R sys [H,C] A star ∧ R sys [H,C] C star ∧
+  NF C ∧ NF H ∧
+  Fall [C,H,C] (arm A b) b ∧
+  Fall [C,H,C] (arm A (arr b)) (arr b) ∧
+  R sys [A,H,C] (singleUse A b) (expected A b) ∧
+  D sys [C,H,C] (singleUse A b) (expected A b) ∧
+  (∀ {x}, Red (singleUse A b) x → NoR [C,H,C] x) ∧
+  ¬ Final sys [C,H,C] (singleUse A b) (expected A b)
+
+theorem normalFall (p : target C H A b) (k : Shorten 6 A C)
+    (c : Scheme C) (h : Scheme H) (q : singleField b) : Result C H A b := by
+  obtain ⟨d,n⟩ := p
+  have z : Red (term C H A b) (term C H C b) := .pi .refl (.pi .refl (.pi k.red .refl))
+  have y := Subject.reduction (Subject.sound d) z
+  have bad : NoR [C,H,C] b := failBody c h q
+  have no : NoR [] (term C H C b) := failClose bad
+  have closed : Fall [] (term C H A b) (term C H C b) := by
+    refine ⟨d,z,n,no,?_⟩
+    intro z t e
+    rcases same k n t with h|rfl
+    · exact (e h).elim
+    · exact no
+  have noend : ¬ Final sys [] (term C H C b) star := by
+    rintro (r|⟨_,_,r,_,_⟩) <;> exact no r
+  obtain ⟨_,gc⟩ := domain d
+  obtain ⟨_,u⟩ := codomain d
+  obtain ⟨_,u⟩ := codomain u
+  obtain ⟨_,ga⟩ := domain u
+  obtain ⟨_,gb⟩ := codomain u
+  have pc : R sys [H,C] C star := by
+    have l := transport gc (σ := Tm.var) (Δ := [H,C]) ⟨valid ga,fun h => by cases h⟩
+    rwa [sub_id,sub_id] at l
+  cases n with | pi nc n =>
+    cases n with | pi nh n =>
+      cases n with | pi _ nb =>
+        have w := (valid pc).extend pc
+        have oldsite := old ga gb
+        have newsite := Subject.narrow (.cons .same k.red pc) (Subject.sound oldsite)
+        have lose : ∀ {x}, Red (singleUse A b) x → NoR [C,H,C] x := fun g => failUse bad nb w g
+        refine ⟨k,closed,y,noend,ga,pc,nc,nh,hidden ga pc nc k gb nb bad,
+          hidden ga pc nc k (asrt gb) (.pi .sort (nb.ren _)) (NoR.arr bad w),oldsite,newsite,lose,?_⟩
+        rintro (r|⟨_,_,r,_,_⟩) <;> exact lose .refl r
+
+#print axioms normalFall
+end FrontierResearch.Hidden120
+'''
+
+
+NORMAL_LAST = r'''open Lean Elab Command
+set_option maxHeartbeats 2000000 in
+run_cmd liftCoreM do
+  let s := mkAppN (mkConst ``Shorten.last) #[mkConst ``@W@,mkConst ``@B@]
+  let t := mkAppN (mkConst ``Shorten) #[mkNatLit 1,mkConst ``@X@,mkConst ``@Y@]
+  addDecl (.thmDecl {name := `end123, levelParams := [], type := t, value := s})
+theorem last123 : Shorten 6 @A@ @C@ := .cons (.cons (.cons (.cons (.cons end123))))
+#print axioms last123
+set_option maxHeartbeats 2000000 in
+run_cmd liftCoreM do
+  let args := #[mkConst ``@C@,mkConst ``@A@,mkConst ``@H@,mkConst ``@J@]
+  let h := #[mkConst ``ok123,mkConst ``last123,mkConst ``cs123,mkConst ``hs123,mkConst ``bs123]
+  let proof := mkAppN (mkConst ``normalFall) (args ++ h)
+  let ty := mkAppN (mkConst ``Result) #[args[0]!,args[2]!,args[1]!,args[3]!]
+  addDecl (.thmDecl {name := `normal123, levelParams := [], type := ty, value := proof})
+#check normal123
+#print axioms normal123
+
+open FrontierResearch.Check117 FrontierResearch.ExtraArgument.Fixed
+theorem normalClosed123 : ∃ t, NF t ∧ D sys [] t star ∧ ¬ Final sys [] t star :=
+  ⟨_,normal123.2.1.2.2.1,normal123.2.2.1,normal123.2.2.2.1⟩
+#print axioms normalClosed123
 '''
 
 

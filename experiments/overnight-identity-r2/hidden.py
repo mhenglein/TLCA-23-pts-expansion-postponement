@@ -1,4 +1,4 @@
-"""Draft #137, §§120–121. A one-step change in the last product.
+"""Draft #137, §§120–121 and 123–124. A one-step change in the last product.
 
 Run with python3.12 -B. This checks the syntax, finite positive typings and
 the hypotheses of the §117 exclusion. Non-derivability uses that proof.
@@ -8,7 +8,8 @@ from functools import cache
 import json
 
 from paired import (CT, H, HT, J1, app, check, delta, delta1, digest, e,
-                    free, lift, loose, node, nodes, size, spine, stages, steps)
+                    free, lift, loose, node, nodes, normal, size, spine,
+                    stages, steps)
 
 
 def var(i):
@@ -128,6 +129,77 @@ def test_visible(ctx, w, i, j, delay):
     assert check(ctx+(w,), app(var(0), e)) == lift(j)
 
 
+@cache
+def redexes(t):
+    """Number of occurrences, including annotations and repeated subterms."""
+    op, a, b = nodes[t]
+    if op in ("sort", "var"):
+        return 0
+    assert op in ("pi", "lam", "app")
+    return int(op == "app" and nodes[a][0] == "lam") + redexes(a) + redexes(b)
+
+
+def normal_data():
+    """§123. Build the two closed subjects with one copy of the changed variable."""
+    def family(t, k=6):
+        if k == 0:
+            return arrow(arrow(e, t), e)
+        a, b = split_pi(t)
+        return node("pi", a, family(b, k-1))
+
+    c, h = normal(CT), normal(HT)
+    a = before(c)
+    f, xs = spine(normal(stages(0)[0][1]))
+    assert f == var(1) and len(xs) == 6
+    # Move the actuals from d,l to d,l,v,k. Only the call head uses v.
+    args = tuple(lift(t, 2) for t in xs)
+    lam = node("lam", e, lift(app(var(1), *args)))
+    b = node("pi", family(c), app(var(0), *args, lam))
+
+    def close(t):
+        return node("pi", c, node("pi", h, node("pi", t, b)))
+    return c, h, a, b, close(a), close(c)
+
+
+def test_normal():
+    c, h, a, b, left, right = normal_data()
+    assert suitable(c) and suitable(h) and not suitable(a)
+    assert not any(loose[t] or free[t] for t in (c, h, a, left, right))
+    assert check((), left) == check((), c) == check((), h) == check((), a) == e
+    assert field(a, 1) == c
+    assert redexes(left) == 1 and redexes(right) == 0
+    assert normal(left) == right == normal(right)
+    g, old = (c, h, c), (c, h, a)
+    assert uses(b, 0) == 1 and check(old, b) == e
+    k, pair = split_pi(b)
+    head, args = spine(pair)
+    assert head == var(0) and len(args) == 7 and not loose[k]
+    assert all(uses(t, 1) == 0 for t in args[:-1])
+    assert nodes[args[-1]][:2] == ("lam", e)
+    v, xs = spine(nodes[args[-1]][2])
+    assert v == var(2) and tuple(lift(t) for t in args[:-1]) == xs
+    assert trail(xs[3], {3}) and trail(xs[5], {4})
+
+    # The changed neutral call still types. Its new assignment is a frame.
+    _, actuals = spine(normal(stages(0)[0][1]))
+    call = app(var(0), *(lift(t) for t in actuals))
+    z, y = check(old, call), check(g, call)
+    assert steps(z, 1) == y and marked(y, {1, 2}) and not marked(z, {1, 2})
+    assert check(old, z) == check(g, z) == e
+    for t in (b, arrow(e, b)):
+        w = arm(a, t)
+        assert check(old, w) == check(g, w) == e
+        assert redexes(w) == 2 and redexes(arm(c, t)) == 1
+        assert steps(w, 1) == steps(arm(c, t), 1) == t and redexes(t) == 0
+    w = arm(a, arrow(e, b))
+    m = node("lam", w, node("lam", e, app(var(1), e)))
+    assert uses(m, 0) == 1 and redexes(m) == 2
+    assert check(old, m) == node("pi", w, arrow(e, lift(b)))
+    return {"redexes": [redexes(t) for t in (left, right, w, m)],
+            "terms": {name: [size(t), digest(t).hex()] for name, t in
+                      (("closed", right), ("body", b), ("hidden", w), ("single", m))}}
+
+
 def run():
     a, j = data()
     test_boundary(a, j)
@@ -160,7 +232,7 @@ def run():
     return {"field_steps": 1, "marked_uses": uses(m, 0), "delays": delays,
             "terms": {name: [size(v), digest(v).hex()] for name, v in
                       (("before", old), ("after", new), ("single", m))},
-            "shared_nodes": len(nodes)}
+            "normal": test_normal(), "shared_nodes": len(nodes)}
 
 
 if __name__ == "__main__":

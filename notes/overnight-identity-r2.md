@@ -2,12 +2,13 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Draft result.** Historical EP fails in the one-sort system.
-[The hidden product](#121-the-hidden-product-and-one-written-use)
-answers §7. The written application retains its result, but its
-use as a declaration exposes an unsortable return. A single
-contraction in the context suffices. [Check the three local
-Lean results](#122-regenerating-the-checked-inputs).
+**Draft result.** Historical EP fails even at a
+[closed β-normal target](#123-one-contraction-to-a-closed-normal-counterexample).
+One contraction suffices. The [hidden product](#124-two-redexes-in-the-hidden-product)
+has two redexes. Either step destroys every R
+typing. The [answer to §7](#121-the-hidden-product-and-one-written-use)
+turns on the use of an argument as a declaration.
+[Regenerate the four local Lean tests](#122-regenerating-the-checked-inputs).
 
 [Counterexample](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [Identity](#116-the-closed-normal-input-at-the-exact-identity) · [Shorter proof](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration)
 
@@ -1232,7 +1233,7 @@ three remain draft work in this branch.
 ## 122. Regenerating the checked inputs
 
 The [stdin generator](../experiments/overnight-identity-r2/certificate.py)
-now reproduces the three **combined** proof
+now reproduces the four **combined** proof
 inputs. Each was compared byte for byte with
 the temporary input that Lean accepted. The
 generator writes no files. It checks the
@@ -1243,6 +1244,7 @@ expected SHA-256 before printing an input.
 | `historical` | [Closed F₁](#117-one-finite-obstruction-and-a-local-lean-test) | 332,862 | `noEP117` |
 | `edge` | [Fixed identity](#119-a-local-lean-check-of-the-exact-edge) | 556,418 | `fixed119` |
 | `hidden` | [One changed field and one use](#121-the-hidden-product-and-one-written-use) | 774,116 | `loss120` |
+| `normal` | [Closed normal target and both hidden steps](#123-one-contraction-to-a-closed-normal-counterexample) | 990,076 | `normal123`, `normalClosed123` |
 
 From the checkout root, check generation only
 with the following commands. Python 3.12 needs
@@ -1251,7 +1253,7 @@ no additional packages.
 ```sh
 python3.12 -B experiments/overnight-identity-r2/paired.py
 python3.12 -B experiments/overnight-identity-r2/hidden.py
-for test in historical edge hidden
+for test in historical edge hidden normal
 do
   python3.12 -B experiments/overnight-identity-r2/certificate.py "$test"
 done
@@ -1261,15 +1263,17 @@ For a kernel check, use the [pinned Lean](../formal/lean-toolchain)
 with compiled imports from this revision.
 All tests use FrontierResearch.Pair and
 FrontierResearch.Spines. The edge test also
-uses FrontierResearch.Pivotal. Choose a single
-test. This command assumes the usual Lake
+uses FrontierResearch.Pivotal. The normal test
+also uses FrontierResearch.Thin and
+FrontierResearch.ExtraArgument.Fixed.Normal.
+Choose a single test. This command assumes the usual Lake
 output directory. If using an existing
 matching cache elsewhere, give its absolute
 `lib/lean` directory as LEAN_PATH instead.
 
 ```sh
 set -eo pipefail
-test=hidden
+test=normal
 python3.12 -B experiments/overnight-identity-r2/certificate.py "$test" --emit |
   (cd formal && LEAN_PATH=.lake/build/lib/lean LEAN_NUM_THREADS=1 lean -j1 --stdin)
 ```
@@ -1293,6 +1297,227 @@ The independent report in §121 concerns a
 different implementation of the historical
 test. The repository's general infrastructure
 checks do not invoke these targeted tests.
+
+## 123. One contraction to a closed normal counterexample
+
+**16 December 2026.** Even if the target is
+closed and **β-normal**, historical EP fails.
+The predecessor below has exactly one redex.
+The variable whose declaration changes
+occurs once in the normal body. This strengthens §120 and also
+settles the normal test of [C103](../research/claims/C103.md)
+for the indicated tables.
+
+### The terms
+
+In this section let C and H be the **normal
+forms** of Cᵀ and Hᵀ from §114. These two
+letters name types here. To form the six
+arguments α in d:C,l:H, take the normal forms
+of the arguments of b₀ from §113, separately.
+In the notation of §114 these arguments before
+normalization are
+
+    Δ, Δ₁, H_program, l, S C_program, S d .
+
+The two programs here are the original lambda
+terms. This definition only normalizes these
+finite open expressions. It never asks for a
+normal form of the result of the six calls.
+In particular α₄ is l and α₆ is in P(d) of
+[§117](#117-one-finite-obstruction-and-a-local-lean-test).
+
+Write C as ΠΞ.Πw:W.N(w), where Ξ lists the
+first five binders. Define
+
+    A = ΠΞ.Πw:W. (λr:W.N(r)) w
+    K = ΠΞ.Πw:W. (e → N(w)) → e
+
+    b(v) = Πk:K. k α (λt:e.v α)
+    Q(X) = Πd:C.Πl:H.Πv:X. b(v) .
+
+Use fresh names, with k α and v α denoting
+six applications each. The argument list does
+not mention v. Compare the duplicated list
+in the [question of C103](../research/claims/C103.md#two-closed-normal-expressions-for-one-input).
+Here v is local. The actuals can use d and l.
+
+### Proof
+
+1. The finite certificate below gives
+   **R ⊢ Q(A) : e** in the empty context.
+   More explicitly, put Γ⁻ = d:C,l:H,v:A
+   and Γ = d:C,l:H,v:C. Write Y for N with
+   α substituted for all six binders. Let Z
+   be the same substitution in (λr:W.N(r)) w.
+   The last step Z → Y is a root contraction.
+   The call v α gets Z in Γ⁻ and Y in Γ. The
+   actuals match the six domains by reducing
+   the assignments on the two sides of each
+   application. The generic last variable in
+   the lambda of Z still permits an R sorting
+   of Z in both contexts. Thus in Γ⁻ introduce
+   the lambda at e → Z and reduce its type to
+   e → Y to supply k α. No sorting of Y is
+   needed for this reduction.
+2. Change A to C under the third product.
+   Ordinary subject reduction gives
+   **D ⊢ Q(C) : e**. The only redex in Q(A)
+   was this final-field application. All of
+   Q(C), including every annotation, is normal.
+3. Both C and H pass the suitable-declaration
+   test of §117. If b(v) had an R assignment
+   in Γ, invert its product and final application.
+   Inverting the supplied lambda gives a typing
+   of v α and a sorting of its assigned type
+   under k,t. Every assignment of v α reduces
+   from Y by projection of C. The head, fourth
+   and sixth arguments of the frame Y have the
+   required paths from l or d, since α₄ and α₆
+   do. Thus §117 forbids the sorting even in
+   this extension. Inversion of the three outer
+   products now rules out **every** R assignment
+   of Q(C). Both possible endings fail.
+
+The positive part uses the construction in
+[hidden.py](../experiments/overnight-identity-r2/hidden.py)
+and the `normal` certificate of
+[§122](#122-regenerating-the-checked-inputs).
+It checks Q(A) directly. No R typing of a
+normalized term was inferred by assuming
+subject reduction for R.
+
+### Consequence for round six
+
+For each natural number ℓ, the universal
+[Six test](../formal/FrontierResearch/TwoActualFinal.lean#L15-L17)
+fails in ★ and in Ω⁺. More generally take
+e:e and both (s,e,e) and (e,s,e) for every
+sort s, the hypotheses of
+[NormalTelescope.Rules](../formal/FrontierResearch/NormalTelescope.lean#L13-L14)
+and [ContextInput.Rules](../formal/FrontierResearch/ContextInput.lean#L13-L15).
+The example itself only needs e:e and (e,e,e),
+by the sort-forgetting argument in §121.
+[PrincipalSupply.closedSort](../formal/FrontierResearch/PrincipalSupplyCriterion.lean#L41-L49)
+would give Q(C) an R sorting. More precisely
+[moveToSix](../formal/FrontierResearch/PrincipalSupplyFinal.lean#L44-L57)
+applies with source and target both Q(C),
+using normality, the reflexive reduction and
+the exclusion in step 3. It gives an eligible
+pair with **no R-sorted reduct after round
+six**, for each ℓ. This uses an existing
+implication. It does not identify Q(C) with
+that pair, locate a first failing round or
+bound the size of a smallest example.
+
+## 124. Two redexes in the hidden product
+
+Use [§123](#123-one-contraction-to-a-closed-normal-counterexample).
+The new prefix Γ = d:C,l:H,v:C is R-valid
+and **all its declarations are normal**.
+Form the two terms
+
+    I = (λr:A.b(r)) v              → b(v)
+    W₀ = (λr:A.e → b(r)) v         → e → b(v) .
+
+Each has R sort e in Γ. Both right sides
+are normal. Neither has any R typing. In fact
+**every proper reduct of either left side
+has no R typing**. These are the exact inputs
+of the [second C068 test](../research/claims/C068.md#the-two-restricted-tests).
+They work also with the old distinguished
+sort of Ω in [§6](#6-where-the-substitution-proof-stops).
+
+To prove the assertion, write t(r) for
+either body. The old formation of b under
+r:A supplies the lambda, and reducing the
+assigned input to C suffices to apply it to v.
+The exclusion for b(v) is §123. For the
+arrow invert the product and drop the unused
+binder by [strengthening](../formal/FrontierResearch/Thin.lean#L116-L131).
+There are exactly two redex occurrences.
+
+* The root step gives t(v).
+* The step in A gives (λr:C.t(r)) v. Even a
+  typing of the operator would type t(r) in
+  the extension by r:C. Substitute the variable
+  v at its **exact** declaration to recover
+  a forbidden typing of t(v). The sole
+  remaining step is the root step.
+
+This count is sharp for **loss at the root**
+of an R-typable application (λr:D.u) a.
+If the only redex is the root, D is normal.
+By application and lambda inversion the
+domain used in the application reduces from D.
+It must be D itself. Hence a has its exact
+required assignment and the body typing
+survives substitution. In fact any such loss
+requires a redex in **D**, regardless of the
+other fields. The count concerns the subject
+of this form. It does not count redexes in a
+derivation or assert a minimum for arbitrary
+subjects.
+
+### The role of the one argument
+
+Let m = λz:W₀.λs:e.z e and T = Πz:W₀.e → b(v).
+In Γ⁻ we have m:T by R. In Γ ordinary context
+conversion gives m:T by D. The only free use
+of v in m supplies an argument to an operator
+with constant assigned result e. The same
+argument still works at that exact result.
+The first failed sorting is reached by following
+the annotation through z **and then the proof
+of formation** for the inner lambda. Inverting
+the call z e forces the normal b(v), which
+cannot be sorted. Section 121's argument
+applies even if W₀ has been reduced first.
+In this instance the exclusion of both proper
+reducts of W₀ also follows directly above.
+Thus there is no R assignment to any reduct
+of m in Γ. This answers [§7](#7-a-smaller-place-to-check-in-the-original-r-proof)
+with a normal new context, a normal body b
+and one use of v even in b. The local
+exact-return lemma remains valid.
+
+### Check and limits
+
+The joint Lean 4.33.1 test `normal123` in ★
+checks the two closed subjects, the change
+under six binders, normality of Q(C), the
+ordinary judgment and the failure of Final.
+It checks the R sorting of each arm, failure
+at every reduct unequal to that arm, and the
+old, ordinary and negative judgments for m.
+The final `normalClosed123` states
+
+    ∃ t, NF t ∧ D sys [] t star ∧ ¬ Final sys [] t star .
+
+Here NF is the library's
+[normality predicate](../formal/FrontierResearch/ExtraArgument/Fixed/Normal.lean#L14-L20).
+The positive certificate has 43,181 instructions.
+The check ran on one thread using existing
+imports. All 79 project sources in the import
+closure matched the cache checkout named in
+§117. After correcting a generator namespace
+error the test exited zero. `normal123` and
+`normalClosed123` reported only `propext` and
+`Quot.sound`. `last123` used no axioms.
+The combined input has SHA-256
+`9b38d4e368f1796aad8a71b870258d639bbedf1d6d780205b844e3fd8f107dbb`.
+
+The redex counts, use counts and comparison
+of Z and Y are direct syntax checks in
+[hidden.py](../experiments/overnight-identity-r2/hidden.py).
+The lower bound, transfer to larger tables
+and consequence for Six are ordinary
+arguments. This test covers neither an
+independent replay nor a library release.
+The [independent integration on main](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7757924659)
+concerns the earlier paired-return proof.
+The historical and printed judgments remain
+[distinct](../research/problem.md).
 
 ## Earlier exploration and controls
 
