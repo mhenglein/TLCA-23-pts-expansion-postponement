@@ -1,6 +1,6 @@
-"""Generate the targeted Lean stdin tests of #137, §§117–124.
+"""Generate the targeted Lean stdin tests of #137, §§117–127.
 
-Use one of historical, edge, hidden or normal. The default checks the
+Choose historical, edge, hidden, normal or three. The default checks the
 input and prints its SHA-256. --emit writes it to stdout for lean --stdin.
 No compiler invocation, project build, cache changes or files are required
 to regenerate the input. See the note for the separate import requirement.
@@ -19,6 +19,7 @@ import hashlib
 from io import StringIO
 import sys
 
+from fast import three
 from hidden import data as hidden_data, normal_data, split_pi
 from paired import (CT, HT, app, check, e, fixed, lift, loose, nfcheck, node,
                     nodes, normal, plug, spine, stages, steps, wh)
@@ -29,6 +30,7 @@ EXPECTED = {
     "edge": "0e0953d8eb006125179f7cdc4ecf04d16ef6e8bd073ed48a99191f2d0fa1ad36",
     "hidden": "d86bcc80a20656a16bbc9f609c3768e41e5ca8ff8ed7a4559de6faf39e10133c",
     "normal": "9b38d4e368f1796aad8a71b870258d639bbedf1d6d780205b844e3fd8f107dbb",
+    "three": "47ba92a71c55221129b25fb3a8b48e2d5e612940e49a87eecd7c8d78bc8356a6",
 }
 
 
@@ -117,7 +119,7 @@ def positives(mode):
     statement and proof. A wrong instruction must still pass kernel checking.
     """
     rows = []
-    use_q = mode == "edge"
+    use_q = mode in ("edge", "three")
     infer = nfcheck if use_q else check
 
     @cache
@@ -286,6 +288,55 @@ def positives(mode):
                   congr("pi", h, a, h, b, refl(h), weak(a)))
         return p, q, r
 
+    def head_path(t):
+        """Certify weak-head reduction to wh(t), without changing operands."""
+        if wh(t) == t:
+            return terms("hf", [t])
+        op, f, arg = nodes[t]
+        assert op == "app"
+        g = wh(f)
+        h = terms("hl", [f, g, arg], head_path(f))
+        if nodes[g][0] != "lam":
+            return h
+        _, annotation, body = nodes[g]
+        u, v = app(g, arg), plug(body, arg)
+        step = terms("hb", [annotation, body, arg])
+        more = terms("ht", [u, v, wh(t)], step, head_path(v))
+        return terms("ht", [t, u, wh(t)], h, more)
+
+    def short_proof():
+        x, y, a, b, left, right, w, pack, u, aux, ident, base, fresh, plain, _ = three()
+        ctx = (base, fresh)
+
+        def site(selector):
+            # The last Q rule stops at the fresh head. Its argument types
+            # still contain the redexes created by supplying u to the pack.
+            f = app(node("var", 0), selector)
+            d, t = split_pi(infer(ctx, f))
+            assert d == infer(ctx, w)
+            instantiated = plug(t, w)
+            return row("va", env(ctx), *map(tm, [f, w, d, t, wh(instantiated)]),
+                       derive(ctx, f), derive(ctx, w), weak(instantiated), row("hh"))
+
+        _, domain, inner = nodes[pack]
+        _, xd, zd = nodes[inner]
+        source = terms("fromPack", [domain, xd, zd, u], derive((), pack), derive((), u))
+        start = app(left, plain)
+        aa, bb = split_pi(wh(start))
+        proofs = [source, derive((), y), normalize(x), derive((), a),
+                  derive((), left), derive((), right), derive((), w),
+                  site(left), site(right), derive((), aux), weak(app(aux, ident)),
+                  head_path(start), head_path(plug(bb, w))]
+        subjects = [x, y, a, b, left, right, w]
+        terms("challenge", subjects)
+        terms("resolve", [*subjects, infer((), w), aux, aa, bb], *proofs)
+        print("\n".join(rows))
+        print('")               `ok127')
+        print("#print axioms ok127")
+
+    if mode == "three":
+        return short_proof()
+
     if mode == "historical":
         data = stages(0)
         m, v, r = close(CT, HT, data[0][0], data[1][2])
@@ -371,8 +422,60 @@ def emit_normal():
     last_field(syntax, c, a, h, b, c, NORMAL_LAST)
 
 
+def emit_three():
+    """Include the raw shape, the assignment bound and the upper-class test."""
+    print("import FrontierResearch.Pivotal")
+    print("import FrontierResearch.TwinStream")
+    print(OBSTRUCTION)
+    print("end FrontierResearch.Paired115")
+    print(FRESH + Q_RULES)
+    print(EDGE_CORE + "end FrontierResearch.Exact119")
+    print(THREE_RULES)
+    x, y, a, b, l, r, w, *_ = three()
+    goal = plug(b, a)
+    c, tail = split_pi(goal)
+    h, tail = split_pi(tail)
+    cy, tail = split_pi(tail)
+    domain, body = split_pi(tail)
+    op, k, lam = nodes[body]
+    assert c == cy and op == "app" and nodes[lam][:2] == ("lam", e)
+    kh, args = spine(k)
+    assert kh == node("var", 0)
+    f, xs = spine(nodes[lam][2])
+    assert f == a and len(xs) == 7 and xs[0] == node("var", 2)
+    assert nodes[a] == ("lam", c, node("var", 0))
+    u, sa = trail(xs[4])
+    v, sb = trail(xs[6])
+    assert (u, v) == (3, 4)
+    print("namespace FrontierResearch.Paired115")
+    print("open Tm Fast127")
+    syntax = Syntax()
+    subjects = list(map(syntax.name, (x, y, a, b, l, r, w)))
+    target = syntax.name(goal)
+    print(f"theorem sc127 : Scheme {syntax.name(c)} := {syntax.scheme(c)}")
+    print(f"theorem sh127 : Scheme {syntax.name(h)} := {syntax.scheme(h)}")
+    first = ",".join(map(syntax.name, (c, h, domain)))
+    tail = ",".join(map(syntax.name, (k, *xs[1:])))
+    stuck = "(.app "*len(args)+".var"+")"*len(args)
+    print(f"theorem excl127 : Shape {target} := ⟨{first},(),{tail},rfl,{stuck},"
+          f"sc127,sh127,{sa},{sb}⟩")
+    print("end FrontierResearch.Paired115")
+    print("open FrontierResearch FrontierResearch.Paired115 FrontierResearch.Fast127")
+    print(READ_ROWS)
+    positives("three")
+    print("universe u127")
+    print("set_option maxHeartbeats 5000000 in")
+    print("theorem three127 {S : Type u127} {P : Spec S} {o : S} (d : P.ax o o) (v : P.rule o o o) :")
+    print("    Three P o "+" ".join("(Collapse.paint o "+n+")" for n in subjects[-3:])+" :=")
+    print("  allTables "+" ".join(subjects)+" ok127 excl127 d v")
+    print("#check three127")
+    print("#print axioms three127")
+
+
 def emit(mode):
     print("import Lean")
+    if mode == "three":
+        return emit_three()
     if mode == "normal":
         return emit_normal()
     if mode == "edge":
@@ -1169,23 +1272,7 @@ theorem noEP117 : ¬ EP sys :=
 # §§118–119. The upper proof adapts the project Spines substitution proof.
 # The graph and the two classes are the actual Pivotal and Alternating ones.
 
-EDGE = r'''open FrontierResearch FrontierResearch.Check117 FrontierResearch.Paired115
-theorem closedNegative118 {u d : E} (yes : target u d)
-    (no : ∀ {x X : E}, Red d x → ¬ R sys [] x X) :
-    Q [] u G ∧ R sys [] u G ∧ R sys [] (Tm.app u ii) star ∧
-    D sys [] d star ∧ ¬ Root.Handles sys [] (Tm.app u ii) star := by
-  obtain ⟨g,v,k⟩ := expose yes
-  refine ⟨yes.1,g,v,k,?_⟩
-  intro h
-  obtain ⟨_,_,r,_,z⟩ := h yes.2
-  exact no r z
-
-set_option maxHeartbeats 2000000 in
-theorem noH118 : ∃ u : E, Q [] u G ∧ R sys [] u G ∧ R sys [] (Tm.app u ii) star ∧
-    D sys [] TARG118 star ∧ ¬ Root.Handles sys [] (Tm.app u ii) star :=
-  ⟨_, closedNegative118 (d := TARG118) ok118 (fun h => closedTen h)⟩
-#print axioms noH118
-namespace FrontierResearch.Exact119
+EDGE_CORE = r'''namespace FrontierResearch.Exact119
 open Tm Regular Root Spines Alternating Collapse Check117
 universe u
 variable {S : Type u} {P : Spec S} {o : S} {Γ Δ Ξ : List (Tm S)}
@@ -1597,7 +1684,26 @@ theorem opens (r : Diag P o) (h : high P ⟨[],m,G₀ o⟩)
 theorem erasePut (o : S) (t : E) : erase (paint o t) = t := by
   induction t <;> simp only [erase, paint, *] <;> rfl
 
-theorem restrict (h : Handles P [] (paint o t) (sort o)) :
+'''
+
+
+EDGE = r'''open FrontierResearch FrontierResearch.Check117 FrontierResearch.Paired115
+theorem closedNegative118 {u d : E} (yes : target u d)
+    (no : ∀ {x X : E}, Red d x → ¬ R sys [] x X) :
+    Q [] u G ∧ R sys [] u G ∧ R sys [] (Tm.app u ii) star ∧
+    D sys [] d star ∧ ¬ Root.Handles sys [] (Tm.app u ii) star := by
+  obtain ⟨g,v,k⟩ := expose yes
+  refine ⟨yes.1,g,v,k,?_⟩
+  intro h
+  obtain ⟨_,_,r,_,z⟩ := h yes.2
+  exact no r z
+
+set_option maxHeartbeats 2000000 in
+theorem noH118 : ∃ u : E, Q [] u G ∧ R sys [] u G ∧ R sys [] (Tm.app u ii) star ∧
+    D sys [] TARG118 star ∧ ¬ Root.Handles sys [] (Tm.app u ii) star :=
+  ⟨_, closedNegative118 (d := TARG118) ok118 (fun h => closedTen h)⟩
+#print axioms noH118
+''' + EDGE_CORE + r'''theorem restrict (h : Handles P [] (paint o t) (sort o)) :
     Handles sys [] t star := by
   intro k r
   obtain ⟨v,w,a,b,f⟩ := h (reduces o r)
@@ -2113,6 +2219,1034 @@ theorem normalClosed123 : ∃ t, NF t ∧ D sys [] t star ∧ ¬ Final sys [] t 
   ⟨_,normal123.2.1.2.2.1,normal123.2.2.1,normal123.2.2.2.1⟩
 #print axioms normalClosed123
 '''
+
+# §126. Keep the source variable generic until its image is known.
+# Only the exceptional tail may change after instantiation.
+
+FRESH = r'''namespace FrontierResearch.Generic126
+open Tm Regular
+universe u
+variable {S : Type u} {P : Spec S} {Γ Δ : List (Tm S)} {i j n k : Nat}
+  {A B X Y T U Z m m' a b f t : Tm S} {s e : S} {ρ : Nat → Nat}
+  {σ τ φ ψ : Nat → Tm S} {l : List (Tm S)}
+
+inductive View (P : Spec S) : List (Tm S) → Tm S → Tm S → Prop
+  | ax {Γ : List (Tm S)} {s t : S} : P.ax s t → View P Γ (sort s) (sort t)
+  | var {Γ : List (Tm S)} {i : Nat} {X : Tm S} : Lookup Γ i X → View P Γ (var i) X
+  | pi {Γ : List (Tm S)} {A B : Tm S} {s t u : S} :
+      View P Γ A (sort s) → View P (A::Γ) B (sort t) → P.rule s t u → View P Γ (pi A B) (sort u)
+  | lam {Γ : List (Tm S)} {A b B : Tm S} {s : S} :
+      View P (A::Γ) b B → View P Γ (pi A B) (sort s) → View P Γ (lam A b) (pi A B)
+  | app {Γ : List (Tm S)} {f a A B : Tm S} :
+      View P Γ f (pi A B) → View P Γ a A → View P Γ (app f a) (B.inst a)
+  | red {Γ : List (Tm S)} {m U T : Tm S} : View P Γ m U → Red U T → View P Γ m T
+
+def Map (Γ Δ : List (Tm S)) (ρ : Nat → Nat) :=
+  ∀ {i T}, Lookup Γ i T → Lookup Δ (ρ i) (T.ren ρ)
+
+theorem Map.up (g : Map Γ Δ ρ) : Map (A::Γ) (A.ren ρ::Δ) (under ρ) := by
+  have h (t : Tm S) : (t.ren Nat.succ).ren (under ρ) = (t.ren ρ).ren Nat.succ := by
+    rw [ren_ren, ren_ren]; rfl
+  intro i t d
+  cases d with
+  | zero => rw [h]; exact .zero
+  | succ u => rw [h]; exact .succ (g u)
+
+theorem View.rename (k : View P Γ m U) (s : Map Γ Δ ρ) : View P Δ (m.ren ρ) (U.ren ρ) := by
+  induction k generalizing ρ Δ with
+  | ax h => exact .ax h
+  | var d => exact .var (s d)
+  | pi _ _ r h j => exact .pi (h s) (j s.up) r
+  | lam _ _ h j => exact .lam (h s.up) (j s)
+  | app _ _ h j => rw [ren_inst]; exact .app (h s) (j s)
+  | red _ r h => exact .red (h s) (r.ren _)
+
+theorem view (k : R P Γ m U) : View P Γ m U := by
+  induction k with
+  | ax h => exact .ax h
+  | start => exact .var .zero
+  | wk _ _ h _ => exact h.rename (fun d => .succ d)
+  | prod _ _ r h j => exact .pi h j r
+  | abs _ _ h j => exact .lam h j
+  | app _ _ h j => exact .app h j
+  | reduce _ _ r h => exact .red h r
+  | conv g => cases g
+
+theorem unique (d : Lookup Γ i X) (f : Lookup Γ i Y) : X = Y := by
+  induction d generalizing Y with
+  | zero => cases f; rfl
+  | succ _ ih => cases f with | succ k => rw [ih k]
+
+inductive Cut : (Nat → Tm S) → Nat → Tm S → Nat → Tm S → Tm S → Prop
+  | stop {σ : Nat → Tm S} {i} {Y} : Cut σ i Y 0 (var i) Y
+  | next {σ : Nat → Tm S} {i} {Y} {n} {A B W} :
+      Cut (lift σ) (i+1) (Y.ren Nat.succ) n B W → Cut σ i Y (n+1) (pi A B) (pi (A.sub σ) W)
+
+theorem Cut.red (w : Cut σ i Y n T U) (r : Red (σ i) Y) : Red (T.sub σ) U := by
+  induction w with
+  | stop => exact r
+  | next _ ih => exact .pi .refl (ih (r.ren _))
+
+theorem atVar (p : Red (var i) t) : t = var i := by
+  suffices ∀ {m t : Tm S}, Red m t → var i = m → t = var i from this p rfl
+  intro m t h
+  induction h <;> intro u
+  case refl => exact u.symm
+  case trans x y => exact y (x u).symm
+  all_goals cases u
+
+theorem Cut.down (w : Cut σ i Y n T U) (r : Red T Z) :
+    ∃ W, Cut σ i Y n Z W ∧ Red U W := by
+  induction w generalizing Z with
+  | stop => cases atVar r; exact ⟨_,.stop,.refl⟩
+  | @next σ i Y n A B W _ ih =>
+    obtain ⟨_,_,rfl,p,q⟩ := r.pi_inv
+    obtain ⟨_,c,e⟩ := ih q
+    exact ⟨_,.next c,.pi (p.sub σ) e⟩
+
+theorem Cut.subs (w : Cut σ i Y n T U) (p : τ i = var j)
+    (d : ∀ k, (τ k).sub φ = (σ k).sub ψ) :
+    Cut φ j (Y.sub ψ) n (T.sub τ) (U.sub ψ) := by
+  induction w generalizing φ ψ τ j with
+  | stop => simp only [sub,p]; exact .stop
+  | @next σ i Y n A B W _ ih =>
+    have eq : (A.sub σ).sub ψ = (A.sub τ).sub φ := by
+      rw [sub_sub,sub_sub,funext d]
+    have g := ih (τ := lift τ) (φ := lift φ) (ψ := lift ψ) (j := j+1)
+      (by simp only [lift,p]; rfl) (by
+        intro k; cases k with
+        | zero => rfl
+        | succ l => simp only [lift,sub_ren_succ,d])
+    rw [sub_ren_succ] at g
+    simp only [sub,eq]
+    exact .next g
+
+theorem Cut.pop (w : Cut (lift σ) (i+1) (Y.ren Nat.succ) n B U) (a : Tm S) :
+    Cut σ i Y n (B.inst a) (U.inst (a.sub σ)) := by
+  have h := w.subs (τ := single a) (φ := σ) (ψ := single (a.sub σ)) (j := i) rfl (by
+    intro k; cases k with
+    | zero => rfl
+    | succ l => exact (inst_ren_succ _ _).symm)
+  rw [← Tm.inst,inst_ren_succ] at h
+  exact h
+
+def many (m : Tm S) : List (Tm S) → Tm S
+  | [] => m
+  | a::xs => many (app m a) xs
+
+theorem manyRed (p : Red m t) (args : List (Tm S)) : Red (many m args) (many t args) := by
+  induction args generalizing m t with
+  | nil => exact p
+  | cons _ _ ih => exact ih (.app p .refl)
+
+def Returns (j n : Nat) (m : Tm S) : Prop :=
+  ∀ (τ : Nat → Tm S) (args : List (Tm S)), args.length = n → Red (many (m.sub τ) args) (τ j)
+
+theorem Returns.start (j : Nat) : Returns j 0 (var j : Tm S) := by
+  intro τ args eq
+  cases args with
+  | nil => exact .refl
+  | cons => cases eq
+
+theorem Returns.app (h : Returns j (n+1) f) : Returns j n (Tm.app f a) :=
+  fun τ xs d => h τ (a.sub τ :: xs) (by simp [d])
+
+theorem Returns.lam (h : Returns (j+1) n b) : Returns j (n+1) (Tm.lam A b) := by
+  intro τ args d
+  cases args with
+  | nil => cases d
+  | cons v l =>
+    have p : l.length = n := Nat.succ.inj d
+    have q := h (fun i => (lift τ i).inst v) l p
+    rw [show (lift τ (j+1)).inst v = τ j from inst_ren_succ _ _] at q
+    change Red (many (Tm.app (Tm.lam (A.sub τ) (b.sub (lift τ))) v) l) (τ j)
+    refine .trans (manyRed .beta _) ?_
+    rw [inst,sub_sub]
+    exact q
+
+theorem Returns.zero (h : Returns j 0 b) : Red b (var j) := by
+  have w := h Tm.var [] rfl
+  rwa [sub_id] at w
+
+structure Supply (P : Spec S) (e : S) (Γ Δ : List (Tm S)) (σ : Nat → Tm S)
+    (i j : Nat) (Y : Tm S) : Prop where
+  valid : Valid P .only Δ
+  decl : Lookup Γ i (sort e)
+  sortY : R P Δ Y (sort e)
+  chosen : R P Δ (σ j) Y
+  reduce : Red (σ i) Y
+  other : ∀ {l A}, Lookup Γ l A → R P Δ (σ l) (A.sub σ) ∨ l = j ∧ A = var i
+
+theorem Supply.up (h : Supply P e Γ Δ σ i j Y) (a : R P Δ (A.sub σ) (sort s)) :
+    Supply P e (A::Γ) (A.sub σ::Δ) (lift σ) (i+1) (j+1) (Y.ren Nat.succ) where
+  valid := h.valid.extend a
+  decl := .succ h.decl
+  sortY := .wk h.sortY a
+  chosen := .wk h.chosen a
+  reduce := h.reduce.ren _
+  other := by
+    intro l W u
+    cases u with
+    | zero => rw [sub_ren_succ]; exact .inl (.start a)
+    | succ v =>
+      rcases h.other v with z|⟨rfl,rfl⟩
+      · rw [sub_ren_succ]; exact .inl (.wk z a)
+      · exact .inr ⟨rfl,rfl⟩
+
+def Ans (P : Spec S) (Δ : List (Tm S)) (σ : Nat → Tm S)
+    (i j : Nat) (Y m T : Tm S) : Prop :=
+  R P Δ (m.sub σ) (T.sub σ) ∨
+    ∃ n W, Cut σ i Y n T W ∧ Returns j n m ∧ R P Δ (m.sub σ) W
+
+theorem Ans.sorting (h : Ans P Δ σ i j Y m (sort s)) : R P Δ (m.sub σ) (sort s) := by
+  rcases h with g|⟨_,_,k,_⟩
+  · exact g
+  · cases k
+
+theorem Ans.weak (h : Ans P Δ σ i j Y m T) (p : Red (σ i) Y) :
+    ∃ W, R P Δ (m.sub σ) W ∧ Red (T.sub σ) W := by
+  rcases h with g|⟨_,_,k,_,a⟩
+  · exact ⟨_,g,.refl⟩
+  · exact ⟨_,a,k.red p⟩
+
+def Both (P : Spec S) (Δ : List (Tm S)) (σ : Nat → Tm S)
+    (i j : Nat) (Y m T : Tm S) : Prop :=
+  Ans P Δ σ i j Y m T ∧ ∀ {n W}, Cut σ i Y n m W → R P Δ W (T.sub σ)
+
+theorem pass (supply : Supply P e Γ Δ σ i j Y) (g : View P Γ m T) :
+    Both P Δ σ i j Y m T := by
+  induction g generalizing Δ σ i j Y with
+  | ax h =>
+    exact ⟨.inl (supply.valid.sorts h),by intro _ _ r; cases r⟩
+  | var l =>
+    constructor
+    · rcases supply.other l with v|⟨rfl,rfl⟩
+      · exact .inl v
+      · exact .inr ⟨0,Y,.stop,Returns.start _,supply.chosen⟩
+    · intro n W r
+      cases r with
+      | stop =>
+        rw [unique l supply.decl]
+        exact supply.sortY
+  | red _ d ih =>
+    obtain ⟨q,r⟩ := ih supply
+    refine ⟨?_,fun c => .reduce rfl (r c) (d.sub _)⟩
+    rcases q with v|⟨n,W,h,p,g⟩
+    · exact .inl (.reduce rfl v (d.sub _))
+    · obtain ⟨Z,u,w⟩ := h.down d
+      exact .inr ⟨n,Z,u,p,.reduce rfl g w⟩
+  | pi _ _ rule ih jh =>
+    have v := (ih supply).1.sorting
+    obtain ⟨q,r⟩ := jh (supply.up v)
+    refine ⟨.inl (.prod v q.sorting rule),?_⟩
+    intro n W h
+    cases h with
+    | next u => exact .prod v (r u) rule
+  | lam _ _ ih jh =>
+    obtain ⟨q,r⟩ := jh supply
+    obtain ⟨_,a⟩ := domain q.sorting
+    refine ⟨?_,by intro _ _ u; cases u⟩
+    rcases (ih (supply.up a)).1 with v|⟨n,W,h,p,g⟩
+    · exact .inl (.abs v q.sorting)
+    · exact .inr ⟨n+1,_,.next h,p.lam,.abs g (r (.next h))⟩
+  | @app _ f a A B _ _ ih jh =>
+    obtain ⟨W,v,w⟩ := (jh supply).1.weak supply.reduce
+    refine ⟨?_,by intro _ _ u; cases u⟩
+    rcases (ih supply).1 with z|⟨n,Z,h,p,g⟩
+    · left
+      rw [sub_inst]
+      exact .app (.reduce rfl z (.pi w .refl)) v
+    · cases h with
+      | next u =>
+        exact .inr ⟨_,_,u.pop a,p.app,.app (.reduce rfl g (.pi w .refl)) v⟩
+
+def feed (X a : Tm S) : Nat → Tm S
+  | 0 => a
+  | 1 => X
+  | i+2 => var i
+
+theorem hit (x : R P Γ X (sort e)) (y : R P Γ Y (sort e))
+    (r : Red X Y) (v : R P Γ a Y) :
+    Supply P e (var 0 :: sort e :: Γ) Γ (feed X a) 1 0 Y where
+  valid := valid x
+  decl := .succ .zero
+  sortY := y
+  chosen := v
+  reduce := r
+  other := by
+    intro l Z g
+    cases g with
+    | zero => exact .inr ⟨rfl,rfl⟩
+    | succ u =>
+      left
+      cases u with
+      | zero => exact x
+      | succ l =>
+        rw [sub_ren, sub_ren]
+        change R _ _ _ (Tm.sub var _)
+        rw [sub_id]
+        exact (valid x).vars l
+
+theorem exactAtFresh (x : R P Γ X (sort e)) (y : R P Γ Y (sort e))
+    (r : Red X Y) (v : R P Γ a Y)
+    (d : R P (var 0 :: sort e :: Γ) t (var 1)) (z : ¬ Red t (var 0)) :
+    R P Γ (t.sub (feed X a)) X := by
+  rcases (pass (hit x y r v) (view d)).1 with w|⟨n,W,h,p,_⟩
+  · exact w
+  · cases h with
+    | stop => exact (z p.zero).elim
+#print axioms exactAtFresh
+
+end FrontierResearch.Generic126
+'''
+
+# §127. The application of a closed identity to a marked variable
+# still forces the projected type, also before contracting.
+
+THREE_RULES = r'''namespace FrontierResearch.Fast127
+open Tm Regular Root Spines Alternating Collapse Check117 Paired115 Exact119
+universe u
+variable {S : Type u} {P : Spec S} {o : S} {Γ Δ Ξ : List (Tm S)}
+  {m M T A B X Y Z a b c d t f l r w p q k C H : Tm S} {s : S}
+  {args : List (Tm S)} {ρ : Nat → Nat} {σ τ : Nat → Tm S} {i j : Nat}
+theorem snoc (g : Get X args (pi A B)) (z : Red a b) (h : Red (B.inst b) T) :
+    Get X (args ++ [a]) T := by
+  generalize e : pi A B = U at g
+  induction g with
+  | nil v =>
+    cases e
+    exact .cons v (.nil ((arg B z).trans h))
+  | cons v _ ih =>
+    exact .cons v (ih e)
+
+def Reach (P : Spec S) (Γ : List (Tm S)) (t : Tm S) (args : List (Tm S)) :=
+  Stuck t ∧ ∀ {u T}, Red t u → R P Γ u T → ∃ X, Scheme X ∧ Get X args T
+
+theorem Reach.step (k : Reach P Γ t args) (a : Tm S) :
+    Reach P Γ (app t a) (args ++ [a]) := by
+  constructor
+  · intro A b r
+    obtain ⟨_,_,p,_,h|⟨_,_,rfl,_⟩⟩ := fromApp r
+    · cases h
+    · exact k.1 p
+  intro m T e v
+  obtain ⟨_,_,p,q,rfl|⟨_,_,rfl,_⟩⟩ := fromApp e
+  · obtain ⟨_,_,d,_,g⟩ := Pair.appInv v
+    obtain ⟨_,s,j⟩ := k.2 p d
+    exact ⟨_,s,snoc j q g⟩
+  · exact (k.1 p).elim
+
+theorem headCases (v : Red (app (lam C (var 0)) (var i)) m) :
+    m = var i ∨ ∃ D, Red C D ∧ m = app (lam D (var 0)) (var i) := by
+  obtain ⟨_,_,u,q,r⟩ := fromApp v
+  obtain ⟨_,_,rfl,g,k⟩ := fromLam u
+  cases Generic126.atVar q
+  cases Generic126.atVar k
+  rcases r with h|⟨_,_,h,w⟩
+  · exact .inr ⟨_,g,h⟩
+  · cases h
+    exact .inl (Generic126.atVar (i := i) w)
+
+theorem startRun (k : ok Γ i) (c : Scheme C) :
+    Reach P Γ (app (lam C (var 0)) (var i)) [] := by
+  constructor
+  · intro A b r
+    rcases headCases r with e|⟨_,_,e⟩ <;> cases e
+  intro m T t d
+  rcases headCases t with rfl|⟨D,p,rfl⟩
+  · obtain ⟨_,_,w,s,v⟩ := k
+    exact ⟨_,s,.nil (v.trans (Pair.varInv d w))⟩
+  obtain ⟨_,_,h,_,q⟩ := Pair.appInv d
+  obtain ⟨_,_,u,j,_⟩ := Repair.generation h
+  obtain ⟨_,_,v,_,z⟩ := u.pi_inv
+  cases v
+  have o := ((Pair.varInv j .zero).trans z).sub (single (var i))
+  rw [← inst,inst_ren_succ] at o
+  exact ⟨_,c,.nil (p.trans (o.trans q))⟩
+
+def NoType (P : Spec S) (t : Tm S) : Prop := ∀ {Γ u T}, Red t u → ¬ R P Γ u T
+
+inductive SpineVar : Tm S → Prop
+  | var {i : Nat} : SpineVar (var i)
+  | app {f a : Tm S} : SpineVar f → SpineVar (app f a)
+
+theorem SpineVar.stuck (h : SpineVar f) : Stuck f := by
+  induction h with
+  | var =>
+    intro _ _ v
+    cases Generic126.atVar v
+  | app _ ih =>
+    intro _ _ v
+    obtain ⟨_,_,d,_,q|⟨_,_,rfl,_⟩⟩ := fromApp v
+    · cases q
+    · exact ih d
+
+def Shape (m : Tm S) := ∃ C H A o k a b c d x y,
+  m = pi C (pi H (pi C (pi A (app k (lam (sort o)
+    (sixA (app (lam C (var 0)) (var 2)) a b c d x y)))))) ∧ SpineVar k ∧
+  Scheme C ∧ Scheme H ∧ Trail 3 d ∧ Trail 4 y
+
+theorem failure (w : Shape m) : NoType P m := by
+  obtain ⟨C,H,A,o,k0,a,b,c,d,x,y,rfl,sk,sc,sh,sd,sy⟩ := w
+  intro Γ n T q h
+  obtain ⟨D,_,rfl,f,u⟩ := q.pi_inv
+  obtain ⟨L,_,rfl,g,u⟩ := u.pi_inv
+  obtain ⟨V,_,rfl,z,u⟩ := u.pi_inv
+  obtain ⟨K,_,rfl,_,u⟩ := u.pi_inv
+  obtain ⟨_,_,k1,rho1,k2⟩ := fromApp u
+  rcases k2 with rfl | ⟨_,_,rfl,_⟩
+  case inr => exact sk.stuck k1
+  obtain ⟨_,_,rfl,s,rho2⟩ := fromLam rho1
+  cases s.fromSort
+  obtain ⟨_,p⟩ := codomain h
+  obtain ⟨_,p⟩ := codomain p
+  obtain ⟨_,p⟩ := codomain p
+  obtain ⟨_,p⟩ := codomain p
+  obtain ⟨_,_,_,l,_⟩ := Pair.appInv p
+  obtain ⟨_,_,_,t,r⟩ := Repair.generation l
+  obtain ⟨_,e⟩ := codomain r
+  have i : ok (D::Γ) 0 := ⟨_,_,.zero,sc.ren _,f.ren _⟩
+  have j : ok (L::D::Γ) 0 := ⟨_,_,.zero,sh.ren _,g.ren _⟩
+  have k : ok (V::L::D::Γ) 0 := ⟨_,_,.zero,sc.ren _,z.ren _⟩
+  have a₀ := startRun (P:=P) ((k.wk K).wk (sort o)) sc
+  obtain ⟨_,s,g⟩ := ((((((a₀.step a).step b).step c).step d).step x).step y).2 rho2 t
+  have v := passSix s ⟨3,((j.wk V).wk K).wk (sort o),sd⟩
+    ⟨4,(((i.wk L).wk V).wk K).wk (sort o),sy⟩ g
+  exact (evades works (relax e)).no v
+
+'''
+
+# The two selectors and the application with a fresh head.
+THREE_RULES += r'''def Closed (m : Tm S) := ∀ σ, m.sub σ = m
+
+theorem Closed.fixed (h : Closed m) (ρ : Nat → Nat) : m.ren ρ = m := by
+  rw [ren_as_sub]
+  exact h _
+
+theorem raised (h : ∀ {i T}, Lookup Γ i T → σ i = var i) :
+    ∀ {i T}, Lookup (A::Γ) i T → lift σ i = var i := by
+  intro i T z
+  cases z with
+  | zero => rfl
+  | succ p =>
+    simp only [Tm.lift,h p]
+    rfl
+
+theorem closed' (d : Generic126.View P Γ m T) (h : ∀ {i t}, Lookup Γ i t → σ i = var i) :
+    m.sub σ = m := by
+  induction d generalizing σ with
+  | ax => rfl
+  | var l => exact h l
+  | app _ _ u v => simp only [sub,u h,v h]
+  | pi _ _ _ u v => simp only [sub,u h,v (raised h)]
+  | lam _ _ u v => simp only [sub,(pi.inj (v h)).1,u (raised h)]
+  | red _ _ u => exact u h
+
+theorem closed (d : R P [] t T) : Closed t :=
+  fun _ => closed' (Generic126.view d) (by intro _ _ h; cases h)
+
+theorem into (h : R P [] t T) (v : Valid P .only Γ) : R P Γ t T := by
+  have g := transport h (σ:=var) (Δ:=Γ) ⟨v,by intro _ _ l; cases l⟩
+  rwa [sub_id,sub_id] at g
+
+def arr (A B : Tm S) := pi A (B.ren Nat.succ)
+def one (o : S) (m : Tm S) := arr (sort o) m
+def twoD (o : S) (m : Tm S) := arr (one o m) (sort o)
+def base (o : S) : Tm S := pi (sort o) (pi (var 0) (pi (pi (var 1) (sort o)) (sort o)))
+def pred (o : S) : Tm S := pi (base o) (sort o)
+def decl (o : S) (r : Tm S) := pi (pred o) (app (var 0) (r.ren Nat.succ))
+def wrap (o : S) (t : Tm S) :=
+  lam (sort o) (lam (var 0) (lam (pi (var 1) (sort o)) (app (var 0) (t.ren Nat.succ))))
+def query (p : Tm S) := app (app ((p.ren Nat.succ).ren Nat.succ) (var 1)) (var 0)
+def site (l w : Tm S) := app (app (var 0) l) w
+def ask (o : S) (l w : Tm S) := app (site l w) (sort o)
+def inner (o : S) (l w : Tm S) := lam (sort o) ((ask o l w).ren Nat.succ)
+def body (o : S) (l r w : Tm S) := app (site r w) (inner o l w)
+def whole (o : S) (l r w t : Tm S) := pi (decl o (wrap o t)) (body o l r w)
+def closeG (o : S) (l r w : Tm S) := lam (I₀ o) (whole o l r w (query (var 0)))
+def use3 (p X a E : Tm S) := app (app (app p X) a) (lam X E)
+def need (X a E : Tm S) := (use3 (var 0) X a E).ren Nat.succ
+
+def Neutral (P : Spec S) (o : S) (l w X a E : Tm S) : Prop :=
+  R P [decl o (var 0),base o] (site l w) (need X a E)
+
+theorem lifting (σ : Nat → Tm S) :
+    (fun k => (lift σ k).ren (under Nat.succ)) = lift (fun k => (σ k).ren Nat.succ) := by
+  funext k
+  cases k with
+  | zero => rfl
+  | succ k => simp only [lift,ren_ren]; rfl
+
+theorem arrSub (A t : Tm S) (σ : Nat → Tm S) :
+    (arr A t).sub σ = arr (A.sub σ) (t.sub σ) := by
+  simp only [arr, sub, sub_ren_succ]
+
+theorem arrRen (A t : Tm S) (ρ : Nat → Nat) :
+    (arr A t).ren ρ = arr (A.ren ρ) (t.ren ρ) := by
+  simp only [arr,ren,ren_ren]
+  rfl
+
+theorem arrR (d : Diag P o) (k : R P Γ A (sort o)) (n : R P Γ B (sort o)) :
+    R P Γ (arr A B) (sort o) := .prod k (.wk n k) d.ru
+
+theorem appR (d : R P Γ f (arr A B)) (k : R P Γ a A) : R P Γ (app f a) B := by
+  have t := Has.app d k
+  rwa [inst_ren_succ] at t
+
+theorem formBase (d : Diag P o) (v : Valid P .only Γ) : R P Γ (base o) (sort o) := by
+  have s := v.sorts d.ax
+  have t := (v.extend s).extend (.start s)
+  have z := t.sorts d.ax
+  have y := arrR d (.wk (.start s) (.start s)) z
+  exact .prod s (.prod (.start s) (arrR d y z) d.ru) d.ru
+
+theorem wrapR (d : Diag P o) (v : Valid P .only Γ)
+    (y : R P (var 0::sort o::Γ) t (var 1)) : R P Γ (wrap o t) (base o) := by
+  have b := formBase d v
+  have ⟨_,_,_,u,g⟩ := Pair.form b
+  obtain ⟨_,_,_,p,_⟩ := Pair.form u
+  obtain ⟨_,w⟩ := domain p
+  exact .abs (.abs (.abs (.app (.start w) (.wk y w)) p) u) b
+
+theorem declR (d : Diag P o) (h : R P Γ r (base o)) :
+    R P Γ (decl o r) (sort o) := by
+  have v := valid h
+  have t : R P Γ (pred o) (sort o) := arrR d (formBase d v) (v.sorts d.ax)
+  exact .prod t (.app (.start t) (.wk h t)) d.ru
+
+theorem useRed (o : S) (t X a b : Tm S) : Red (use3 (wrap o t) X a b)
+    (b.inst (t.sub (Generic126.feed X a))) := by
+  let r := (t.sub (lift (single X))).inst a
+  have w : r = t.sub (Generic126.feed X a) := by
+    unfold r inst
+    rw [sub_sub]
+    have eq : (fun i => (lift (single X) i).sub (single a)) = Generic126.feed X a := by
+      funext i
+      cases i with
+      | zero => rfl
+      | succ i =>
+        rw [← inst,lift,inst_ren_succ]
+        cases i <;> rfl
+    rw [eq]
+  rw [← w]
+  unfold use3 wrap
+  refine .trans (.app (.app .beta .refl) .refl) ?_
+  simp only [inst,sub,lift,sub_ren_succ]
+  refine .trans (.app .beta .refl) ?_
+  simp only [inst,sub,lift,sub_ren_succ]
+  refine .trans .beta ?_
+  simp only [inst,sub,single]
+  rw [← Tm.inst,inst_ren_succ]
+  exact .beta
+
+theorem specialize (u : Neutral P o l w X a b) (d : Diag P o)
+    (cl : Closed l) (cw : Closed w) (cx : Closed X) (ca : Closed a)
+    (x : R P [] X (sort o)) (e : R P [X] b (sort o)) (z : R P Γ (wrap o t) (base o)) :
+    R P (decl o (wrap o t)::Γ) (site l w)
+      ((b.inst (t.sub (Generic126.feed X a))).ren Nat.succ) := by
+  have j := declR d z
+  let σ := single (wrap o t)
+  have μ : MapTo P .only [base o] Γ σ := by
+    refine ⟨valid z,?_⟩
+    intro i T h
+    cases h with
+    | zero => exact z
+    | succ s => cases s
+  have j' : R P Γ ((decl o (var 0)).sub σ) (sort o) := j
+  have k := transport u (extend μ j')
+  have v : R P [] (lam X b) (pi X (sort o)) := .abs e (.prod x ((valid e).sorts d.ax) d.ru)
+  have c := closed v
+  have q : (need X a b).sub (lift σ) = (use3 (wrap o t) X a b).ren Nat.succ := by
+    unfold need
+    rw [sub_ren_succ]
+    unfold use3
+    simp only [show (app (app (app (var 0) X) a) (lam X b)).sub σ =
+      app (app (app (σ 0) (X.sub σ)) (a.sub σ)) ((lam X b).sub σ) from rfl,c σ,cx σ,ca σ]
+    rfl
+  rw [q,show (site l w).sub (lift σ) = site l w from by
+        simp only [site,sub,lift,cl (lift σ),cw (lift σ)]] at k
+  exact .reduce rfl k ((useRed o t X a b).ren _)
+
+structure Data (P : Spec S) (o : S) (X Y a b l r w : Tm S) : Prop where
+  xs : R P [] X (sort o)
+  ys : R P [] Y (sort o)
+  xy : Red X Y
+  ac : R P [] a Y
+  bs : R P [X] b (sort o)
+  cl : Closed l
+  cr : Closed r
+  cw : Closed w
+  left : Neutral P o l w X a (one o b)
+  right : Neutral P o r w X a (twoD o b)
+
+theorem fed (b0 : R P [X] b (sort o)) (a0 : R P Γ a X) :
+    R P Γ (b.inst a) (sort o) := by
+  refine transport b0 (σ:=single a) (Δ:=Γ) ⟨valid a0,?_⟩
+  intro i T h
+  cases h with
+  | zero => rw [← inst,inst_ren_succ]; exact a0
+  | succ s => cases s
+
+theorem Data.combine (d : Diag P o) (h : Data P o X Y a b l r w)
+    (z : R P Γ (wrap o t) (base o))
+    (v : R P Γ (t.sub (Generic126.feed X a)) X) :
+    R P Γ (whole o l r w t) (sort o) := by
+  let root := t.sub (Generic126.feed X a)
+  let Z := b.inst root
+  let F := decl o (wrap o t)
+  have u := declR d z
+  have star0 := (valid h.bs).sorts d.ax
+  have p : R P [X] (one o b) (sort o) := arrR d star0 h.bs
+  have q : R P [X] (twoD o b) (sort o) := arrR d p star0
+  have ha := specialize h.left d h.cl h.cw (closed h.xs) (closed h.ac) h.xs p z
+  have hb := specialize h.right d h.cr h.cw (closed h.xs) (closed h.ac) h.xs q z
+  simp only [inst,one,twoD,arrSub,arrRen] at ha hb
+  have y : R P (F::Γ) (sort o) (sort o) := (valid ha).sorts d.ax
+  have k : R P (F::Γ) (ask o l w) (Z.ren Nat.succ) := appR ha y
+  have typ : R P (F::Γ) (one o (Z.ren Nat.succ)) (sort o) := arrR d y (.wk (fed h.bs v) u)
+  have intro0 : R P (F::Γ) (inner o l w) (one o (Z.ren Nat.succ)) := .abs (.wk k y) typ
+  exact .prod u (appR hb intro0) d.ru
+
+theorem Data.before (d : Diag P o) (h : Data P o X Y a b l r w)
+    (tp : R P Γ p (I₀ o)) : R P Γ (whole o l r w (query p)) (sort o) := by
+  have v := valid tp
+  have s := v.sorts d.ax
+  have f := Has.start s
+  have y : R P (_::_::Γ) (query p) (var 1) := .app (.app (.wk (.wk tp s) f) (.wk f f)) (.start f)
+  apply h.combine d (wrapR d v y)
+  let F := Generic126.feed X a
+  have spin : (query p).sub F = app (app p X) a := by
+    simp only [query,sub,sub_ren]
+    change app (app (p.sub Tm.var) X) a = _
+    rw [sub_id]
+  rw [spin]
+  have op : R P Γ (app p X) (arr X X) := .app tp (into h.xs v)
+  exact appR (.reduce rfl op (.pi h.xy .refl)) (into h.ac v)
+
+'''
+
+# A lower input cannot act as the identity on fresh variables.
+THREE_RULES += r'''theorem queryAt (p X a : Tm S) :
+    (query p).sub (Generic126.feed X a) = app (app p X) a := by
+  simp only [query,sub,sub_ren]
+  change app (app (p.sub Tm.var) X) a = _
+  rw [sub_id]
+
+theorem extras (v : Valid P .only Γ) : Future P [] Γ id where
+  valid := v
+  ordinary := by
+    intro m T h
+    have t : Valid P .ordinary Γ :=
+      ⟨fun y => Subject.sound (v.sorts y),fun y => Subject.sound (v.vars y)⟩
+    have g := transport h (σ:=var) (Δ:=Γ) ⟨t,by intro _ _ u; cases u⟩
+    rw [renId,renId]
+    rwa [sub_id,sub_id] at g
+  only := by intro m T h; rw [renId,renId]; exact into h v
+
+theorem enter (v : Valid P .only Γ) (h : high P ⟨[],m,T⟩) : high P ⟨Γ,m,T⟩ := by
+  have f := extras v
+  obtain ⟨k,⟨s,d⟩,b⟩ := h
+  have z := f.ordinary k
+  have w := f.ordinary d
+  have q := b.move f
+  simp only [renId] at z w q
+  exact ⟨z,⟨_,w⟩,q⟩
+
+def Barrier (P : Spec S) (o : S) : Prop :=
+  ∀ {Γ p}, Valid P .only Γ → Safe P (usePool (high P)) Γ p (I₀ o) → ¬Red (query p) (var 0)
+
+theorem blocksCopy (d : Diag P o) {m u : E}
+    (f : Q [] m G) (g : Red (app m ii) u) (z : Shape u) : Barrier P o := by
+  intro Γ p v h y
+  have hm := upper d f gy
+  have hi := upper d identQ iy
+  let n := paint o m
+  have hp := into (gt d) v
+  have pr : D P Γ (pi (G₀ o) ((G₀ o).ren Nat.succ)) (sort o) :=
+    .prod (Subject.sound hp) (.wk (Subject.sound hp) (Subject.sound hp)) d.ru
+  have q : Spine P (usePool (high P)) Γ (I₀ o) [G₀ o,n,i₀ o] (sort o) := by
+    refine .cons (.red .refl) (Subject.sound (into (it d) v)) (Subject.sound hp)
+       (enter v (included P (ge d))) ?_
+    refine .cons (.red .refl) pr (enter v hm).1 (enter v hm) ?_
+    change Spine P _ Γ (((G₀ o).ren Nat.succ).inst n) _ _
+    rw [inst_ren_succ]
+    exact .cons (.red .refl) (Subject.sound hp) (enter v hi).1 (enter v hi) (.nil (.red .refl))
+  have x := y.sub (Generic126.feed (G₀ o) n)
+  rw [queryAt] at x
+  have k : Red (feed p [G₀ o,n,i₀ o]) (paint o u) := .trans (.app x .refl) (reduces o g)
+  obtain ⟨_,_,r,_,proof⟩ := h.here v q k
+  have s := reduces () r
+  change Red (erase (paint o u)) _ at s
+  rw [erasePut] at s
+  exact failure z s (typing proof)
+
+theorem highVar (g : R P Γ (var i) T) (d : R P Γ T (sort s)) :
+    high P ⟨Γ,var i,T⟩ :=
+  included P (close P ⟨Subject.sound g,⟨_,Subject.sound d⟩,varSafe g⟩)
+
+theorem twoFresh (d : Diag P o) (v : Valid P .only Γ)
+    (h : Safe P (usePool (high P)) Γ p (I₀ o)) :
+    Handles P (var 0::sort o::Γ) (query p) (var 1) := by
+  have s := v.sorts d.ax
+  have a := Has.start s
+  have f : Future P Γ (sort o::Γ) Nat.succ :=
+    ⟨v.extend s,fun z => .wk z (Subject.sound s),fun z => .wk z s⟩
+  have w : Future P (sort o::Γ) (var 0::sort o::Γ) Nat.succ :=
+    ⟨f.valid.extend a,fun z => .wk z (Subject.sound a),fun z => .wk z a⟩
+  have x := Has.wk a a
+  have y := Has.start a
+  have j := highVar x (w.valid.sorts d.ax)
+  have k := highVar y x
+  have r : R P _ (pi (var 1) (var 2)) (sort o) := arrR d x x
+  have z := (h.move f).move w
+  intro b e
+  exact z.here w.valid (args:=[var 1,var 0]) (U := var 1) (.cons (.red .refl)
+    (Subject.sound (into (it d) w.valid)) (Subject.sound x) j
+    (.cons (.red .refl) (Subject.sound r) (Subject.sound y) k (.nil (.red .refl)))) e
+
+'''
+
+# Account for every reduction of the request, including under binders.
+THREE_RULES += r'''theorem pull (r : Red (b.ren ρ) m) : ∃ y, Red b y ∧ m = y.ren ρ := by
+  refine r.preserve (Q := fun x => ∃ y, Red b y ∧ x = y.ren ρ) ?_ ⟨_,.refl,rfl⟩
+  rintro _ _ ⟨y,q,rfl⟩ p
+  obtain ⟨_,k,d⟩ := Subject.pull y _ p
+  exact ⟨_,q.trans k.red,d⟩
+
+theorem rigRen (v : Rigid m) (ρ : Nat → Nat) : Rigid (m.ren ρ) := by
+  intro _ r
+  obtain ⟨_,p,rfl⟩ := pull r
+  rw [v p]
+
+theorem rigSort (o : S) : Rigid (sort o) := fun q => q.fromSort
+
+theorem rigProd (a : Rigid A) (b : Rigid B) : Rigid (pi A B) := by
+  intro _ q
+  obtain ⟨_,_,rfl,r,t⟩ := q.pi_inv
+  rw [a r,b t]
+
+theorem rigLam (a : Rigid A) (b : Rigid B) : Rigid (lam A B) := by
+  intro _ q
+  obtain ⟨_,_,rfl,r,t⟩ := fromLam q
+  rw [a r,b t]
+
+def Fixed (m : Tm S) : Prop := Rigid m ∧ Stuck m
+
+theorem fv (i : Nat) : Fixed (var i : Tm S) :=
+  ⟨Rigid.var,fun k => by cases Rigid.var k⟩
+
+theorem Fixed.arg (m : Fixed f) (n : Rigid a) : Fixed (app f a) := by
+  have v : Rigid (app f a) := by
+    intro _ u
+    obtain ⟨_,_,h,k,q|⟨_,_,rfl,_⟩⟩ := fromApp u
+    · rw [q,m.1 h,n k]
+    · exact (m.2 h).elim
+  exact ⟨v,fun k => by cases v k⟩
+
+theorem rigBody (o : S) (cl : Rigid l) (cr : Rigid r) (cw : Rigid w) : Rigid (body o l r w) := by
+  have b := (((fv 0).arg cl).arg cw).arg (rigSort o)
+  intro z v
+  exact ((((fv 0).arg cr).arg cw).arg (rigLam (rigSort o) (rigRen b.1 Nat.succ))).1 v
+
+theorem rigPred (o : S) : Rigid (pred o) :=
+  rigProd (rigProd (rigSort o) (rigProd Rigid.var (rigProd
+    (rigProd Rigid.var (rigSort o)) (rigSort o)))) (rigSort o)
+
+theorem wholeInv (d : Rigid (body o l r w)) (u : Red (whole o l r w t) m) :
+    ∃ b, Red t b ∧ m = whole o l r w b := by
+  obtain ⟨_,_,rfl,q,k⟩ := u.pi_inv
+  rw [d k]
+  obtain ⟨_,_,rfl,v,n⟩ := q.pi_inv
+  rw [rigPred o v]
+  obtain ⟨_,rfl,z₁⟩ := appvar n
+  obtain ⟨_,g₁,rfl⟩ := pull z₁
+  obtain ⟨_,_,rfl,v₁,w₁⟩ := fromLam g₁
+  obtain ⟨_,_,rfl,v₂,w₂⟩ := fromLam w₁
+  obtain ⟨_,_,rfl,v₃,w₃⟩ := fromLam w₂
+  rw [v₁.fromSort,Rigid.var v₂,rigProd Rigid.var (rigSort o) v₃]
+  obtain ⟨_,rfl,z₂⟩ := appvar w₃
+  obtain ⟨_,g₂,rfl⟩ := pull z₂
+  exact ⟨_,g₂,rfl⟩
+
+theorem wholeRed (o : S) (l r w : Tm S) (u : Red t b) : Red (whole o l r w t) (whole o l r w b) :=
+  .pi (.pi .refl (.app .refl ((Red.lam .refl (.lam .refl (.lam .refl
+    (.app .refl (u.ren Nat.succ))))).ren Nat.succ))) .refl
+
+theorem stable (d : Rigid (body o l r w)) (h : Rigid t) : Rigid (whole o l r w t) := by
+  intro _ u
+  obtain ⟨_,p,rfl⟩ := wholeInv d u
+  rw [h p]
+
+theorem stableG (d : Rigid (body o l r w)) : Rigid (closeG o l r w) :=
+  rigLam (rigidQ iy o).1 (stable d (((fv 2).arg Rigid.var).arg Rigid.var).1)
+
+theorem applyG (cl : Closed l) (cr : Closed r) (cw : Closed w) (o : S) (p : Tm S) :
+    Red (app (closeG o l r w) p) (whole o l r w (query p)) := by
+  refine .trans .beta ?_
+  have h : (body o l r w).sub (lift (single p)) = body o l r w := by
+    simp only [body,inner,ask,site,sub,sub_ren_succ,cl _,cr _,cw _]
+    rfl
+  have k : (decl o (wrap o (query (var 0)))).sub (single p) = decl o (wrap o (query p)) := by
+    simp only [decl,wrap,query,sub,sub_ren_succ]
+    rfl
+  rw [inst]
+  change Red (pi ((decl o (wrap o (query (var 0)))).sub (single p))
+    ((body o l r w).sub (lift (single p)))) _
+  rw [k,h]
+  exact .refl
+
+theorem Data.start (d : Diag P o) (h : Data P o X Y a b l r w) :
+    R P [] (closeG o l r w) (G₀ o) :=
+  .abs (h.before d (.start (it d))) (gt d)
+
+theorem Data.serve (d : Diag P o) (h : Data P o X Y a b l r w)
+    (z : Barrier P o) (g : Rigid (body o l r w))
+    (v : Valid P .only Γ) (u : Safe P (usePool (high P)) Γ p (I₀ o)) :
+    Handles P Γ (app (closeG o l r w) p) (sort o) := by
+  intro n j
+  refine expandH ?_ (applyG h.cl h.cr h.cw o p) j
+  intro Z f
+  obtain ⟨t,s,rfl⟩ := wholeInv g f
+  obtain ⟨t',_,y,q,k⟩ := twoFresh d v u s
+  cases Generic126.atVar q
+  have n : ¬ Red t' (var 0) := fun a => z v u (s.trans (y.trans a))
+  have m := Generic126.exactAtFresh (into h.xs v) (into h.ys v) h.xy (into h.ac v) k n
+  exact ⟨_,_,wholeRed _ _ _ _ y,.refl,h.combine d (wrapR d v k) m⟩
+
+theorem Data.high (d : Diag P o) (h : Data P o X Y a b l r w)
+    (z : Barrier P o) (f : Rigid (body o l r w)) :
+    Alternating.high P ⟨[],closeG o l r w,G₀ o⟩ := by
+  have t := h.start d
+  refine ⟨Subject.sound t,⟨_, Subject.sound (gt d)⟩,?_⟩
+  intro Δ ρ v args U path
+  rw [(closed t).fixed]
+  rw [(closed (gt d)).fixed] at path
+  cases path with
+  | nil c => exact changeH (singleH (stableG f) (into t v.valid)) c
+  | @cons _ p A B W ls s c _ _ j tail =>
+    obtain ⟨dx,dy⟩ := components (A:=I₀ o) (B:=sort o) c
+    have x := (openLow P j).2.2.change dx.symm
+    intro Z a
+    exact stest (m:=app (closeG o l r w) p) (o:=o) (K:=low P)
+      (h.serve d z f v.valid x) (tail.change (convSub dy (single p))) a
+#print axioms Data.high
+
+'''
+
+# Both product exposures are required on the last step.
+THREE_RULES += r'''open TwinStream (Head)
+
+def Bound (o : S) (l w M : Tm S) := ∃ A B,
+  Head (app l (wrap o (var 0))) (pi A B) ∧ Head (B.inst w) (one o M)
+
+theorem bound (e : Bound o l w M) (h : R P (decl o (wrap o (var 0))::Γ) (ask o l w) T) :
+    Red M T := by
+  obtain ⟨A,B,v,z⟩ := e
+  obtain ⟨_,_,g,_,t⟩ := Pair.appInv h
+  obtain ⟨_,_,f,_,r⟩ := Pair.appInv g
+  obtain ⟨_,_,h,_,q⟩ := Pair.appInv f
+  have u : Lookup (decl o (wrap o (var 0))::Γ) 0 (decl o (wrap o (var 0))) :=
+    .zero
+  obtain ⟨_,_,eq,_,w1⟩ := (Pair.varInv h u).pi_inv
+  cases eq
+  have f1 := v.factor ((w1.sub (single l)).trans q)
+  obtain ⟨_,_,eq,_,w2⟩ := f1.pi_inv
+  cases eq
+  have f2 := z.factor ((w2.sub (single w)).trans r)
+  obtain ⟨_,_,eq,_,w3⟩ := f2.pi_inv
+  cases eq
+  have k := w3.sub (single (sort o))
+  rw [← inst,inst_ren_succ] at k
+  exact k.trans t
+
+theorem endBad (d : Diag P o) (g : Bound o l w M) (z : NoType P M)
+    (h : R P Γ (whole o l r w (var 0)) T) : False := by
+  obtain ⟨_,q⟩ := codomain h
+  obtain ⟨_,_,_,j,_⟩ := Pair.appInv q
+  obtain ⟨_,_,_,v,t⟩ := Repair.generation j
+  obtain ⟨_,u⟩ := codomain t
+  have e := (valid q).sorts d.ax
+  have t := instantiate v e
+  rw [inst_ren_succ] at t
+  exact z (bound g t) (instantiate u e)
+
+theorem endLost (d : Diag P o) (g : Bound o l w M) (z : Shape M)
+    (f : Rigid (body o l r w)) : NoType P (whole o l r w (var 0)) := by
+  intro _ _ _ q h
+  cases stable f Rigid.var q
+  exact endBad d g (failure z) h
+
+def mid : Tm S := app (lam (var 1) (var 0)) (var 0)
+
+theorem Data.middle (d : Diag P o) (h : Data P o X Y a b l r w) :
+    R P [] (whole o l r w mid) (sort o) := by
+  have k : R P [] (sort o) (sort o) := .ax d.ax
+  have u := Has.start k
+  have y := Has.start u
+  have s : R P _ mid (var 1) := appR (.abs (.start (.wk u u)) (arrR d (.wk u u) (.wk u u))) y
+  have v : R P [] (lam X (var 0)) (arr X X) := .abs (.start h.xs) (arrR d h.xs h.xs)
+  exact h.combine d (wrapR d (init P) s)
+    (appR (.reduce rfl v (.pi h.xy .refl)) h.ac)
+
+def Three (P : Spec S) (o : S) (l r w : Tm S) :=
+  let g := closeG o l r w
+  let h := whole o l r w (query (i₀ o))
+  let j := whole o l r w mid
+  let n := whole o l r w (var 0)
+  Rigid g ∧ R P [] g (G₀ o) ∧ high P ⟨[],g,G₀ o⟩ ∧
+  R P [] (app g (i₀ o)) (sort o) ∧ Red (app g (i₀ o)) h ∧
+  R P [] h (sort o) ∧ Red h j ∧ R P [] j (sort o) ∧ Red j n ∧
+  Rigid n ∧ D P [] n (sort o) ∧ NoType P n ∧ ¬Final P [] n (sort o) ∧
+  ¬Handles P [] (app g (i₀ o)) (sort o) ∧ Pivotal.Edge P (self o) (self o)
+
+theorem collect (d : Diag P o) (h : Data P o X Y a b l r w) (z : Barrier P o)
+    (f : Rigid (body o l r w)) (lost : NoType P (whole o l r w (var 0))) :
+    Three P o l r w := by
+  have g := h.start d
+  have positive : R P [] (app (closeG o l r w) (i₀ o)) (sort o) := .app g (ip d)
+  have p := applyG h.cl h.cr h.cw o (i₀ o)
+  have q := wholeRed o l r w (t:=query (i₀ o)) (b:=mid) (.app .beta .refl)
+  have t := wholeRed o l r w (t:=mid) (b:=var 0) .beta
+  have u := (p.trans q).trans t
+  have no : ¬Handles P [] (app (closeG o l r w) (i₀ o)) (sort o) := by
+    intro a
+    obtain ⟨_,_,v,_,b⟩ := a u
+    exact lost v b
+  have up := h.high d z f
+  refine ⟨stableG f,g,up,positive,p,h.before d (ip d),q,h.middle d,t,stable f Rigid.var,
+    Subject.reduction (Subject.sound positive) u,lost,?_,no,opens d up no⟩
+  rintro (a|⟨_,_,a,_,_⟩) <;> exact lost .refl a
+#print axioms collect
+
+'''
+
+# Keep exactly the same programs when adding ambient sorts.
+THREE_RULES += r'''theorem release {m : E} (z : NoType sys m) {o : S} {n : Tm S} (c : n = paint o m) :
+    NoType P n := by
+  rintro Γ u U w h
+  subst n
+  have v := reduces () w
+  change Red (erase (paint o m)) _ at v
+  rw [erasePut] at v
+  exact z v (typing h)
+
+theorem painted {l r w : E} (o : S) :
+    whole o (paint o l) (paint o r) (paint o w) (var 0) =
+      paint o (whole () l r w (var 0)) := by
+  simp only [whole,body,site,inner,ask,decl,wrap,pred,base,paint,renames]
+
+theorem fixedUnit {m t : E} (v : Q [] m t) : Rigid m := by
+  have k : Rigid (paint () m) := (rigidQ v ()).1
+  have u : ∀ t : E, paint () t = t := by
+    intro t
+    induction t <;> simp only [paint, *] <;> rfl
+  rw [u] at k
+  exact fun {_} r => k r
+
+theorem promote {l w X a b : E} (d : Diag P o) (x : Neutral sys () l w X a b) :
+    Neutral P o (paint o l) (paint o w) (paint o X) (paint o a) (paint o b) := by
+  have g := intoSort o d.ax d.ru x
+  unfold need at g
+  rw [renames] at g
+  exact g
+
+theorem pOne {t : E} (o : S) : paint o (one () t) = one o (paint o t) := by
+  simp only [one,arr,paint,renames]
+theorem pTwo {t : E} (o : S) : paint o (twoD () t) = twoD o (paint o t) := by
+  change pi (paint o (one () t)) _ = _
+  rw [pOne]
+  rfl
+
+structure Pieces (X Y a b l r w : E) : Prop where
+  xs : R sys [] X star
+  ys : R sys [] Y star
+  xy : Red X Y
+  ac : R sys [] a Y
+  bs : R sys [X] b star
+  ql : Q [] l (pred ())
+  qr : Q [] r (pred ())
+  qw : ∃ T, Q [] w T
+  left : Neutral sys () l w X a (one () b)
+  right : Neutral sys () r w X a (twoD () b)
+  edge : ∃ g, Q [] g G ∧ Red (app g ii) (b.inst a)
+  bound : Bound () l w (b.inst a)
+
+theorem Pieces.check {X Y a b l r w : E} (h : Pieces X Y a b l r w)
+    (z : Shape (b.inst a)) (d : Diag P o) :
+    Three P o (paint o l) (paint o r) (paint o w) := by
+  have l1 := promote d h.left
+  have l2 := promote d h.right
+  rw [pOne] at l1
+  rw [pTwo] at l2
+  obtain ⟨_,qh⟩ := h.qw
+  have data : Data P o (paint o X) (paint o Y) (paint o a) (paint o b)
+      (paint o l) (paint o r) (paint o w) :=
+    ⟨intoSort o d.ax d.ru h.xs, intoSort o d.ax d.ru h.ys, reduces o h.xy,
+     intoSort o d.ax d.ru h.ac, intoSort o d.ax d.ru h.bs,
+     closed (intoSort o d.ax d.ru (h.ql.r empty)),closed (intoSort o d.ax d.ru (h.qr.r empty)),
+     closed (intoSort o d.ax d.ru (qh.r empty)),l1,l2⟩
+  obtain ⟨_,q,red⟩ := h.edge
+  have f : Rigid (body () l r w) := rigBody () (fixedUnit h.ql) (fixedUnit h.qr) (fixedUnit qh)
+  have no : NoType sys (whole () l r w (var 0)) := endLost ⟨trivial,trivial⟩ h.bound z f
+  exact collect d data (blocksCopy d q red z)
+    (rigBody o (rigidQ h.ql o).1 (rigidQ h.qr o).1 (rigidQ qh o).1) (release no (painted o))
+
+#print axioms Pieces.check
+
+theorem allTables (X Y a b l r w : E) (h : Pieces X Y a b l r w) (z : Shape (b.inst a)) :
+    ∀ {S : Type u} {P : Spec S} {o : S}, P.ax o o → P.rule o o o →
+      Three P o (paint o l) (paint o r) (paint o w) :=
+    fun d v => h.check z ⟨d,v⟩
+
+end FrontierResearch.Fast127
+namespace FrontierResearch.Check117
+open Tm Regular Fast127 TwinStream Exact119
+
+theorem fromPack (T D Z u : E) (v : V [] (lam T (lam D Z)) (pi T (pi D star)))
+    (p : V [] u T) :
+    R sys [] (D.inst u) star ∧ R sys [D.inst u] (Z.sub (lift (single u))) star := by
+  have g := p []
+  have e : MapTo sys .only [T] [] (single u) := by
+    refine ⟨empty,?_⟩
+    intro i A h
+    cases h with
+    | zero =>
+      rw [← inst,inst_ren_succ]
+      exact g.r empty
+    | succ s => cases s
+  cases v [] with
+  | lam j k =>
+    have validT := empty.extend (j.domain.r empty)
+    cases k with
+    | lam pd term =>
+      have xd := pd.domain.r validT
+      have d := transport xd e
+      exact ⟨d,transport (term.r (validT.extend xd)) (extend e d)⟩
+
+theorem hf (m : E) : Head m m := .nil
+theorem hb (A b a : E) : Head (app (lam A b) a) (b.inst a) := .cons .root .nil
+theorem hl (f g a : E) (h : Head f g) : Head (app f a) (app g a) := h.left a
+theorem ht (m n t : E) (h : Head m n) (i : Head n t) : Head m t := h.trans i
+
+def challenge (X Y a b l r w : E) := Pieces X Y a b l r w
+
+theorem resolve (X Y a b l r w K g A B : E)
+    (source : R sys [] X star ∧ R sys [X] b star)
+    (ys : V [] Y star) (xy : Red X Y) (ac : V [] a Y)
+    (ql : V [] l (Fast127.pred ())) (qr : V [] r (Fast127.pred ())) (qw : V [] w K)
+    (left : V [decl () (var 0),base ()] (site l w) (need X a (one () b)))
+    (right : V [decl () (var 0),base ()] (site r w) (need X a (twoD () b)))
+    (q : V [] g G) (z : Red (app g ii) (b.inst a))
+    (v : Head (app l (wrap () (var 0))) (pi A B)) (j : Head (B.inst w) (one () (b.inst a))) :
+    challenge X Y a b l r w := by
+  have d : Diag sys () := ⟨trivial,trivial⟩
+  have c := formBase d empty
+  have h := empty.extend c
+  have ξ := h.extend (declR d (.start c))
+  exact ⟨source.1,(ys []).r empty,xy,(ac []).r empty,source.2,
+    ql [],qr [],⟨_,qw []⟩,(left []).r ξ,(right []).r ξ,
+    ⟨_,q [],z⟩,⟨_,_,v,j⟩⟩
+end FrontierResearch.Check117'''
 
 
 if __name__ == "__main__":
