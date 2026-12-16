@@ -52,13 +52,11 @@ theorem Track.step (h : Track i X m T) (r : Red m m') :
     obtain ⟨_, w, b⟩ := ij v
     exact ⟨_, w, a.trans b⟩
   | @beta L u w =>
-    cases h with
-    | app t =>
-      cases t with
-      | abs d =>
-        have r := d.map (j := i) (single w) rfl
-        rw [show (sh X).sub (single w) = X from inst_ren_succ X w] at r
-        exact ⟨_, r, .refl⟩
+    match h with
+    | .app (.abs d) =>
+      have r := d.map (j := i) (single w) rfl
+      rw [show (sh X).sub (single w) = X from inst_ren_succ X w] at r
+      exact ⟨_, r, .refl⟩
   | app l r ih _ =>
     cases h with
     | @app _ _ _ a D E u =>
@@ -173,16 +171,13 @@ A series consists of products, each containing a call on a lambda. The lambda bo
 
 ```lean
 theorem Track.up (h : Track i X m T) : Track (i+1) (sh X) (sh m) (sh T) := by
-  unfold sh
-  rw [ren_as_sub, ren_as_sub, ren_as_sub]
+  simp only [sh, ren_as_sub]
   exact h.map _ rfl
 
 def tag (A b : Ty) := pi A (app (var 0) (lam e (sh (sh b))))
 
 theorem tagShift (A b : Ty) : sh (tag A b) = tag (sh A) (sh b) := by
-  change pi (sh A) (app (var 0) (lam e ((sh (sh b)).ren (under (under Nat.succ))))) = _
-  unfold tag sh
-  simp only [ren_ren]
+  simp only [tag, sh, ren, ren_ren]
   rfl
 
 def Series (Γ : List Ty) (F : Nat → Ty) :=
@@ -205,19 +200,14 @@ theorem loss (h : Series Γ F) (r : Red (F j) m) (t : Tree n Γ m T) : False := 
     obtain ⟨Y,_,rfl,_,s⟩ := r.pi_inv
     obtain ⟨_,_,v,w,p⟩ := Root.fromApp s
     cases rigid v
-    rcases p with eq | ⟨_,_,bad,_⟩
-    · cases eq
-      obtain ⟨L,_,rfl,_,u⟩ := Root.fromLam w
-      cases t with
-      | prod q =>
-        cases q with
-        | app _ a _ =>
-          cases a with
-          | abs z y _ =>
-            cases y with
-            | prod k =>
-              have a := assignment c.up.up ((l.up Y).up L) u z
-              exact ih _ (by omega) ((h.up Y).up L) a k
+    rcases p with rfl | ⟨_,_,bad,_⟩
+    · obtain ⟨L,_,rfl,_,u⟩ := Root.fromLam w
+      match t with
+      | .prod (.app _ a _) =>
+        match a with
+        | .abs z (.prod k) _ =>
+          have a := assignment c.up.up ((l.up Y).up L) u z
+          exact ih _ (by omega) ((h.up Y).up L) a k
     · cases bad
 
 theorem impossible (h : Series Γ F) (r : Red (F j) m) : ¬ R P Γ m T := by
@@ -275,9 +265,9 @@ theorem Six.wrap (s : Six i X m K) (z : Reads K g) (A B x y : Ty) :
     Six i X (Paired.wrap A B x y m) K := by
   obtain ⟨a,b,c,d,u,v,t⟩ := (s.up z).up z
   have j := (t.feed x).feed y
-  have e1 : K.sub (lift (lift (lift (lift (lift (single x)))))) = K := z.unchanged _ rfl rfl rfl rfl
-  have e2 : K.sub (lift (lift (lift (lift (single y))))) = K := z.unchanged _ rfl rfl rfl rfl
-  simp only [inst, sub, e1, e2] at j
+  have fixed (σ : Nat → Ty) : K.sub (lift (lift (lift (lift σ)))) = K :=
+    z.unchanged _ rfl rfl rfl rfl
+  simp only [inst, sub, fixed] at j
   exact ⟨A,B,_,_,_,_,.abs (.abs j)⟩
 
 theorem Six.run (s : Six i X m K) (z : Reads K g) (p q h l c d : Ty) :
@@ -291,12 +281,13 @@ def fun6 (a b c d u v K : Ty) := lam a (lam b (lam c (lam d (lam u (lam v K)))))
 theorem compute6 (z : Reads K g) (a b c d u v p q h l w r : Ty) :
     Red (six (fun6 a b c d u v K) p q h l w r) (g h l w r) := by
   rw [← z.fillEq p q]
-  apply Red.trans (.app (.app (.app (.app (.app .beta .refl) .refl) .refl) .refl) .refl)
-  apply Red.trans (.app (.app (.app (.app .beta .refl) .refl) .refl) .refl)
-  apply Red.trans (.app (.app (.app .beta .refl) .refl) .refl)
-  apply Red.trans (.app (.app .beta .refl) .refl)
-  apply Red.trans (.app .beta .refl)
-  exact .beta
+  -- Contract the prefix before feeding the next argument.
+  have feed {f A B : Ty} (r : Red f (lam A B)) (x : Ty) : Red (app f x) (B.inst x) :=
+    .trans (.app r .refl) .beta
+  have one := Red.beta (A := a) (b := lam b (lam c (lam d (lam u (lam v K))))) (a := p)
+  have three := feed (feed one q) h
+  have five := feed (feed three l) w
+  exact feed five r
 ```
 
 ## Instantiation on the candidate
@@ -333,13 +324,14 @@ theorem frozen (m : Ty) (h : width m = 0) (σ : Nat → Ty) : m.sub σ = m := by
   have u := scope m σ var (by rw [h]; intro i p; exact (Nat.not_lt_zero i p).elim)
   exact u.trans (sub_id m)
 
+theorem stillClosed (m : Ty) (p : width m = 0) : sh m = m := by
+  unfold sh
+  rw [ren_as_sub, frozen m p]
+
 theorem two (m : Ty) (h : width m ≤ 2) (σ : Nat → Ty) :
     m.sub (lift (lift σ)) = m := by
-  have u := scope m (lift (lift σ)) var (by
-    intro i p
-    have z : i = 0 ∨ i = 1 := by omega
-    rcases z with rfl|rfl <;> rfl)
-  exact u.trans (sub_id m)
+  have u := frozen (lam e (lam e m)) (by simp only [width, e]; omega) σ
+  exact (Tm.lam.inj (Tm.lam.inj u).2).2
 
 def plus (h : Ty) := wrap highU (app highV (var 0)) highX highZ h
 def bump (m : Ty) := wrap lowP lowQ (plus (var 1)) (plus (var 0)) m
@@ -353,24 +345,13 @@ def rightRow (y r c d : Ty) := result
     (six d bigD bigD1 y r (bump c) (bump d))
 
 theorem plusSub (m : Ty) (σ : Nat → Ty) : (plus m).sub σ = plus (m.sub σ) := by
-  have u := frozen highU (by rfl)
-  have v := frozen highV (by rfl)
-  have x := two highX (by decide)
-  have z := two highZ (by decide)
-  simp only [plus, wrap, sub, sh, sub_ren_succ, u, v, x, z]
+  simp only [plus, wrap, sub, sh, sub_ren_succ,
+    frozen highU (by rfl), frozen highV (by rfl), two highX (by decide), two highZ (by decide)]
   rfl
 
 theorem bumpSub (m : Ty) (σ : Nat → Ty) : (bump m).sub σ = bump (m.sub σ) := by
-  have p := frozen lowP (by rfl)
-  have q : lowQ.sub (lift σ) = lowQ := by
-    have l : width lowQ = 1 := by rfl
-    have u := scope lowQ (lift σ) var (by
-      intro i h
-      rw [l] at h
-      have : i = 0 := by omega
-      cases this; rfl)
-    exact u.trans (sub_id lowQ)
-  simp only [bump, wrap, sub, sh, sub_ren_succ, p, q, plusSub]
+  have pair := Tm.pi.inj (frozen (pi lowP lowQ) (by rfl) σ)
+  simp only [bump, wrap, sub, sh, sub_ren_succ, pair.1, pair.2, plusSub]
   rfl
 
 theorem resultSub (T b : Ty) (σ : Nat → Ty) :
@@ -379,40 +360,30 @@ theorem resultSub (T b : Ty) (σ : Nat → Ty) :
   rfl
 
 theorem asLeft : leftRow (var 3) (var 2) (var 1) (var 0) = codC := by
-  have o := frozen bigO (by rfl)
-  have g := frozen bigO1 (by rfl)
-  simp only [leftRow, result, tag, sh, ren_as_sub, six, sub, o, g, plusSub]
+  simp only [leftRow, result, tag, sh, ren_as_sub, six, sub, plusSub,
+    frozen bigO (by rfl), frozen bigO1 (by rfl)]
   rfl
 
 theorem asRight : rightRow (var 3) (var 2) (var 1) (var 0) = codH := by
-  have o := frozen bigD (by rfl)
-  have g := frozen bigD1 (by rfl)
-  simp only [rightRow, result, tag, sh, ren_as_sub, six, sub, o, g, bumpSub]
+  simp only [rightRow, result, tag, sh, ren_as_sub, six, sub, bumpSub,
+    frozen bigD (by rfl), frozen bigD1 (by rfl)]
   rfl
 
 theorem leftRead : Reads codC leftRow := by
   intro σ
   rw [← asLeft]
-  unfold leftRow
-  rw [resultSub]
-  have o := frozen bigO (by rfl)
-  have g := frozen bigO1 (by rfl)
-  simp only [six, sub, o, g, plusSub]
+  simp only [leftRow, resultSub, six, sub, plusSub,
+    frozen bigO (by rfl), frozen bigO1 (by rfl)]
 
 theorem rightRead : Reads codH rightRow := by
   intro σ
   rw [← asRight]
-  unfold rightRow
-  rw [resultSub]
-  have o := frozen bigD (by rfl)
-  have g := frozen bigD1 (by rfl)
-  simp only [six, sub, o, g, bumpSub]
+  simp only [rightRow, resultSub, six, sub, bumpSub,
+    frozen bigD (by rfl), frozen bigD1 (by rfl)]
 
 theorem first : Red seedT (leftRow progH (var 0) (bump progC) (bump (var 1))) := by
   have q : six progC bigD bigD1 progH (var 0) (bump progC) (bump (var 1)) = seedT := by
-    have c : sh progC = progC := by
-      unfold sh
-      rw [ren_as_sub, frozen progC (by rfl)]
+    have c := stillClosed progC (by rfl)
     unfold bump wrap
     rw [c, c]
     rfl
@@ -482,27 +453,18 @@ def counter := pi declC (pi declH (frames 0))
 
 theorem reaches : Red seedClosed counter := .pi .refl (.pi .refl first)
 
-theorem stillClosed (m : Ty) (p : width m = 0) : sh m = m := by
-  unfold sh
-  rw [ren_as_sub, frozen m p]
-
 theorem negative (r : Red counter m) : ¬ R P [] m T := by
   intro t
   obtain ⟨_, q⟩ := relax t
   obtain ⟨X,_,rfl,p,z⟩ := r.pi_inv
   obtain ⟨Y,_,rfl,u,w⟩ := z.pi_inv
-  have l : Sup [Y,X] 0 declH := by
-    have h := u.ren Nat.succ
-    rw [← show sh declH = declH from stillClosed declH (by rfl)]
-    exact ⟨_, .zero, h⟩
-  have d : Sup [Y,X] 1 declC := by
-    have h : Red (sh (sh declC)) (sh (sh X)) := (p.ren _).ren _
-    rw [stillClosed declC (by rfl), stillClosed declC (by rfl)] at h
-    exact ⟨_, .succ .zero, h⟩
-  cases q with
-  | prod x =>
-    cases x with
-    | prod y => exact loss (forever d l) w y
+  have start {a A : Ty} {Δ : List Ty} (x : Red A a) : Sup (a :: Δ) 0 (sh A) :=
+    ⟨_, .zero, x.ren _⟩
+  have l := start (Δ := [X]) u
+  have d := (start (Δ := []) p).up Y
+  simp only [stillClosed declC (by rfl), stillClosed declH (by rfl)] at l d
+  match q with
+  | .prod (.prod y) => exact loss (forever d l) w y
 
 theorem noEnding (m T : Ty) (r : Red counter m) : ¬ Final P [] m T := by
   rintro (u | ⟨_,_,u,_,_⟩) <;> exact negative r u
