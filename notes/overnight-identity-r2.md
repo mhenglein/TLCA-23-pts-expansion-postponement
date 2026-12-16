@@ -319,6 +319,12 @@ on a non-functional table where plain restoration fails.
 covers every link of the hidden chain and gives a normal
 counterexample to the marking condition.
 
+**A single repeating example.** [§§103–104](#103-a-fixed-term-where-one-must-open-a-product-and-eventually-stop)
+give a closed term with a required first opening, a second one
+available at every index and a proof for each finite stopping
+point. Every finite proof must skip that second opening somewhere.
+Always exposing two products fails even on this R-sorted term.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -16848,6 +16854,265 @@ forms with and without a second mark. Absence
 of a typing uses the preceding proof, not an
 unsuccessful search.
 
+## 103. A fixed term where one must open a product and eventually stop
+
+**Result.** One closed R-sorted term in the seven-sort
+table of §89 has the following property. Follow a
+particular introduction in every finite R proof.
+Its assigned body type **must expose a hidden
+product**. If the proof also exposes the next
+available product in the codomain, we are at the
+same question at the next index. This holds even
+after arbitrary reductions of the starting term.
+Every finite proof must stop before taking that
+second exposure somewhere along the resulting path.
+For each positive n there is a proof stopping exactly
+at the nth such decision. No bound on n occurs
+in the input. In §91 the input grew with n.
+
+In particular a demand to keep exposing all
+available product heads down the fields is too
+strong, even locally at these introductions. This
+is an example **with** historical postponement on
+the tested judgment. It rules out an inference
+from an infinite succession of necessary openings
+*conditional on one further reduction* to an
+unavoidable trap.
+
+### The fixed data
+
+Use §89 over the one-sort base e, including d:α
+and r:c. For any Z write [Z] = Πs:r.Z with s
+unused. Work under the single normal declaration
+
+    K : ΠX:e.Πv:X.Πj:(X→p).j v .
+
+This has R sort e. The last formation uses (e,p,e).
+For A,f,v define
+
+    z = f v               j = λs:A.[f s]       b = K A v j
+    M(A,f,v) = Πk:((Πt:d.[z])→e). k (λt:d.b) .
+
+Whenever A:e, f at a type convertible to A→e
+and v at a type convertible to A are available
+in R, we have
+
+    z:e       j:A→p       b:j v       j v:p       [z]:q
+    M(A,f,v):e                                            (108)
+
+in R. Join just the domains in the applications.
+The result of applying f can be lowered to e.
+Use p inside j, then open j v to [z] for the
+introduction at d. The last two formations in
+M use (e,e,e). In particular no typing of an
+arbitrary reduct of z is needed.
+
+### What every proof must do
+
+Let q have no outgoing axiom, in **any** table.
+For any A,f,v and any reduct b′ of b, every
+assignment T of b′ in R with T:q in D satisfies
+
+    [f v] ↠ T .                                           (109)
+
+Use the indicated declaration of K in the actual
+scope, with arbitrary extra variables allowed.
+The variable head persists. Project down its
+three written products. Reductions in the arguments
+lift to the corresponding substitutions, so
+j v ↠ T. Apply the opening lemma of §89. This
+proves (109). It also works for plans since
+lookup, projection and assignment reduction
+are the only operations on this spine.
+
+The R version of (109) checked on stdin in Lean
+4.33.1 using [Pair](../formal/FrontierResearch/Pair.lean#L17-L47),
+[Root](../formal/FrontierResearch/Root.lean#L16-L50)
+and [Spines](../formal/FrontierResearch/Spines.lean#L96-L109)
+as imported at
+[d5ffc42](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+The local theorem `Hidden103.needsOpening`
+used `propext` and `Quot.sound`. Its hypotheses
+were the terminal condition on q, the lookup,
+the reduction, the R assignment and its D
+sorting. There was no assumption on the
+normalization or typing of A,f,v.
+
+Return to the seven-sort table. In **any** reduct
+of M the body still has the form k (λt:d.b′).
+Even if the annotation of k has reduced, any
+R proof or plan of the sorting must visit this
+introduction. The only rule with first input α
+requires sorting the assigned body type at q.
+Hence it must ask for [Z]:q with z ↠ Z by (109).
+Formation forces Z:e under the extra binders.
+The new sort request has those binders in scope.
+No R context conversion has been used.
+
+## 104. Returning to that question without more declarations
+
+The mechanism uses the
+[Barthe–Coquand construction in C018](../research/claims/C018.md#a-loop-with-a-visible-identity)
+with **different result types and step**. Use U,
+τ, σ, the two plus operations and S of §82.
+Write δ x = τ (σ x) for the shift called d x
+there, to distinguish it from the sort d. Thus
+
+    P X = X→e         σ x = x U τ        y⁺ = λw:U.y (δ w)
+    S c = λa:P U.c (a⁺).
+
+Use fresh letters a for predicates and s,t for
+local binders. The new definitions are
+
+    J(a) = Πx:U.σ x a → a x → e
+    Ω    = τ (λa:P U.J(a))
+    E(x) = Πa:P U.σ x a → a (δ x) → e
+    Δ    = λx:U.E(x)
+
+    C = λa:P U.λh:J(a).λv:a Ω. M(a Ω, h Ω h⁺, v)
+    H = λx:U.λy:σ x Δ.λc:E(x). c Δ y (S c) .
+
+Only C uses K. Both C and H are **lambdas**.
+In §82 C and H were variables and shortening
+the answer could drop the entire next frame.
+Here start with X₀=Ω, p₀=Δ, c₀=C, h₀=H and set
+
+    Xᵢ₊₁ = δ Xᵢ      pᵢ₊₁ = pᵢ⁺      cᵢ₊₁ = S cᵢ     hᵢ₊₁ = hᵢ⁺
+    Aᵢ = pᵢ Ω        fᵢ = hᵢ Ω hᵢ₊₁   vᵢ = cᵢ₊₁
+    zᵢ = fᵢ vᵢ       Mᵢ = M(Aᵢ,fᵢ,vᵢ)
+    aᵢ = cᵢ Δ hᵢ vᵢ .
+
+### Typing the data
+
+The usual computations give
+
+    σ (δ x) a ↠ σ x (a⁺)        σ Ω a ↠ J(a⁺).
+
+Use the elementary R typings of U, τ, σ and
+the shift from §82. In particular J(a), E(x)
+have sort e in their indicated contexts, Ω:U
+and Δ:P U. For h:J(a) the term h⁺ has an
+R assignment convertible to J(a⁺). Apply h
+at δ w and abstract w. Its open result type
+σ (δ w) a → a (δ w) → e sorts directly at e.
+Thus h Ω h⁺ fits a Ω → e, and (108) gives
+
+    C : Πa:P U.J(a) → a Ω → e .
+
+For c:E(x) the term S c has an R assignment
+convertible to E(δ x). Use c at a⁺. The two
+domains of its return are σ x (a⁺) and
+a⁺ (δ x), convertible to σ (δ x) a and
+a (δ (δ x)). These written types sort in R,
+including before conversion. Apply c at Δ
+and y, then use S c by joining domains.
+This gives H:J(Δ).
+
+For all i take R assignments of hᵢ and cᵢ
+respectively of the following forms, writing
+a⁽ⁱ⁾ for the ith plus and δⁱ for the ith shift.
+
+    Πx:U.σ (δⁱ x) Δ → Δ (δⁱ x) → e
+    Πa:P U.J(a⁽ⁱ⁾) → a⁽ⁱ⁾ Ω → e .
+
+The bases were just proved. In each step
+apply respectively to δ x and a⁺ and
+reabstract. The exact formation proofs are
+the original ones instantiated at the shift
+or plus by R substitution. The first assignment
+converts to J(pᵢ), the second at index i+1
+converts to E(Xᵢ), by the two computations.
+In particular vᵢ fits Aᵢ and hᵢ₊₁ fits
+σ Ω pᵢ. Hence zᵢ:e, aᵢ:e and Mᵢ:e in R
+by the same domain joins and (108). This
+also explains the extra argument v in C.
+It is used in the domain of k and in the
+assignment of the other argument to k.
+
+### The exact first products
+
+On written syntax we have
+
+    zᵢ ⇀* aᵢ₊₁ ⇀* Mᵢ₊₁ .                                (110)
+
+In the first part the i shifted lambdas of hᵢ
+feed Xᵢ to H. H receives hᵢ₊₁ and cᵢ₊₁.
+The last two formals of H occur in its body
+and its first formal does not. This takes i+3
+steps. In the second part the i+1 shifts on C
+feed pᵢ₊₁ to C, which receives hᵢ₊₁ and cᵢ₊₂.
+This takes i+4 steps. Until the last step the
+terms are applications. Hence the **first**
+head product is exactly as stated, with no
+reductions in the still suspended operands.
+
+By [first-product factorization](../formal/FrontierResearch/TwinStream.lean#L41-L49)
+every product reduct of zᵢ is a reduct of Mᵢ₊₁.
+In particular there is no normal form of Mᵢ.
+A normal form would have to normalize zᵢ in
+the annotation of k. This would require a
+strictly smaller normal form of Mᵢ₊₁, and so
+on. The same holds for zᵢ. The example uses
+no equation between different indices.
+
+### Finite proofs and a failed strategy
+
+Start at ΠK:(the declaration of §103).M₀
+of R sort e, or at any reduct with a proposed
+R proof. Invert the outer product. Apply §103
+at the indicated lambda of the residual M₀.
+At index i the proof contains the q sorting
+of [Z] with zᵢ ↠ Z. If Z is a product, (110)
+puts the sorting of Z at precisely the next
+instance, allowing all reductions of that
+instance. Follow this branch of the proof.
+Each passage enters a proper premise, including
+the product proof of the introduction. One
+can strip final weakenings along the path,
+tracking the omitted variables by shifts.
+Equivalently, carry a renaming to the displayed
+scope as in §101 and restrict it when following
+a weakening. The actual subproof strictly
+decreases. Thus **some Z is not a product**.
+It still reduces to a product, by confluence
+with (110).
+
+Conversely one may take [Mᵢ₊₁] in the introduction
+in Mᵢ. Reduce the body assignment through [zᵢ]
+by (110), use the sorting of Mᵢ₊₁ weakened past
+the fresh declarations, and match the argument
+of k by reducing its assigned domain. For the
+last decision choose [zᵢ] itself and use the
+ordinary R proof in (108). This constructs the
+proof with any specified positive stopping index
+when decisions are counted starting at one.
+All the required calls use the same declaration
+of K. The case of a literal requested sort
+covers both historical endings.
+
+Consequently there is no finite proof under
+the policy that **at these introductions alone**
+one must expose the head of the second field
+of the assigned product whenever it can become
+a product. Indeed in every reduction cone
+of a possible q entry there is a further
+entry with that second product visible, by
+confluence and ordinary subject reduction.
+This is a cofinal restriction on the plans
+one is willing to follow. Meeting all plans
+with this restriction does not meet all
+[C081](../research/claims/C081.md) plans.
+
+[The finite check](../experiments/overnight-identity-r2/repeated.py)
+uses de Bruijn terms and the original sort
+table. At i=0,1,2 the two lengths were
+(3,4), (4,5), (5,6). It checks the R
+assignments and both decisions, using
+weakening for repeated terms. The quantified
+construction and finite-proof argument above
+are informal. There is no claim that every
+reduct has an R typing.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -16900,6 +17165,7 @@ python3.12 -B experiments/overnight-identity-r2/sortcuts.py
 python3.12 -B experiments/overnight-identity-r2/forced.py
 python3.12 -B experiments/overnight-identity-r2/flow.py
 python3.12 -B experiments/overnight-identity-r2/probes.py
+python3.12 -B experiments/overnight-identity-r2/repeated.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
