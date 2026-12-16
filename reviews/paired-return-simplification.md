@@ -99,4 +99,4 @@ replay.kernel = audit
 replay.main()
 ```
 
-The scoped repository checks covered the registry, index, manifest, local links, exploration freeze and whitespace. The general reproduction suite creates another checkout and test fixtures with frozen extensions, so it was outside this run. The branch remains separate from main. If adopted, the proof note will need the new measurements and hash alongside the original evidence.
+The scoped repository checks covered the registry, index, manifest, local links, exploration freeze and whitespace. The general reproduction suite creates another checkout and test fixtures with frozen extensions, so it was outside this run. The [proof note](../notes/2026-12-16-independent-test-of-the-paired-return.md#evidence) lists both versions for comparison.

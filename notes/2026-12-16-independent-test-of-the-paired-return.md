@@ -80,6 +80,10 @@ By default the driver compiles the ten existing imported sources into a fresh te
 
 ### Evidence
 
+**Current replay.** The [shortened certificate](../reviews/paired-return-simplification.md) uses 1,402,841 bytes of Lean stdin, SHA-256 `32a0b7a5d9f09bc9cad84d8b06f32b82e3f014c767b802b1d895a9d47bc4e820`. The ten import sources still hash to `74f5f241bef4e33fee03d70d137c607ca7a3495c9f708b6f5d85ae2fbbdf1a7f`. The checked statements below are unchanged.
+
+**[Original replay](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/ae84370e6325ee8a3839ac13d66cf969cb822cd1).**
+
 Tested over local base `9f4e57067c477018ef79def65ec4821df9dd4730` with Python 3.12.4 and Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. The default fresh test took about 50 seconds in one run, peak resident size about 4.4 GB. The ten imported sources, pin and problem statement matched [main at f06691b5](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/f06691b5d62729577d035c0a941127c3d1af80c0). The driver lists the import order. The initial attempt to evaluate the existing direct certificate checker on the expanded seed timed out. The replacement generates explicit proofs and uses no native decision rule.
 
 * Full Lean stdin, 1,576,524 bytes, SHA-256 `811a1d6c64ecb869efd9c0ee330604efa431b9d3cebac2a3d19c1c200de13fd0`.

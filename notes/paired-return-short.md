@@ -264,7 +264,7 @@ subject alone. It uses no normalization assumption on M.
 | Z | [Additional stdin test](../experiments/paired-return-short/probe.py) checks `bareR`, `shortNegative` and `shortResult`. |
 
 Run from the repository root with Python 3.12.4 and the pinned Lean
-4.33.1 on PATH. The generators and imports used here are those at
+4.33.1 on PATH. The original run used the generators and imports at
 [ae84370](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/ae84370e6325ee8a3839ac13d66cf969cb822cd1).
 
 ```sh
@@ -286,7 +286,8 @@ It checks Z:M and rules out any R type and either historical ending
 for every reduct of Z using the original exclusion for M. All three
 reports list only `propext` and `Quot.sound`.
 
-* Lean stdin, 1,600,010 bytes, SHA-256 `605f218a96f4a0b116f2a35993eae7d684f52ecdb95873a77909ec6ca6548c11`.
+* With the [shortened generator](../reviews/paired-return-simplification.md), Lean stdin is 1,424,032 bytes, SHA-256 `6b3176887933de219fe8144e097154f17df4779594e6ce74d61aa588c3543095`.
+* Original Lean stdin, 1,600,010 bytes, SHA-256 `605f218a96f4a0b116f2a35993eae7d684f52ecdb95873a77909ec6ca6548c11`.
 * Ten fresh imports, concatenated source SHA-256 `74f5f241bef4e33fee03d70d137c607ca7a3495c9f708b6f5d85ae2fbbdf1a7f`.
 
 The product premise of abstraction is essential to this argument.

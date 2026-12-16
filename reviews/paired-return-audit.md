@@ -11,6 +11,8 @@ Here ↠ includes zero steps. At m = M the second line already contradicts the f
 
 The decisive rule is [Has.abs](../formal/FrontierResearch/Rules.lean#L69-L85). To type λx:A.b with body assignment B, the very same judgment must sort Πx:A.B. Once weakening and final reductions are absorbed into the relaxed tree below, the product premise contains a smaller proof sorting B. The counterexample forces B to be a reduct of the next product, under the appropriate binders. The classification-based rule lacks that subproof.
 
+Line numbers, hashes and the supplemental replay below refer to the [original checkout](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/ae84370e6325ee8a3839ac13d66cf969cb822cd1). For the revised generator, see the [certificate comparison](paired-return-simplification.md).
+
 ## Which question does this settle?
 
 Fix the old assignment B and the requested type A. Keep the context and subject unchanged. The [approved question](../research/problem.md) and [Lean definitions](../formal/FrontierResearch/Rules.lean#L87-L108) distinguish these tests.
