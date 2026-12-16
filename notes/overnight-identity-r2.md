@@ -12,6 +12,8 @@ turns on the use of an argument as a declaration.
 suffices even in a normal open subject. The
 [minimum is two lookups](#132-how-many-lookups-are-needed)
 including the hidden product proof.
+The [first non-bare use can be arbitrarily deep](#133-a-hidden-use-at-any-prescribed-depth)
+with the very same one-step change.
 
 At the fixed identity, [three single steps](#125-the-exact-loop-in-three-single-steps)
 suffice with one written use. [The upper test](#127-the-three-steps-and-the-two-endings)
@@ -19,6 +21,7 @@ uses [an exact substitution lemma](#126-keeping-the-exact-type-at-a-fresh-input)
 The minimum is [three even for repeated uses](#129-repeated-uses-and-a-necessary-mismatch-in-a-product-proof).
 [One extra check](#130-the-missing-four-step-case) raises it to four,
 and [Q](#128-why-two-steps-cannot-suffice) to five.
+Even at three steps the [minimum proof rank is unbounded](#134-three-steps-at-the-identity-with-unbounded-proof-rank).
 [Regenerate the six local Lean tests](#122-regenerating-the-checked-inputs).
 
 [Counterexample](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [Identity](#116-the-closed-normal-input-at-the-exact-identity) · [Shorter proof](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration)
@@ -1269,6 +1272,7 @@ python3.12 -B experiments/overnight-identity-r2/hidden.py
 python3.12 -B experiments/overnight-identity-r2/fast.py
 python3.12 -B experiments/overnight-identity-r2/retention.py
 python3.12 -B experiments/overnight-identity-r2/bare.py
+python3.12 -B experiments/overnight-identity-r2/layers.py
 for test in historical edge hidden normal three bare
 do
   python3.12 -B experiments/overnight-identity-r2/certificate.py "$test"
@@ -2787,6 +2791,394 @@ The bound does not count variables in
 unfolded proofs of context validity, and
 does not apply to a non-bare visible use.
 
+## 133. A hidden use at any prescribed depth
+
+**Theorem.** Fix the one declaration change
+v:A to v:C of [§131](#131-one-bare-operand-in-a-fully-normal-subject).
+For every n ≥ 1 there is a normal Mₙ(v) of
+size linear in n with just one written v,
+the entire operand in s v. That application
+has the same exact constant return in both
+contexts. All the open and closed conclusions
+of §131 hold for Mₙ. In particular the closed
+source has just one redex, in A.
+
+In **every** old lookup proof of Mₙ(v):e
+there are exactly n+1 lookups of v. There is
+one at each depth 0 through n. Here depth
+counts crossings from a lambda inference
+into its stored codomain sorting, including
+crossings at normal codomains. At depths
+below n each occurrence is again a whole
+operand at a function with independent
+return. At depth n it heads a call on six
+arguments. There is a proof in which all n
+intermediate stored codomains carrying v are
+normal. Thus no fixed inspection depth finds
+the non-bare use in every failing example.
+
+Compare [C020](../research/claims/C020.md),
+which varies a declaration while fixing a
+call, and [§91](#91-any-finite-number-of-consecutive-forced-openings),
+which lengthens a context. Here the old and
+new contexts, including the redex, are fixed.
+The measure is different from the rank of
+[§12](#12-counting-only-the-returns), which
+charges only non-normal returns. Section 134
+treats that rank at the identity.
+
+### One copy suffices
+
+Use D(f) and E₀(f,y) = E(f,y) of §131. The
+same recursive step will also be used with
+the alternative base of §125. Change the
+parameter type of the last argument by
+passing a function b:e → e. Define
+
+    Z₊ = Πf:T.Πy:D(f).(e → e) → e
+    δ₁ = λx:e.e → x             δ₂ = λx:e.(e → x) → e
+    Fᵢ = λf:T.λy:D(f).λb:e → e. b (Eᵢ(f,y))
+    P(f) = D(f) → Z₊ → e
+    Jᵢ(f,y) = Πs:P(f). s y Fᵢ
+    Vⱼ(f) = λr:D(f).λk:Z₊. k f r δⱼ
+    Eᵢ₊₁(f,y) = Πh:Jᵢ(f,y). h V₂(f) (λq:e.h V₁(f) e) .
+
+The f,y bound in Fᵢ are fresh. In particular
+Fᵢ is closed. Eᵢ₊₁ contains only **one**
+copy of Eᵢ. All terms are written in full,
+with no application added to expand a name.
+At generic f:T, y:D(f), the Eᵢ are normal
+and have Q sort e. Moreover Fᵢ:Z₊ and
+Vⱼ(f):P(f) have Q proofs. The base follows
+from §131 by taking just the generic body
+inside D₁, or from §125 for the other base.
+
+For the induction, the first assigned type
+of h Vⱼ(f) is Vⱼ(f) y Fᵢ. Its head path is
+
+    Vⱼ(f) y Fᵢ →² Fᵢ f y δⱼ →³ δⱼ (Eᵢ(f,y))
+                → Dⱼ(Eᵢ(f,y)) .                           (133)
+
+These reductions of the **assigned type**
+are allowed in Q. Use the induction hypothesis
+to sort e → Eᵢ(f,y) for the inner lambda.
+The two applications to e and to that lambda
+now give the indicated Q proof. All operators
+in the subjects of the application rules are
+variables or applications.
+
+### What remains after specialization
+
+Put f = u and for the present y = v. Set
+Mᵢ(v) to the normal form of Eᵢ(u,v).
+At level zero only K(u) can change. At a
+positive level there are three occurrences
+of D(u), one in P(u) and one in each Vⱼ(u).
+They can reduce independently. All other
+fields are fixed, including Fᵢ. Thus every
+reduct of Eᵢ₊₁(u,v) has this description,
+retaining the written k u r δⱼ in each
+selector. Normal forms exist here by the
+six steps on u z. In this paragraph z is
+the list of formal variables, **not** α.
+
+Each intervening residual of D(u) or K(u)
+has R sort e. Indeed u z supplies fresh
+variables at their exact domains in order.
+After any prefix of contractions the remaining
+lambda typing follows by substituting those
+variables into the original body and product
+proofs. This also types the remaining
+applications. The body of u is normal and
+these substitutions only rename variables.
+So the indicated prefixes exhaust reductions
+in u z.
+
+In v:A any residual input D′ of s accepts
+v by meeting at C. In a selector with input
+D″ one may supply r:D″ to k u by reducing
+D(u) to D″. The assignment of that selector
+meets the input of h by reducing D′ and D″
+to C. Neither change affects (133). With
+any of these annotations, **every** assignment
+to h V₁ e reduces from Eᵢ(u,v). Project the
+first application from the declaration of h.
+The second must expose a product, so use
+head factorization along (133). The variable
+q is unused. The same projection works in
+the new context and under additional binders.
+
+Consequently inverting the inner lambda
+forces a sorting of some reduct of Eᵢ(u,v),
+one level deeper. Conversely, any such
+sorting at e permits that choice for the
+lambda by reducing the assignments of both
+calls, including the input of h V₂.
+At level zero the same old sorting as in
+§131 works for every residual K(u). In
+particular, reducing the remaining field
+on α reaches N[α/z]. In the new context
+every residual fails by §131. Induction
+now proves old sorting for **all** residuals
+and new exclusion for **all** residuals,
+including under the extensions here. At each
+level we can choose Mᵢ(v) in the old proof.
+Closing v and using ordinary subject reduction
+gives exactly the two ordinary judgments
+of §131.
+
+### Why the count holds for every proof
+
+We use a simple support fact. If a subject
+only uses variables from a set closed under
+the free variables of their lookups, then
+every R assignment uses only that set,
+and the proof has no other free-variable
+lookups. Work with lookup proofs. Induct on
+the proof including each fresh binder in
+the allowed set. At a lambda first apply
+induction to its body to bound the free
+variables of the codomain, then to its
+product. Application uses substitution,
+and reduction creates no free variables.
+
+In particular, closed operands cannot hide
+extra lookups of v. At a positive level the
+store uses v once in s v. Its other pieces
+are closed. The calls in the body use only
+h and closed operands, except for the inner
+lambda. The proof of its body also uses only
+h and closed operands. The domain e adds
+nothing. Its **codomain** proof must visit the
+next residual by (133). At level zero the
+only use is v α. Its assignment reduces from
+the last field of A on α. This field contains
+no v. The fields of the surrounding product
+and α use only closed terms or the fresh
+variables d,l with closed declarations.
+There is no further lookup of v, including
+in the proof of the final codomain. This
+proves the count and depth assertions.
+
+### A tempting shortcut fails
+
+If the product is already visible before
+Fᵢ acts, one can stop too soon. For level
+zero use Z of §131 and F = λf:T.λy:D(f).E₀(f,y).
+Set J(v) = Πs:C → Z → e.s v F. Try the two
+selectors λr:C.λk:Z.Dⱼ(k u r). The first
+product now gives the inner body assignment
+**F u v**. This has R sort e even in v:C,
+by reducing D(u) to C before applying to v.
+The whole term is R-typable there. In (133)
+the final δⱼ must be reached before any
+product is available. This is why the new
+parameter b is passed to Fᵢ.
+
+## 134. Three steps at the identity with unbounded proof rank
+
+**Theorem.** For every n ≥ 0 there is a
+normal closed gₙ:G with one use of p as in
+[§127](#127-the-three-steps-and-the-two-endings).
+It is upper and gives the exact edge at
+(∅,ι,I). The unique maximal reduction of
+gₙ ι takes three steps to a normal term with
+ordinary sort e and no R assignment.
+Neither historical ending is possible there.
+
+The minimum [§12 rank](#12-counting-only-the-returns)
+of an R proof of gₙ:G is **n+2**. The test 1
+mismatch of [§129](#129-repeated-uses-and-a-necessary-mismatch-in-a-product-proof)
+is unavoidable at depth n+1. There is a proof
+with no earlier such mismatch. Thus even the
+minimum computation length of §129 puts no
+bound on how far down the stored returns
+one must inspect to find it.
+
+### Same recursion, different base
+
+Fix e:e and (e,e,e). Use D(f), E₀(f,y),
+X, Y, a, Z and q from [§125](#125-the-exact-loop-in-three-single-steps).
+In particular D(f) = C → ΠL.f z, X = D(u),
+Y = C → C, and a is the identity on C.
+Build Eₙ by [§133](#133-a-hidden-use-at-any-prescribed-depth)
+with this base. Its Z₊ is a new type.
+Keep Z in the **outer** pair of selectors.
+Specifically take W and g from §127, replacing
+just E(f,z) in L₁,L₂ by Eₙ(f,z). Use the
+original q in the lower-input test.
+
+The generic Q proof in §133 gives the
+required new Q proofs for L₁,L₂. At an
+exact t*:X the sorting of Eₙ(u,t*) follows
+by ordinary **exact R substitution** in
+the generic proof. Thus the positive part
+of §127 and its argument for all lower tests
+apply verbatim. At the endpoint any missing
+sorting is now a sorting of a reduct of
+Eₙ(u,a). No such reduct has an R type.
+For n = 0 this is §125. For the induction
+use (133). Here a replaces y as an operand
+of s. It is normal and cannot fire there.
+The changed domain D(u) in the two selectors
+still occurs only in annotations, off the
+head path. Hence each step forces the next
+sorting, ending in the same exclusion.
+This gives the claimed ordinary and negative
+judgments, as well as the edge. The single
+written occurrence and the three contractions
+are unchanged.
+
+### The forced assignments in the old proof
+
+Work under p:I before supplying ι. Inverting
+the outer lambda at m(h) in §127 forces its
+body assignment to reduce from Eₙ(u,p X a).
+Indeed the two product exposures there work
+also with ρ(p U y). Its continuation receives
+p X a in place of a. By projection and head
+factorization every choice of product gives
+a reduct of that same expression.
+
+Continue into the sorting of that assignment.
+For i positive, any reduct at level i has
+the form of §133, now with one more field
+that can change. The operand of s is
+
+    p Xᵢ a                   with X ↠ Xᵢ ↠ Y .
+
+Here and below use fresh, weakened variables.
+The head p is blocked. The right-hand
+reduction holds by normality of Y and
+confluence. The two selectors contain no p.
+Thus (133) forces in the next lambda a return
+reducing from Eᵢ₋₁(u,p Xᵢ a). Its copy of
+the type argument can only reduce further.
+This gives n+1 successive stored codomains
+at levels n through zero. At level zero
+the normal identity a is still only an
+argument, and the terminal inner lambda
+has body
+
+    (p X₀ a v) α .
+
+Here v is the fresh variable of type C in
+§125. The only changes in this field are
+reductions of X₀. The other varying field
+at level zero is the annotation K(u).
+
+**Why X₀ cannot have reached Y.** In the
+proof of p X₀ a the input of p X₀ is forced
+to Y, since the only R assignment of a is
+Y. Write the operator premise as Y → B.
+If B = Y, supplying v gives C up to
+reduction. After the six arguments every
+assignment reduces from N[α/z]. None has
+an R sorting, by §117. The terminal lambda
+would require one. Therefore B ≠ Y. Test 1
+fails here, since Y is normal. In particular
+X₀ ≠ Y. Every earlier Xᵢ must also have
+retained a redex. All n+1 stored codomains
+are therefore non-normal.
+
+**One further charge.** For arbitrary B,
+projection from X, first on v and then on
+α, forces the terminal body assignment to
+reduce from u α. This term reduces in six
+head steps to N[α/z]. If the assignment
+were normal, confluence would make it a
+reduct of N[α/z], still with its required
+sorting. That was just excluded. This is
+one more non-normal codomain on the same
+path. None of these introductions is a
+weakened closed lambda. The earlier ones
+use h and the terminal one uses p. This
+proves the lower bound n+2 even with the
+optional exemption in §12.
+
+### A proof attaining the bound
+
+Use the unreduced type argument X at every
+level and take each forced assignment to
+be the exact Eᵢ(u,p X a). At positive levels,
+where the occurrence is in s (p X a), give
+p X the assignment **Y → Y**. Reduce the
+input of s from X to Y. Its constant
+return is unchanged. This passes test 1,
+and the *syntax* of the operand still has
+X. Reducing X in that syntax instead would
+destroy the deeper proof. At the terminal
+level take Y → X, so p X a v gets ΠL.u z.
+On α take exactly u α for the terminal
+return. Its sorting at e uses u:T and the
+same six domain matches as in the generic
+Q proof. The product required for this
+lambda and the application to k α now use
+the identical return.
+
+For clarity, the rest of this proof can be
+taken at zero additional rank.
+
+* Q proofs contribute no charges. All their
+  introduction products are normal. Use
+  these proofs for the generic closed terms,
+  the operands α, the outer declaration and
+  the fixed constituents of X and K(u).
+  To sort u z and u α use the R application
+  rule with u:T. This adds no introduction.
+* At Vⱼ(u), the non-normal D(u) occurs in
+  the domain. The two actual introduction
+  codomains are Z₊ → e and e. The product
+  sorting uses D(u):e obtained as above.
+  At the store use the constant-return
+  application and the closed Q proof of Fᵢ.
+* The only remaining charged branches start
+  at the n+1 indicated returns and the
+  terminal u α. The outermost abstraction
+  at p has codomain e.
+
+This attains n+2 and puts the first failed
+comparison at depth n+1. This proof uses
+only the diagonal entries. The lower bound
+did not restrict other choices in the table.
+
+### Finite checks and limits
+
+Run `python3.12 -B experiments/overnight-identity-r2/layers.py`.
+The [checks](../experiments/overnight-identity-r2/layers.py)
+use depths zero through five. For §133 the
+chosen old proofs give 1 through 6 lookups,
+both with the raw and the normalized stored
+assignments. The checks include different
+reductions in the three domains and the
+successful shortcut control. For §134 the
+chosen proofs give 2 through 7 lookups of p
+and the script compares each of the n+1
+stored occurrences with its expected term.
+It checks the three steps and the assignments
+on both choices X,Y at the terminal call.
+The counts of lookups and of charged returns
+in §134 happen to agree. They count different
+things. The final charged return u α is
+p-free.
+
+Two checks needed corrections. The size
+increment is constant starting with the
+first positive depth in the normalized §133
+family. Level zero specializes K instead
+of three domains. At the terminal call the
+spine has nine operands, so α is the **last**
+six. Taking the suffix used for the shorter
+identity spine of §125 included extra inputs.
+
+The two families and the minimum-rank proof
+are ordinary mathematical results for review.
+The finite checks do not prove universal
+claims or compute minimum ranks. The local
+Lean tests of §§127 and 131 cover their
+stated individual witnesses. They do not
+cover this induction.
+
 ## Earlier exploration and controls
 
 Sections 1–112 below are earlier stages of this investigation.
@@ -3675,6 +4067,17 @@ convertible representative at o would give a sorted reduct of J by
 joining, then inverting and removing the dummy binder on the W side.
 
 ## 7. A smaller place to check in the original R proof
+
+**Later answer.** [§8](#8-can-the-assignment-escape-from-the-argument)
+preserves the exact return of the visible
+call. [§131](#131-one-bare-operand-in-a-fully-normal-subject)
+gives a normal counterexample to stopping
+there. [§133](#133-a-hidden-use-at-any-prescribed-depth)
+forces a hidden operator use at any chosen
+depth under the same declaration change.
+[§134](#134-three-steps-at-the-identity-with-unbounded-proof-rank)
+keeps the identity computation at three
+steps while the necessary proof rank grows.
 
 An attempt to blame the recurrent lambda on the supplied argument
 does not suffice. [C106](../research/claims/C106.md) even permits
