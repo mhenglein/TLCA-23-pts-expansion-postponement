@@ -1,4 +1,4 @@
-"""§82. Three first returns using the C018 indices. Positive R proofs only."""
+"""§§82 and 97. Three first returns using the C018 indices. Positive R proofs only."""
 from functools import cache
 import json
 
@@ -42,31 +42,36 @@ def J(p):
     return pi("x", U, ar(ap(sigma("x"), p), ap(p, "x")))
 
 
-def E(x):
-    return pi("p", pred(U), ar(ap(sigma(x), "p"), pp(ap("p", d(x)))))
+def E(x, r=e):
+    out = ar(ar(ap("p", d(x)), r), r)
+    return pi("p", pred(U), ar(ap(sigma(x), "p"), out))
 
 
-delta = lam("x", U, ar(E("x"), e))
+def diagonal(r=e):
+    return lam("x", U, ar(E("x", r), r))
+
+
 omega = ap(tau, lam("p", pred(U), J("p")))
 
 
-def mark(m):
-    return ap(lam("w", e, e), pack(e, m))
+def mark(m, r=e):
+    return ap(lam("w", e, r), pack(r, m))
 
 
-def defs():
-    k = bind(pi, [("x", U), ("c", E("x")), ("f", pred(E("x")))],
-             mark(ap("f", "c")))
-    c = bind(pi, [("p", pred(U)), ("h", J("p")), ("l", pred(ap("p", omega)))],
-             mark(ap("l", ap("h", omega, plus("h")))))
-    h = bind(pi, [("x", U), ("y", ap(sigma("x"), delta)), ("c", E("x"))],
-             mark(ap("c", delta, "y", ap("K", d("x"), step("c")))))
+def defs(r=e):
+    delta = diagonal(r)
+    k = bind(pi, [("x", U), ("c", E("x", r)), ("f", ar(E("x", r), r))],
+             mark(ap("f", "c"), r))
+    c = bind(pi, [("p", pred(U)), ("h", J("p")), ("l", ar(ap("p", omega), r))],
+             mark(ap("l", ap("h", omega, plus("h"))), r))
+    h = bind(pi, [("x", U), ("y", ap(sigma("x"), delta)), ("c", E("x", r))],
+             mark(ap("c", delta, "y", ap("K", d("x"), step("c"))), r))
     return [("K", k), ("C", c), ("H", h)]
 
 
 @cache
 def proof(g, m):
-    """R assignment, with reduction to e at a lambda if possible by head steps."""
+    """R assignment. At a lambda prefer the two indicated head reducts."""
     if m == e:
         return e
     if isinstance(m, int):
@@ -86,15 +91,16 @@ def proof(g, m):
         assert head(y) == e
         return e
     assert kind == "lam"
-    if head(y) == e:
-        y = e
+    if head(y) in (e, ("pi", e, e)):
+        y = head(y)
     assert head(proof(gg, y)) == e
     return ("pi", a, y)
 
 
-def check(n):
+def check(n, answer=e):
+    delta = diagonal(answer)
     g, ns = (), ()
-    for name, t in defs():
+    for name, t in defs(answer):
         s = raw(t, ns)
         assert proof(g, s) == e
         ns, g = (name,) + ns, extend(g, s)
@@ -106,12 +112,13 @@ def check(n):
         x, c, h = d(x), step(c), plus(h)
         nxt = ap(c, delta, h, ap("K", x, step(c)))
         for src, dst in [(a, b), (b, z), (z, nxt)]:
-            r = raw(mark(dst), ns)
+            r = raw(mark(dst, answer), ns)
             assert proof(g, raw(src, ns)) == r
             assert proof(g, r) == e
-            assert weak_step(r) == e
+            assert weak_step(r) == raw(answer)
     print(json.dumps(dict(stages=n, steps=3*n, proofs=proof.cache_info().currsize)))
 
 
 if __name__ == "__main__":
     check(3)
+    check(3, ar(e, e))

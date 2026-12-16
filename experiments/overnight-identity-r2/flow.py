@@ -1,10 +1,10 @@
-"""§§93–95. Finite sufficient tests on syntax. A D typing is assumed."""
+"""§§93–97. Finite sufficient tests on syntax. A D typing is assumed."""
 import json
 from collections import defaultdict
 
 from arguments import extend
 from check import S as e, ap, ar, lam, pi, raw
-from continuation import U, J, d, defs, delta, mark, omega, plus, pred, proof, sigma, step
+from continuation import U, J, d, defs, diagonal, mark, omega, plus, pred, proof, sigma, step
 from returns import bind
 
 
@@ -49,7 +49,7 @@ def reachable(graph, start):
     return seen
 
 
-def modes(nodes, vs, all_beta):
+def modes(nodes, vs, all_beta, broad=False):
     # Use -i for the calculation of P at occurrence i.
     roots, alias, fires = defaultdict(set), defaultdict(set), defaultdict(set)
     need, force = set(), set()
@@ -107,12 +107,16 @@ def modes(nodes, vs, all_beta):
                     if j > 0 and nodes[j][0] == "lam":
                         feed(i, j)
                         link(i, nodes[j][2])
+                        if broad:
+                            link(-i, -nodes[j][2])
     return alias, fires
 
 
-def analyze(g, t, all_beta=False):
+def analyze(g, t, all_beta=False, erase="none"):
+    assert erase in {"none", "root", "fields", "inside", "free"}
+    assert erase != "free" or all_beta
     nodes, vs, root = source(g, t)
-    alias, fires = modes(nodes, vs, all_beta)
+    alias, fires = modes(nodes, vs, all_beta, erase == "free")
     structs, full = defaultdict(set), defaultdict(set)
     ls = set()
     for i, (k, a, b) in nodes.items():
@@ -128,7 +132,36 @@ def analyze(g, t, all_beta=False):
     for i, successors in alias.items():
         structs[i].update(successors)
 
-    nxt = {v: reachable(structs, -nodes[v][2]) & ls for v in ls}
+    # Narrow, decidable witnesses for the more general conditions in the note.
+    # Keep all links in the root, exposure and copy calculations.
+    def constant(x):
+        k, a, b = nodes[x]
+        return k == "sort" or (erase == "free" and k == "pi" and
+                               constant(a) and constant(b))
+
+    erasable = {i for i, (k, a, _) in nodes.items() if k == "app" and
+                nodes[a][0] == "lam" and constant(nodes[a][2])}
+
+    def inside(v):
+        p = -nodes[v][2]
+        if erase == "none":
+            return reachable(structs, p) & ls
+        out, work, seen = set(), [p], set()
+        while work:
+            x = work.pop()
+            if x in seen or x in erasable:
+                continue
+            seen.add(x)
+            k = nodes[abs(x)][0]
+            if (erase == "root" and (x > 0 or k == "lam")) or (
+                    erase == "fields" and x > 0 and k in {"app", "lam"}):
+                out |= reachable(structs, x) & ls
+            else:
+                if x in ls:
+                    out.add(x)
+                work.extend(structs.get(x, []))
+        return out
+    nxt = {v: inside(v) for v in ls}
     nxt[0] = reachable(structs, root) & ls
     seen = reachable(nxt, 0) - {0}
     cyclic = {x for x in seen if any(x in reachable(nxt, y) for y in nxt[x])}
@@ -167,7 +200,7 @@ def controls():
     def test(a):
         return lam("d", e, ap("h", a))
 
-    a = ap("C", delta, "H", ap("K", omega, step("C")))
+    a = ap("C", diagonal(), "H", ap("K", omega, step("C")))
     # Check positive R witnesses independently of flow. See continuation.py
     # for the §82 context and mark(a), including the optional exit.
     assert proof((), raw(t)) == e and proof((), raw(hh)) == e
@@ -187,6 +220,17 @@ def controls():
         value = analyze(ctx, target, broad)
         assert value == expected, (name, value)
         result[name] = value
+    for tag in ("root", "fields", "inside", "free"):
+        result[tag] = analyze(defs(), mark(a), tag == "free", tag)
+    r = ar(e, e)
+    b = ap("C", diagonal(r), "H", ap("K", omega, step("C")))
+    for tag in ("inside", "free"):
+        result["product_" + tag] = analyze(defs(r), mark(b, r), True, tag)
+    assert result["root"] == [3063, 172, 3, 96, 9, 7]
+    assert result["fields"] == result["inside"] == [3063, 126, 0, 96, 0, 0]
+    assert result["free"] == [3063, 177, 0, 250, 0, 0]
+    assert result["product_inside"] == [3113, 185, 6, 250, 13, 10]
+    assert result["product_free"] == [3113, 177, 0, 250, 0, 0]
     return result
 
 

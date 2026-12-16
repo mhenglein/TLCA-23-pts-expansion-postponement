@@ -300,6 +300,11 @@ two necessary cycles in an infinite run.
 for an R answer. [§95](#95-tests-on-the-two-cycles)
 includes a nonnormal input and a false alarm.
 
+[§96](#96-removing-an-avoidable-cycle-before-the-next-request)
+uses reductions to remove avoidable cycles.
+[§97](#97-which-deletions-work-on-the-infinite-example)
+checks both §82 and a version with a product as exit.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -15948,6 +15953,261 @@ requires both cycles. Its R proofs use the
 extra exit in §82. Thus neither finding a
 cycle nor insisting that the graph be
 acyclic can yet give the general decision.
+
+## 96. Removing an avoidable cycle before the next request
+
+The last row in §95 fails for a reason we know
+how to remove. Here are two extensions of the
+test. They choose reductions on **assignments
+before listing them**. Leave the subject of the
+starting question alone. In particular leave
+the edges from the starting term to its lambda
+occurrences unchanged.
+
+### Reducing to a literal
+
+Mark positive positions whose open code has
+a certified reduction to a literal sort.
+For example (λw:A.s) u with literal s works.
+One may stop the search for **successor**
+lambdas at such a positive position. Do not
+stop the root calculations, the links for
+feeding or the second graph. Do not stop at
+the negative position of the same occurrence.
+These two positions concern different terms.
+
+Use the plan constructions of §§80 and 85.
+At each introduction, just before listing V:q
+with its ordinary proof, shorten V further.
+One may replace subterms admitting a literal
+sort as reduct by that literal. This is a
+finite reduction. For example replace the
+outermost such subterms in parallel. The
+whole new V still has its **given** ordinary
+sort by subject reduction. Reduce the plan
+assignment accordingly and use the new V
+in the product. Continue the construction
+with this actual product. No formation
+obligation is added inside the discarded
+pieces.
+
+Here are the details about continuing with
+a changed answer. In the general case a
+body still returns a type convertible to its
+ordinary one. The comparison of §84 still
+gives the next required ordinary sort, with
+the bare literal case as in §85. At product
+inputs reduce an assignment convertible to
+a literal to that literal. At application
+expose the operator's actual answer and
+join the domains. In the smaller test, the
+argument for using the returned body type
+itself still works by uniqueness of sorts or
+availability of all input pairs. In neither
+case is it necessary for the next operator
+to return exactly the answer it would have
+given without these deletions.
+
+For tracking positions follow these actual
+operations in order. The proof of §93 applies
+also when the return computations on inner
+lambdas include intermediate reductions of
+assignments. The projection still consumes
+the written application and its operator's
+product. Domain joins at application can
+still be ignored. Treat each deletion to a
+literal as a single operation with no output
+labels. There is no need to trace the
+reductions in the piece that disappears.
+A literal has no lambda, no application and
+no possible binder root, and any assignment
+made at this literal is again a literal.
+Thus the links of §94 suffice even if a
+lambda still in the subject of a later
+request has lost a piece inside its body.
+The nondeleted original constructors, with
+their actual arguments, are precisely the
+ones to track.
+
+For a marked positive position, substitution
+preserves the given reduction. Any intervening
+reduction of the resulting term still permits
+reduction to the same literal by confluence.
+When that position denotes a piece of the
+listed assignment there is therefore no
+lambda to select inside it after deletion.
+Root links through a variable replaced by an
+argument, or through a contracted application
+to its body, represent instances or reducts
+of the same whole piece. A projection *out*
+of a product uses a separate negative link
+to the projected body. The test never removes
+those links when computing possible returns.
+
+One can use this argument at the root alone.
+One can also follow the two fields of visible
+products recursively, stopping this privilege
+when entering an unprocessed lambda or the
+children of a raw application. For this
+intermediate test, propagate the privilege on
+negative links, across a returned product
+and at positive variable links. At the first
+unmarked raw application or lambda on a path
+use all the original child and root links of
+§94 without further pruning. Both versions
+are weaker than using the test everywhere.
+
+### Allowing a lambda-free reduct
+
+Here is another extension. Require the
+**general** flags of §94, and add one rule.
+In rule 2, whenever i can contract a lambda
+with body b, also link −i → −b. This allows
+a later assignment calculation to start in
+the contractum. Propagate all the original
+flags, including computation, to closure.
+
+This graph allows arbitrary intermediate
+beta reductions of assignments, including
+under surviving lambdas. To check the extra
+case, track a positive position and the
+corresponding negative position together.
+At substitution the two feed links already
+give the two choices at an inserted image.
+At a head contraction the positive link
+selects the body and the new negative link
+allows P of the body with the supplied
+variable in it. A reduction inside a
+constructor uses these same links on its
+children. The original product projection
+rule is still needed. It permits computing
+on the body **before** substitution as well.
+Induction over the finite operations now
+gives both graph inclusions. In particular
+a contraction in a surviving lambda cannot
+silently change a later operator path
+without the new link.
+
+Mark any positive position at which the
+open term has a lambda-free reduct with no
+free variables to be supplied. A closed
+lambda-free product suffices. More generally
+it is enough that every instance allowed at
+that position have some lambda-free reduct.
+Use a proof of this property, not failure to
+find a lambda. Confluence preserves it on
+further reducts, since reducing lambda-free
+syntax cannot introduce a lambda.
+
+Before each listing replace the outermost
+subterms that have lambda-free reducts by
+such reducts. This existence argument needs
+no decision procedure. The same plan and
+ordinary sorting proof as above work. Every
+surviving lambda in the resulting assignment
+has only ancestors that **lack** a lambda-free
+reduct. Indeed an ancestor with one would
+have qualified already before the replacement.
+On tracing such a lambda from the result of
+the calculation by the first graph, no positive
+position satisfying the marking condition
+is needed. A positive root can undergo
+substitution and reduction as explained
+above. Entering a child in the surviving
+syntax requires the corresponding ancestor.
+A beta step eliminating an ancestor uses
+the root link for that same whole reduct.
+When its result is later used as operator of
+a projection, trace from the link to the
+projected field, without deleting anything
+in the computation of possible binders.
+In particular do not suppress the transfer
+of a future argument into a lambda-free
+product merely because that product itself
+contains no lambda.
+
+This proves the two tests as sufficient
+conditions. The second test permits more
+deletions and uses a larger approximation.
+There is no general comparison of the two
+pass sets here.
+
+## 97. Which deletions work on the infinite example?
+
+For §82 in ★ I get the following results. The
+columns have the meanings in §95. Only the
+listed returns can be shortened. Even at a
+new request the plan has to type the exact
+term it receives.
+
+| Mode on T(a₀) | Nodes | Reachable lambdas | Retained | Sites | Live | On cycles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First assignments | 3063 | 174 | 6 | 96 | 9 | 7 |
+| Literal at the root | 3063 | 172 | 3 | 96 | 9 | 7 |
+| Literal through product fields | 3063 | 126 | 0 | 96 | 0 | 0 |
+| Literal anywhere | 3063 | 126 | 0 | 96 | 0 | 0 |
+| Lambda-free, enlarged graph | 3063 | 177 | 0 | 250 | 0 | 0 |
+
+Here the literal test only marks a displayed
+application of a constant lambda with literal
+body. In particular it marks the T in each
+declaration. The abstract calculation for a
+prefix under an abstraction can return a
+product with T **inside** it. Stopping at the
+root leaves spurious cycles through these
+abstractions. The earlier hand proof did not
+need an actual infinite run of those choices.
+
+### A control with no literal exit
+
+Use R₀=e→e as the new return. In the definitions
+of §82 replace the following expressions, keeping
+U, σ, J, Ω and the operations on c and h.
+
+    E x  = Πp:P U.σ x p → (p (d x) → R₀) → R₀
+    Δ    = λx:U.E x → R₀
+    T(b) = (λw:e.R₀) (Πk:((e→R₀)→e).k (λd₀:e.b)) .
+
+In K give f type E x→R₀. In C give l type
+p Ω→R₀. Use the displayed E, Δ and T throughout
+the three declarations. In particular there is
+no change to the predicate constructor P in the
+definitions of U or J.
+
+The first three returns (104) persist at every
+index. For the typings, the argument to c after
+Δ and y must now have type convertible to
+Δ(d x)→R₀. As Δ(d x) reduces to E(d x)→R₀,
+the K prefix gives this same type by the
+contraction T → R₀. At C, h Ω h⁺:p Ω still
+gives l its argument. At K, f c now returns
+R₀. Each dummy lambda in T can use e→R₀. The
+inductive products for cᵢ and hᵢ of §82 change
+p⁽ⁱ⁾ Ω→e to p⁽ⁱ⁾ Ω→R₀ and use the new E, Δ
+and T. The checks under the successive pluses
+are the same domain equalities since R₀ is
+closed. In the resulting three calls fᵢ has
+type convertible to E Xᵢ→R₀, lᵢ to
+Δ⁽ⁱ⁾ Ω→R₀. This verifies the same R joins
+and leaves each T in the first assignment.
+Reducing just that return to R₀ gives the exit.
+No T can reduce to a literal because R₀ is
+a normal product.
+
+| Mode on the new T(a₀) | Nodes | Reachable lambdas | Retained | Sites | Live | On cycles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Literal anywhere, general | 3113 | 185 | 6 | 250 | 13 | 10 |
+| Lambda-free, enlarged graph | 3113 | 177 | 0 | 250 | 0 | 0 |
+
+[The graph calculation](../experiments/overnight-identity-r2/flow.py)
+only uses constant lambdas returning a tree of
+products and sorts as additional certificates.
+[The separate term check](../experiments/overnight-identity-r2/continuation.py)
+tests each version through three stages, with
+nine exact first returns and nine one-step
+exits per version. This use of the graph deals with
+both controls. No proof that every ordinary
+derivation can be made to pass is known.
 
 ## Evidence and limits
 
