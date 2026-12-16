@@ -1,13 +1,13 @@
-# Follow a repeated abstraction into an actual missed return
+# Archive the last recurrence test and the successful independent check
 
-16 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-16-which-operator-receives-the-copy.md)
+16 December 2026 · [Issue 137](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137) · [Source](notes/2026-12-16-independent-test-of-the-paired-return.md)
 
-Main reference [f06691b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f06691b5d62729577d035c0a941127c3d1af80c0) at `f06691b5d62729577d035c0a941127c3d1af80c0`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/8a137f7a0022e83aa15ba82688a8eb797631d2d6) with research through `cc51f28d728c75d4ee0f6c869f5862588401ca19`.
+Main reference [ae84370](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/ae84370e6325ee8a3839ac13d66cf969cb822cd1) at `ae84370e6325ee8a3839ac13d66cf969cb822cd1`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/66f312c4ae75cd86dda1191ef31141380136bea4) with research through `8c8ac62db89e17ae165e1335ef93595af08b90aa`.
 
-The [first argument](notes/2026-12-16-tracking-the-repeated-abstraction.md) traces a recurring abstraction through missed requests. The second works within the original specification. A hypothetical failure forces repeated use of a copy as an operator and a repeated pair of binders leading to missed requests. A typed loop has similar uses and succeeds. These are informal arguments. The two focused Lean 4.33.1 stdin checks for finite paths and the control loop passed, as did infrastructure. Historical EP remains open.
+[Main now supersedes this draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/ae84370e6325ee8a3839ac13d66cf969cb822cd1/README.md). The closed counterexample refutes historical EP with the traditional abstraction rule. The dedicated replay against main passed on ten fresh imports with propext and Quot.sound. The [preceding analysis of assignments](notes/2026-12-16-recovery-at-the-assignment-actually-used.md) is retained here for context. Draft infrastructure passed. Do not merge this branch.
 
 ## Next test
 
-Compare the type actually returned for the body with the recorded assignment. Can every possible sorted reduct fail even when the repeated argument can be erased?
+No research restart is needed. For external review, run the replay on main and check the product premise in the historical abstraction rule. No claim of priority.
 
 Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
