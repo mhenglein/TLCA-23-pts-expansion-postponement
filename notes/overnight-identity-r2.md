@@ -2,7 +2,7 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Checker](../experiments/overnight-identity-r2/paired.py)
+**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Local Lean test of ¬ EP](#117-one-finite-obstruction-and-a-local-lean-test) · [Checker](../experiments/overnight-identity-r2/paired.py)
 
 ## 113. A candidate counterexample in the one-sort system
 
@@ -617,6 +617,170 @@ nor the search for related work on 16 December
 2026 is a claim of priority.
 
 ---
+
+## 117. One finite obstruction and a local Lean test
+
+**Question.** Does the literal closed product
+
+    M = Πd:Cᵀ.Πl:Hᵀ.F₁
+
+have ordinary type e while every R assignment
+of every reduct fails? A targeted **local** Lean
+4.33.1 test on 16 December answered yes. It
+also checked the implication to **¬ EP** for the
+one-sort table. This section gives the alternative
+proof used in the test. The historical conclusion
+requires neither the full sequence (118) nor the
+normal assignment criterion of §116.
+
+### A test on just three positions
+
+Use the path and projection facts in
+[§115](#115-every-assignment-of-every-later-reduct).
+Fix any pure type specification. For a variable v
+allow the following terms, with entirely arbitrary
+annotations A,B and operands a,b.
+
+    P(v) ::= v | λx:A.λy:B. P(v) a b
+
+The x and y are fresh for v. A term of this form
+accepts two inputs on its path to v, returns two
+possibly changed inputs and preserves the entire
+tail of the list. The wrapper pops twice, pushes
+twice and proceeds to the shorter path. Moreover
+substituting a term in P(w) for v puts the result
+in P(w), even under simultaneous arbitrary
+substitutions on the other variables. Both facts
+follow by induction on the number of wrappers,
+renaming under binders.
+
+Call a term a frame over a set V of variables if
+it has the shape
+
+    Πk:A. k (λt:s. f a₁ a₂ a₃ a₄ a₅ a₆)
+
+where s is a sort and each of **f, a₄, a₆** is in
+P(v) for some v in V. The choices may differ.
+The variables in V are older than k,t. There
+are no further conditions. Call a declaration
+type suitable if it has six leading products
+and the remaining expression is a frame over
+the fourth and sixth bound variables. Mark
+each variable whose lookup is a reduct of a
+suitable type, with the usual weakening. Old
+marks survive further declarations by renaming.
+
+**Exclusion.** In any context, no reduct of a
+frame over marked variables has any R type.
+Indeed, use the relaxed rules and the minimal
+proof argument of §113. Invert a hypothetical
+proof under the two new binders, allowing any
+reduction of A. The run in the body reaches
+a marked head with six operands. The last four
+are unchanged, so positions four and six are
+still of the required form. By §115, even
+an assignment to a reduct of the body is
+obtainable by projection from the head's lookup
+on the **original returned list**. Projecting
+from a reduct of the suitable type gives a
+reduct of direct substitution into its final
+frame. By the substitution fact for P this
+is again a frame over marked variables, before
+the reductions. Sorting the assignment in the
+abstraction premise therefore gives a strictly
+smaller forbidden proof. No closure of P under
+arbitrary reduction is needed. A term such as
+a partially contracted wrapper need not itself
+belong to P.
+
+In particular both Cᵀ and Hᵀ pass the syntactic
+test. Their last frames use the fourth head l
+or the sixth head w and keep the fourth and
+sixth inputs in the required positions. The
+same is true of F₀ and F₁ over d,l. Invert the
+two closing products, whose domains may also
+have reduced, to get the promised exclusion
+for M. It works independently of the choice
+of e, the product domains and even the sort
+table. **Producing ordinary typing** is where
+the actual domains in §114 are essential.
+
+### Matching the positive and negative terms
+
+Replace F₁ in M by T₀ and call the result M₀.
+The test constructed the R proof of M₀:e from
+[paired.py](../experiments/overnight-identity-r2/paired.py)
+and checked M₀ ↠ M under both products.
+Apply [soundness and ordinary subject reduction](../formal/FrontierResearch/Subject.lean#L127).
+This proves D at M:e. It avoids needing ordinary
+conversion by hand at F₀. Invert the disjunction
+in [Final](../formal/FrontierResearch/Rules.lean).
+Either choice supplies an R typing of M itself.
+Take the reflexive instance of the exclusion.
+The conclusion concerns the historical rule.
+It does not use the collapse of Printed.
+
+The Lean test used `Spec Unit` with both relations
+constantly true, definitionally the table in
+[Delay](../formal/FrontierResearch/Delay.lean#L22).
+Its checks comprised the following.
+
+* `Paired115.rawOne` universally excludes
+  `R P Γ x X` given `Red M x`, for any Unit
+  table P, Γ, x and X. It instantiates the
+  sort-polymorphic argument above. The test
+  proved the path fact by induction on a
+  relaxed derivation under raw substitutions,
+  the reduction fact by compatible parallel
+  contraction, and the exclusion by induction
+  on relaxed typing. It records, among other
+  things, that the codomain of a typed product
+  cannot be a reduct of a marked frame.
+* `ok117` proves `D sys [] M (sort ())`.
+  A generator supplied 13,979 instructions
+  for shared syntax and proof terms. The
+  proof builds R under a valid-context
+  assumption. For applications it reduces
+  the function type to a product and joins the
+  two domains, reducing the product's domain
+  and the argument type separately. It
+  explicitly proves each abstraction's product
+  sorting. Lookup, weakening and β substitution
+  use the repository definitions. Lean checked
+  the concrete substitutions by definitional
+  equality. No decision oracle was assumed.
+* `noEP117 : ¬ EP sys` combines them in the same
+  input with **the same concrete M**. The two
+  components and conclusion each report only
+  `propext` and `Quot.sound` under `#print axioms`.
+  The generator used ordinary kernel-checked
+  theorem declarations. There was no native
+  decision step, admitted statement or
+  extra axiom.
+
+The check used one thread, `lean -j1 --stdin`,
+with Lean, FrontierResearch.Spines and
+FrontierResearch.Pair. The 21 repository
+sources in the import closure matched those in
+the existing cache checkout at
+`d5ffc42d26658f9278216e1efcda4b8c745dfef3`.
+SHA-256 of the combined temporary input was
+`1b0f95add4a08d514dcc5dada406ec055fcb1ca1a8311ac8cdaa6bfa8aeaaccb`.
+A separate test also checked the exclusion
+for closed F₀ and the ten-step endpoint.
+Its input hash was
+`bea46bcb9a61cd86ee425ac97bf7fd444c74a02709c4dbf082ed06a05282454d`.
+
+**Limits.** These were targeted stdin tests.
+No new Lean file, release, fresh library build
+or independent kernel replay is part of this
+draft. The hashes identify local tests and do
+not make them replayable from this branch.
+The script in §116 reproduces the finite
+computations. The argument above supplies
+the unbounded part for review. The combined
+Lean conclusion does not use or certify the
+upper-class argument at the fixed identity.
 
 ## Earlier exploration and controls
 
