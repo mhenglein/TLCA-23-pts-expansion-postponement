@@ -100,11 +100,19 @@ theorem lamGood (p : Good Γ a e) (q : Good (a :: Γ) b T) (m : Good (a :: Γ) T
 theorem redGood (p : Good Γ a T) (r : Red T U) : Good Γ a U :=
   fun Δ v => .reduce rfl (p Δ v) r
 
-theorem appGood (p : Good Γ f (pi d b)) (q : Good Γ a X)
-    (l : Red d Y) (r : Red X Y) (s : Walk (single a) 0 b c) :
+theorem appExact (p : Good Γ f (pi d b)) (q : Good Γ a d) (s : Walk (single a) 0 b c) :
     Good Γ (app f a) c := by
   cases (show b.inst a = c from s)
-  exact fun Δ v => .app (.reduce rfl (p Δ v) (.pi l .refl)) (.reduce rfl (q Δ v) r)
+  exact fun Δ v => .app (p Δ v) (q Δ v)
+
+theorem appDomain (p : Good Γ f (pi d b)) (q : Good Γ a Y)
+    (l : Red d Y) (s : Walk (single a) 0 b c) : Good Γ (app f a) c :=
+  appExact (redGood p (.pi l .refl)) q s
+
+theorem appGood (p : Good Γ f (pi d b)) (q : Good Γ a X)
+    (l : Red d Y) (r : Red X Y) (s : Walk (single a) 0 b c) :
+    Good Γ (app f a) c :=
+  appDomain p (redGood q r) l s
 
 theorem done (h : Good [] a e) : R P [] a e :=
   h [] ⟨fun h => .ax h, fun i => by cases i⟩
@@ -164,9 +172,14 @@ def positive() -> str:
         lines.append(f"def {key} : List Ty := {body}")
         return key
 
+    # Retain every numbered statement, but derive each distinct judgment once.
+    # In particular sub(t, x) and sub(t, x, 0) have different Python cache keys.
+    proved = {}
+
     def prove(ty, proof):
         key = f"p{len(lines)}"
-        lines.append(f"theorem {key} : {ty} := {proof}")
+        lines.append(f"theorem {key} : {ty} := {proved.get(ty, proof)}")
+        proved.setdefault(ty, key)
         return key
 
     @cache
@@ -196,7 +209,8 @@ def positive() -> str:
         """Substitute x (or shift once for None), crossing k binders."""
         s = "sh" if x is None else f"(single {ref(x)})"
         if extent(t) <= k:
-            return t, f"({safe(t, k)} {s})"
+            # The parent Walk fixes the substitution, even under a binder.
+            return t, f"({safe(t, k)} _)"
         tag, f, a = nodes[t]
         if tag == "var":
             if x is None or f > k:
@@ -215,16 +229,21 @@ def positive() -> str:
             proof = f"w{tag} {p} {q}"
         return u, prove(f"Walk {s} {k} {ref(t)} {ref(u)}", proof)
 
-    def red(t, u, proof):
+    def red(t, u, *steps):
+        """Compose only the nonidentity steps, in reduction order."""
         if t == u:
-            return f"(Red.refl (t := {ref(t)}))"
+            return ".refl"
+        path = [p for p in steps if p != ".refl"]
+        proof = path.pop()
+        for p in reversed(path):
+            proof = f"(.trans {p} {proof})"
         return prove(f"Red {ref(t)} {ref(u)}", proof)
 
     @cache
     def head(t):
         tag, f, a = nodes[t]
         if tag != "app":
-            return t, red(t, t, None)
+            return t, ".refl"
         g, p = head(f)
         typ, d, b = nodes[g]
         w = add("app", g, a)
@@ -233,14 +252,13 @@ def positive() -> str:
             return w, r
         v, s = sub(b, a)
         u, q = head(v)
-        return u, red(t, u, f"Red.trans {r} (.trans (step {ref(d)} {s}) {q})")
+        return u, red(t, u, r, f"(step {ref(d)} {s})", q)
 
     @cache
     def join(t, x):
         """Find a common reduct, recursively comparing unequal fields."""
         if t == x:
-            p = red(t, t, None)
-            return t, p, p
+            return t, ".refl", ".refl"
         a, l = head(t)
         b, r = head(x)
         if a == b:
@@ -251,8 +269,8 @@ def positive() -> str:
         h, p, q = join(f, g)
         w, i, j = join(u, v)
         y = add(tag, h, w)
-        left = red(t, y, f"Red.trans {l} (.{tag} {p} {i})")
-        right = red(x, y, f"Red.trans {r} (.{tag} {q} {j})")
+        left = red(t, y, l, f"(.{tag} {p} {i})")
+        right = red(x, y, r, f"(.{tag} {q} {j})")
         return y, left, right
 
     @cache
@@ -301,9 +319,17 @@ def positive() -> str:
             form, d, b = nodes[y]
             assert form == "pi"
             x, q = check(c, a)
-            _, l, r = join(d, x)
+            common, l, r = join(d, x)
             u, s = sub(b, a)
-            proof = f"appGood {p} {q} {l} {r} {s}"
+            # Reduce exactly the sides that move to the common domain.
+            if d == common:
+                if x != common:
+                    q = f"(redGood {q} {r})"
+                proof = f"appExact {p} {q} {s}"
+            elif x == common:
+                proof = f"appDomain {p} {q} {l} {s}"
+            else:
+                proof = f"appGood {p} {q} {l} {r} {s}"
         else:
             p = sort(c, f)
             inner = (f,) + c
