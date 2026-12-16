@@ -1,6 +1,6 @@
-"""Generate the targeted Lean stdin tests of #137, §§117–127.
+"""Generate the targeted Lean stdin tests of #137, §§117–131.
 
-Choose historical, edge, hidden, normal or three. The default checks the
+Choose historical, edge, hidden, normal, three or bare. The default checks the
 input and prints its SHA-256. --emit writes it to stdout for lean --stdin.
 No compiler invocation, project build, cache changes or files are required
 to regenerate the input. See the note for the separate import requirement.
@@ -31,6 +31,7 @@ EXPECTED = {
     "hidden": "d86bcc80a20656a16bbc9f609c3768e41e5ca8ff8ed7a4559de6faf39e10133c",
     "normal": "9b38d4e368f1796aad8a71b870258d639bbedf1d6d780205b844e3fd8f107dbb",
     "three": "47ba92a71c55221129b25fb3a8b48e2d5e612940e49a87eecd7c8d78bc8356a6",
+    "bare": "ba7d02105d19fa1348e98af948ac85b7917e4bedf38aefa7cd5ae0ee79b18d4b",
 }
 
 
@@ -230,7 +231,7 @@ def positives(mode):
 
     @cache
     def derive(ctx, t):
-        if use_q or mode == "normal":
+        if use_q or mode in ("normal", "bare"):
             count = len(ctx)-required(ctx, t)
             if count > 0:
                 return row("thick", env(ctx[count:]), env(ctx[:count]),
@@ -333,6 +334,23 @@ def positives(mode):
         print("\n".join(rows))
         print('")               `ok127')
         print("#print axioms ok127")
+
+    if mode == "bare":
+        c, _, a, z, arg, w, l, r, old, new, m, core = bare_fields()
+        assert check((), old) == e and infer((), w) == arg
+        decl, _ = split_pi(nodes[new][2])
+        use = app(node("var", 0), node("var", 1))
+        proofs = [derive((), old), prove_nf(new), derive((), c), derive((c,), decl),
+                  *(derive((), x) for x in (arg, z, w, l, r)),
+                  derive((a, arg), use), derive((c, arg), use), prove_nf(core),
+                  head_path(app(w, node("var", 2), l))]
+        subjects = [c, a, arg, z, w, l, r, m, core]
+        terms("target", subjects)
+        terms("certify", subjects, *proofs)
+        print("\n".join(rows))
+        print('")               `ok131')
+        print("#print axioms ok131")
+        return
 
     if mode == "three":
         return short_proof()
@@ -472,8 +490,62 @@ def emit_three():
     print("#print axioms three127")
 
 
+def bare_fields():
+    from bare import build
+
+    c, h, a, _, _, z, arg, w, l, r, old, new = build()
+    result = wh(app(w, node("var", 2), l))
+    m = plug(split_pi(result)[1], e)
+    assert result == node("pi", e, lift(m))
+    d, inner = split_pi(m)
+    b, last = split_pi(inner)
+    assert d == c and b == h
+    _, core = split_pi(last)
+    return c, h, a, z, arg, w, l, r, old, new, m, core
+
+
+def emit_bare():
+    """Hold the closed and open judgments to the very same operand."""
+    print("import FrontierResearch.TwinStream")
+    print("import FrontierResearch.ExtraArgument.Fixed.Normal")
+    print(OBSTRUCTION)
+    print("end FrontierResearch.Paired115")
+    print(NORMAL_RULES.split("def term (")[0] + BARE_RULES)
+    print(NORMAL_OPEN + COMMON_ARM.split("theorem arrRed")[0] + BARE_LOSS)
+    print("namespace FrontierResearch.Paired115")
+    print("open Tm")
+    c, h, a, z, arg, w, l, r, _, _, m, core = bare_fields()
+    syntax = Syntax()
+    params = list(map(syntax.name, [c, a, h, core, arg, z, w, l, r, m]))
+    _, body = split_pi(m)
+    _, end = split_pi(body)
+    k, _ = split_pi(end)
+    op, f, b = nodes[core]
+    assert op == "app" and nodes[b][:2] == ("lam", e)
+    v, xs = spine(nodes[b][2])
+    assert v == node("var", 6) and len(xs) == 6
+    u, first = trail(xs[3])
+    j, second = trail(xs[5])
+    assert (u, j) == (2, 3)
+    terms = ",".join(map(syntax.name, (f, *xs)))
+    print("end FrontierResearch.Paired115")
+    print("open FrontierResearch FrontierResearch.Paired115 FrontierResearch.Hidden120")
+    print(f"theorem cs131 : Scheme {params[0]} := {syntax.scheme(c)}")
+    print(f"theorem hs131 : Scheme {params[2]} := {syntax.scheme(h)}")
+    print(f"theorem bs131 : field {params[0]} {params[2]} {params[9]} {params[3]} :="
+          f" ⟨⟨{syntax.name(k)},rfl⟩,{terms},rfl,{first},{second}⟩")
+    print(READ_ROWS)
+    positives("bare")
+    tail = BARE_LAST
+    for key, name in zip("PZwlrm", params[4:], strict=True):
+        tail = tail.replace("@"+key+"@", name)
+    last_field(syntax, c, a, h, core, c, tail)
+
+
 def emit(mode):
     print("import Lean")
+    if mode == "bare":
+        return emit_bare()
     if mode == "three":
         return emit_three()
     if mode == "normal":
@@ -3247,6 +3319,151 @@ theorem resolve (X Y a b l r w K g A B : E)
     ql [],qr [],⟨_,qw []⟩,(left []).r ξ,(right []).r ξ,
     ⟨_,q [],z⟩,⟨_,_,v,j⟩⟩
 end FrontierResearch.Check117'''
+
+
+# §131. One bare operand and a hidden sorting in an entirely normal subject.
+BARE_RULES = r'''open TwinStream (Head)
+
+theorem hf (m : E) : Head m m := .nil
+theorem hb (A b a : E) : Head (app (lam A b) a) (b.inst a) := .cons .root .nil
+theorem hl (f g a : E) (h : Head f g) : Head (app f a) (app g a) := h.left a
+theorem ht (m n t : E) (h : Head m n) (i : Head n t) : Head m t := h.trans i
+
+def operand : E := app (var 0) (var 1)
+def store (P Z : E) : E := pi P (pi Z (app (app (var 1) (var 2)) (var 0)))
+def ask (w l : E) : E := app (app (app (var 1) w) l) star
+def expr (P Z w l r : E) : E :=
+  pi (store P Z) (app (app (app (var 0) w) r) (lam star (ask w l)))
+
+def target (C A P Z w l r M b : E) :=
+  R sys [] (pi A (expr P Z w l r)) star ∧ NF (pi C (expr P Z w l r)) ∧
+  R sys [] C star ∧ R sys [C] (store P Z) star ∧
+  R sys [] P star ∧ R sys [] Z star ∧ R sys [] w P ∧ R sys [] l Z ∧ R sys [] r Z ∧
+  R sys [P,A] operand (pi Z star) ∧ R sys [P,C] operand (pi Z star) ∧
+  NF b ∧ Head (app (app w (var 2)) l) (pi star (M.ren Nat.succ))
+
+theorem certify (C A P Z w l r M b : E)
+    (p : V [] (pi A (expr P Z w l r)) star) (n : NF (pi C (expr P Z w l r)))
+    (x : V [] C star) (j : V [C] (store P Z) star)
+    (v : V [] P star) (z : V [] Z star) (u : V [] w P) (s : V [] l Z) (t : V [] r Z)
+    (q : V [P,A] operand (pi Z star)) (d : V [P,C] operand (pi Z star))
+    (b0 : NF b) (head0 : Head (app (app w (var 2)) l) (pi star (M.ren Nat.succ))) :
+    target C A P Z w l r M b := by
+  obtain ⟨_,a⟩ := domain (p [] empty)
+  have nc := empty.extend (x [] empty)
+  have na := empty.extend a
+  exact ⟨p [] empty,n,x [] empty,j [] nc,v [] empty,z [] empty,u [] empty,s [] empty,t [] empty,
+    q [] (na.extend (v _ na)),d [] (nc.extend (v _ nc)),b0,head0⟩
+end FrontierResearch.Check117
+'''
+
+BARE_LOSS = r'''open TwinStream (Head)
+variable {P Z w l r M : E}
+
+def NoR (g : Env) (m : E) := ∀ {K}, R sys g m K → False
+
+def field (C H M b : E) :=
+  (∃ K, M = pi C (pi H (pi K b))) ∧
+  ∃ f a x y d u v, b = app f (lam star (sixA (var 6) a x y d u v)) ∧
+    Trail 2 d ∧ Trail 3 v
+
+theorem reject (v : ok Γ 2) (c : Scheme C) (h : Scheme H)
+    (o : field C H M b) (n : NF b) (p : Red M t) : NoR Γ t := by
+  obtain ⟨⟨K,rfl⟩,f,a,x,y,d,u,z,rfl,sd,sz⟩ := o
+  obtain ⟨D,_,rfl,i,r1⟩ := p.pi_inv
+  obtain ⟨L,_,rfl,j,r2⟩ := r1.pi_inv
+  obtain ⟨G,_,rfl,_,r3⟩ := r2.pi_inv
+  cases n.frozen r3
+  intro U k
+  obtain ⟨_,k⟩ := codomain k
+  obtain ⟨_,k⟩ := codomain k
+  obtain ⟨_,k⟩ := codomain k
+  obtain ⟨_,_,_,kp,_⟩ := Pair.appInv k
+  obtain ⟨_,_,_,t,r⟩ := Repair.generation kp
+  obtain ⟨_,e⟩ := codomain r
+  have pc : ok (D::Γ) 0 := ⟨_,_,.zero,c.ren _,i.ren _⟩
+  have ph : ok (L::D::Γ) 0 := ⟨_,_,.zero,h.ren _,j.ren _⟩
+  obtain ⟨_,_,lookup,s,v0⟩ := (((v.wk D).wk L).wk G).wk star
+  have run := pathR t (.app (.app (.app (.app (.app (.app .var)))))) lookup
+    (.push (.push (.push (.push (.push (.push .done))))))
+  have bad := passSix s ⟨2,(ph.wk G).wk star,sd⟩
+    ⟨3,((pc.wk L).wk G).wk star,sz⟩ (run.back v0)
+  exact (evades works (relax e)).no bad
+
+theorem bound (v : Head (app (app w (var 2)) l) (arr M))
+    (p : R sys [star,store P Z,C] (ask w l) T) : Red M T := by
+  obtain ⟨_,_,g,_,t⟩ := Pair.appInv p
+  obtain ⟨_,_,f,_,r⟩ := Pair.appInv g
+  obtain ⟨_,_,h,_,q⟩ := Pair.appInv f
+  have u : Lookup [star,store P Z,C] 1 (((store P Z).ren Nat.succ).ren Nat.succ) :=
+    .succ .zero
+  obtain ⟨_,_,eq,_,w1⟩ := (Pair.varInv h u).pi_inv
+  cases eq
+  obtain ⟨_,_,eq,_,w2⟩ := ((w1.sub (single w)).trans q).pi_inv
+  cases eq
+  have a := (w2.sub (single l)).trans r
+  change Red (app (app ((w.ren Nat.succ).inst l) (var 2)) l) _ at a
+  rw [inst_ren_succ] at a
+  obtain ⟨_,_,eq,_,w3⟩ := (v.factor a).pi_inv
+  cases eq
+  have z := w3.sub (single star)
+  rw [← inst,inst_ren_succ] at z
+  exact z.trans t
+
+def lost (C A P Z w l r : E) :=
+  let m := expr P Z w l r
+  Shorten 6 A C ∧ R sys [] (pi A m) star ∧ Red (pi A m) (pi C m) ∧ NF (pi C m) ∧
+  R sys [] C star ∧ R sys [C] (store P Z) star ∧
+  R sys [] P star ∧ R sys [] Z star ∧ R sys [] w P ∧ R sys [] l Z ∧ R sys [] r Z ∧
+  R sys [P,A] operand (pi Z star) ∧ R sys [P,C] operand (pi Z star) ∧
+  R sys [A] m star ∧ D sys [C] m star ∧ NoR [C] m ∧ ¬ Final sys [C] m star ∧
+  D sys [] (pi C m) star ∧ NoR [] (pi C m) ∧ ¬ Final sys [] (pi C m) star
+
+theorem bare (s : target C A P Z w l r M b) (k : Shorten 6 A C) (c : Scheme C)
+    (h : Scheme H) (o : field C H M b) : lost C A P Z w l r := by
+  obtain ⟨p,n,x,j,a,z,u,s,t,i,i',n0,g⟩ := s
+  have none : NoR [C] (expr P Z w l r) := by
+    intro U l0
+    obtain ⟨_,e⟩ := codomain l0
+    obtain ⟨_,_,_,kp,_⟩ := Pair.appInv e
+    obtain ⟨_,_,_,d,q⟩ := Repair.generation kp
+    obtain ⟨_,bad⟩ := codomain q
+    have cv : ok [C] 0 := ⟨_,_,.zero,c.ren Nat.succ,.refl⟩
+    exact reject ((cv.wk (store P Z)).wk star) c h o n0 (bound g d) bad
+  have no : NoR [] (pi C (expr P Z w l r)) := by
+    intro U d
+    obtain ⟨_,f⟩ := codomain d
+    exact none f
+  have red : Red (pi A (expr P Z w l r)) (pi C (expr P Z w l r)) := .pi k.red .refl
+  obtain ⟨_,old⟩ := codomain p
+  have prev := Subject.narrow (.cons .same k.red x) (Subject.sound old)
+  refine ⟨k,p,red,n,x,j,a,z,u,s,t,i,i',old,prev,none,?_,Subject.reduction (Subject.sound p) red,no,?_⟩
+  · rintro (d|⟨_,_,d,_,_⟩) <;> exact none d
+  · rintro (d|⟨_,_,d,_,_⟩) <;> exact no d
+
+#print axioms bare
+end FrontierResearch.Hidden120
+'''
+
+BARE_LAST = r'''open Lean Elab Command
+set_option maxHeartbeats 2000000 in
+run_cmd liftCoreM do
+  let s := mkAppN (mkConst ``Shorten.last) #[mkConst ``@W@,mkConst ``@B@]
+  let t := mkAppN (mkConst ``Shorten) #[mkNatLit 1,mkConst ``@X@,mkConst ``@Y@]
+  addDecl (.thmDecl {name := `end131, levelParams := [], type := t, value := s})
+theorem last131 : Shorten 6 @A@ @C@ := .cons (.cons (.cons (.cons (.cons end131))))
+#print axioms last131
+set_option maxHeartbeats 2000000 in
+run_cmd liftCoreM do
+  let args := #[mkConst ``@C@,mkConst ``@A@,mkConst ``@H@,mkConst ``@J@,mkConst ``@P@,
+    mkConst ``@Z@,mkConst ``@w@,mkConst ``@l@,mkConst ``@r@,mkConst ``@m@]
+  let h := #[mkConst ``ok131,mkConst ``last131,mkConst ``cs131,mkConst ``hs131,mkConst ``bs131]
+  let proof := mkAppN (mkConst ``bare) (args ++ h)
+  let ty := mkAppN (mkConst ``lost) #[args[0]!,args[1]!,args[4]!,args[5]!,args[6]!,args[7]!,args[8]!]
+  addDecl (.thmDecl {name := `bare131, levelParams := [], type := ty, value := proof})
+#check bare131
+#print axioms bare131
+'''
 
 
 if __name__ == "__main__":

@@ -8,6 +8,10 @@ The [hidden product](#124-two-redexes-in-the-hidden-product)
 has two redexes. Either step destroys every R
 typing. The [answer to §7](#121-the-hidden-product-and-one-written-use)
 turns on the use of an argument as a declaration.
+[One bare operand](#131-one-bare-operand-in-a-fully-normal-subject)
+suffices even in a normal open subject. The
+[minimum is two lookups](#132-how-many-lookups-are-needed)
+including the hidden product proof.
 
 At the fixed identity, [three single steps](#125-the-exact-loop-in-three-single-steps)
 suffice with one written use. [The upper test](#127-the-three-steps-and-the-two-endings)
@@ -15,7 +19,7 @@ uses [an exact substitution lemma](#126-keeping-the-exact-type-at-a-fresh-input)
 The minimum is [three even for repeated uses](#129-repeated-uses-and-a-necessary-mismatch-in-a-product-proof).
 [One extra check](#130-the-missing-four-step-case) raises it to four,
 and [Q](#128-why-two-steps-cannot-suffice) to five.
-[Regenerate the five local Lean tests](#122-regenerating-the-checked-inputs).
+[Regenerate the six local Lean tests](#122-regenerating-the-checked-inputs).
 
 [Counterexample](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [Identity](#116-the-closed-normal-input-at-the-exact-identity) · [Shorter proof](#117-one-finite-obstruction-and-a-local-lean-test) · [Exact edge](#119-a-local-lean-check-of-the-exact-edge) · [One step](#120-the-last-contraction-in-a-declaration)
 
@@ -1240,7 +1244,7 @@ three remain draft work in this branch.
 ## 122. Regenerating the checked inputs
 
 The [stdin generator](../experiments/overnight-identity-r2/certificate.py)
-now reproduces the five **combined** proof
+now reproduces the six **combined** proof
 inputs. Each was compared byte for byte with
 the temporary input that Lean accepted. The
 generator writes no files. It checks the
@@ -1253,6 +1257,7 @@ expected SHA-256 before printing an input.
 | `hidden` | [One changed field and one use](#121-the-hidden-product-and-one-written-use) | 774,116 | `loss120` |
 | `normal` | [Closed normal target and both hidden steps](#123-one-contraction-to-a-closed-normal-counterexample) | 990,076 | `normal123`, `normalClosed123` |
 | `three` | [Single-use identity in three steps](#127-the-three-steps-and-the-two-endings) | 617,471 | `three127` |
+| `bare` | [Normal term with one bare operand](#131-one-bare-operand-in-a-fully-normal-subject) | 997,015 | `bare131` |
 
 From the checkout root, check generation only
 with the following commands. Python 3.12 needs
@@ -1262,7 +1267,9 @@ no additional packages.
 python3.12 -B experiments/overnight-identity-r2/paired.py
 python3.12 -B experiments/overnight-identity-r2/hidden.py
 python3.12 -B experiments/overnight-identity-r2/fast.py
-for test in historical edge hidden normal three
+python3.12 -B experiments/overnight-identity-r2/retention.py
+python3.12 -B experiments/overnight-identity-r2/bare.py
+for test in historical edge hidden normal three bare
 do
   python3.12 -B experiments/overnight-identity-r2/certificate.py "$test"
 done
@@ -1272,10 +1279,11 @@ For a kernel check, use the [pinned Lean](../formal/lean-toolchain)
 with compiled imports from this revision.
 All tests use FrontierResearch.Pair and
 FrontierResearch.Spines. Both edge and three
-use FrontierResearch.Pivotal. The three-step
-test adds FrontierResearch.TwinStream. The
-normal test adds FrontierResearch.Thin and
+use FrontierResearch.Pivotal. The three and
+bare tests use FrontierResearch.TwinStream.
+The normal and bare tests also use
 FrontierResearch.ExtraArgument.Fixed.Normal.
+The normal test adds FrontierResearch.Thin.
 Choose a single test. This command assumes the usual Lake
 output directory. If using an existing
 matching cache elsewhere, give its absolute
@@ -1283,7 +1291,7 @@ matching cache elsewhere, give its absolute
 
 ```sh
 set -eo pipefail
-test=three
+test=bare
 python3.12 -B experiments/overnight-identity-r2/certificate.py "$test" --emit |
   (cd formal && LEAN_PATH=.lake/build/lib/lean LEAN_NUM_THREADS=1 lean -j1 --stdin)
 ```
@@ -2504,6 +2512,280 @@ already has the earlier paired obstruction.
 These results refine its location at the
 fixed identity. They give no minimum over
 arbitrary ordinary judgments.
+
+## 131. One bare operand in a fully normal subject
+
+**16 December 2026. The hidden product in §7.**
+A single contraction in the only declaration
+can destroy every R typing of a **normal**
+subject. The affected variable occurs once
+as the entire argument of a function with
+constant return. The visible call keeps
+**exactly the same type**. The missing
+typing is forced in a product proof. There
+can be just two lookups of the changed
+variable in the entire old proof, counting
+that product proof. [§132](#132-how-many-lookups-are-needed)
+proves the minimum.
+
+Use ★. As in [§123](#123-one-contraction-to-a-closed-normal-counterexample)
+the positive proofs also work in any table
+containing e:e and (e,e,e), and the negative
+conclusions transfer by forgetting sorts.
+Here is the precise result. Write v:A for
+the whole old context and v:C for the new.
+
+    A → C                         A and C have R sort e
+    v:A ⊢R M(v):e                 v:C ⊢D M(v):e
+    v:C ⊬R M(v):T                 for every T
+    ⊢R Πv:A.M(v) : e              ⊢D Πv:C.M(v) : e
+    ⊬R Πv:C.M(v) : T              for every T .
+
+The old closed product has one redex. Its
+contractum is normal. The same normal M(v)
+appears on both sides. Thus the negatives
+also exclude an R premise for a last
+expansion in historical EP. Compare the
+two redexes **in the open subject** in
+[§124](#124-two-redexes-in-the-hidden-product).
+Here the only redex in the source is in A.
+
+### Construction
+
+Take C, H, A, α and the six binders L with
+variables z from §123. Thus C = ΠL.N(z),
+and A changes just the final field by
+applying a lambda to the newest variable
+at its written domain. Set
+
+    T = ΠL.e                    u = λL.N(z)
+    D(f) = ΠL.f z               K(f) = ΠL.(e → f z) → e
+    Z = Πf:T.D(f) → e           P = C → Z → e
+    E(f,y) = Πd:C.Πl:H.Πk:K(f).k α (λt:e.y α)
+    D₁(b) = e → b               D₂(b) = (e → b) → e
+    Fⱼ = λf:T.λy:D(f).Dⱼ(E(f,y))
+    w  = λr:C.λk:Z.k u r
+
+    J(v) = Πs:P.Πk:Z.s v k
+    M(v) = Πh:J(v). h w F₂ (λq:e.h w F₁ e) .
+
+Use the same α twice at d,l. In particular
+α does not use v, y or k. All abbreviations
+are expanded without adding any applications.
+Use the individual normal fields of §123.
+The only occurrence of v in M(v) is **s v**
+in J. In either context that call has R type
+Z → e. Indeed P accepts C and the old v
+can be given C by reducing A. The subsequent
+application to k also has the same sort e.
+No earlier declaration carries a copy of v.
+
+The types Z and P have sort e, F₁,F₂ have
+type Z and w has type P. These are closed
+R judgments. For example in w the domain
+D(u) for r reduces to C. Introduce h at
+the literal J(v). For each j we have
+
+    h w Fⱼ : w v Fⱼ
+    w v Fⱼ →* Fⱼ u v →* Dⱼ(E(u,v)) .
+
+Both segments take two head contractions.
+Here the assignment, rather than the written
+call, contains the redexes. Thus h w F₁ e
+can be given E(u,v). **Every** R assignment
+of h w F₁ e reduces from E(u,v). To see
+this, project the first two applications
+from the lookup of h. This gives an assignment
+reducing from w v F₁. A product must be
+exposed to consume e. By [head factorization](../formal/FrontierResearch/TwinStream.lean#L42-L49)
+any such product reduces from e → E(u,v).
+Substitute e in its codomain. This argument
+also applies under the unused q.
+
+### The two contexts
+
+With v:A, E(u,v) has R sort e. In its final
+lambda the call v α has the delayed return
+of §123. That return has an R sorting. Its
+contraction meets the domain needed by
+k α, since u α reduces to N[α/z]. The
+finite certificate checks this sorting.
+One can instead reduce the **assignment**
+E(u,v) to its normal form B(v) before
+introducing q. Indeed
+
+    B(v) = Πd:C.Πl:H.b(v)
+
+for b of §123 with the outer variables in
+the indicated order. The old sorting of
+b works here too. The declarations of d,l
+and v are closed. One may transport by
+their permutation. Supply the introduced
+lambda to h w F₂ using the matching choice
+of reductions. This proves M(v):e in R.
+
+With v:C, **no reduct of E(u,v) has an R
+type**, including under h and q. Invert
+the three products and the application
+headed by k. The only varying field is
+K(u). The normal lambda in the operand
+would need a sorting of some assignment
+of v α. Projection from C forces a reduct
+of N[α/z]. The marked head and the fourth
+and sixth arguments from l and d give
+the [§117 exclusion](#117-one-finite-obstruction-and-a-local-lean-test).
+This works under all the additional
+binders. In particular it does not infer
+failure for E(u,v) from failure for B(v).
+
+Inverting the lambda at q now forces just
+such a sorting by the bound on h w F₁ e.
+Consequently M(v) and the new closed product
+have no R type. Ordinary narrowing and
+ordinary subject reduction give the two D
+judgments, respectively. This explains the
+failure of a proof that stops at the exact
+return of s v. Instantiating h exposes a
+later use of v in the **sorting of the type**
+of a different lambda. There it is the
+operator, with six inputs.
+
+### Exact check
+
+The named question was whether the sole
+declaration change can force this loss
+despite normality of M and exact retention
+at s v. The combined Lean 4.33.1 stdin
+test [bare](#122-regenerating-the-checked-inputs)
+answered yes in ★. The conclusion
+`bare131` checks the displayed open and
+closed judgments, failure of both Finals,
+the six-binder last-field change, normality
+of the new closed subject, both literal
+operand typings, the new store formation
+and the closed typing of its parameters.
+The negative proof treats every product
+exposure. The positive proof uses E(u,v).
+
+The 997,015-byte input has SHA-256
+`ba7d02105d19fa1348e98af948ac85b7917e4bedf38aefa7cd5ae0ee79b18d4b`.
+It used 43,767 instructions for positive
+data. Lean exited zero. The axiom reports
+for `bare`, `ok131` and `bare131` contained
+only `propext` and `Quot.sound`. The
+last-field proof `last131` used no axioms.
+The 79 project sources in the import closure
+matched the existing cache checkout of §117.
+This was one local test using existing
+imports. The exact use counts, the variant
+with reduced codomain and the transfer to
+larger tables are separate arguments.
+No independent replay of this test or
+library integration is claimed.
+
+## 132. How many lookups are needed?
+
+Here is a general lower bound for the
+[§7 question](#7-a-smaller-place-to-check-in-the-original-r-proof).
+It explains why reducing the number of
+**written** occurrences to one cannot solve
+the hidden-product case.
+
+Use any specification. Let Γ and Γ′ be
+R-valid and differ only in the declaration
+of v, with convertible old and new types.
+Later declarations need not omit v. Use
+the lookup presentation of §129, with no
+implicit copies of context validity proofs.
+Count in the proof **tree**, expanding any
+sharing. Let n(t) count the free occurrences
+of v in the syntax of t, including all
+annotations. Freshen binders away from v.
+
+**Accounting identity.** In a proof π of
+Γ ⊢R m:T let L(π) count leaves looking up
+v. For each lambda inference i write Bᵢ for
+the actual codomain in its required product
+premise. Include lambda inferences inside
+such premises recursively. Then
+
+    L(π) = n(m) + ∑ᵢ n(Bᵢ) .
+
+Induct on the proof. At lookup and axioms
+the formula is immediate. Applications and
+products add the two counts. Reducing an
+assignment adds nothing. At λx:D.b the two
+premise subjects are b and Πx:D.Bᵢ. They
+contribute n(b) + n(D) + n(Bᵢ), besides
+their own sums. The first two terms are
+precisely n(λx:D.b).
+
+**Transfer test.** Call an occurrence bare
+here if it is the **whole operand** in a
+subexpression f v. Suppose every occurrence
+in m is bare, and every occurrence in each
+Bᵢ is bare within that Bᵢ. Then
+
+    Γ′ ⊢R m:T .
+
+Induct on the proof with arbitrary valid
+suffixes. An unchanged lookup keeps its
+type. A subject consisting of v alone
+does not meet the hypothesis. At a product
+recover the domain sort first and extend
+at the same domain. At an introduction
+the stated condition applies to the whole
+product premise, and to the body separately.
+Recover that product at its original sort
+and then the body at its original assignment.
+The axiom and assignment reductions stay
+unchanged.
+
+At f a, if a is not v, both children meet
+the condition. If a is v, recover f at the
+old Πx:D.B. By inversion D reduces from the
+old declaration. Join D with the new one
+at U by confluence. Use v:U, reduce just
+the domain on f to U, and keep B[v/x]
+unchanged. This avoids a recursive demand
+for v:D. No independence hypothesis on B
+is necessary. This is the exact-return
+step of [§8](#8-can-the-assignment-escape-from-the-argument).
+
+**Sharp consequence.** If every occurrence
+in m is bare and Γ′ cannot type m at the old
+assignment, then in *every* old proof some
+Bᵢ has a non-bare occurrence. In particular
+L(π) ≥ n(m)+1. In §131, n(M) = 1. The
+single added occurrence is in the codomain
+for λq:e.h w F₁ e, where v heads v α.
+The next stored return for the lambda in
+that sorting omits v. It is the delayed
+return of §123 on α. All other stored
+codomains omit v. Thus L = 2, attaining
+the lower bound. If the hidden codomain
+is taken to be B(v), even that codomain
+is normal. The proof still needs the
+extra lookup.
+
+The [finite check](../experiments/overnight-identity-r2/bare.py)
+reconstructs these two chosen positive
+proofs. It counts tree occurrences even
+when subtrees are shared. It checks 1
+written occurrence, 2 lookup leaves and
+1 stored codomain mentioning v in each
+case. It also checks the unchanged call,
+the four head contractions and the two
+marked arguments. During development a
+raw codomain still under the unused arrow
+binder was used at the outer depth. The
+script now instantiates that binder and
+checks the inverse lift before comparing
+the types. The universal counting and
+transfer statements are ordinary proofs.
+The bound does not count variables in
+unfolded proofs of context validity, and
+does not apply to a non-bare visible use.
 
 ## Earlier exploration and controls
 
