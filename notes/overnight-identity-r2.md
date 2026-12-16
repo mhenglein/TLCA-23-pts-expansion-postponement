@@ -305,6 +305,11 @@ uses reductions to remove avoidable cycles.
 [§97](#97-which-deletions-work-on-the-infinite-example)
 checks both §82 and a version with a product as exit.
 
+[§98](#98-which-lambda-can-survive-an-open-reduction)
+tracks individual lambdas through open reductions.
+[§99](#99-an-exit-that-keeps-a-lambda) gives a
+successful test even when every reduct has a lambda.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -16208,6 +16213,231 @@ nine exact first returns and nine one-step
 exits per version. This use of the graph deals with
 both controls. No proof that every ordinary
 derivation can be made to pass is known.
+
+## 98. Which lambda can survive an open reduction?
+
+One can remove an edge even when **every**
+reduct still contains a lambda. The test
+works in an arbitrary specification. Use
+the enlarged links of §96 and all raw
+application exposure flags. Keep the
+application graph, the initial lambda
+choices and all the feed links. Replace
+only the calculation of successors of a
+selected lambda.
+
+Label lambda occurrences as in §93. For
+a positive position i choose any finite
+reduction of its **open** code to Rᵢ.
+Zero steps are allowed. Preserve labels
+on the remaining lambdas. Write L(Rᵢ)
+for the set of their labels and FV(Rᵢ)
+for the set of free variables, including
+ones in annotations. Index free variables
+by their original binders. Compute the
+**least** sets satisfying
+
+    Dᵢ ⊇ L(Rᵢ)
+    Dᵢ ⊇ Dₐ   for x ∈ FV(Rᵢ) and a fed to the binder of x.     (105)
+
+The second line is for every possible
+application site, with a its positive
+argument position. A context variable
+has no incoming argument. This finite
+calculation uses unions from empty sets,
+even on cycles. A supplied variable here
+contributes its possible *subject* labels.
+If instead one needs its assignment, the
+negative links of §94 still apply.
+
+From −b at a selected lambda follow
+negative links and the children of
+returned products as in §94. At the
+**first positive position** i on each
+path, take Dᵢ as possible lambda labels
+and go no further on that path. Use the
+resulting first graph with the same
+two-cycle test. If it passes the R
+conclusion of §94 holds.
+
+### Proof of the bound
+
+Raw beta reduction with lambda labels
+is confluent. For example encode a label
+in the annotation of the lambda by
+an extra product with a fresh tag sort
+as domain, shifting the original annotation
+under its unused binder. Beta contraction
+still discards the whole annotation. A
+reduction of encoded syntax preserves the
+encoding and projects to a labelled
+reduction. This proves the claim by raw
+confluence. Equivalently the parallel
+reduction proof carries the labels.
+Reduction cannot introduce a new lambda
+label.
+
+Consider a raw piece supplied by position
+i in the calculation of a return. Its
+term is a reduct of the open term at i
+filled by earlier argument pieces and
+retained variables. In particular this
+holds at the first positive link above.
+Here are details to clarify the recursion
+on these representations.
+
+* At a lookup take the code of the
+  declaration with the previous supplies.
+  A field shortened by reduction can be
+  represented by the same code with the
+  additional reduction. An annotation
+  of a lambda turned into a product still
+  uses its positive domain code.
+* The surviving raw constructors retain
+  their original children up to substitution
+  and reduction. For contraction or projection
+  this follows by tracing the actual binder,
+  not the outer application tag. A lambda or
+  written product still present has fields
+  from its original positions. Give the
+  binder its argument, whose code is the
+  argument position of the consuming
+  application with its own supplies. This
+  feed is included by §96. A product made
+  in computing P uses the returned body
+  instead. Its negative link allows us to
+  follow that calculation before filling
+  the variable.
+* A later substitution acts also in older
+  pieces. Compose it into their environments,
+  retaining previous reductions by stability
+  under substitution. An inserted argument
+  does not itself receive that substitution.
+  The resulting tree is finite. For example
+  a slot earlier filled by the bare variable
+  x can retain that occurrence with a new
+  supply at x. This operation does not
+  require any new feed pair.
+
+In this representation a returned product
+made by P can be treated field by field.
+A written product, even after a reduction
+inside its body, can also be treated as
+one raw piece. After a first positive link
+the operations on the **whole** piece are
+substitutions and raw reductions. On a
+projection out of it use the link to the
+appropriate body instead. These are exactly
+the distinctions needed in using (105).
+In particular there is no claim that P
+commutes with arbitrary substitution.
+
+For a raw piece at i with environment ρ,
+reduce the unshortened instance to Rᵢρ.
+Induct on its finite environment tree.
+For each free variable in Rᵢ with an
+argument at a, its supplied term has a
+reduct with lambda labels in Dₐ. Use
+these reductions in all copies. A retained
+variable contributes none. By (105) the
+result uses only Dᵢ. Join with the actual
+reduct of the instance by labelled
+confluence. Further reductions preserve
+the upper bound. This proves the assertion
+for the current piece without induction on
+the static graph. In particular the **least**
+solution of (105) suffices.
+
+At each lambda, after meeting the ordinary
+sort premise of its return, take these
+further reductions before recording it.
+One may join finitely many choices if
+necessary. Reduction in a domain changes
+the declaration of the bound variable,
+but its occurrences in the other field
+stay variables. Ordinary subject reduction
+retains the sort of the whole product.
+Using these choices for every inner lambda
+is legitimate by the enlarged links of
+§96. Every possible selected lambda of
+the next request therefore has a label in
+the stated successor set. All contractions
+still obey the application bound of §93.
+This proves the test.
+
+One may even take a single Rᵢ minimizing
+both free variables and lambda labels
+simultaneously. For each individually
+removable name or label take a reduct
+omitting it and join these finitely many
+choices. As in §83 further reduction cannot
+bring it back. Existence of these choices
+is not an algorithm for finding them. The
+test above needs only the reductions given
+to it.
+
+## 99. An exit that keeps a lambda
+
+Keep the change of §97, now with
+
+    R₀ = Πk:((e→e)→e).k (λz:e.z) .
+
+This closed normal product has R sort e
+and contains a lambda. The proof there
+applies unchanged. Only closedness, the
+sort of R₀ and its use at each return
+were needed. Every T(b) reduces to R₀.
+No reduct of T(b) is lambda-free. Otherwise
+confluence would give a lambda-free R₀.
+There is again an infinite run on first
+assignments, with an R exit at every stage.
+
+| Mode | Nodes | Reachable lambdas | Retained | Sites | Live | On cycles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lambda-free as in §97 | 3313 | 208 | 6 | 250 | 13 | 10 |
+| Open reductions (105) | 3313 | 190 | 0 | 250 | 0 | 0 |
+
+[The check](../experiments/overnight-identity-r2/flow.py)
+builds witnesses for (105) from the
+children up. At a syntactic application
+of a lambda remove the redex if the
+reduced body no longer uses its variable.
+Otherwise retain the application with the
+chosen child reductions. The terms T in
+the declarations lose their arguments
+but keep the lambda in the return.
+This removes the false dependencies on
+the dummy lambdas in the discarded pieces.
+[The R checks](../experiments/overnight-identity-r2/continuation.py)
+again test three stages.
+
+**Control on the free variables.** Take
+
+    h : ΠX:e.(λw:e.X)e       m = λs:e.h R₀ .
+
+The open erasure leaves X, with no lambda
+in that open syntax. The actual instance
+reduces to R₀. Its lambda is unavoidable
+in *every* plan entry at this introduction.
+Indeed every assignment of h R₀ reduces
+from (λw:e.R₀)e, and all its reducts still
+contain that lambda. The script checks
+that (105) retains precisely the label
+inside the supplied R₀. Dropping the
+second line of (105) would give a false
+bound.
+
+This isolates the difficulty in §7 more
+precisely. If a variable disappears from
+an open return, its supplied term contributes
+nothing by that route to the next selection.
+A different occurrence can still contribute
+a lambda with the same label. The test also
+allows a hidden application of a supplied
+function to consume an argument in the
+type. Such a call can make the result
+more specific than the separate sets in
+(105).
 
 ## Evidence and limits
 

@@ -1,4 +1,4 @@
-"""§§82 and 97. Three first returns using the C018 indices. Positive R proofs only."""
+"""§§82, 97 and 99. Three first returns using the C018 indices. Positive R proofs only."""
 from functools import cache
 import json
 
@@ -69,9 +69,13 @@ def defs(r=e):
     return [("K", k), ("C", c), ("H", h)]
 
 
+normal_exit = pi("k", ar(ar(e, e), e), ap("k", lam("z", e, "z")))
+stops = {e, ("pi", e, e), raw(normal_exit)}
+
+
 @cache
 def proof(g, m):
-    """R assignment. At a lambda prefer the two indicated head reducts."""
+    """R assignment. At a lambda prefer one of the three fixed head reducts."""
     if m == e:
         return e
     if isinstance(m, int):
@@ -91,7 +95,7 @@ def proof(g, m):
         assert head(y) == e
         return e
     assert kind == "lam"
-    if head(y) in (e, ("pi", e, e)):
+    if head(y) in stops:
         y = head(y)
     assert head(proof(gg, y)) == e
     return ("pi", a, y)
@@ -122,3 +126,4 @@ def check(n, answer=e):
 if __name__ == "__main__":
     check(3)
     check(3, ar(e, e))
+    check(3, normal_exit)

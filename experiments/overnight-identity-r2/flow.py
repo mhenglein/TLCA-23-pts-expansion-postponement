@@ -1,10 +1,11 @@
-"""§§93–97. Finite sufficient tests on syntax. A D typing is assumed."""
+"""§§93–99. Finite sufficient tests on syntax. A D typing is assumed."""
 import json
 from collections import defaultdict
 
 from arguments import extend
 from check import S as e, ap, ar, lam, pi, raw
 from continuation import U, J, d, defs, diagonal, mark, omega, plus, pred, proof, sigma, step
+from continuation import normal_exit
 from returns import bind
 
 
@@ -112,11 +113,49 @@ def modes(nodes, vs, all_beta, broad=False):
     return alias, fires
 
 
+def survivors(nodes, vs, alias):
+    """One open reduct per position, then least sets closed under supplies."""
+    info, linked = {}, defaultdict(set)
+    for i in reversed(nodes):
+        k, a, b = nodes[i]
+        if k == "ctx":
+            continue
+        if k == "sort":
+            info[i] = set(), set()
+        elif k == "var":
+            info[i] = set(), {a}
+        elif k == "app":
+            if nodes[a][0] == "lam" and a not in info[nodes[a][2]][1]:
+                # Contract the eraser after the indicated reductions in the body.
+                info[i] = info[nodes[a][2]]
+            else:
+                info[i] = info[a][0] | info[b][0], info[a][1] | info[b][1]
+        else:
+            labs = info[a][0] | info[b][0]
+            if k == "lam":
+                labs.add(i)
+            info[i] = labs, info[a][1] | (info[b][1] - {i})
+    for i, (_, free) in info.items():
+        for binder in free:
+            for v in vs[binder]:
+                linked[i].update(alias.get(v, []))
+    result = {i: set(facts[0]) for i, facts in info.items()}
+    changed = True
+    while changed:
+        changed = False
+        for i, args in linked.items():
+            for arg in args:
+                if not result[arg] <= result[i]:
+                    result[i].update(result[arg])
+                    changed = True
+    return result
+
+
 def analyze(g, t, all_beta=False, erase="none"):
-    assert erase in {"none", "root", "fields", "inside", "free"}
-    assert erase != "free" or all_beta
+    assert erase in {"none", "root", "fields", "inside", "free", "labels"}
+    assert erase not in {"free", "labels"} or all_beta
     nodes, vs, root = source(g, t)
-    alias, fires = modes(nodes, vs, all_beta, erase == "free")
+    alias, fires = modes(nodes, vs, all_beta, erase in {"free", "labels"})
     structs, full = defaultdict(set), defaultdict(set)
     ls = set()
     for i, (k, a, b) in nodes.items():
@@ -142,6 +181,8 @@ def analyze(g, t, all_beta=False, erase="none"):
     erasable = {i for i, (k, a, _) in nodes.items() if k == "app" and
                 nodes[a][0] == "lam" and constant(nodes[a][2])}
 
+    keep = survivors(nodes, vs, alias) if erase == "labels" else {}
+
     def inside(v):
         p = -nodes[v][2]
         if erase == "none":
@@ -149,6 +190,9 @@ def analyze(g, t, all_beta=False, erase="none"):
         out, work, seen = set(), [p], set()
         while work:
             x = work.pop()
+            if erase == "labels" and x > 0:
+                out.update(keep[x])
+                continue
             if x in seen or x in erasable:
                 continue
             seen.add(x)
@@ -231,6 +275,25 @@ def controls():
     assert result["free"] == [3063, 177, 0, 250, 0, 0]
     assert result["product_inside"] == [3113, 185, 6, 250, 13, 10]
     assert result["product_free"] == [3113, 177, 0, 250, 0, 0]
+    r = normal_exit
+    b = ap("C", diagonal(r), "H", ap("K", omega, step("C")))
+    for tag in ("free", "labels"):
+        result["normal_" + tag] = analyze(defs(r), mark(b, r), True, tag)
+    assert result["normal_free"] == [3313, 208, 6, 250, 13, 10]
+    assert result["normal_labels"] == [3313, 190, 0, 250, 0, 0]
+
+    # The open eraser leaves X. Its supplied image still contributes a lambda.
+    echo = pi("X", e, ap(lam("q", e, "X"), e))
+    ctx = [("h", echo)]
+    sample = test(r)
+    nodes, vs, _ = source(ctx, sample)
+    links, _ = modes(nodes, vs, True, True)
+    values = survivors(nodes, vs, links)
+    domain = nodes[1][1]
+    ret = nodes[domain][2]
+    assert proof((), raw(echo)) == e
+    assert proof(extend((), raw(echo)), raw(sample, ("h",))) == raw(ar(e, r))
+    assert values[ret] == {max(i for i, (k, _, _) in nodes.items() if k == "lam")}
     return result
 
 
