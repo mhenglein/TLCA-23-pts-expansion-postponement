@@ -325,6 +325,15 @@ available at every index and a proof for each finite stopping
 point. Every finite proof must skip that second opening somewhere.
 Always exposing two products fails even on this R-sorted term.
 
+[§105](#105-one-substitution-of-a-normal-function-defeats-local-normalization)
+gives a normal subject losing Poll's partial NF typing after
+one exact substitution in ★. The R judgment survives.
+[§106](#106-direct-normal-typings-for-the-inputs) and
+[§107](#107-no-divergent-reduction-hidden-in-the-chosen-assignments)
+check normal typing and strong normalization on the path.
+[§108](#108-a-normal-subject-with-a-compulsory-first-opening)
+forces the first product to open even on a normal input.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -17113,6 +17122,458 @@ construction and finite-proof argument above
 are informal. There is no claim that every
 reduct has an R typing.
 
+## 105. One substitution of a normal function defeats local normalization
+
+**Result for the hidden product.** Already in the single
+sort system e:e, (e,e,e) there are a closed normal type
+L, a closed normal function F of a closed normal type T
+and a normal B in K:L,x:T such that
+
+    ⊢NF L:e                 ⊢NF T:e           ⊢NF F:T
+    K:L,x:T ⊢NF B:e         K:L ⊢R B[F/x]:e
+    K:L ⊬NF B[F/x]:e .                                   (111)
+
+B[F/x] is itself normal. Closing with ΠK:L gives a
+closed term of NF sort e with just one redex. Its only
+one-step reduct has R sort e and **no NF typing**.
+Moreover every assigned type in the indicated NF proof
+of B still strongly normalizes after the substitution.
+The obstruction is in sorting successive *new* assigned
+types under introductions. Each of the types followed
+along the infinite path is itself strongly normalizing.
+The computation that produces the next one starts
+again at an application. It does not continue a
+reduction of its predecessor.
+
+Here NF means the rules in [Erik Poll, Definition 7,
+article p. 4](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=5)
+read as **partial** rules in an arbitrary PTS. A
+normal form mentioned in a rule must exist. Lookup
+returns the normal form of the declaration. Application
+requires an exact match and normalizes the substituted
+return. Abstraction at A requires b:B and a sorting
+of Πx:A.B and returns Πx:nf(A).B. The other rules
+are the common ones. All NF conclusions have normal
+assignments. Every NF proof gives an R proof with
+normal body assignments at introductions, by inserting
+only assignment reductions.
+
+Poll assumes a normal form for **every assigned type
+of the system** before Definition 7, Lemma 10 and
+Theorems 11–12. The system here fails that hypothesis.
+For example use the type without a normal form in
+[C018](../research/claims/C018.md) as a declaration
+and look up its variable. Thus (111) concerns dropping
+the global hypothesis even with strong local substitutes.
+It neither refutes Poll's conditional assertion nor
+fills the [gap in its proposed induction](../sources/README.md#a-product-premise-in-polls-proof).
+The construction targets exactly the product premise
+in that induction. I checked the author version again
+on 16 December 2026.
+
+### Hide the application from the syntax
+
+Keep **all** definitions of §104 except for the
+declaration L of K and the formula M used both
+inside C and in Mᵢ. In the one-sort system put
+
+    L = ΠX:e.Πv:X.Πj:(X→e).j v
+    b = K A v f
+    M(A,f,v) = Πk:(Πu:(A→e). (e→u v)→e).
+                   k f (λt:e.b) .
+
+All displayed binders are fresh. The assignment
+of b is f v. The assignment of k f expects e→f v.
+But f and v are **separate arguments** in the
+subject. For A:e, f:A→e, v:A available in R,
+M has R sort e by using exactly f v as the
+body assignment at t. The same works with
+convertible assignments for f and v, joining
+domains and lowering the result at f v to e.
+For NF inputs of these exact normal types with
+f v normal, this proof is an NF proof. Thus
+the generic construction of C still works
+and the R typings of §104 hold.
+
+Write hats for normal forms of the indicated
+components, justified in §§106–107. For i ≥ 0 set
+
+    Nᵢ = M(Âᵢ, f̂ᵢ, v̂ᵢ)        z*ᵢ = f̂ᵢ v̂ᵢ
+    T = Âᵢ→e                  F = f̂ᵢ
+    B = M(Âᵢ, x, v̂ᵢ) .
+
+Here Nᵢ is literally normal. It is B[F/x] and
+the normal form of Mᵢ. The free K occurs in
+v̂ᵢ as well as at the outside call. The function
+F and the type T are closed. The test in (111)
+uses a variable x, so x v̂ᵢ is normal. The closed
+redex example is
+
+    ΠK:L. (λx:T.B) F .
+
+By §106 one can use the indicated NF proofs
+of the components. This proves the positive
+judgments just claimed. The proof of B uses
+only the following assigned types mentioning
+the distinguished variable x, up to weakening.
+
+    x v̂ᵢ         e→x v̂ᵢ         (e→x v̂ᵢ)→e
+
+Indeed v̂ᵢ and Âᵢ are available by weakening
+and the declaration of k uses u. Check lookup,
+the three applications of K, the introduction
+at t, and the two applications of k. The only
+new reduction needed in these assignments
+after substitution is in z*ᵢ.
+
+### Why normalization cannot succeed
+
+In any R proof of Nᵢ:e follow the introduction
+at t in the last argument of k. Every assignment
+of its body reduces from z*ᵢ by projection from
+K. The product premise requires sorting this
+assignment at e. By (110), which still holds
+with the new M, and confluence,
+
+    nf(z*ᵢ) = Nᵢ₊₁ .                                     (112)
+
+A normal body assignment would therefore require
+a **proper subproof** of Nᵢ₊₁:e under the new
+binders. Apply the same argument at that index.
+Allow every extra binder and weakening as in
+§104. In particular K keeps its literal normal
+declaration. There can be no finite proof in
+which every introduction visited on this path
+has a normal body assignment. This proves
+(111) and excludes NF for the closed reduct
+by product inversion. No search failure is
+involved.
+
+The same proof even excludes insisting just
+on a **product head** whenever one exists at
+the visited sites. Use arbitrary reducts of
+Mᵢ in the induction. The variable heads k
+and K persist with the same argument positions.
+The assigned body type reduces from zᵢ by
+compatibility with reductions of the arguments.
+Any product reduct of zᵢ reduces from Mᵢ₊₁
+by (110) and first-product factorization.
+It has the next required sorting in a smaller
+proof. Thus some site must stop early. Conversely
+one can choose Nᵢ₊₁ at any finite number of
+successive sites, by (112) and assignment
+reduction also on the domain for k f̂ᵢ.
+Then choose z* at the last site.
+
+Consequently the true R result here needs
+neither ordinary conversion nor a final
+expansion. The requested type e cannot step,
+so both historical endings require that very
+R judgment. The literal display remains a
+separate question.
+
+## 106. Direct normal typings for the inputs
+
+The following formulas detail the premise construction
+in (111). They avoid using substitution or subject
+reduction for NF. As in §82 use τ for the term t
+there and write PP X = (X→e)→e. For variables
+x:U, X:e, F:PP X→X put
+
+    W₀(x;X,F)     = x X F
+    Wᵢ₊₁(x;X,F)   = λp:P X. x U τ (λw:U.p (F (Wᵢ(w;X,F))))
+    D₀(x)         = x
+    Dᵢ₊₁(x)       = λX:e.λF:(PP X→X). Wᵢ₊₁(x;X,F)
+    lᵢ(w)         = p (F (Wᵢ(w;X,F)))
+    Oᵢ            = λX:e.λF:(PP X→X).λp:P X.
+                      Πx:U. x U τ (λw:U.lᵢ(w)) → lᵢ(x) → e .
+
+These are the normal forms, respectively, of
+δⁱ x X F, δⁱ x and δⁱ Ω for Wᵢ, Dᵢ and Oᵢ.
+Indeed in δ u the body after the three binders
+is σ u (λw:U.l₀(w)). Moving i shifts from u to
+the predicate by the first computation in §104
+gives the formula for Wᵢ₊₁. When u starts at Ω
+use also the second computation. At zero unfold
+Ω directly. All three formulas are normal by the
+variable heads. Also U:e, τ:PP U→U directly
+in NF by the display of §82. The formula Wᵢ
+has NF assignment PP X by induction, since
+the predicate argument at x U τ has type P U.
+Dᵢ and Oᵢ then have NF assignment U. No head
+here is a function obtained by converting its
+declared type.
+
+For a variable a:P U write a[0]=a and
+a[i]=λw:U.a Dᵢ(w) for i positive. Thus a[i]
+is the normal form of its iterated plus. Use
+
+    Jᵢ(a) = Πx:U. x U τ a[i] → a Dᵢ(x) → e
+    Eᵢ(x) = Πa:P U. x U τ a[i] → a Dᵢ₊₁(x) → e
+    Δᵢ    = λx:U.Eᵢ(x)
+    Âᵢ    = Πa:P U. Jᵢ₊₁(a) → a Oᵢ₊₁ → e .
+
+These are the normal forms of J(a⁽ⁱ⁾), E(δⁱ x),
+pᵢ and Aᵢ. For the last formula use
+Aᵢ ↠ E(Xᵢ), then σ Xᵢ a ↠ J(a⁽ⁱ⁺¹⁾).
+All have immediate NF proofs at e, except
+Δᵢ which has assignment P U.
+
+The remaining three normal forms are
+
+    ĥᵢ = λx:U.λy:x U τ Δᵢ.λc:Eᵢ(x).
+            c Δ₀ y (λa:P U.c a[1])
+    f̂ᵢ = λc:Âᵢ. c Δ₀ ĥᵢ₊₁ (λa:P U.c a[1])
+    v̂ᵢ = λa:P U.λh:Jᵢ₊₁(a).λv:a Oᵢ₊₁.
+            M(a Oᵢ₊₁, h O₀ (λw:U.h D₁(w)), v) .
+
+Unroll hᵢ on a fresh x when i is positive.
+Only the annotations retain the shifts on x.
+At zero normalize H directly. At Ω the first
+two binders of ĥᵢ consume O₀ and ĥᵢ₊₁.
+For v̂ᵢ unroll i+1 applications of S on C at
+a fresh predicate. In each formula the heads
+that could otherwise compute are bound variables.
+In particular the argument of M in the middle
+position in v̂ᵢ is neutral.
+
+Here are the NF application checks that use
+normalization of a substituted result. The
+identities for these normalizations follow
+by replacing the formal in the displayed
+formulas and moving the shifts as in §104.
+Equivalently do that calculation on the raw
+formulas and use confluence with the displayed
+normalizations. No typing is transported by
+that use of confluence.
+
+* With c:Eᵢ(x), the abstraction λa:P U.c a[1]
+  has NF assignment Eᵢ₊₁(x). With c:Âᵢ it
+  has assignment Âᵢ₊₁. In both cases applying
+  c at the shifted predicate increases the
+  index by one in both arguments of the return.
+* With c:Eᵢ(x), the application c Δ₀ has
+  assignment x U τ Δᵢ → Eᵢ₊₁(x) → e.
+  This checks the body of ĥᵢ. Its product type
+  is Πx:U. x U τ Δᵢ → Eᵢ(x) → e. With c:Âᵢ,
+  the application c Δ₀ expects that product
+  at index i+1 and then Âᵢ₊₁, returning e.
+  Thus f̂ᵢ has assignment Âᵢ→e.
+* With h:Jᵢ₊₁(a), the term λw:U.h D₁(w)
+  has NF assignment Jᵢ₊₂(a). The first
+  argument expected after h O₀ is exactly
+  Jᵢ₊₂(a). The remaining return is
+  a Oᵢ₊₁ → e. The NF case of M from §105
+  now gives the last body sort e and the
+  whole v̂ᵢ assignment Âᵢ.
+
+At every abstraction the required product uses
+the **written** domain. Each such domain above
+is normal and has the displayed sorting. The
+return sorts by the same formations on those
+normal fields. These checks give all premises
+without assuming (111).
+
+## 107. No divergent reduction hidden in the chosen assignments
+
+In both §105 and the variant in §108 below, **each
+raw zᵢ is strongly normalizing** (SN), with β allowed
+everywhere. This includes z*ᵢ and every possible
+body assignment followed in §105. In §108 there
+is also the surrounding product and possibly its
+one opening step. This statement uses no global
+normalization property.
+
+Use the elementary head expansion test. In
+
+    (λx:A.b) u q₁ … qₙ
+
+SN of A, u and the head contractum with the
+same trailing arguments suffices. Indeed b
+is then SN since each step lifts under
+substitution. The q's are SN as subterms.
+A reduction avoiding the head step must be
+finite, and taking it after internal steps
+gives a reduct of the original contractum.
+Also a variable spine with SN arguments is SN,
+as is a binder with both fields SN.
+
+### The shifts
+
+For x a fresh variable and i ≥ 0 prove
+
+1. δⁱ x is SN, also when applied to fresh X,F.
+2. σ (δⁱ x) r is SN whenever r is SN and
+   r (δʲ w) is SN for fresh w and 0 ≤ j ≤ i.
+
+At zero the heads are variables. For the step
+from i to i+1 expand back from σ (δⁱ x) r⁺
+for assertion 2. Here r⁺ passes the tests up
+to i by expanding back from r (δʲ⁺¹ w).
+SN of the arguments δʲ w is available at the
+previous indices. The other arguments of the
+head steps are U, τ and σ (δⁱ x), all SN by
+normality or assertion 2 with a variable test.
+The binder annotations in τ are normal, also
+when X is replaced by U. For assertion 1 use
+the body of δ (δⁱ x) under X,F,p. Apply
+assertion 2 at i with r = λw:U.p (F (w X F)).
+Its tests are assertion 1 up to i, by head
+expansion. This proves the two statements by
+simultaneous induction.
+
+They also hold with Ω in place of the starting
+x, **keeping w a variable in the tests**.
+In assertion 2 of this version take tests
+through **i+1**. At zero, σ Ω r contracts
+by the displayed heads to J(r⁺). This is
+SN because its first field uses a variable
+head and r⁺ w reduces at the head to r (δ w).
+This last step uses the test at 1. The extra
+test transfers under plus by the previous
+paragraph. The variable calculation already
+supplies all tests for the predicate used in
+assertion 1. The abstraction λa:P U.J(a) is
+SN by inspection. This also proves the base
+of assertion 1, by using σ Ω r with r fresh
+for Ω itself and the body calculation with
+X,F fresh for Ω X F.
+
+Now E(δⁱ x) and E(δⁱ Ω) are SN using variable
+predicate tests. Hence so are pᵢ, pᵢ (δʲ x)
+and pᵢ (δʲ Ω) for every j. Expand back from
+E at the sum of the indices. This gives all
+the tests for Δ in assertion 2, and gives SN
+of J(pᵢ), Aᵢ and the corresponding expressions
+with a variable predicate in place of Δ.
+
+### The calls
+
+* The heads of hᵢ on a variable or on Ω
+  pass the successive shifts to H. For H
+  after receiving the argument the annotations
+  just checked are SN. The body has head c
+  and arguments Δ, y and S c, all SN for
+  variables c,y. This proves SN of hᵢ by
+  taking a fresh argument. Giving H additionally
+  hᵢ₊₁, and optionally a fresh s for c, proves
+  SN of fᵢ and fᵢ s by the same test.
+* Apply cᵢ to a fresh predicate a. The shifts
+  pass a⁽ⁱ⁾ to C. The two remaining annotations
+  are SN by the preceding tests. In the body
+  of C the middle input h Ω h⁺ has variable
+  head h. The other inputs are a⁽ⁱ⁾ Ω and
+  the variable v. Inspect M. The k and K
+  applications have variable heads. Its
+  declaration uses u v with u bound. In §108
+  the extra occurrence of the middle input
+  applied to s also has variable head. All
+  fields are SN. Expanding back gives SN of
+  cᵢ, hence of every vᵢ.
+* Consequently all fields in the instantiated
+  Mᵢ are SN. Here it matters that the actual
+  fᵢ and vᵢ are **never applied to each other**
+  in those fields. In §108 use SN of fᵢ s
+  under its binder. Expand back in the second
+  part of (110). The supplied predicates,
+  J(pᵢ₊₁), pᵢ₊₁ Ω, hᵢ₊₁ and vᵢ₊₁ are SN.
+  This proves SN of aᵢ₊₁. Expand back in the
+  first part using the SN shifted Ω arguments,
+  σ Xᵢ Δ, E(Xᵢ), hᵢ₊₁ and vᵢ. This proves
+  SN of zᵢ.
+
+In particular the infinite passage from one
+**proof premise** to another cannot be justified
+by an infinite β path in any of these types.
+A strategy requiring normalization of strongly
+normalizing assigned body types alone would
+already fail on (111).
+
+## 108. A normal subject with a compulsory first opening
+
+Take the seven-sort table of §89 and K of §103.
+Use §104 again with only M changed, this time
+to
+
+    j = λs:A.[f s]          b = K A v j
+    M(A,f,v) = Πk:(Πu:(A→e). (Πt:d.[u v])→e).
+                   k f (λt:d.b) .
+
+As in §103, open j v to [f v] at the introduction
+and use that very domain at k f. The R proof
+and (110) hold for the new formula. The terms
+in §106 through f̂ᵢ do not involve M. Their
+one-sort proofs still give R proofs. For v̂ᵢ
+the middle input is neutral. Use the R proof
+of the new M and the same exact annotations
+to obtain v̂ᵢ:Âᵢ. In particular the type
+assigned to v̂ᵢ is normal.
+
+This time take Nᵢ to be the normal form of
+Mᵢ, including the normalization **inside**
+the argument j. The rest is as in §105.
+Write ĵᵢ for that normalized j. Then
+
+    f̂ᵢ v̂ᵢ ⇀ Zᵢ = v̂ᵢ Δ₀ ĥᵢ₊₁ (λa:P U.v̂ᵢ a[1])
+    ĵᵢ v̂ᵢ ⇀ [Zᵢ] .                                       (113)
+
+Indeed with a bound argument s the application
+f̂ᵢ s normalizes in one contraction. This proves
+the second equality on substituting v̂ᵢ after
+the contraction. In particular the first entry
+need not be [Nᵢ₊₁]. In Zᵢ the variable argument
+has been replaced by a lambda and its head
+still has **three** arguments to consume.
+[The notation](#103-a-fixed-term-where-one-must-open-a-product-and-eventually-stop)
+uses [Z] = Πs:r.Z with s unused.
+
+We have Zᵢ:e in R directly. Apply v̂ᵢ as in
+the calculation for c:Âᵢ in §106. For the
+last argument, the application v̂ᵢ a[1] has
+an assignment reducing to the indicated
+normalized result under a, which sorts by
+§106. Use this result at the introduction.
+The same calculation with variable s gives
+the R proof of ĵᵢ using p inside its body.
+Now (113) permits [Zᵢ]:q as the entry on the
+body path in Nᵢ. The application k f̂ᵢ can
+lower its domain to the matching product.
+Thus Nᵢ:e in R also in this variant.
+
+By (109) every entry on that path **must**
+expose the product with domain r. More
+precisely, projection on the normalized call
+gives a reduct of ĵᵢ v̂ᵢ. The terminal sort q
+forces a reduct of [Zᵢ] by §89. If the next
+product is exposed too, we have a sorting
+of a product reduct of zᵢ in a proper subproof.
+Use (110) again and repeat on arbitrary
+reducts of Mᵢ₊₁, exactly as in §104. At
+every stage the forced entry is SN by §107.
+Some stage must leave the second product
+unexposed. One can again visit arbitrarily
+many stages by choosing [Nᵢ₊₁] and eventually
+using (113). This establishes both parts
+for a **closed normal** input ΠK:L.N₀ with
+L the declaration type of §103. No ordinary
+inhabitant of L is assumed.
+
+[Finite witnesses](../experiments/overnight-identity-r2/normal_repeat.py)
+use the positive R checker from §104 and
+a separate implementation of the one-sort
+NF rules for the premises of (111). For
+i=0,1 the Nᵢ have 10729 and 14889 nodes
+in §105, 11461 and 16037 here, before
+closing with K. The checks include the
+literal substitution in (111), the exact
+positive sortings, the opening in (113)
+and the four or three head steps to the
+next product. They compare its normal form
+at index zero with the independent term at
+index one. They do not attempt the infinite
+NF derivation. The exclusions and SN argument
+are ordinary proofs, pending review.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -17166,6 +17627,7 @@ python3.12 -B experiments/overnight-identity-r2/forced.py
 python3.12 -B experiments/overnight-identity-r2/flow.py
 python3.12 -B experiments/overnight-identity-r2/probes.py
 python3.12 -B experiments/overnight-identity-r2/repeated.py
+python3.12 -B experiments/overnight-identity-r2/normal_repeat.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
