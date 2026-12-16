@@ -4,7 +4,7 @@
 
 [Active sorts review](../reviews/active-results.md) · [Odd-walk review](../reviews/odd-walk-paper.md) · [Edition checks](../reviews/editions.md) · [Standalone builds](../paper/README.md#build-the-papers)
 
-We have no verified general solution to the historical question. A proof of equivalence reduces the question to a test. It leaves the test itself to be proved or refuted. D uses ordinary conversion. R allows only reduction of an assigned type. EP means historical expansion postponement.
+**16 December 2026.** The [closed counterexample](../notes/2026-12-16-independent-test-of-the-paired-return.md) refutes historical expansion postponement under the traditional rule for abstraction. The results below describe earlier steps. Their open statuses for EP and equivalent tests are superseded. D uses ordinary conversion. R allows only reduction of an assigned type.
 
 **[One surviving argument](../research/claims/C073.md).** The substitution and context conclusions hold for A ↠ Πz:C.h z with C lambda-free in systems satisfying Reforms. A second proof covers domains ending in a variable, application or isolated sort in arbitrary systems. [Negative control](../formal/FrontierResearch/MarkedStopControl.lean#L108-L127) · [Scope](../reviews/marked-stop.md)
 

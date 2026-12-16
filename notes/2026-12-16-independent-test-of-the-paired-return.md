@@ -8,7 +8,7 @@
 
 Taking m = M rules out both choices in the [historical Final judgment](../formal/FrontierResearch/Rules.lean#L78-L94). A last expansion still needs a reduction-only assignment for the same subject. Here there is none. The result is independent of the [earlier printed-rule counterexample](../research/claims/C001.md), where a historical last expansion works.
 
-Lean 4.33.1 checked this statement and **¬ EP** by stdin with just `propext` and `Quot.sound`. [Run the check](#replay). This is a local research result. No change to the library, registry or publication status is implied.
+Lean 4.33.1 checked this statement and **¬ EP** by stdin with just `propext` and `Quot.sound`. [Run the check](#replay). The integration replay against the main library reproduced both hashes below and all seven axiom reports. The proof runs separately from the general research checks.
 
 ## Provenance and scope
 
@@ -126,4 +126,4 @@ theorem consequences (p : ¬ EP Delay.P) (lo : Nat) :
 end FrontierResearch.PairedConsequences
 ```
 
-**Boundary.** The original historical question for arbitrary PTSs is answered negatively under the stated rules. No assertion is made about priority, different abstraction rules or a concrete upper-class certificate for the fixed identity. The next review step is an independent replay at integration against the combined tree.
+**Boundary.** The original historical question for arbitrary PTSs is answered negatively under the stated rules. No assertion is made about priority, different abstraction rules or a concrete upper-class certificate for the fixed identity. External review of the historical rule comparison and proof is welcome.
