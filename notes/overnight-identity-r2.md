@@ -2,7 +2,629 @@
 
 15 December 2026 · Codex identity R2 · [#137 claim](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7721732482) · [#139 controls](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · base `db49c797f14fe2dbbcd26aad2771f14a32b463f7`
 
-**Draft ordinary proofs and finite checks. Existence UNKNOWN.** I get the
+**Latest draft** · [Counterexample and descent](#113-a-candidate-counterexample-in-the-one-sort-system) · [Finite declarations](#114-the-two-finite-declarations) · [All reductions](#115-every-assignment-of-every-later-reduct) · [The fixed identity](#116-the-closed-normal-input-at-the-exact-identity) · [Checker](../experiments/overnight-identity-r2/paired.py)
+
+## 113. A candidate counterexample in the one-sort system
+
+**16 December 2026. Draft for adversarial review, outside main.**
+The following is an end-to-end ordinary argument for a **negative**
+answer to historical EP. It includes a closed normal function at
+the fixed identity in #137. Verification is partial. No claim
+of priority or change to the published status is intended.
+
+Use [the original judgments](../research/problem.md), with
+**e:e and (e,e,e)**. The one-sort table suffices. In fact any
+table containing these two entries will do. Write D for ordinary
+typing and R for typing with reduction on assignments alone.
+The abstraction rule in both requires the product **as a
+subject** at some sort. Reductions ↠ are compatible β reductions,
+including zero steps, under binders and in annotations. Use
+fresh names throughout. Arrows abbreviate nondependent products.
+
+### The mechanism
+
+Given T,b form
+
+    F(T,b) = Πk:((e→T)→e). k (λt:e.b) .
+
+Construct pairs (Tₙ,bₙ) in one fixed two-variable context Γ.
+Put Fₙ = F(Tₙ,bₙ). The target equations are
+
+    Γ ⊢D T₀:e                  Γ ⊢D b₀:F₁
+    Tₙ ↠ Fₙ₊₁                                                   (118)
+    bₙ ↠ b′,    Γ,Ξ ⊢R b′:W     imply     Fₙ₊₁ ↠ W              (119)
+
+for every n and every suffix Ξ, weakening the displayed
+syntax. In fact (119) tolerates reducing the declarations
+of Γ. These two equations go in **different places** in
+a derivation. In D, convert b₀ to T₀ before introducing t.
+In R, (119) makes a product unavoidable as the assignment.
+Its sorting needs the next introduction. The assignment
+cannot be changed back to the unexposed T₀.
+
+This is the change from §105. There the unexposed application
+was an R answer. Here a **pair** carries both a program returning
+a type and a variable returning a term. The variable is declared
+at the already exposed answer, on *generic* inputs. The next
+pair supplies these inputs without either variable mentioning
+itself in its own declaration. The indices adapt the
+[Barthe–Coquand construction](../sources/README.md#a-looping-family-as-a-test-for-induction)
+used in [C018](../research/claims/C018.md). Compare the
+[first returns in §82](#82-an-infinite-run-with-the-first-assignments)
+and their forced shortening in §110. Here the two programs
+supply dependent arguments. No return has to convert to e.
+
+### Why this would suffice
+
+The two declarations of Γ will be closed and R-sorted at e.
+From (118), conversion to the sorted T₀ gives b₀:T₀ in D.
+Weaken under k and t and use the product e→T₀ at sort e.
+Thus Γ ⊢D F₀:e. The same calculation closes with products
+over Γ to give a closed ordinary judgment at e.
+
+Suppose any reduct of Fₙ has **any** R typing, for some n.
+We can even relax lookup to use the declaration directly
+and use axioms in any context, dropping the explicit
+weakening rule. Keep the other R rules. Every R proof maps
+to this system by induction. Weakening is admissible there
+by renaming along an inclusion preserving lookup, lifting
+the inclusion under binders. Hence it suffices to exclude
+finite proofs in this relaxed system. We prove (119) for
+that system as well.
+
+Among all n, allowed contexts and reducts choose a shortest
+such proof. The reduct still has the outer product and
+codomain k (λt:e.b′) for bₙ ↠ b′. Strip final assignment
+reductions at each inversion. Product formation, application
+and abstraction force a premise typing b′:W and a proof
+sorting Πt:e.W. Product inversion on **that proof** gives
+a strictly smaller proof sorting W under the fresh binders.
+By (119), W is a reduct of Fₙ₊₁. This contradicts minimality.
+No R subject reduction, context conversion or choice of
+a preferred sort in an R proof was used.
+
+Closing the two declarations also preserves the exclusion.
+Any reduct of the closing products has reduced declarations
+and a reduct of the same body. Invert both products.
+The target e has no proper reduct. Thus both the direct
+historical ending and the optional last expansion require
+the impossible R judgment at e. For the optional step even
+its other premise, the R sorting of e, is available.
+[The printed display](../research/claims/C001.md) reverses
+the arrow. Its separate refutation is not used here.
+
+## 114. The two finite declarations
+
+All expressions below are finite abbreviations in the
+one-sort calculus. A list following Π or λ is a sequence
+of individual binders. When we define a term on a displayed
+telescope we mean its lambda abstraction. We distinguish
+this from meta-level notation such as F(T,b), which just
+inserts syntax. Repeated occurrences may be copied.
+
+### Two levels of arguments
+
+For X:e and Y:X→e use the telescopes and types
+
+    P(X,Y)       = Πx:X. Y x → e
+    Q(X,Y,p)     = Πx:X. Πz:Y x. p x z → e
+    pairs(X,Y)   = (p:P(X,Y), q:Q(X,Y,p))
+    D₀(X,Y)      = Π pairs(X,Y). e
+    D₁(X,Y,a)    = Π pairs(X,Y). a p q → e       (a:D₀(X,Y)) .
+
+Let A be the four declarations
+
+    X:e,  Y:X→e,  f:D₀(X,Y)→X,
+    g:Πa:D₀(X,Y). D₁(X,Y,a) → Y (f a) .
+
+Write w A for the four applications w X Y f g. Put
+
+    U = Π A. D₀(X,Y)
+    V = λw:U. Π A. D₁(X,Y,w A) .
+
+For a term p over A use the syntactic abbreviation
+
+    move(p) = λw:U.λs:V w. p (f (w A)) (g (w A) (s A)) .
+
+Use this same expression with q in place of p.
+Define
+
+    τ = λa:D₀(U,V). λ A. λ pairs(X,Y). a move(p) move(q)
+    υ = λa:D₀(U,V). λb:D₁(U,V,a).
+                      λ A. λ pairs(X,Y). b move(p) move(q) .
+
+For x:U, z:V x write
+
+    σ(x) = x U V τ υ             σ(z) = z U V τ υ
+    dx   = τ (σ(x))              d′xz = υ (σ(x)) (σ(z))
+    m⁺   = λx:U.λz:V x. m (dx) (d′xz)
+    S m  = λ pairs(U,V). m (p⁺) (q⁺) .
+
+Here dx and d′xz denote syntax built from the indicated
+x,z. These are not applications of the later context
+variable d. The uses of plus on p,q and S on arbitrary
+m all use fresh binders.
+
+For p,q in pairs(U,V) set
+
+    Jargs(p,q) = (x:U, z:V x, y:σ(x) p q, r:σ(z) p q y,
+                  c:p x z, w:q x z c)
+    J(p,q)     = Π Jargs(p,q). e
+    J₁(p,q,h)  = Π Jargs(p,q). h x z y r c w     (h:J(p,q)) .
+
+Let
+
+    j  = λ pairs(U,V). J(p,q)
+    j₁ = λ pairs(U,V). λh:J(p,q). J₁(p,q,h)
+    Ω  = τ j                      Ω₁ = υ j j₁ .
+
+For x:U, z:V x take another telescope
+
+    Eargs(x,z) = (pairs(U,V), y:σ(x) p q, r:σ(z) p q y,
+                  c:p (dx) (d′xz), w:q (dx) (d′xz) c)
+    E(x,z)     = Π Eargs(x,z). e
+    E₁(x,z,b)  = Π Eargs(x,z). b p q y r c w       (b:E(x,z))
+    Δ           = λx:U.λz:V x. E(x,z)
+    Δ₁          = λx:U.λz:V x.λb:Δ x z. E₁(x,z,b) .
+
+### The two programs and the two variables
+
+For the first row use the telescope
+
+    L = (pairs(U,V), h:J(p,q), l:J₁(p,q,h),
+         v:p Ω Ω₁, w:q Ω Ω₁ v) .
+
+For the second use Jargs(Δ,Δ₁). Define the two bodies
+over these respective telescopes by
+
+    B = F(h Ω Ω₁ (h⁺) (l⁺) v w, l Ω Ω₁ (h⁺) (l⁺) v w)
+    N = F(c Δ Δ₁ y r (S c) (S w), w Δ Δ₁ y r (S c) (S w)) .
+
+Use exactly the **same bodies** for λ and Π.
+
+    C = λ L. B                        Cᵀ = Π L. B
+    H = λ Jargs(Δ,Δ₁). N              Hᵀ = Π Jargs(Δ,Δ₁). N
+    Γ = d:Cᵀ, l:Hᵀ .
+
+In the last line l is a new free variable, distinct
+from all bound names in B and elsewhere. C,H are
+closed lambda terms. Cᵀ,Hᵀ are the closed types of
+the two variables. They are **not** the types
+assigned to C,H. We need no inhabitants of these
+types in the empty context.
+
+### Checking the ordinary derivation
+
+Here are the domain matches in detail. All products
+used for declarations have sort e. For the elementary
+telescopes this follows by formation, since each last
+family application returns e. With A in scope,
+w A:D₀(X,Y) and s A:D₁(X,Y,w A) for w:U,s:V w.
+Thus the two arguments of p in move have types
+X and Y at the first argument. The moved p has
+type P(U,V), and the moved q has type Q at that
+moved p by β conversion. Consequently
+
+    U:e     V:U→e     τ:D₀(U,V)→U
+    υ:Πa:D₀(U,V). D₁(U,V,a) → V (τ a) .
+
+For υ, the result on X,Y,f,g,p,q is a function
+of type a move(p) move(q) → e. Reducing τ in
+V (τ a) gives that very domain for the function.
+These four terms therefore fill A. In particular
+σ(x):D₀(U,V), σ(z):D₁(U,V,σ(x)), dx:U and
+d′xz:V (dx). Plus takes p,q to another legal pair.
+The J and E telescopes now form directly. In
+particular j,j₁ have the two D types at U,V,
+so Ω:U, Ω₁:V Ω. Also Δ,Δ₁ fill pairs(U,V).
+
+Substituting U,V,τ,υ for X,Y,f,g in move(p)
+gives exactly p⁺. Hence, for either row,
+
+    σ(dx)   p q ↠ σ(x) (p⁺) (q⁺)
+    σ(d′xz) p q ↠ σ(z) (p⁺) (q⁺)
+    σ(Ω)    p q ↠ J(p⁺,q⁺)
+    σ(Ω₁)   p q h ↠ J₁(p⁺,q⁺,h) .                         (120)
+
+The last two equations follow by unfolding j,j₁.
+Here nonvariable arguments of σ mean the same
+four applications as above.
+
+* In L, shift x,z in the types of h,l. By the
+  first two equations, h⁺:J(p⁺,q⁺) and
+  l⁺:J₁(p⁺,q⁺,h⁺). The last two equations
+  allow exactly these arguments after Ω,Ω₁.
+  The final two arguments are v,w by L. Thus
+  the first field supplied to F in B has type e
+  and the second has that first field as type.
+* In Jargs(Δ,Δ₁), c:E(x,z) and w:E₁(x,z,c)
+  by conversion. Applying to p⁺,q⁺ and using
+  (120) gives S c:E(dx,d′xz) and
+  S w:E₁(dx,d′xz,S c). For the last two
+  arguments in these shifted telescopes use
+  p⁺ (dx) (d′xz) and q⁺ (dx) (d′xz), which
+  unfold to the required next shifts. These
+  are just the last two inputs of c Δ Δ₁ y r
+  and w Δ Δ₁ y r. So N has the same two field
+  typings as B.
+
+This proves B:e and N:e by the elementary
+formation of F. It gives C:Π L.e, H:J(Δ,Δ₁)
+and ordinary validity of Γ.
+
+In Γ use the six arguments
+
+    a = (Δ, Δ₁, H, l, S C, S d) .
+
+They fill L. Indeed Hᵀ converts to J₁(Δ,Δ₁,H)
+by contracting H under the last six products.
+For S C and S d, (120) at Ω,Ω₁ gives
+
+    S C : E(Ω,Ω₁)             S d : E₁(Ω,Ω₁,S C) .
+
+Here after supplying p,q the two arguments for
+C and d are at J(p⁺,q⁺), J₁(p⁺,q⁺,h), and
+the two remaining types use p⁺ Ω Ω₁, q⁺ Ω Ω₁.
+The terminal return of d at these arguments
+is precisely the β instance of C there. This
+checks the last conversion. All conversions
+above are at sorted telescope types, or can be
+made by joining the two domains at application.
+We obtain T₀=C a:e and b₀=d a:B[a/L], the
+two ordinary premises of §113. Section 116
+also checks the initial assignments in R.
+
+## 115. Every assignment of every later reduct
+
+Start at c₀=C, d₀=d, h₀=H and l₀=l. Set
+
+    cᵢ₊₁ = S cᵢ       dᵢ₊₁ = S dᵢ
+    hᵢ₊₁ = hᵢ⁺        lᵢ₊₁ = lᵢ⁺ .
+
+For i ≥ 0 use the lists
+
+    Aᵢ = (Δ, Δ₁, hᵢ, lᵢ, cᵢ₊₁, dᵢ₊₁)
+    Bᵢ = (Ω, Ω₁, hᵢ₊₁, lᵢ₊₁, cᵢ₊₁, dᵢ₊₁)
+
+and define
+
+    (T₂ᵢ,   b₂ᵢ)   = (cᵢ Aᵢ, dᵢ Aᵢ)
+    (T₂ᵢ₊₁, b₂ᵢ₊₁) = (hᵢ Bᵢ, lᵢ Bᵢ) .
+
+Juxtaposition with a list means successive application.
+These formulas define finite syntax by induction on
+i. They claim no equality between indices.
+
+### The two head computations
+
+In T₂ᵢ the i shifts feed the ith plus of
+Δ and Δ₁ to C, leaving the last four arguments
+unchanged. Contract the six lambdas of C. Its
+body B ignores the first two variables and gives
+exactly F₂ᵢ₊₁. In T₂ᵢ₊₁ the i shifts feed the
+shifted Ω,Ω₁ pair to H. The last four arguments
+are again intact. N ignores its first two
+variables and gives F₂ᵢ₊₂. Both computations
+take 2i+6 head steps. This proves (118), including
+B[a/L]=F₁.
+
+On b₂ᵢ and b₂ᵢ₊₁ the first 2i steps are
+the very same shifts, ending with the variable
+d or l applied to **six** arguments. Projecting
+the six products of its declaration on those
+arguments gives literally the same Fₙ₊₁ as
+above. We still have to exclude different
+answers before the shifts have been performed
+and after arbitrary internal reductions.
+
+### A path ending in an older variable
+
+Fix a variable v of the context. Consider the
+grammar
+
+    m ::= v | m u | λx:A.m
+
+where u,A are unrestricted and x is always
+fresh for v. In particular the path into the
+function of each application and the body of
+each abstraction ends at that free v. Run m
+on a list of arguments. Push an operand at
+an application. At a lambda take the next
+operand and substitute it in the body, stopping
+if none is available. At v return the current
+list. The path shortens at each step since
+the substituted variable was not its endpoint.
+Both b forms above run on the empty list and
+return the six arguments just described.
+
+**Reduction fact.** If the run ends at v
+then reducing m and the initial arguments
+in any way still gives a run ending at v.
+Its returned list is a componentwise reduct
+of the old list. To check one step, a change
+in the argument list only changes operands
+substituted in off-path positions. More
+explicitly induct on path length allowing
+reductions in the initial list and one step
+in m. At an application either push and
+use induction or, for a root contraction,
+observe that the push and the following
+pop already perform that contraction. At
+a lambda a step in its annotation disappears.
+A step in its body lifts after substituting
+the same argument, and a reduction of the
+argument lifts in all copies. Apply induction
+with the fixed argument first and then with
+the reduced copies, or separate the initial
+list case as follows. For a list change alone
+run on distinct fresh placeholders for the
+arguments. The endpoint and the order of
+the pushes and pops are fixed by the path.
+Both output lists are instances of this
+same list. Thus it suffices in the lambda
+case with a step in the body to keep the
+first operand fixed. The grammar is preserved
+by all these steps. Iterate.
+
+**Assignment fact.** Write X for the lookup
+of v. If m has an R assignment W and the run
+from the empty list returns u, then X can
+give W by successively exposing products,
+substituting the arguments of u and allowing
+assignment reductions, including at the end.
+This also holds for the relaxed rules of §113.
+
+Here is a proof which does not assume R
+substitution at the possibly changed domains.
+Generalize to an arbitrary simultaneous **raw**
+substitution ρ fixing v and acting freely on
+all other variables, with arbitrary additional
+binders renamed away from v. Run mρ on a list
+a, ending at v with list u. Suppose Wρ gives
+Z by the assignment calculation on a. Then
+Xρ gives Z on u. Induct on the proof of m:W
+in the relaxed rules.
+
+* At v this is the hypothesis. For assignment
+  reduction prefix its ρ instance.
+* At application the function has product
+  assignment Πx:A.D and the current return
+  is D with the written operand substituted.
+  Prepend its ρ image to a. The product gives
+  that instantiated return in one projection.
+  Apply induction on the function proof.
+* At abstraction the list must be nonempty.
+  The assigned product may have been reduced
+  before the first projection. Its two fields
+  can only reduce. Thus after substituting
+  the first operand into the original
+  specialized codomain, a reduction gives
+  exactly the projected result. Apply induction
+  on the body proof with ρ extended by this
+  operand and the rest of a. Lookup of the
+  older variable gives the same Xρ.
+* Neither a sort nor a product has the indicated
+  path. There are no other cases.
+
+Use the identity substitution and no pending
+arguments to conclude the assignment fact.
+
+### Applying the facts
+
+For any reduct of bₙ, the first fact gives
+six inputs below the computed ones. The
+second starts from the lookup of d or l,
+which itself may have reduced from Cᵀ or
+Hᵀ. These start with six literal products.
+Any projections with reductions have output
+below direct substitution of the original
+six inputs. Indeed reductions of a product
+stay in its fields, and substitution is
+compatible with reducing both body and
+argument. Apply this six times. The output
+therefore reduces from Fₙ₊₁. This proves
+(119) and completes the infinite descent of
+§113. The proof does not rely on head
+reduction preserving R or on any bounds in
+the computational test.
+
+## 116. The closed normal input at the exact identity
+
+This section adds a finite computational certificate
+to §§113–115. The historical counterexample above
+does not depend on the following normalization of
+individual pieces.
+
+Write a hat for the β-normal form of an indicated
+finite piece. No normal form of T₀ or F₀ is used.
+Use fresh letters I and ι for the type and identity
+called H and i in §1. Put
+
+    I = ΠX:e.X→X                 ι = λX:e.λv:X.v
+    G = I→e                      R₀ = Π L. e
+    W = λf:R₀. Πd:Cᵀ.Πl:Hᵀ. f Δ Δ₁ H l (S C) (S d)
+    g = λp:I. p (R̂₀→e) Ŵ Ĉ .
+
+This has one occurrence of p, with three closed
+normal arguments. Over the empty context the
+[finite checker](../experiments/overnight-identity-r2/paired.py)
+constructs R assignments g:G and ι:I and the
+sorting g ι:e. It also checks g:G by the normal
+assignment rules of §105, with **all subjects
+in that proof normal**. These are positive
+computations on finite trees with common subtrees
+represented once. In particular reduction at a
+variable application may normalize the substituted
+*type*. We do not need the NF substitution lemma.
+
+### The ten steps
+
+The first four contractions are
+
+    g ι → ι (R̂₀→e) Ŵ Ĉ → (λz:(R̂₀→e).z) Ŵ Ĉ
+        → Ŵ Ĉ → Πd:Ĉᵀ.Πl:Ĥᵀ. Ĉ â .
+
+Here â is the list a of §114 normalized **argument
+by argument**. Indeed in W the final head f is a
+variable, so its normalization leaves all six
+applications. Hats on Cᵀ and Hᵀ apply to the
+whole declaration types. Take six head steps
+under the two products. The result has body
+B with the six normal inputs substituted in
+the normalized open body. This is a reduct
+of F₁=B[a/L] by compatibility of substitution
+with reducing both body and arguments. Thus
+the ten-step endpoint and **every further
+reduct** lack every R typing by §§113–115.
+Ordinary subject reduction gives this endpoint
+sort e. In particular the failure of handling
+is at exactly (∅,g ι,e), with no restriction
+on the reductions tried for recovery.
+
+### Why the normal assignment certificate is enough
+
+Use lower and upper in the sense of
+[C033](../research/claims/C033.md#2-two-classes-of-arguments).
+A legal triple is upper when it handles the
+result after every permitted renaming and finite
+list of lower inputs. Exchange lower and upper
+for the lower test. Handling allows any further
+reduct and any reduction of the requested type.
+It is invariant under conversion of subject
+or type by confluence. In particular membership
+for a legal triple transports to a convertible
+type when the new triple is legal. A lower
+function on an upper input stays lower at a
+sorted return, by concatenating the argument
+lists. Variables in R-valid contexts are lower.
+For that last fact, given reductions of the
+neutral spine use handling on its arguments,
+then join the successive domains starting at
+lookup. The head remains the variable. These
+facts are also used in §1.
+
+**Sufficient certificate.** In a one-sort NF
+proof with normal subjects throughout, send
+the free variables to lower images by an
+ordinary typed substitution into an R-valid
+context of the ambient table. The image is
+upper at the substituted assignment, and
+lower for a variable spine. All the one-sort
+types here are ordinarily sorted at e,
+including e itself. We allow other products,
+sorts and axioms in the ambient tests.
+
+Induct on the certificate with all substitutions
+allowed. A permitted renaming composes with
+these data. Lookups, weakening and e give
+the base cases. An application has a neutral
+operator by normality and typing. Its image
+is lower by induction, and its argument is
+upper. Use the lower application fact. The
+normalization in the NF result changes the
+assignment only by conversion, which survives
+substitution. For a product, handle any
+reduction of its domain by induction, choosing
+a further domain of R sort e. Extend the map
+with the fresh lower variable at that domain,
+using ordinary conversion at the original
+one. Handle the codomain reduction there
+and form the product. The result sort e
+admits no inputs.
+
+For an abstraction with an argument, ordinary
+product injectivity lets the lower argument
+serve as image of the fresh variable. Use the
+body induction on it and the remaining list.
+Confluence transfers handling back through
+the head contraction. With zero inputs take
+any reduction of the lambda. Recover a further
+domain as in the product case. Under the fresh
+variable obtain a further body typed in R at
+some reduct of the substituted codomain.
+Request **that very reduction** from the
+induction hypothesis on the codomain formation
+in the product premise. Reduce the body
+assignment to its R-sorted response and
+introduce. This gives a typing below the
+substituted NF result because the original
+binder annotation was normal. This proves
+the certificate criterion without any
+assumption on NF subject reduction.
+
+Apply the criterion to g. The first test in
+[the identity draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/3b4c94e5e1af2a0fe902f4e08a1de3230091144b/notes/2026-12-15-identity-self-loop.md#first-test-a-criterion-for-the-edge)
+now gives the edge at (∅,ι,I), both in ★
+and in Ω⁺. For clarity, take the lower class
+and adjoin just the upper triple (∅,g,G).
+The identity is still accepted against this
+class. Its first argument must be at a type
+convertible to e, so cannot be that extra
+triple. The one-argument prefix contracts to
+an identity at the supplied domain, which can
+be repaired by handling that domain. A second
+input is returned. A lower one accepts the
+remaining upper list. If it is the extra g,
+the context is empty and only one further
+argument is possible. Its type converts to I,
+so it cannot be g, since I and G are distinct
+normal products. Thus it is lower and g
+accepts it. The identity itself is therefore
+upper. After adjoining it as an input too,
+the list G,g,ι fails at e since ι G g ι reduces
+to g ι. Here G:e is lower by its closed normal
+R formation. This is the exact self-loop
+claimed, subject to the certificate checks
+and review of the negative argument above.
+
+### Reproduction and scope
+
+From the checkout root use
+
+```sh
+python3.12 -B experiments/overnight-identity-r2/paired.py
+```
+
+The program has no package dependencies. It
+builds the two telescopes, infers by R without
+an expansion rule, and checks the normal proof
+separately. It checks (118) for five transitions
+of lengths 6,6,8,8,10 and the matching literal
+assignments, then the fixed path of 4+6 steps.
+The closed g has 1,931,825 unshared nodes.
+The code uses 28,720 shared nodes in the run,
+including intermediate computations. Syntax
+hashes are for comparisons only. Equality
+checks use exact constructors and indices.
+The quantified exclusion is the ordinary
+proof in §§113–115. It is not inferred from
+any of these finite results.
+
+The [TLCA attribution](https://tlca.di.unito.it/opltlca/opltlcasu30.html)
+to injective systems deserves particular care
+because ★ is injective. [Barthe, Definition 22
+and Proposition 24](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7F96FF1C8E04E3C4932AA574FFBD219A/S0956796899003573a.pdf/div-class-title-type-checking-injective-pure-type-systems-div.pdf#page=15)
+use the classification-based Figure 3 abstraction
+rule. The smaller proof at the heart of §113
+is required by the traditional product premise.
+It cannot be extracted from that classification
+condition. [Poll's normalizing-type restriction](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=5)
+also matters. A normal form of T₀ would contain
+a strictly smaller normal form of T₁ by (118)
+and the domain of k in F₁, and so on. T₀:e can
+be used as a declaration. Neither the argument
+nor the search for related work on 16 December
+2026 is a claim of priority.
+
+---
+
+## Earlier exploration and controls
+
+Sections 1–112 below are earlier stages of this investigation.
+Statements there that no example was known describe those stages.
+The proposed resolution and its verification status are above.
+
+**Initial checkpoint.** I get the
 equivalence in [the self-loop draft, tests 3 and 4](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/3b4c94e5e1af2a0fe902f4e08a1de3230091144b/notes/2026-12-15-identity-self-loop.md#third-test-requiring-just-the-empty-context).
 I do not get a failing loop. Here is a finite sufficient test against one.
 It works on nonnormalizing programs, including a closed example in the
