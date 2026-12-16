@@ -4,7 +4,7 @@
 
 ## Negative answer · 16 December 2026
 
-The [closed product](notes/2026-12-16-independent-test-of-the-paired-return.md) has ordinary type ★ in the one-sort system. No reduct has a reduction-only type. This excludes both historical endings with the traditional product premise for abstraction. The [independent replay](experiments/paired-return-independent/replay.py) passed with fresh imports on Lean 4.33.1. External review remains welcome. See [issue 139](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139). Keep the exploration freeze in place.
+The [closed product](notes/2026-12-16-independent-test-of-the-paired-return.md) has ordinary type ★ in the one-sort system. No reduct has a reduction-only type. This excludes both historical endings with the traditional product premise for abstraction. The [independent replay](experiments/paired-return-independent/replay.py) passed with fresh imports on Lean 4.33.1. Read the [self-contained paper (PDF)](output/pdf/paired-return.pdf) ([LaTeX](paper/paired-return.tex)), [paper review](reviews/paired-return-paper.md), and [prior-work survey](notes/paired-return-prior-work.md). External review remains welcome. See [issue 139](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139). Keep `.exploration-mode` in place (allowlisting `paper/paired-return.tex`).
 
 ## Exact target
 - **Problem:** [research/problem.md](research/problem.md) (Adams / Pollack). In **every** pure type system `(S, Ax, Ru)`, can every finite ordinary derivation be transformed into a derivation of the same judgment where all type expansions wait until the last step (historical EP)?

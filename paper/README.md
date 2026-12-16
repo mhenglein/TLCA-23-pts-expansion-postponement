@@ -1,8 +1,8 @@
 # Working papers on expansion postponement
 
-[Read the latest paper](../output/pdf/finite-plans.pdf) · [Edit the LaTeX](finite-plans.tex) · [All papers](../README.md#working-papers) · [Verification](../reviews/finite-plans.md)
+[Read the counterexample paper](../output/pdf/paired-return.pdf) · [Edit the LaTeX](paired-return.tex) · [Paper review](../reviews/paired-return-paper.md) · [Prior work](../notes/paired-return-prior-work.md) · [All papers](../README.md#working-papers)
 
-**The unrestricted historical problem is open here.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
+**The unrestricted historical problem under the traditional abstraction rule is settled negatively by the counterexample paper below (16 December 2026); the 26 earlier working papers below predate the counterexample.** The [source notes](../sources/README.md#which-way-does-the-arrow-go) distinguish Pollack and Poll's question from the printed TLCA arrow. Each paper links to the proof revision for its results. The earlier reviews refer to the original pagination. See the [comparison of the twelve earlier papers](../reviews/editions.md). For the first ten LaTeX editions see [issue 55](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/55) and [publication checks](../reviews/publication.md).
 
 ## Build the papers
 
@@ -23,6 +23,12 @@ SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1 tectonic --reruns 1 odd-walk.te
 This writes the matching PDF beside the source. The [earlier shared style](tlca23.sty) is retained for historical reproductions. For the separate proof check see [the Lean guide](../formal/README.md).
 
 Edit the LaTeX and publish the matching PDF for every paper update. The older ReportLab scripts remain for the earlier review records. Those scripts used ReportLab 4.4.9 with the macOS supplemental STIX Two Text and Arial fonts. Their output now goes to ignored `work/reportlab/` to protect the published PDFs.
+
+## A Counterexample to Historical Expansion Postponement in Pure Type Systems
+
+[18-page PDF](../output/pdf/paired-return.pdf) · [LaTeX](paired-return.tex) · [Paper review](../reviews/paired-return-paper.md) · [Prior work](../notes/paired-return-prior-work.md) · [Proof note](../notes/2026-12-16-independent-test-of-the-paired-return.md) · [Shorter witness](../notes/paired-return-short.md)
+
+Self-contained exposition of the paired-return counterexample in $\lambda\star$ (`★ : ★`, `(★, ★, ★)`): closed terms $M_0, M, Z$ with $\emptyset\vdash_D M_0:\star$, $M_0\twoheadrightarrow M$ in six steps, $\emptyset\vdash_D Z:M$, and no reduction-only type for any $\beta$-reduct of $M$ or $Z$. Includes full paper proofs of ordinary typing and strict proof-tree size descent, related work and priority limits, and a theorem-to-Lean crosswalk pinned to `3166447`. Rebuild with `python3.12 paper/compile.py paired-return` (or the standalone Tectonic command in lines 1–2 of `paired-return.tex`).
 
 ## Which lambda requests are unavoidable?
 

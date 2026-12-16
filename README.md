@@ -4,7 +4,7 @@
 
 **No, under the traditional abstraction rule.** In the one-sort system with ★ : ★ and product rule (★, ★, ★), a closed product has ordinary type ★. Neither the product nor any of its β-reducts has *any* type using reduction alone. Even one final expansion needs a reduction-only typing of the subject, so both possible endings fail.
 
-[Counterexample and proof](notes/2026-12-16-independent-test-of-the-paired-return.md) · [Precise rules](research/problem.md) · [Lean replay](experiments/paired-return-independent/replay.py) · [Original construction](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7756793530)
+[Paper (PDF)](output/pdf/paired-return.pdf) · [Editable LaTeX](paper/paired-return.tex) · [Paper review](reviews/paired-return-paper.md) · [Prior work](notes/paired-return-prior-work.md) · [Counterexample and proof](notes/2026-12-16-independent-test-of-the-paired-return.md) · [Precise rules](research/problem.md) · [Lean replay](experiments/paired-return-independent/replay.py) · [Original construction](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7756793530)
 
 The [traditional abstraction rule](formal/FrontierResearch/Rules.lean#L76-L77) requires the product to have a sort in the same judgment. This answers [Poll’s Problem 5](https://kar.kent.ac.uk/21695/1/expansion_postponement_for_normalising_poll.pdf#page=4) for arbitrary systems. It leaves the classification-based variant separate and is compatible with the theorem for weakly normalising systems.
 
@@ -18,7 +18,7 @@ LEAN_NUM_THREADS=1 python3.12 -B experiments/paired-return-independent/replay.py
 
 The driver rebuilds ten imports in a fresh directory and sends the proof to Lean through stdin. Compare the [current SHA-256 hashes and checked statements](notes/2026-12-16-independent-test-of-the-paired-return.md#evidence) with the output. All seven axiom reports should list only `propext` and `Quot.sound`. The [16 December integration replay](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139#issuecomment-7757924371) passed for the result recorded at `ae84370`. The general repository checks run separately.
 
-The [historical audit](reviews/paired-return-audit.md) found no material defect. The [shorter proof](notes/paired-return-short.md) uses a lambda with 45.7% fewer subject nodes. Its type is still the original product. The [Lean certificate](reviews/paired-return-simplification.md) uses 11.02% fewer input bytes with the same public statements. External review remains welcome. Scholarly priority is unconfirmed.
+The [historical audit](reviews/paired-return-audit.md) found no material defect. The [shorter proof](notes/paired-return-short.md) uses a lambda with 45.7% fewer subject nodes. Its type is still the original product. The [Lean certificate](reviews/paired-return-simplification.md) uses 11.02% fewer input bytes with the same public statements. The [self-contained 18-page paper (PDF)](output/pdf/paired-return.pdf) ([LaTeX](paper/paired-return.tex)) has an [independent mathematical and Lean-comparison review](reviews/paired-return-paper.md). A [prior-work survey](notes/paired-return-prior-work.md) found no prior counterexample under the traditional abstraction rule, while leaving scholarly priority unconfirmed because several historical full texts remain gated. External review remains welcome.
 
 [Results and limits](docs/results.md) · [Repository checks](#reproduce-the-checks) · [Earlier papers](#working-papers) · [Branch audit and archives](docs/branch-audit.md)
 
@@ -190,7 +190,9 @@ The [four-page core](research/claims/C076.md) changes the type of x in λd:e.x d
 
 ## Working papers
 
-**Archive · 26 earlier papers.** The PDFs and their sources predate the closed counterexample. For the negative answer, read the [16 December proof](notes/2026-12-16-independent-test-of-the-paired-return.md). Publication and [paper builds](paper/compile.py) remain [frozen](AGENTS.md#exploration-mode-with-lean-testing-and-a-publication-freeze).
+**Counterexample paper (16 December 2026).** **[A Counterexample to Historical Expansion Postponement in Pure Type Systems (PDF)](output/pdf/paired-return.pdf)** · [Editable LaTeX](paper/paired-return.tex) · [Paper review](reviews/paired-return-paper.md) · [Prior work](notes/paired-return-prior-work.md)
+
+**Archive · 26 earlier papers.** The 26 PDFs and sources below predate the closed counterexample. For the negative answer, read the [counterexample paper](output/pdf/paired-return.pdf) or the [16 December proof note](notes/2026-12-16-independent-test-of-the-paired-return.md). New `.lean` and `.tex` additions remain gated by [`.exploration-mode`](AGENTS.md#exploration-mode-with-lean-testing-and-a-publication-freeze) (allowlisting `paper/paired-return.tex`).
 
 <details>
 <summary>Browse the earlier PDFs and editable sources</summary>

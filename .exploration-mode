@@ -860,6 +860,7 @@
     "paper/one-sort.tex",
     "paper/one-survivor.tex",
     "paper/one-unused-binder.tex",
+    "paper/paired-return.tex",
     "paper/parallel-development.tex",
     "paper/passing-a-lambda.tex",
     "paper/reduced-argument.tex",
