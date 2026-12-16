@@ -334,6 +334,15 @@ check normal typing and strong normalization on the path.
 [§108](#108-a-normal-subject-with-a-compulsory-first-opening)
 forces the first product to open even on a normal input.
 
+[§109](#109-when-can-a-mark-disappear-from-a-hidden-product)
+pulls an exact last field back before supplying a marked argument.
+[§110](#110-pulling-the-exact-return-through-the-list-of-calls)
+applies this to §82, allowing a hidden declaration.
+[§111](#111-replay-under-a-change-of-declaration-after-enough-arguments)
+gives a sufficient test for §7 using one observation per mark.
+[§112](#112-which-later-arguments-can-be-left-unrestricted)
+handles a marked argument followed by other inputs.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -17574,6 +17583,464 @@ index one. They do not attempt the infinite
 NF derivation. The exclusions and SN argument
 are ordinary proofs, pending review.
 
+## 109. When can a mark disappear from a hidden product?
+
+**An exact test on raw terms for §7.** Suppose a
+calculation first fills an open slot z by a, then
+produces a product with a last field independent
+of a variable c. The following criterion tells when
+this field can **always** be obtained already with
+z left open. Terms, reductions and observations
+include annotations. No typing is required.
+
+For n ≥ 0, say that a keeps c to depth n if
+
+    for every finite argument list u and every 0 ≤ j ≤ n,
+    a u ↠ Πy₁:D₁ … Πyⱼ:Dⱼ.V    implies    c ∈ FV(V).         (114)
+
+The arguments in u are arbitrary raw terms. The
+case j=0 tests the entire result. The binders
+are fresh for c. A variable c and any spine
+headed by c pass at every depth. So do the
+two terms δ x for x and S d for d from §104.
+After taking enough arguments they have the
+persistent heads x and d. With fewer arguments
+the same heads remain below lambdas. Formally,
+join any proposed result to these forms by
+confluence. Reductions of the forms keep those
+heads, and a product or a c-free result cannot
+lose that property on joining.
+
+**Projection.** Condition (114) is equivalent
+to the following implication for every raw
+term T, slot z fresh for a and c, and 0 ≤ j ≤ n.
+
+    T[a/z] ↠ Πy₁:D₁ … Πyⱼ:Dⱼ.V     with c absent from V
+       ⇒   T ↠ Πy₁:E₁ … Πyⱼ:Eⱼ.V .                        (115)
+
+The answer V, with its possible dependence on
+the y's, is **the same term**. The domains need
+not agree. In particular it is not enough to
+prove mere convertibility of the answers. At
+j=0 the c-free reducts of T[a/z] are exactly
+the reducts of T omitting both c and z. V
+cannot contain z by freshness. In the reverse
+direction simply substitute in the open reduction.
+
+### Proof
+
+Relate an actual term on the left to an open
+term on the right. Take equality, structural
+congruence, and the following extra case at
+any position.
+
+    Any reduct of a u on the left may stand
+    for any term on the right.                              (116)
+
+Lift a through intervening binders. The list
+u can contain terms using those binders.
+Initially relate T[a/z] to T by (116) at
+the replaced slots. The relation is stable
+under substitution of related arguments for
+a fresh bound variable. In the extra case,
+substitute in the reduction and in the argument
+list. The lifted a becomes a again.
+
+Every reduction on the left can be matched
+by zero or more steps on the right to give
+related terms. It suffices to check a root
+contraction. Inside (116) take zero steps.
+For corresponding lambdas use substitution.
+If the **operator** is covered by (116), add
+the operand at the end of its list. The
+contractum is covered by (116) at the entire
+application, so again take zero steps. These
+cases, equality and compatibility give the
+claim by induction, allowing copying and
+discarding in bodies and in annotations.
+
+At the stated result, (116) cannot cover
+any point on the successive codomains down
+to V. That would contradict (114) with
+the remaining number of products. Nor can
+(116) occur inside V, by (114) at zero.
+Tests still apply under binders. One may
+rename bound variables in u to fresh free
+variables for this argument. Thus all the
+product nodes on the path are matched and
+V is identical. Conversely if (114) fails
+on a u, take T = z u with z fresh also
+for the list and the result. The variable
+head persists, so T cannot give the displayed
+answer, even at depth zero.
+
+The projection direction, including depth
+zero, checked in Lean 4.33.1 on stdin using
+[Rules](../formal/FrontierResearch/Rules.lean#L12-L57),
+[Beta](../formal/FrontierResearch/Beta.lean#L8-L87)
+and [Spines.feed](../formal/FrontierResearch/Spines.lean#L14-L16)
+as cached at
+[d5ffc42](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d5ffc42d26658f9278216e1efcda4b8c745dfef3).
+The local theorems `Hidden109.forget` and
+`Hidden109.expose` used `propext` and
+`Quot.sound`. Instead of FV they used two
+renamings agreeing at some index, with
+equality on the last field and inequality
+in (114). Take renamings differing only
+at c. The substitution at each free index
+either kept it or supplied a. Different
+images can be handled successively.
+No typing or converse was tested in Lean.
+
+## 110. Pulling the exact return through the list of calls
+
+An assignment calculation on U with inputs
+a₁,…,aₖ means that for each argument we
+reduce the current type to a product, then
+substitute this argument in its codomain.
+Allow any further reduction at the end.
+This is the raw calculation behind the R
+application rule. Product domains have to
+be matched separately when using it in R.
+
+Suppose such a calculation ends at a product
+of length n with final field V, with n=0
+allowed. For i=1,…,k assume
+
+* cᵢ is absent from V, and
+* aᵢ keeps cᵢ to depth **k−i+n** as in (114).
+
+Then U reduces to **k+n open products** with
+the same V at the end. In particular V is
+independent of the first k formal arguments.
+There is no distinctness condition on the
+cᵢ. Only the last n product variables may
+occur in V from the k+n binders.
+
+Indeed, just before substituting aₖ, apply
+(115) to the codomain, at depth n. Retain
+the product used for this application and
+reduce its codomain as given by (115). This
+is now an answer with n+1 products for the
+shorter calculation. Work backwards. Conversely
+an open tower with the given independence
+provides the very same last field on *every*
+list of k inputs. If the final target is
+literal e and the observation gives only
+conversion to e, reduce to e by confluence
+before applying the test. For a nonnormal
+target this last shortcut need not work.
+
+### The open comparison in §82
+
+Keep E, Δ and the variable c of **§82**.
+Allow K an arbitrary declaration U, which
+may itself hide the products. Suppose the
+ordinary application
+
+    c Δ y (K (δ x) (S c))
+
+is possible under x:U₀, y:σ x Δ, c:E x,
+where U₀ denotes §82's universe U and
+K is declared earlier. This paragraph
+uses δ for the shift called d in §82.
+No choice of a fixed nondependent return
+is assumed for K. The result is
+
+    U ↠ ΠX:A.Πd:B.Πf:C.e                                  (117)
+
+for some domains. The same conclusion
+holds if the comparison is made on any
+variable spine expecting a product with
+last field e in that position, as long
+as the two arguments of K pass the tests.
+
+To prove it, the variable declaration of c
+makes the next required domain after Δ,y
+convertible to P(Δ (δ x)), hence to a
+product with last field e. Ordinary generation
+on K followed by the two applications gives
+a raw calculation from U with result convertible
+to that domain. To see this even with intervening
+conversions, join the current result with the
+ordinary product. Both product fields reduce,
+so after the argument the result still has
+the required conversion. At the end join with
+the displayed product and keep the literal e.
+Now apply the list result with k=2,n=1.
+The open probes δ x and S c pass at all
+depths. This proves (117) in the **actual**
+sort alphabet. Functionality is unnecessary.
+
+More generally, replace the receiving
+argument type by any product ending in W,
+where W omits c but may use f and x.
+The same reasoning finds some W′ below W
+and pulls the product back through S c,
+before the second input was supplied.
+It need not pull it back through δ x if x
+is retained. Thus making a return depend
+on f in this comparison still cannot
+make the second slot essential in every
+reduct. This is stronger than observing
+that one actual call can eventually drop c.
+
+### Returning to R
+
+If U is an available R assignment of a
+head h and reduces to k products ending
+in V, consider an R derivation of h b₁ … bₖ
+**starting with an assignment convertible
+to U**. It can be retargeted to the exact
+V[b₁,…,bₖ]. Indeed by induction the domains
+of the given applications and the exposed
+ones are convertible, by product injectivity
+and substitution. Use the supplied argument
+typing, join the domains by assignment
+reduction, and keep the entire remaining
+codomain. Repeat for every input, handling
+any final weakenings by bringing the proofs
+to the current scope. No formation proof of
+an arbitrary reduct of U is needed. For a
+variable h every R proof meets the initial
+compatibility condition by lookup. For
+other heads the condition matters.
+
+Consequently **any** actual R-typable full
+three-argument K call in this example has
+R assignment e. If one starts with any R
+assignment of that call, it too reduces to
+e by conversion and confluence. At (104)
+this eliminates the bᵢ edge uniformly,
+even after changing K's last return while
+keeping the open comparison. It does not
+eliminate a different obstruction in an
+argument or imply success at a different
+required sort. In §108 the probe j v can
+itself produce a product, and the required
+new sorting tests the field reached after
+it opens. There is no such literal terminal
+comparison for that field.
+
+## 111. Replay under a change of declaration after enough arguments
+
+Here is a sufficient test for the actual
+introduction in §7. It handles arbitrary
+tables and permits a nonnormal final field.
+It uses only **one** observation of the
+new assignment for each changed variable.
+
+Start with the R proof and compatible
+substitution σ of §8. Mark a variable
+h:T whose image has R assignment U ≡ Tσ
+in the target context. The case of §7
+uses the identity on variables and U the
+changed declaration. Do the following for
+each mark.
+
+1. Starting at T take the first weak-head
+   product, then the first weak-head product
+   in its open codomain and so on for k
+   products. Require these to exist. Call
+   the last **unreduced** field B, in k
+   fresh formals. At k=0 take B=T.
+2. Require U to reduce to k products with
+   final field Bσ in those formals, leaving
+   them as variables. Only the last field
+   has to match. For example if B omits
+   the k formals, the observation of §110
+   with n=0 and V=Bσ suffices. A different
+   sufficient test is that Bσ be normal,
+   by confluence on the open products.
+3. In the original proof, including the
+   product premises, whenever the **immediate**
+   body of a lambda is h a₁ … aⱼ, require
+   j ≥ k. Unsupplied occurrences elsewhere
+   and occurrences in argument position
+   are unrestricted by this test.
+
+Then the proof of m:L replays at mσ with
+an assignment below Lσ. It replays exactly
+unless m itself is a marked variable with
+fewer than its k arguments, including zero.
+In particular the original sort in a sorting
+judgment is preserved. If k=0 the image can
+already take Tσ by assignment reduction.
+
+### Proof
+
+Every R assignment of the original prefix
+h a₁ … aₖ reduces **from** B[a₁,…,aₖ].
+Indeed at each stage the first weak-head
+computation in step 1 still works after
+substitution of the earlier arguments.
+By [first-product factorization](../formal/FrontierResearch/TwinStream.lean#L41-L49)
+the product used at that stage is below
+the indicated one. Substitute the unchanged
+argument into its second field. This induction
+also permits all assignment reductions and
+weakenings. It explains why using a merely
+convertible open field at step 1 would
+not suffice.
+
+Induct on the original proof. Before k
+arguments use the weak conclusion of §8,
+joining domains. At the kth application
+this gives an R spine on the images starting
+at U, using only assignment reductions at
+its head and intermediate prefixes. One can
+equivalently keep the original argument
+subproofs after replay, lifted through any
+final weakenings, and assemble this spine
+afresh. Apply the last paragraph of §110
+to step 2. The exact assignment obtained is
+
+    (B[a₁,…,aₖ])σ .
+
+It reduces to the original requested type
+after σ, by the preceding paragraph. Any
+further application preserves exactness by
+joining only domains. At an abstraction,
+first recover the product sorting by its
+literal result, then use the exact assignment
+for the body given by step 3. The remaining
+rules are as in §8. In particular the argument
+does not need a test just on the written
+syntax to cover the product premises.
+
+### Control with a real change of assignment
+
+Use e:e, (e,e,e). Write I(X)=(λv:e.v) X.
+The two declarations and the wanted open
+return are
+
+    D = Πw:e.I(w)
+    T = ΠX:e.Πy:I(X). D
+    U = ΠX:e. (λA:e.Πy:A.(λB:e.D) A) X .
+
+Both types have R sort e. U is convertible
+to T, but cannot reduce to it. Exposing
+the second product in U leaves the domain
+X, which cannot reduce to I(X). The two
+open probes c:e,d:c on U can reach D.
+The test pulls D back before both inputs.
+Hence λt:e.h I(e) e can still take e→D
+when changing h:T to h:U. At the second
+argument e cannot be assigned I(e) by R.
+Join by reducing the domain. This is a
+literal nonnormal answer. Replacing U by
+its normal form instead would not admit
+the exact answer D for this body. Lookup
+and two projections give only Πw:e.w.
+This control still satisfies historical EP.
+
+For C106's J′ to J, after three inputs
+the old open return F ((λv:X.v) x) is
+**not** reachable from F x. So the test
+does not settle the fixed identity. It
+identifies the direction of the missing
+comparison. It allows earlier differences
+in products to be completely arbitrary
+when their open returns can be matched.
+
+## 112. Which later arguments can be left unrestricted?
+
+The exact boundary has a variant for an
+**interior** rather than final slot. Allow
+three operations on a current raw expression.
+
+* Take a compatible reduction.
+* Apply it as a function to an arbitrary term.
+* When it is a product, substitute an arbitrary
+  term in the codomain and continue with that
+  result.
+
+An observation records the external arguments
+and which of the last two operations each uses.
+It does not prescribe the internal reductions.
+
+Suppose every result of these operations
+from a still contains c, including the result
+of zero operations. This suffices to replace
+a by the free slot z in **any** observation
+on T[a/z] with c-free final result, keeping
+both the observation and the result exactly.
+The external arguments are held fixed,
+with z fresh for them. Hence one can then
+substitute any other input for z.
+
+Indeed enlarge (116) to include all results
+from a by these operations. The relation
+still lifts through fresh binders and is
+stable under instantiating them. For the
+latter, substitute in every intermediate
+term and in each arbitrary operand. For a
+reduction, project as in §109. For a new
+application use the same argument on the
+right. For a product projection, either
+the products correspond, in which case
+substitute in their related codomains, or
+the entire left product is in the enlarged
+(116). In that last case the remaining
+operations can only give a result still
+containing c, which is impossible. At
+the end no occurrence of (116) can remain.
+
+The condition is also necessary for this
+universal observation test. If it fails
+start at T=z. A variable cannot undergo
+any product projection after applications,
+and always keeps z if there are no such
+projections. Choose z fresh for the finite
+countertest. A useful special case of the
+condition is a term that keeps c at depth
+zero and cannot expose any product on any
+list. Every attempted observation from that
+term is then just applications and reductions.
+This covers δ x and S c with their own marks.
+
+### Three failure tests
+
+All examples have positive ordinary and R
+typings over e. The variable marks are fresh.
+
+1. For c:e the normal a=λf:(e→e).f c
+   retains c when considered alone. But it
+   drops c on the constant λx:e.e. A variable
+   on the same argument cannot yield e.
+   The universal list in (114) matters.
+2. The type a=Πv:c.e retains c after every
+   list of applications, yet its last field
+   at depth one is e. A free slot cannot
+   expose this product. Testing only depth
+   zero would miss this.
+3. The type a=Πf:(e→e).f c even keeps c
+   to every depth in (114). Its only
+   nonempty product path ends in the neutral
+   f c. Let h:ΠX:e.X and b=λx:e.e.
+   The application h a b can return e in R.
+   But h z with z:e cannot even expose the
+   product needed for b. In this example
+   the first input passes (114) and the
+   **later** input has no mark at all.
+   The product operation on a with b gives
+   b c and then e. The stronger condition
+   above fails exactly there.
+
+[Finite checks](../experiments/overnight-identity-r2/tails.py)
+compare both sets of last fields after
+deleting the mark or the slot in 63 small
+tests, with 36 surviving answers counted
+across tests. They enumerate the eight
+reducts of U from §111 and four possible
+last fields after two products, check the
+positive R proofs, and exercise all three
+boundaries. Exhausting the implemented
+limit would be inconclusive. Only (115)
+has the targeted Lean checks here. The
+replay proof, the observation test and
+the applications are ordinary arguments.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -17628,6 +18095,7 @@ python3.12 -B experiments/overnight-identity-r2/flow.py
 python3.12 -B experiments/overnight-identity-r2/probes.py
 python3.12 -B experiments/overnight-identity-r2/repeated.py
 python3.12 -B experiments/overnight-identity-r2/normal_repeat.py
+python3.12 -B experiments/overnight-identity-r2/tails.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
