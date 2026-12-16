@@ -292,6 +292,14 @@ step would settle historical EP.
 [§91](#91-any-finite-number-of-consecutive-forced-openings)
 forces arbitrarily many such steps on finite inputs.
 
+[§92](#92-following-the-argument-through-the-hidden-product)
+rules out continuing that explanation forever.
+[§93](#93-which-copies-must-be-used-again) identifies
+two necessary cycles in an infinite run.
+[§94](#94-computing-two-finite-graphs) uses them to test
+for an R answer. [§95](#95-tests-on-the-two-cycles)
+includes a nonnormal input and a false alarm.
+
 **Main result.** In any PTS and R-valid context, decorate one ordinary
 typing as in [C017](../research/claims/C017.md). If the finite graph below
 has no cycle through a charged edge, **every reduct of this subject itself**
@@ -15439,6 +15447,508 @@ it. The script checks this alternative on the fixed
 input. Merely tracking a mismatch in the two product
 rules would miss this exit.
 
+## 92. Following the argument through the hidden product
+
+One natural way to turn §91 into an infinite
+obstruction is impossible. There need not be
+different preceding declarations at successive
+steps. There can be arbitrary intervening
+computations inside the type. What matters here is
+**which term supplies the next first assignment**.
+
+Use a single finite source and the representations
+in §§79–80, allowing the changed references of §85.
+Start with a represented term u. Follow its body
+path to compute P(u). Require that no supplied or
+changed head takes an argument from outside its
+piece on this path. Arguments to unchanged
+variables are unrestricted. For example in
+§89 use h f with f supplied by j. Now examine
+the finite operation P(u) ⊳ V. Stop just as
+weak-head computation would use an old supplied
+function with at least one outside argument, as
+in §85. For this test stop at the first such use,
+before inserting the argument into that function.
+
+Consider the function and the arguments already
+on the stack at that time. Call any of those
+terms v. Keep its representation, including the
+bindings of its free variables. One may weaken
+it, or rename it preserving the represented
+declarations. **There is no infinite sequence**
+repeating this procedure with v as the next u.
+One may use a represented subterm of v in its
+own scope too.
+
+Indeed the strict decrease for P in §80 works
+from the root u itself. An unchanged lookup
+starts earlier, a terminal sort has weight zero,
+and domains and arguments use proper subterms.
+When passing through a whole image at zero
+arguments the image has smaller weight. Changed
+lookup uses the already counted domain. In the
+open assembly case all intermediate head
+closures and all stacked arguments before entry
+into an old image use earlier code around intact
+leaves. The same bound applies when starting
+the next head computation on a component of the
+result. In §85 splitting products, entering
+whole images without arguments and retargeting
+domain references preserve the weak bound.
+Thus the function about to be entered and
+**each** stacked argument have weight strictly
+less than u. Apply (102) in the same finite
+order throughout. This argument compares u to
+v directly. No bound is needed on the weight
+of the product produced *after* the call.
+
+### Which intervening syntax is harmless?
+
+Suppose, more generally, that the next first
+assignment equals P(v) with the same sort choice
+and declarations. One may use v directly for
+its calculation, keeping the above origins for
+the following step. In particular suppose the
+next body is built around v by lambda bodies
+and function positions with fresh binders not
+free in v. On the way from the outside to v,
+push on applications, pop on lambdas. Require
+no unmatched lambda and an empty final stack.
+Then the two assignments are literally equal.
+Each matched pair projects a freshly made Π,
+substituting into the return. On reaching the
+tail P(v) all such substitutions fix it, since
+they fix v and its free declarations. The
+intervening arguments may be dependent. One
+can also read this by induction, decomposing
+a balanced path into successive matched pairs.
+This is a statement about first assignments.
+It does not replace the subject of a plan
+with v or remove subsidiary requests.
+
+For §91 take uᵢ=hᵢ f in the code where f
+receives jᵢ. The head hᵢ is unchanged. The first
+assignment is f aᵢ with that substitution. At
+the forced opening the sole stacked argument
+is aᵢ, and precisely this argument supplies the
+next body. Its representation hᵢ₋₁ f′ comes
+from the open projection of Hᵢ. Thus all the
+steps down the list qualify. A recurrence
+which keeps the same explanation for **every**
+successor cannot work, even if the called code
+is reused. This leaves a real possibility when
+the newly exposed function builds the next
+body by combining its own code with the
+argument. An example of the difference is
+h₀ a in place of just a. Its first assignment
+can now depend on h₀'s declaration.
+
+## 93. Which copies must be used again?
+
+Here is a different finite obstruction for
+**all specifications**. It uses the syntax
+of the given context and subject. Unlike §2
+it does not inspect the products in the
+typing proofs of the lambdas. The two tests
+in this section and §94 are applied together.
+
+Consider any infinite sequence of steps of
+the following form on ordinarily sorted
+requests. Select a written λx:A.b anywhere
+in the current term. Take the next term to
+be a reduct of P(b) in the scope of b, with
+the appropriate terminal sort choice. In
+particular this allows the listed requests
+of §85. No change of the subject at the
+beginning of a step is needed.
+
+### What is present from the start?
+
+Give every constructor in the starting term
+and its context a distinct label. At **every**
+variable occurrence attach a copy of its
+declaration in scope, recursively, retaining
+the original labels throughout. Include the
+declarations of bound variables. This finite
+tree need not be constructed. Finiteness follows
+from the earlier positions in §79. Use fresh
+bound names, tracking which variable a copy
+refers to. A binder in a copied domain is
+freshened separately.
+
+In a step go down to the selected lambda,
+discard it and continue with the body in this
+representation. For P follow the function
+of an application and the body of a lambda.
+A lookup removes the variable and returns
+its attached tree. A lambda becomes a Π
+with the same label, retaining its domain
+and continuing on its body. A sort or product
+can give a new literal but contributes no
+application or lambda from such a literal.
+At an application keep the actual argument
+while processing the operator. Take the
+necessary head steps to the first product.
+Consume that product and the application,
+substituting the argument in the codomain.
+Finally perform the chosen reductions from
+P(b).
+
+In this description there are exactly two
+ways an existing application or lambda can
+produce several copies.
+
+* A beta step substitutes the argument in
+  the lambda body.
+* A projection substitutes the argument in
+  the product body. The product may itself
+  have come from a lambda in computing P.
+
+For either operation replace every occurrence
+of the parameter, including in attached
+declarations, by a copy of the complete
+argument tree. Drop the old declaration
+attached at that occurrence. This gives
+exactly the expanded tree of the instance.
+Prove it by induction on the tree. At another
+variable use the induction hypothesis on its
+declaration. At a binder freshen and continue
+on the domain and body. The inserted argument
+cannot depend on binders which it crosses.
+For a reduction of a domain perform the same
+reduction in each already attached copy for
+that binder. Process these copies separately.
+No new copy is allocated just by looking up
+a variable or entering a binder. This proves
+the assertion also for reduction under
+dependent binders. Counting only written
+occurrences of a parameter would be unsafe.
+For example in ★ use D(x)=(λv:e.e)x with x:e.
+In Πy:D(x).y, the parameter x occurs once in
+the syntax but also in y's attached declaration.
+
+### The necessary cycles
+
+A use of an application here means its
+consumption in one of those two operations.
+A use of a lambda for the argument below means
+its selection at the **start** of a step.
+Both consume the occurrence in question.
+
+Infinitely many selected lambdas have one
+original label l. Trace those occurrences back
+through the copies. There are finitely many
+original copies in the expanded tree. Since
+each selected occurrence is consumed, infinitely
+many copying operations must have split an
+occurrence of label l into at least two copies
+both with eventually selected descendants.
+Indeed prune the trees of copies to the paths
+to such selections. Finitely many branchings
+of finite degree could only give finitely many
+leaves. One application label i therefore
+causes infinitely many of these splits. In
+particular it is consumed infinitely often.
+
+Repeat the same argument for the consumed
+applications of label i. There is another
+application label j responsible infinitely
+often for splitting such an occurrence inside
+its argument into copies **both used later**.
+The labels can coincide. Draw j → i for this
+event, and similarly i → l. Iterating backwards
+on the finite set of application labels gives
+a directed cycle of applications leading to l.
+All these edges are required infinitely often
+on this one sequence. Each split need only
+have two used branches, even if many other
+copies are discarded.
+
+Also l must lie on a reachable cycle of
+possible successive lambda selections.
+Consequently a finite overestimate of both
+graphs gives a sufficient test. There must
+be a cycle of possible application copies
+with a path to a reachable cyclic lambda.
+It is not enough to see many calls with
+the same type, nor even many substitutions
+with equal arguments. The argument above
+requires copying existing **occurrences**.
+Existence of the two cycles alone does not
+imply an infinite run, still less a trap.
+
+## 94. Computing two finite graphs
+
+Here are explicit overestimates. Use the
+plans of §85 with P(b) ⊳ V in the general
+case. Use the smaller test when one can
+always list exactly P(b), as in §80 for
+functional tables and for tables with a
+rule on every input pair. In either case
+start with the actual syntax, with a label
+at each position, including each declaration.
+Reuse no labels even at identical subterms.
+
+### Positions and possible roots
+
+Use the positive number i for the syntax at
+position i, and −i for the result of computing
+P there. Only constructor roots that can bind
+matter. The initial possible roots are
+
+* i at a written lambda or product i,
+* −i at −i for a written lambda i. This root
+  is the **product** returned by P.
+
+A link x → y allows y in place of x. Propagate
+possible roots backwards on links. Use two
+kinds of flags. Mark −i to **compute** P at i.
+Mark a signed position to **expose** a head
+constructor. Propagate exposure forwards on
+all links. Propagate computation forwards on
+links to negative positions. Initially mark
+the negative body position of every lambda
+for computation. In the general test also mark
+every positive application for exposure. In
+the smaller test omit just this last instruction.
+
+At a variable v declared at domain position
+A, link −v → A. In the following rules feeding
+an argument at position a to a binder j means
+adding the links v → a and −v → −a for **all**
+occurrences v bound by j. Record the consuming
+application i as a possible site of copying.
+
+1. At an application i with children f,a,
+   if −i is marked for computation, mark −f
+   for both computation and exposure. For
+   each possible product root at −f, feed a
+   to its binder. For a written product j
+   link −i to its **positive** body position.
+   For the product −j of a lambda j link −i
+   to its **negative** body position.
+2. At an application i with children f,a,
+   if i is marked for exposure, mark f for
+   exposure. For each possible lambda root
+   j at f feed a to it and link i to its
+   positive body position.
+
+Iterate by union to stability. No negative
+root denotes a lambda. A literal sort has
+no relevant roots.
+
+### The two graphs
+
+For the first graph follow links and the
+following child edges. An ordinary application,
+product or lambda goes to both its children.
+The product −i of a lambda goes to its positive
+domain and negative body. In particular **do
+not** follow a variable to its declaration
+just to find lambdas in the subject. From
+the starting term take all reachable positive
+lambda labels as possible first selections.
+The possible successors of a selected lambda
+with body b are all positive lambda labels
+reachable from −b. Keep the reachable labels
+on cycles of this graph.
+
+For the second graph use only positive
+positions. From an application, lambda or
+product go to both children. From a variable
+go to its written declaration and to all
+the arguments fed to its binder. For each
+possible consuming application i, start
+this traversal at its **argument**. Draw
+an edge from i to every possible consuming
+application and every retained lambda
+reachable this way, including the argument
+itself if applicable. Do not connect a
+lambda to its successors in this second
+graph. The test passes if no application
+cycle in this graph reaches a retained
+lambda.
+
+### Why this bounds actual runs
+
+Here are details behind the sign convention.
+A surviving subject lambda comes from an
+original lambda, with substitutions already
+made for some of its variables. Its body
+has not been processed by P on the way to
+that selection. Processing that lambda by
+P would turn it into a product. Head steps
+and ⊳ do not reduce inside a surviving
+lambda. The same holds for a surviving
+argument on an application while computing
+P on the operator. Products made by P can
+enclose computed fields, but P never inserts
+a computed type in the place of a written
+argument. Both kinds of substitution insert
+actual argument syntax.
+
+Thus at the start of each step computation
+is marked at −b. A variable still present
+returns its declaration. If it was replaced,
+both the subject and calculation on its
+image have the links made by feeding.
+A lambda calculation keeps the domain and
+computes the body, already marked. At an
+application calculation the operator has
+both required flags. Follow its actual head
+trace. Each step needs a lambda at the head
+of the function child and is covered by
+rule 2, including the links for substitution.
+When the head product is reached, rule 1
+records the projection. For a returned
+product of a lambda it is P of the **open**
+body that was computed before insertion.
+The negative body link retains this option.
+For instance P((λx:A.x) a) uses the link
+for lookup at x to give A, irrespective of
+the assignment of a. Taking only the answer
+of a here would be wrong.
+
+More formally one can trace an exposed root
+by induction on the finite calculation.
+At a substitution, the old path to a
+surviving constructor is still allowed,
+with a positive link where a variable has
+been replaced. A calculation started later
+inside the inserted term uses the negative
+link too. At projection from a computed
+product retain all choices in the earlier
+calculation on its body. Apply these same
+positive links to its output. There is no
+need to rerun P on the substituted body.
+A raw head contraction replaces a root
+using the positive link of rule 2. If
+exposure must continue, its flag propagates
+to the replacement. The same proof works
+for exposure below a product in ⊳, since
+the general test allows rule 2 at **every**
+raw application. A changed domain is a
+shortening of the old domain. A later
+lookup uses its original link, then these
+same head and field choices. The smaller
+test has no changes of domain. These
+properties are preserved under further
+substitution, since constructors and head
+steps already followed survive filling the
+free slots. This gives the first graph.
+
+For the second graph the argument of a
+consumed application comes from its original
+argument and the supplied terms at its
+variables. All labels in the expanded tree
+of that argument are included. At a lookup
+attachment follow the declaration edge.
+At a substitution use the feed edge. Any
+change inside a declaration uses existing
+labels from those same sources, by §93.
+This proves the inclusion by induction on
+the operations. The actual split edges in
+§93 are therefore present.
+
+### Consequence for typing
+
+For any Γ ⊢D m:T in an R-valid Γ, a pass gives
+Γ ⊢R m:U for some T ↠ U. Choose the indicated
+plans, using a final assignment join with T
+if needed. If a plan has all its listed
+requests provable in R whenever their contexts
+are R-valid, its return is provable in R.
+Induct on the plan. Get the exact domain
+sort before extending a context. At a lambda
+the extra listed request now has a valid
+context and supplies its exact formation
+premise. All other rules carry over, using
+lookup in a valid context. Hence a failure
+would give a failing listed request in a
+valid context and so on forever, contrary to
+the two graphs. One can order each finite
+list to pick the first failing request.
+
+In particular at a requested sort the answer
+is exact. For the full historical judgment
+also run the test on an ordinary sorting of
+T when T is not a literal sort. If starting
+with only ordinary validity, similarly test
+the declarations in order. The graph test
+uses these ordinary hypotheses. It neither
+discovers an ordinary proof from the syntax
+nor requires normalization.
+
+## 95. Tests on the two cycles
+
+[The finite calculation](../experiments/overnight-identity-r2/flow.py)
+uses one node per original occurrence, plus a
+node for each context binder. It does not
+build the expanded tree of §93. In this
+table a site is a possible consuming
+application. Live sites reach a retained
+lambda in the second graph. The last column
+counts live sites on cycles of that graph.
+A zero there is sufficient.
+
+| Input and mode | Nodes | Reachable lambdas | Retained | Sites | Live | On cycles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Short, general | 21 | 2 | 1 | 2 | 1 | 0 |
+| Loop, smaller | 2431 | 156 | 0 | 65 | 0 | 0 |
+| Loop, general | 2431 | 156 | 1 | 207 | 7 | 4 |
+| Both, smaller | 2451 | 157 | 1 | 67 | 1 | 0 |
+| First assignments of §82, smaller | 3063 | 174 | 6 | 96 | 9 | 7 |
+
+Use ★, writing e for its sort. For the first
+example take
+
+    h : Πx:e.x
+    T = Πk:((e→e)→e).k (λz:e.h e)
+    m = λd:e.h T .
+
+This is a valid open context. No inhabitant
+of the declaration is required. The inner
+body returns e, so T:e and m:e→T. In the
+first graph the two inputs to h are both
+available in the same codomain x. From the
+inner lambda one can therefore see T and
+the same lambda again. In the second graph
+the outer call can pass this lambda. The
+inner call passes only e. No application
+cycle feeds the lambda. This is why the
+second test matters even in normal syntax.
+
+For Loop use λx:T₀.x with the
+[Barthe–Coquand indices and frame of C018](../research/claims/C018.md#a-loop-with-a-visible-identity).
+The type T₀:e has no normal form. Repeated
+exposure gives the next frame with another
+Tᵢ₊₁ in a product field, hence arbitrarily
+long persistent product paths. Normalizing
+T₀ would have to normalize all of these
+frames by confluence. C018 shows that no
+decoration can pass its accessibility test.
+Here the smaller test succeeds. Allowing
+arbitrary head work merely because an
+application occurs inside T₀ introduces
+both cycles in the larger graph. This
+explains the exposure flags in §94.
+
+For Both replace T in the short body by
+T₀→T. The nonnormal input still passes even
+though there is a reachable cycle of lambda
+requests in the first graph. The script
+checks positive R typings separately.
+
+The last row uses T(a₀) of §82 with that
+section's three declarations. This is a
+negative control for a purported universal
+argument by the smaller test. The actual
+infinite sequence of first assignments
+requires both cycles. Its R proofs use the
+extra exit in §82. Thus neither finding a
+cycle nor insisting that the graph be
+acyclic can yet give the general decision.
+
 ## Evidence and limits
 
 Run from the repository root with Python 3.12.5, one process, no external
@@ -15489,6 +15999,7 @@ python3.12 -B experiments/overnight-identity-r2/crossing.py
 python3.12 -B experiments/overnight-identity-r2/continuation.py
 python3.12 -B experiments/overnight-identity-r2/sortcuts.py
 python3.12 -B experiments/overnight-identity-r2/forced.py
+python3.12 -B experiments/overnight-identity-r2/flow.py
 python3.12 -B scripts/check.py
 git diff --check
 ```
