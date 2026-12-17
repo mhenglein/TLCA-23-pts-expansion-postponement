@@ -47,14 +47,14 @@
 \newcommand{\Pihat}{\widehat{\Pi}}
 \newcommand{\lamhat}{\widehat{\lambda}}
 \newcommand{\rarrow}{\mathrel{\rightsquigarrow}}
-\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/3166447bbe873225a4952e55d773c448a53fa4cc/#1}{#2}}
+\newcommand{\GH}[2]{\href{https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/7f47417fe8610a60afa7d3e9ba9dace71966884b/#1}{#2}}
 \newcommand{\Lean}[3]{\GH{formal/FrontierResearch/#1.lean\#L#2}{#3}}
 \newcommand{\Exp}[3]{\GH{experiments/#1\#L#2}{#3}}
 \newcommand{\InfRule}[3]{\frac{#1}{#2}\;\text{\footnotesize\textsc{(#3)}}}
 
 \title{A Counterexample to Historical Expansion Postponement\\in Pure Type Systems}
 \author{TLCA 23 research notes}
-\date{16 December 2026}
+\date{17 December 2026}
 
 \begin{document}
 \maketitle
@@ -150,7 +150,7 @@ Table~\ref{tab:variants} separates four variants that are easily conflated in th
 \begin{enumerate}
   \item \emph{Adams's printed TLCA~23 display} \cite{adams} prints the expansion rule with the reduction arrow pointing from the old type to the requested type ($B\red A$) and checks $\Gamma\vdash B\ty s$. In $\R$, that second alternative is subsumed by \textsc{reduce} (\Lean{Rules}{95-L100}{\texttt{Rules.printed\_iff}}), so the printed derivable relation derives strictly fewer judgments than $\Final$ (and hence the printed postponement conjecture is strictly \emph{stronger} and easier to refute than historical EP). Even for ordinary inputs, a single variable separates the two targets: in the two-sort PTS with $o\ty o$ and $(o,o,i)$ (\Lean{Functions}{201-L229}{two-sort control}; an analogous one-sort separation in $\lambda\st$ is recorded in \GH{research/claims/C001.md}{the printed-rule refutation}), the judgment $x\ty o\D x\ty (\lambda y\ty o.\,y)\,o$ admits \textsc{(final-exp)} (reducing the requested type to $o$) while $\R$ alone derives only $x\ty o$. Our witness $M$ defeats \emph{both} directions because no $\R$-type exists at all.
   \item \emph{Classification-based and delayed abstraction rules.} Barthe \cite[Figure~3, Definition~22, Proposition~24]{barthe} proves expansion postponement for injective PTSs in a modified system $\vdash_{\mathrm{cl}}$ / $\vdash_{\mathrm{ep}}$ where \textsc{(abs)} replaces the product-sorting premise by a purely syntactic classification side condition $\mathrm{elmt}(\Gamma\mid \lambda x\ty A.\,b)\downarrow$ (and \textsc{(prod)} is likewise modified). Similarly, Pollack's semi-full system \cite[Tables~10--11]{pollack92} replaces the product premise by domain sorting plus $B\notin\mathrm{Sort}^T$, and Siles \cite[Figure~2.7, Theorem~2.4.2]{siles} proves postponement with delayed abstraction $\Pi r_d$, which sorts any $B'\red B$ rather than $B$ itself. Crucially, our one-sort PTS $\lambda\st$ satisfies Barthe's definitions of functional, weakly injective, injective, persistent, full, semi-full, and M-injective \cite[pp.~677, 690--695]{barthe}, as well as Pollack's decidable typedsort property \cite[Definition~4.3]{pollack92}. Thus our counterexample does not contradict Barthe's or Siles's theorems; instead, it proves concretely that classification-based postponement cannot be transferred back to the traditional abstraction rule even on $\lambda\st$.
-  \item \emph{Weakly normalizing and stratified systems.} Poll \cite[Theorem~12]{poll} proved expansion postponement for PTSs with normalizing assigned types (which subsumes weakly normalizing PTSs; see Section~\ref{sec:related} for two documented caveats in Poll's exposition and an alternative binary-marks proof). Barthe, Hatcliff, and S{\o}rensen \cite[Theorem~60, Corollary~61]{bhs} proved checked-reduction EP under strong normalization of types of the diagonal closure, and a Lean development \cite{jiamo} proves traditional-rule EP for stratified PTSs without normalization. All of these remain valid and compatible because $\lambda\st$ is neither normalizing nor stratified.
+  \item \emph{Weakly normalizing and stratified systems.} Poll \cite[Theorem~12]{poll} stated expansion postponement for PTSs with normalizing assigned types (which subsumes weakly normalizing PTSs; see Section~\ref{sec:related} for two documented caveats in Poll's exposition and an alternative binary-marks proof). Barthe, Hatcliff, and S{\o}rensen \cite[Theorem~60, Corollary~61]{bhs} proved checked-reduction EP under strong normalization of types of the diagonal closure, and a Lean development \cite{jiamo} proves traditional-rule EP for stratified PTSs without normalization. These hypotheses exclude our example because $\lambda\st$ is neither normalizing nor stratified.
 \end{enumerate}
 
 \needspace{13\baselineskip}
@@ -178,7 +178,7 @@ In $\lambda\st$:
 \end{corollary}
 
 \begin{proof}
-For (1), both branches of $\Final(\emptyset,X,A)$ require a derivation $\emptyset\R X\ty B$ for some $B$ (with $B=A$ in the direct branch). Taking $m=X$ in Theorem~\ref{thm:main}(3) rules out every such $B$. Since $\Rchk\subseteq\R$, checked-reduction EP fails as well. For (2), Pollack's equivalence \cite[Lemma~4.12]{pollack94} shows that WSR for $\R$ (resp.\ $\Rchk$) implies EP for $\R$ (resp.\ $\Rchk$), so part~(1) refutes WSR for both relations on paper; using the Lean-certified $\emptyset\R M_0\ty\st$ gives the direct closed witness $M_0\red M$ for $\R$.
+For (1), both branches of $\Final(\emptyset,X,A)$ require a derivation $\emptyset\R X\ty B$ for some $B$ (with $B=A$ in the direct branch). Taking $m=X$ in Theorem~\ref{thm:main}(3) rules out every such $B$. Since $\Rchk\subseteq\R$, checked-reduction EP fails as well. For (2), Pollack's implication \cite[Lemma~4.12]{pollack94} shows that WSR for $\R$ (resp.\ $\Rchk$) implies EP for $\R$ (resp.\ $\Rchk$), so part~(1) refutes WSR for both relations on paper; using the Lean-certified $\emptyset\R M_0\ty\st$ gives the direct closed witness $M_0\red M$ for $\R$.
 \end{proof}
 
 \section{The paired-return construction in \texorpdfstring{$\lambda\st$}{lambda-star}}\label{sec:construction}
@@ -652,24 +652,28 @@ Normal reduct $Z_{\mathrm{nf}}$ (external) & 1,664,959 & 0 & 828 \\
 
 \section{Related work and priority}\label{sec:related}
 
-Expansion postponement for pure type systems was raised by Barendregt and formulated explicitly by Pollack \cite{pollack92,pollack94} (Conjecture~3.1 and Definition~4.11; see also \cite{vbjmp}) and Poll \cite{poll} (Open Problem~5), and later recorded as TLCA Open Problem~23 \cite{adams}. Pollack showed that postponement for both $\R$ (his $\vdash_{\mathrm{RED}}$) and $\Rchk$ (his $\vdash_{\mathrm{red}}$) is equivalent to weak subject reduction \cite[pp.~89--90, Definition~4.11 and Lemma~4.12]{pollack94} and gave an example in the Calculus of Constructions refuting \emph{exact} subject reduction for both $\Rchk$ and $\R$ \cite[pp.~88--89, Example~4.10]{pollack94}, while retracting an early functional-PTS proof \cite[p.~271]{pollack92}.
+Pollack credits Barendregt with asking the question in 1990 \cite{pollack94}. We follow Pollack's Table~7 and Conjecture~3.1 \cite{pollack92} and Poll's Problem~5 \cite{poll}. The arrow on the TLCA sheet \cite{adams} runs the other way. Pollack's earlier counterexample to exact subject reduction in the Calculus of Constructions \cite[Example~4.10]{pollack94} leaves room for a change of type. Here the subject loses \emph{every} reduction-only type.
 
-Positive results fall into two families, both compatible with Theorem~\ref{thm:main} in the non-normalizing, unstratified system $\lambda\st$:
-\begin{itemize}
-  \item \emph{Normalization and stratification hypotheses.} Poll \cite[Theorem~12]{poll} proved postponement for PTSs with normalizing types (though Corollary~13 prints the reversed arrow $A'\red A$ in both author and journal copies, and Lemma~10's substitution sketch omits how the abstraction product premise is restored; an independent Lean-checked route for weakly normalizing PTSs via binary marks is recorded in \GH{research/claims/C017.md}{the binary-marks note}). Barthe, Hatcliff, and S{\o}rensen \cite[Theorem~60, Corollary~61]{bhs} proved checked-reduction postponement under strong normalization of types of the diagonal closure. Guti{\'e}rrez and Ruiz \cite{gr-entcs,gr-icalp} linked postponement to cut elimination in sequent calculi for PTSs, proving the latter under normalization and $\Pi$-independence \cite[Theorem~5.2]{gr-entcs}. Without normalization, a Lean~4 development \cite{jiamo} proves traditional-rule postponement for stratified PTSs (explicitly noting that $\lambda\st$ is not stratified and testing a Hurkens-based term in $\lambda\st$ without finding a counterexample), and separate repository results establish postponement when no odd closed rule walk reaches a sort that is both active and a product result (\GH{research/claims/C048.md}{active-results criterion}).
-  \item \emph{Altered abstraction rules.} Several works obtain postponement or syntax-directed completeness only by replacing the traditional product-sorting premise of \textsc{(abs)}: Pollack's semi-full system \cite[Tables~10--11]{pollack92}, \cite[Chapter~5]{pollack94}; Barthe's classification-based system $\vdash_{\mathrm{cl}}$ and its reduction-only variant $\vdash_{\mathrm{ep}}$ for injective PTSs \cite[Figure~3, Proposition~24]{barthe}; Siles's delayed-typing system \cite[Figure~2.7, Theorem~2.4.2]{siles} (which explicitly observes that removing the delay fails at Pollack's abstraction barrier); and Lengrand, Dyckhoff, and McKinna's type-unchecked proof-search system \cite[Theorem~5.2]{ldm} (noting EP remained open). Adams \cite{adams2006} and Siles and Herbelin \cite{sh} establish equivalence between external conversion and judgemental equality, not expansion postponement. Because $\lambda\st$ is finite, functional, weakly injective, injective, persistent, full, semi-full, and M-injective \cite[pp.~677, 690--695]{barthe}, and satisfies Pollack's decidable typedsort property \cite[Definition~4.3]{pollack92}, Theorem~\ref{thm:main} shows concretely that none of those specification restrictions suffices under the traditional abstraction rule, and that Barthe's Proposition~24 (summarized without rule qualification on the TLCA~23 sheet \cite{adams}, where it is also misdated 1998) and Pollack's 1992 semi-full remarks \cite[pp.~274, 280]{pollack92} do not transfer to \textsc{(abs)}.
-\end{itemize}
+\paragraph{Song's criterion.}
+For every specification, Song \cite[Theorem~2.4]{song} proved that postponement is equivalent to preservation of sort assignments under reduction of the subject in $\R$. Our six steps exhibit the failure directly. We have $\emptyset\R M_0\ty\st$ and $M_0\red M$, yet $\emptyset\R M\ty\st$ fails. For functional specifications Song also proves equivalence with correctness of types \cite[Theorem~3.8]{song}. This property therefore fails even in our one-sort system. Song's positive result for semi-full systems drops the codomain sorting premise of abstraction. His Lemma~4.8 proves postponement for that modified relation. Theorem~4.9 makes its agreement with $\R$ equivalent to traditional postponement in this setting.
 
-Structurally, our witness adapts the paradoxical universe of Hurkens \cite{hurkens} and the annotated looping combinator of Barthe and Coquand \cite[Definition~14, Theorem~15, Proposition~16, Theorem~17]{bc}, who used it to refute preservation of equational theory under domain erasure in $\lambda U^-$ and $\lambda\st$. Unlike an ordinary loop in $\lambda\st$ (which can already be typed directly in $\R$, as checked in \GH{research/claims/C018.md}{our earlier loop control}), pairing the computing programs $(C,H)$ with declared variables $(d\ty C^\top, l\ty H^\top)$ forces \emph{every} $\R$-derivation of every reduct into strict descent.
+\paragraph{Positive results and their hypotheses.}
+Poll \cite[Theorem~12]{poll} treats normalizing types. Corollary~13 reverses the expansion arrow, and Ruiz Jim{\'e}nez \cite{ruiz} identifies a missing product premise in the substitution argument for Lemma~10. See the \GH{research/claims/C017.md}{binary-marks proof} for an independent treatment of weakly normalizing systems. Barthe, Hatcliff and S{\o}rensen \cite[Theorem~60, Corollary~61]{bhs} require strong normalization of types in the diagonal closure for checked reduction. Stratification \cite{jiamo} and the \GH{research/claims/C048.md}{active-sort criterion} give other sufficient conditions.
 
-\paragraph{Priority and coverage limits.}
-In the systematic literature survey recorded in \GH{notes/paired-return-prior-work.md}{the prior-work note} (16 December 2026), we traced Pollack \cite{pollack92,pollack94}, Poll \cite{poll}, Barthe \cite{barthe}, Adams \cite{adams2006,adams}, Siles \cite{siles}, Lengrand, Dyckhoff, and McKinna \cite{ldm}, and forward citations and public formalizations, finding no prior counterexample to historical expansion postponement under the traditional abstraction rule. However, several full texts could not be inspected because of paywalls, CAPTCHA gates, or anti-bot restrictions---notably Song \cite{song}, Guti{\'e}rrez and Ruiz \cite{gr-icalp}, van Benthem Jutting, McKinna, and Pollack \cite{vbjmp}, and certain dissertations---so we make \emph{no claim of first discovery}.
+Pollack's semi-full rules \cite[Tables~10--11]{pollack92}, Barthe's classification rule \cite[Figure~3, Proposition~24]{barthe} and Siles's delayed typing \cite[Theorem~2.4.2]{siles} change the abstraction premise. The distinction matters even for $\lambda\st$, which is functional, weakly injective, injective, persistent, full, semi-full and M-injective \cite[pp.~677, 690--695]{barthe} and satisfies Pollack's decidable typedsort property \cite[Definition~4.3]{pollack92}. None of these conditions suffices for traditional \textsc{(abs)}. Other work addresses type-unchecked proof search \cite{ldm} or judgemental equality \cite{adams2006,sh}.
+
+Guti{\'e}rrez and Ruiz relate postponement to cut elimination. The left rule in the ICALP preview \cite[p.~957]{gr-icalp} allows $S=_\beta B[z:=a]$. The strict ENTCS rule \cite[pp.~106, 115]{gr-entcs} requires agreement up to renaming bound variables. A counterexample to the strict version need not refute the version allowing conversion.
+
+\paragraph{Construction and priority.}
+We adapt Hurkens's paradoxical universe \cite{hurkens} and the annotated loop of Barthe and Coquand \cite[Definition~14, Theorems~15 and 17]{bc}. A \GH{research/claims/C018.md}{loop alone} can be typed in $\R$. Pairing the computing programs $(C,H)$ with declared variables $(d\ty C^\top,l\ty H^\top)$ forces strict descent in any proposed $\R$-derivation for a reduct.
+
+The \GH{notes/paired-return-prior-work.md}{literature survey} found no earlier counterexample under the traditional rule. Coverage remains incomplete, including ICALP pp.~958--968, the full M\'alaga theses and the 1994 checking article \cite{vbjmp}. We make no claim of first discovery.
 
 \section{Theorem-to-Lean crosswalk and reproduction}\label{sec:crosswalk}
 
-Table~\ref{tab:crosswalk} maps each part of the paper to the checked Lean~4.33.1 declarations pinned at commit \GH{README.md}{\texttt{3166447}} (whose Lean and experiment sources are unchanged from the integrated baseline \texttt{2f9a405}).
+Table~\ref{tab:crosswalk} maps each part of the paper to the checked Lean~4.33.1 declarations pinned at commit \GH{README.md}{\texttt{7f47417}} (whose Lean and experiment sources are unchanged from the integrated baseline \texttt{2f9a405}).
 
-\begin{table}[t]
+\begin{table}[!hb]
 \centering
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
@@ -701,7 +705,7 @@ External sizes \& normal $Z_{\mathrm{nf}}$ & \texttt{normal}, \texttt{measure} (
 Atomic-weakening equivalence & \texttt{Audit.bridge} (supplemental stdin check) & \GH{reviews/paired-return-audit.md\#L158-L250}{\texttt{paired-return-audit.md}} \\
 \bottomrule
 \end{tabular}
-\caption{Theorem-to-Lean crosswalk pinned to repository commit \texttt{3166447}.}
+\caption{Theorem-to-Lean crosswalk pinned to repository commit \texttt{7f47417}.}
 \label{tab:crosswalk}
 \end{table}
 
@@ -744,6 +748,7 @@ Each Lean driver compiles the ten-module linear import chain (\texttt{Rules}, \t
 \bibitem{poll} Erik Poll. \href{https://doi.org/10.1017/S095679689700292X}{Expansion postponement for normalising pure type systems}. \emph{Journal of Functional Programming} 8(1):89--96, 1998.
 \bibitem{pollack92} Randy Pollack. \href{https://www.lfcs.inf.ed.ac.uk/research/types-bra/proc/proc92.ps.gz}{Typechecking in pure type systems}. In \emph{Informal Proceedings of the 1992 Workshop on Types for Proofs and Programs}, B{\aa}stad, pp.~271--288, 1992.
 \bibitem{pollack94} Robert Pollack. \href{https://era.ed.ac.uk/bitstream/handle/1842/504/Pollack_pdf?isAllowed=y&sequence=2}{The theory of LEGO: a proof checker for the Extended Calculus of Constructions}. PhD thesis, University of Edinburgh, 1994.
+\bibitem{ruiz} Blas C. Ruiz Jim{\'e}nez. \href{https://web.archive.org/web/20070216003722id_/http://www.dsic.upv.es:80/~wflp2000/paper26.ps.gz}{Expansion postponement problem for pure type systems with universes}. In \emph{WFLP 2000}, pp.~210--224, 2000.
 \bibitem{siles} Vincent Siles. \href{https://www.lix.polytechnique.fr/~vsiles/papers/thesis.pdf}{Investigation on the typing of equality in type systems}. PhD thesis, {\'E}cole Polytechnique, 2010.
 \bibitem{sh} Vincent Siles and Hugo Herbelin. \href{https://doi.org/10.1017/S0956796812000044}{Pure type system conversion is always typable}. \emph{Journal of Functional Programming} 22(2):153--180, 2012.
 \bibitem{song} Fangmin Song. \href{https://doi.org/10.1007/BF02947207}{The expansion postponement in pure type systems}. \emph{Journal of Computer Science and Technology} 12(6):555--563, 1997.

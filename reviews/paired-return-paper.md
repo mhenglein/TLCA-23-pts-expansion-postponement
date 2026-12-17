@@ -1,5 +1,20 @@
 # Review of the paired-return counterexample paper
 
+## Sharing edition · 17 December 2026
+
+[PDF](../output/pdf/paired-return.pdf) · [LaTeX](../paper/paired-return.tex) · [Source review](../notes/paired-return-prior-work.md) · [Original article review](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/7f47417fe8610a60afa7d3e9ba9dace71966884b/reviews/paired-return-paper.md)
+
+Section 6 now credits Song's sort-preservation criterion, distinguishes the semi-full abstraction rule, records Ruiz Jiménez's objection to the substitution sketch and distinguishes the ICALP and ENTCS left rules. The paper preserves the traditional abstraction premise and makes no claim of priority. The proof and replay sources are unchanged. The links in the PDF use [7f47417](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/7f47417fe8610a60afa7d3e9ba9dace71966884b), which includes the revised source review.
+
+* Both Lean 4.33.1 replays rebuilt their ten imports. Seven reports for the product and three for the shorter witness list only `propext` and `Quot.sound`. The import and input hashes match Section 7.
+* The managed build and the standalone Tectonic 0.17.0 build in an empty directory produced identical 18-page PDFs. The log contains four underfull boxes, with no overfull boxes, missing characters or unresolved references. The rendered pages and the 22 distinct repository files linked from the PDF were checked, including line ranges.
+* LaTeX SHA-256 `dea05d5a5b658ea72174b7ca079580776cad58e9f227f6855de61b38f67d696d`
+* PDF SHA-256 `9d45fbf3e120487d79c181fb4ff5f67afca61105f3dd68867edde720ba8f1b65`
+
+## Original review · 16 December 2026
+
+The following report and file hashes describe the [first edition](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/fd05a35d2cdf6f746ec6de97e7449e3fdca50b50). The review of the mathematical argument still applies. The revised survey supersedes the earlier account of access to Song.
+
 16 December 2026 · [Issue 145](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/145) · [Issue 139](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/139) · [Prior work (#144)](../notes/paired-return-prior-work.md) · [Paper (PDF)](../output/pdf/paired-return.pdf) · [LaTeX](../paper/paired-return.tex) · [Historical audit](paired-return-audit.md) · [Simplification audit](paired-return-simplification.md)
 
 ## Scope and proof baseline
@@ -105,4 +120,3 @@ All dedicated counterexample replays and external size calculations run separate
 - **CI separation:** General CI checks repository structure, unit tests, static LaTeX checks, and the bounded finite diagnostic `E001` (`UNKNOWN`, giving receipt status `INCONCLUSIVE` even when the gate passes). CI does not run the dedicated Lean replays (`replay.py` and `probe.py`).
 - **External peer review & priority:** Both mathematical and Lean-comparison reviews here are internal project reviews; external peer review remains open, and no priority claim is made because of gated historical texts documented in [notes/paired-return-prior-work.md](../notes/paired-return-prior-work.md).
 - **Remaining mathematical questions:** Finding a smaller/normal witness without carrying $M$ as its type, establishing $\emptyset\Rchk M_0\ty\st$ or a direct $\Rchk$ WSR witness without Pollack's Lemma 4.12, and checking whether the unreviewed extensions (`§123 Q(C)`, `§§125–127`, or round-6 failure) can be independently certified.
-

@@ -10,6 +10,7 @@ From the repository root with Python 3.12 and Lean 4.33.1 on PATH, run
 
 ```sh
 LEAN_NUM_THREADS=1 python3.12 -B experiments/paired-return-independent/replay.py
+LEAN_NUM_THREADS=1 python3.12 -B experiments/paired-return-short/probe.py
 ```
 
 - **Construction.** The [original proposal](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/issues/137#issuecomment-7756793530) adapts the [C018 loop](../research/claims/C018.md). The [independent proof](../notes/2026-12-16-independent-test-of-the-paired-return.md#provenance-and-scope) checks ordinary typing and excludes every possible R assignment by strict descent.
@@ -18,6 +19,8 @@ LEAN_NUM_THREADS=1 python3.12 -B experiments/paired-return-independent/replay.py
 
 ## Reading the earlier results
 
+The [research guide](research-guide.md) collects the 26 earlier papers. The [archive](branch-audit.md) preserves the original research snapshots.
+
 A universal test proved equivalent to historical EP also fails. That implication can establish existence without identifying a concrete input for each test. The [consequences for C088, C089 and C092](../notes/2026-12-16-independent-test-of-the-paired-return.md#consequences-for-the-earlier-tests) include a permanent loss at some round **at least six**. Failure at exactly round six is a separate question. Positive results under extra hypotheses still apply.
 
 [Printed and historical rules](#two-directions-for-the-last-rule) · [Positive cases](#systems-where-postponement-holds) · [Limits of earlier arguments](#limits-of-proposed-examples-and-inductions) · [Branch audit](branch-audit.md)
@@ -25,7 +28,7 @@ A universal test proved equivalent to historical EP also fails. That implication
 <details>
 <summary>Earlier papers and reviews · publication frozen</summary>
 
-[Seven nodes](../output/pdf/seven-nodes.pdf) · [Five nodes](../output/pdf/five-nodes.pdf) · [Three typed corners](../output/pdf/three-corners.pdf) · [Closed identity](../output/pdf/closed-identity.pdf) · [One declaration](../output/pdf/one-declaration.pdf) · [Normal domains](../output/pdf/normal-domains.pdf) · [Active sorts](../output/pdf/active-results.pdf) · [Odd-walk paper](../output/pdf/odd-walk.pdf) · [Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](../README.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
+[Seven nodes](../output/pdf/seven-nodes.pdf) · [Five nodes](../output/pdf/five-nodes.pdf) · [Three typed corners](../output/pdf/three-corners.pdf) · [Closed identity](../output/pdf/closed-identity.pdf) · [One declaration](../output/pdf/one-declaration.pdf) · [Normal domains](../output/pdf/normal-domains.pdf) · [Active sorts](../output/pdf/active-results.pdf) · [Odd-walk paper](../output/pdf/odd-walk.pdf) · [Substitution paper](../output/pdf/result-family.pdf) · [Component paper](../output/pdf/component.pdf) · [Parity paper](../output/pdf/signed-rules.pdf) · [All papers](research-guide.md#working-papers) · [Rules](../research/problem.md) · [Status](../STATE.md) · [Sources](../sources/README.md)
 
 [Active sorts review](../reviews/active-results.md) · [Odd-walk review](../reviews/odd-walk-paper.md) · [Edition checks](../reviews/editions.md) · [Archived build instructions](../paper/README.md#build-the-papers)
 

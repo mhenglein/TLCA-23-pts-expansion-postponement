@@ -1,4 +1,39 @@
-# TLCA 23 branch audit · 16 December 2026
+# Research archive · TLCA 23
+
+The [paper](../output/pdf/paired-return.pdf) and [Lean replay](../README.md#verify-the-counterexample) on main give the current result. Older snapshots can contain open questions that the counterexample has since answered.
+
+## Research snapshots · 17 December 2026
+
+Each tag preserves the exact tip and ancestry of a research branch. These snapshots include exploratory and unreviewed work. The [draft handoff](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/blob/873d41fdc2e5b467bb5a1830fbd139b064e6eebb/RESUME.md) records the earlier state of the investigation.
+
+| Contents | Archive tag | Original branch tip |
+| --- | --- | --- |
+| Aggregate draft and resumption notes | [archive/2026-12-17/draft](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/873d41fdc2e5b467bb5a1830fbd139b064e6eebb) | `codex/draft-tlca-23-20261214` · [873d41f](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/873d41fdc2e5b467bb5a1830fbd139b064e6eebb) |
+| Earlier paper editions | [archive/2026-12-17/papers](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/f2d3b9b1c0394e08aa12eed16f76ed400a04412c) | `codex/papers-tlca-23-20261214` · [f2d3b9b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/f2d3b9b1c0394e08aa12eed16f76ed400a04412c) |
+| Search experiments and controls | [archive/2026-12-17/search](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/fdaad609b3b270b1cea2489b3a30945f6785e638) | `codex/route-a-closure` · [fdaad60](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/fdaad609b3b270b1cea2489b3a30945f6785e638) |
+| Annotation safety | [archive/2026-12-17/below-domain](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/3ed01530fedaf9d3abdeeece88b3a15851a18d53) | `codex/tlca23-below-domain` · [3ed0153](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/3ed01530fedaf9d3abdeeece88b3a15851a18d53) |
+| Domain list notes and review | [archive/2026-12-17/domain-lists](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/dfccc3b324ff0ae9c205f7d26d7b5bf455403566) | `codex/tlca23-domain-lists` · [dfccc3b](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/dfccc3b324ff0ae9c205f7d26d7b5bf455403566) |
+| Identity experiments | [archive/2026-12-17/identity](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/717cdc8f4ff8589a53d4cc5409518cf55ddc77f5) | `codex/tlca23-identity-r2` · [717cdc8](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/717cdc8f4ff8589a53d4cc5409518cf55ddc77f5) |
+| Two-binder criterion | [archive/2026-12-17/joint-check](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/57a18676928e428f6aaeda3592270b50cbf5f095) | `codex/tlca23-joint-check` · [57a1867](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/57a18676928e428f6aaeda3592270b50cbf5f095) |
+| Conditional return-site results | [archive/2026-12-17/return-site](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/tree/d31fddd2aa61d0efb02e29b81bad9330354206e6) | `codex/tlca23-return-site` · [d31fddd](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/d31fddd2aa61d0efb02e29b81bad9330354206e6) |
+
+To inspect a snapshot, fetch the tags with `git fetch origin --tags` and use, for example, `git show archive/2026-12-17/draft:RESUME.md`.
+
+## Integrated work
+
+The following five tips are ancestors of, or identical to, [the reviewed main revision](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/7f47417fe8610a60afa7d3e9ba9dace71966884b). Their commits remain accessible on main.
+
+* `codex/tlca-23-paired-prior-work` · [7f47417](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/7f47417fe8610a60afa7d3e9ba9dace71966884b)
+* `codex/tlca23-audit-20261216` · [eb5deff](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/eb5deff89270b4c48606dad45e75f10b86d030fc)
+* `codex/tlca23-hygiene-20261216` · [009cff6](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/009cff69e9f2e87b8eb0c3c27d27e0e3f5d910b6)
+* `codex/tlca23-lean-20261216` · [52c8015](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/52c8015179ce7bef491a297d9f301fe9dca3b1e1)
+* `codex/tlca23-proof-20261216` · [5fa87f1](https://github.com/mhenglein/TLCA-23-pts-expansion-postponement/commit/5fa87f163de9bed812c0c54e2f8d2d361d7b8bba)
+
+---
+
+## Historical audit · 16 December 2026
+
+The remaining sections record the original snapshot. Branch counts, ownership and recommendations refer to that date.
 
 **Keep all nine heads in this snapshot.** Both pull requests reached `main`. None of the eight other tips did. Only `codex/tlca23-identity-r2` has its entire file change preserved on another head. It still carries the cited construction and 65 commits unique to that branch. Preserve that history before considering retirement. No tag, branch or archive needs removing for this handoff.
 
@@ -46,7 +81,7 @@ The open issue list at the snapshot also included [#138](https://github.com/mhen
 
 ## Recheck the snapshot
 
-At 09:30 UTC on 16 December 2026, `git ls-remote --heads --tags origin` returned these heads and no tags. The main tree was `50708ec99718a597b1e4d51344ecf20de103566b`. The 26 PDFs in [Working papers](../README.md#working-papers) have corresponding sources and links. They are retained editions. No tracked Python cache, Lean build output or typesetting intermediates were found on main.
+At 09:30 UTC on 16 December 2026, `git ls-remote --heads --tags origin` returned these heads and no tags. The main tree was `50708ec99718a597b1e4d51344ecf20de103566b`. The 26 PDFs in [Working papers](research-guide.md#working-papers) have corresponding sources and links. They are retained editions. No tracked Python cache, Lean build output or typesetting intermediates were found on main.
 
 ```text
 873d41fdc2e5b467bb5a1830fbd139b064e6eebb refs/heads/codex/draft-tlca-23-20261214
